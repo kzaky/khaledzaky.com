@@ -31,3 +31,12 @@ this account ... contact AWS Sales`. AWS gates these models per account. Ask AWS
 `anthropic.claude-{opus,sonnet,haiku}-5-5` for account 243130581301 in us-east-1. Once a
 `converse` call succeeds: `agent/scripts/update-models.sh --preset 5.5`, `check-models.sh`,
 `agent/deploy.sh`, then one end-to-end test. Rollback: `update-models.sh --preset 4.6`.
+
+## 4. Deploy the redirect-link fix to the Lambdas
+
+Ingest now unwraps mail-client redirect links (Gmail `google.com/url?q=`, Outlook safelinks)
+before drafting, and the gate errors on any that remain (`redirect_link`). Neither reaches the
+pipeline until deployed: `agent/scripts/deploy-lambda.sh ingest`, then `draft`, `evaluate` and
+`notify` (they bundle `agent/common/gate.py`). Plain-text sends through some clients also
+hard-wrap lines at about 76 characters, which splits Markdown table rows; until ingest handles
+that, send posts from Gmail on the web, or as an attached `.md` file.

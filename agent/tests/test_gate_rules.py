@@ -284,3 +284,22 @@ def test_employer_as_authority_is_flagged(text):
 
 def test_named_past_employer_is_not_employer_as_authority():
     assert "employer_reference" not in _checks(_doc("I worked in identity at AWS, where Zelkova earned its keep."))
+
+
+# --- redirect_link: mail-client redirect URLs must not ship (fix 9803609) ------------
+
+@pytest.mark.parametrize("url", [
+    "https://www.google.com/url?q=https://example.com/a&source=gmail&ust=1&sa=E",
+    "https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com&data=x",
+])
+@pytest.mark.parametrize("published", [False, True])
+def test_redirect_link_is_an_error_in_both_modes(url, published):
+    body = "## One\n\nText with a [source](" + url + ").\n\n## Two\n\nMore text.\n"
+    checks = {f["check"] for f in gate.errors(gate.structure_findings(_doc(body), published=published))}
+    assert "redirect_link" in checks
+
+
+def test_ordinary_google_links_do_not_trip_redirect_link():
+    body = "## One\n\nA [search](https://www.google.com/search?q=agents) link.\n\n## Two\n\nMore.\n"
+    checks = {f["check"] for f in gate.errors(gate.structure_findings(_doc(body), published=True))}
+    assert "redirect_link" not in checks

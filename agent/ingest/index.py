@@ -26,7 +26,9 @@ import email
 import json
 import logging
 import os
+import re
 from email import policy
+from urllib.parse import unquote
 
 import boto3
 
@@ -171,7 +173,27 @@ def _authenticated(receipt):
     return ok, verdicts
 
 
+# Mail clients can rewrite links in the plain-text part into tracking redirects:
+# Gmail as https://www.google.com/url?q=<encoded target>&source=gmail&ust=...&sa=E,
+# Outlook as https://<region>.safelinks.protection.outlook.com/?url=<encoded target>&...
+# A post that keeps them sends every reader through the redirect (fixed by hand in 9803609).
+_REDIRECT_RE = re.compile(
+    r"https?://(?:www\.)?google\.com/url\?q=([^&\s)]+)[^\s)]*"
+    r"|https?://[\w.-]*safelinks\.protection\.outlook\.com/\?url=([^&\s)]+)[^\s)]*"
+)
+
+
+def _unwrap_redirects(text):
+    """Replace mail-client redirect links with the URL they point to."""
+    return _REDIRECT_RE.sub(lambda m: unquote(m.group(1) or m.group(2)), text)
+
+
 def _get_text_body(msg):
+    """Extract plain text body from email message, with mail-client redirect links unwrapped."""
+    return _unwrap_redirects(_get_raw_text_body(msg))
+
+
+def _get_raw_text_body(msg):
     """Extract plain text body from email message."""
     if msg.is_multipart():
         for part in msg.walk():

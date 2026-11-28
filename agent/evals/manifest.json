@@ -839,6 +839,26 @@
       "note": "One figure for a ~2,500-word post, drawn in the older palette as two text columns under a caption describing 'three parties in both rows', with an unsupported 'revoked in real time'; redrawn in the house style and two figures added (session-riding timeline, three-question gate)",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "9803609",
+      "slug": "the-agent-stayed-in-scope-my-definition-of-scope-didnt",
+      "classes": [
+        "citation",
+        "rendering",
+        "visual",
+        "overclaim",
+        "ai_pattern",
+        "voice"
+      ],
+      "note": "All 20 links shipped wrapped in Gmail redirects (google.com/url?q=...&source=gmail), Palantir's double-encoded (%2520); hard wraps split four table rows; the diagram said a mission blocks the wrong TV, contradicting the post, and the chart title had an em dash; 'industry is converging' and 'almost always a model' overclaimed; antithesis and triad cadence; description contradicted the findings; American labeling/honoring",
+      "expect": {
+        "before_errors": [
+          "redirect_link"
+        ],
+        "after_errors_empty": true
+      },
+      "gate_detectable": true
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."

@@ -33,6 +33,7 @@ from markdown_it import MarkdownIt
 
 _FENCE_RE = re.compile(r"^\s*(```|~~~)")
 _INLINE_CODE_RE = re.compile(r"(`+)[^`\n].*?\1")
+REDIRECT_LINK_RE = re.compile(r"https?://(?:www\.)?google\.com/url\?q=|safelinks\.protection\.outlook\.com/\?url=")
 
 
 def split_frontmatter(markdown):
@@ -399,6 +400,13 @@ def structure_findings(markdown, *, min_headings=2, min_words=600, max_words=450
     dashes = len(re.findall(r"[—–]", re.sub(r"<!--.*?-->", "", _INLINE_CODE_RE.sub("", body_prose), flags=re.S)))
     if dashes:
         err("dash", f"em/en dash x{dashes} in prose; use a comma, colon, period, parentheses or 'to' for a range")
+
+    # Mail-client redirect links (Gmail google.com/url?q=, Outlook safelinks) send every
+    # reader through a tracker and can double-encode the target; 9803609 unwrapped twenty
+    # by hand. Ingest unwraps them now; this catches any that arrive another way.
+    redirects = len(REDIRECT_LINK_RE.findall(body))
+    if redirects:
+        err("redirect_link", f"{redirects} link(s) wrapped in a mail-client redirect; link the real URL")
 
     appendix = APPENDIX_RE.findall(body_prose)
     if appendix:

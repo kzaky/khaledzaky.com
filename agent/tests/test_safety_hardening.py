@@ -349,3 +349,37 @@ def test_render_gate_fails_raw_html_in_the_post_body(tmp_path, bad, expect):
 def test_render_gate_still_runs_its_existing_rules(tmp_path, bad, expect):
     r = _render_gate(tmp_path, {"bad": _CLEAN + bad})
     assert r.returncode == 1 and expect in r.stdout, r.stdout
+
+
+# --- Ingest: mail-client redirect links are unwrapped (fix 9803609) -------------------
+
+class TestIngestUnwrapsRedirects:
+    def setup_method(self):
+        self.mod = _load("ingest")
+
+    def test_gmail_redirect_becomes_the_real_url_once_decoded(self):
+        text = (
+            "[Palantir's](\nhttps://www.google.com/url?q=https://investors.palantir.com/files/"
+            "2026%2520Q3%2520PLTR%252010-Q.pdf&source=gmail&ust=1795973093196000&sa=E)"
+        )
+        out = self.mod._unwrap_redirects(text)
+        assert "google.com/url" not in out
+        assert "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf)" in out
+
+    def test_outlook_safelink_is_unwrapped(self):
+        text = "see https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2Fa&data=x&reserved=0 now"
+        assert self.mod._unwrap_redirects(text) == "see https://example.com/a now"
+
+    def test_ordinary_links_are_untouched(self):
+        text = "[Google](https://www.google.com/search?q=agents) and [x](https://example.com/url?q=1)"
+        assert self.mod._unwrap_redirects(text) == text
+
+    def test_text_body_is_unwrapped_on_ingest(self):
+        import email
+        import email.policy
+
+        msg = email.message_from_string(
+            "Subject: s\n\n[a](https://www.google.com/url?q=https://example.com/p&source=gmail&ust=1&sa=E)\n",
+            policy=email.policy.default,
+        )
+        assert self.mod._get_text_body(msg).strip() == "[a](https://example.com/p)"
