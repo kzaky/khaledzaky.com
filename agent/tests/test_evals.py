@@ -24,7 +24,7 @@ BLOG_DIR = run_gate.ROOT / "src" / "content" / "blog"
 
 
 def test_corpus_and_manifest_agree():
-    assert len(CASES) == 57
+    assert len(CASES) == 58
     assert all(c["before"] != c["after"] for c in CASES), "a case with identical before/after carries no signal"
 
 
@@ -36,7 +36,7 @@ def test_gate_catches_what_the_author_fixed(case):
 
 
 def test_detectability_partition_is_documented():
-    """Forty-one of fifty-seven cases carry a deterministic signal today. If a gate change
+    """Forty-one of fifty-eight cases carry a deterministic signal today. If a gate change
     moves this number, update manifest.json deliberately rather than letting it drift."""
     assert len(DETECTABLE) == 41, [c["commit"] for c in DETECTABLE]
 
