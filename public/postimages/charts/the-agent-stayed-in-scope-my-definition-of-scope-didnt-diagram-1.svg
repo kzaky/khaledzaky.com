@@ -20,36 +20,36 @@
   }
 </style>
 <rect width="700" height="418" fill="var(--bg)"/>
-<text x="350" y="30" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Scope (Corporate Card) vs Mission (Purchase Order)</text>
+<text x="350" y="30" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">A corporate card vs a purchase order</text>
 <line x1="30" y1="42" x2="670" y2="42" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
 <rect x="30" y="61" width="300" height="32" fill="var(--c0)" rx="6"/>
-<text x="180" y="82" text-anchor="middle" fill="var(--on-accent)" font-size="12" font-weight="600">Scope (Corporate Card)</text>
+<text x="180" y="82" text-anchor="middle" fill="var(--on-accent)" font-size="12" font-weight="600">Scope (corporate card)</text>
 <rect x="370" y="61" width="300" height="32" fill="var(--c1)" rx="6"/>
-<text x="520" y="82" text-anchor="middle" fill="var(--on-accent)" font-size="12" font-weight="600">Mission (Purchase Order)</text>
+<text x="520" y="82" text-anchor="middle" fill="var(--on-accent)" font-size="12" font-weight="600">Mission (purchase order)</text>
 <text x="350" y="82" text-anchor="middle" fill="var(--muted)" font-size="16">→</text>
 <rect x="30" y="108" width="300" height="48" fill="var(--card)" rx="6" stroke="var(--border)" stroke-width="1"/>
-<text x="180" y="136" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Defines spending limit</text>
+<text x="180" y="136" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Sets a spending limit</text>
 <rect x="370" y="108" width="300" height="48" fill="var(--card)" rx="6" stroke="var(--border)" stroke-width="1"/>
-<text x="520" y="136" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Defines named item + price ceiling</text>
+<text x="520" y="136" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Names the item and a price ceiling</text>
 <text x="350" y="136" text-anchor="middle" fill="var(--muted)" font-size="14">→</text>
 <rect x="30" y="166" width="300" height="48" fill="var(--card)" rx="6" stroke="var(--border)" stroke-width="1"/>
 <text x="180" y="194" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">No named purpose</text>
 <rect x="370" y="166" width="300" height="48" fill="var(--card)" rx="6" stroke="var(--border)" stroke-width="1"/>
-<text x="520" y="194" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Requires approver signature</text>
+<text x="520" y="194" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Carries the approver&#8217;s signature</text>
 <text x="350" y="194" text-anchor="middle" fill="var(--muted)" font-size="14">→</text>
 <rect x="30" y="224" width="300" height="48" fill="var(--card)" rx="6" stroke="var(--border)" stroke-width="1"/>
-<text x="180" y="252" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Stays open indefinitely</text>
+<text x="180" y="252" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Stays open until revoked</text>
 <rect x="370" y="224" width="300" height="48" fill="var(--card)" rx="6" stroke="var(--border)" stroke-width="1"/>
-<text x="520" y="252" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Closes when goods arrive</text>
+<text x="520" y="252" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Closes when the goods arrive</text>
 <text x="350" y="252" text-anchor="middle" fill="var(--muted)" font-size="14">→</text>
 <rect x="30" y="282" width="300" height="48" fill="var(--card)" rx="6" stroke="var(--border)" stroke-width="1"/>
-<text x="180" y="310" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Enforces identity bounds</text>
+<text x="180" y="310" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Bounds how much</text>
 <rect x="370" y="282" width="300" height="48" fill="var(--card)" rx="6" stroke="var(--border)" stroke-width="1"/>
-<text x="520" y="310" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Enforces intent bounds</text>
+<text x="520" y="310" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Bounds what, and for how long</text>
 <text x="350" y="310" text-anchor="middle" fill="var(--muted)" font-size="14">→</text>
 <rect x="30" y="340" width="300" height="48" fill="var(--card)" rx="6" stroke="var(--border)" stroke-width="1"/>
-<text x="180" y="368" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Wrong TV still authorized</text>
+<text x="180" y="368" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Wrong TV under the limit: allowed</text>
 <rect x="370" y="340" width="300" height="48" fill="var(--card)" rx="6" stroke="var(--border)" stroke-width="1"/>
-<text x="520" y="368" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Wrong TV blocked at definition</text>
+<text x="520" y="368" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Wrong TV written into the PO: allowed</text>
 <text x="350" y="368" text-anchor="middle" fill="var(--muted)" font-size="14">→</text>
 </svg>
