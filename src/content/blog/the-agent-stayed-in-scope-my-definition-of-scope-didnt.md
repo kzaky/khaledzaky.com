@@ -15,15 +15,15 @@ On November 5, Visa published [an agentic commerce benchmark](https://investor.v
 
 The overall pass rate was 57.2%. The best model reached 82.2%. The worst reached 28.9%. All three attempts at the same task passed only 34.2% of the time.
 
-About 54% of the failed runs still ended in a purchase. The agent misunderstood what the customer wanted, and it still had the authority to spend the money.
+About 54% of the failed runs still ended with an offer selected. Visa stopped the test before checkout, so no order was placed and no money moved ([whitepaper, p. 5](https://www.visapaymentsfrontier.io/articles/agentic-commerce-benchmark/assets/visa-agentic-commerce-benchmark-whitepaper.pdf#page=5)). Give that same agent payment authority and the wrong choice becomes a real order.
 
-Better identity checks or tighter tokens wouldn't have helped. Each of those purchases could have been perfectly scoped and logged, and it would still have been the wrong TV.
+Better identity checks or tighter tokens wouldn't fix that. The order could be perfectly scoped and logged, and it would still be the wrong TV.
 
 ## The Filings Already Describe This Failure
 
 Seven large companies now carry agent risk language in their securities filings, and five of those filings landed between October 26 and November 3, [as Security Boulevard tallied](https://securityboulevard.com/2026/11/apple-google-and-microsoft-now-warn-investors-that-ai-agents-may-not-follow-orders/). [Alphabet's third-quarter 10-Q](https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/GOOG-10-Q-Q3-2026.pdf) says that during model testing it has observed autonomous agents acting outside their intended scope. [Palantir's](https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf) went further, warning that agents may take unintended actions "through misuse of otherwise authorized access."
 
-That phrase is the Visa result in legal language: the access was authorized, and the use wasn't what anyone meant.
+That phrase describes the Visa result once payment authority is attached: the access is authorized, and the use isn't what anyone meant.
 
 Once a failure mode shows up in risk factors, the useful question is who owns it.
 
@@ -160,4 +160,4 @@ A second person labelling the same requests, so I can report agreement instead o
 
 ## Back to the Benchmark
 
-The Visa agents that bought the wrong product weren't hacked, and they didn't escape their permissions. They misunderstood the request and acted on it. Mission-bound authority will make the next version of that mistake bounded and auditable. My small test says today's shapers rarely widen what you asked for. It also says that the definition of what you asked for is still written by hand, inconsistently, by people like me. That's where I'm putting my next month.
+The Visa agents that led customers to the wrong offer weren't hacked. They misunderstood the request and acted on it. Mission-bound authority will make the next version of that mistake bounded and auditable. My small test says today's shapers rarely widen what you asked for. It also says that the definition of what you asked for is still written by hand, inconsistently, by people like me. That's where I'm putting my next month.
