@@ -881,6 +881,17 @@
       "note": "54% of failed Visa benchmark runs said to 'end in a purchase' with authority 'to spend the money', following the press release; the whitepaper (p. 5) says the benchmark stops at offer selection before checkout, with payment and order placement out of scope",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "564a0c7",
+      "slug": "the-agent-stayed-in-scope-my-definition-of-scope-didnt",
+      "classes": [
+        "overclaim",
+        "citation"
+      ],
+      "note": "'exactly the right authority' for a rubric pass; 'same mandate on 4 of 10' measured full-output identity including wording (same actions, limit and expiry was 7/10); a before/after consistency claim across different requests and runners; a title-only 48-draft count that excluded the cited AIMS WG draft; 'human-approved' where the draft also allows standing consent; the wrong TV used to illustrate over-granting",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."
