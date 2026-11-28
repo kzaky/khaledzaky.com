@@ -1,0 +1,38 @@
+<svg class="kzc-4d6fa1f80e" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 354" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-4d6fa1f80e {
+    --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb;
+    --text: #111827; --subtext: #4b5563; --muted: #9ca3af;
+    --c0: #0369a1; --c1: #075985; --c2: #334155; --c3: #475569;
+    --c4: #0c4a6e; --c5: #64748b; --c6: #0ea5e9; --c7: #0284c7;
+    --on-primary: white; --on-accent: white; --detail: #e0f2fe; --item-bg: #f0f9ff;
+    --s1: #f0f9ff; --s2: #e0f2fe; --s3: #bae6fd; --s4: #0369a1;
+    --p0: #0369a1; --p1: #7dd3fc; --p2: #334155; --p3: #bae6fd; --p4: #0c4a6e; --p5: #cbd5e1; --p6: #475569; --p7: #38bdf8;
+  }
+  .dark svg.kzc-4d6fa1f80e {
+    --bg: #030712; --card: #111827; --border: #1f2937;
+    --text: #f9fafb; --subtext: #cbd5e1; --muted: #6b7280;
+    --c0: #38bdf8; --c1: #7dd3fc; --c2: #0ea5e9; --c3: #94a3b8;
+    --c4: #bae6fd; --c5: #cbd5e1; --c6: #0284c7; --c7: #64748b;
+    --on-primary: white; --on-accent: #082f49; --detail: #e0f2fe; --item-bg: #082f49;
+    --s1: #082f49; --s2: #0c4a6e; --s3: #075985; --s4: #0369a1;
+    --p0: #38bdf8; --p1: #075985; --p2: #cbd5e1; --p3: #0c4a6e; --p4: #bae6fd; --p5: #475569; --p6: #7dd3fc; --p7: #334155;
+  }
+</style>
+<rect width="700" height="354" fill="var(--bg)"/>
+<text x="30" y="24" text-anchor="start" fill="var(--text)" font-size="18" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Visa agentic commerce benchmark pass rates — overall 57.2%,</text>
+<text x="30" y="46" text-anchor="start" fill="var(--text)" font-size="18" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">best model 82.2%, worst 28.9%, all-three-attempts 34.2%</text>
+<line x1="30" y1="58" x2="670" y2="58" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<text x="206" y="103" text-anchor="end" fill="var(--subtext)" font-size="11">Overall pass rate</text>
+<rect x="220" y="74" width="271.4" height="48" fill="var(--c0)" rx="3"/>
+<text x="503.3868613138686" y="105" fill="var(--text)" font-size="18" font-weight="800" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">57.2</text>
+<text x="206" y="167" text-anchor="end" fill="var(--subtext)" font-size="11">Best model</text>
+<rect x="220" y="138" width="390.0" height="48" fill="var(--c0)" rx="3"/>
+<text x="622.0" y="169" fill="var(--text)" font-size="18" font-weight="800" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">82.2</text>
+<text x="206" y="231" text-anchor="end" fill="var(--subtext)" font-size="11">Worst model</text>
+<rect x="220" y="202" width="137.1" height="48" fill="var(--c0)" rx="3"/>
+<text x="369.11678832116786" y="233" fill="var(--text)" font-size="18" font-weight="800" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">28.9</text>
+<text x="206" y="295" text-anchor="end" fill="var(--subtext)" font-size="11">All three attempts passed</text>
+<rect x="220" y="266" width="162.3" height="48" fill="var(--c0)" rx="3"/>
+<text x="394.26277372262774" y="297" fill="var(--text)" font-size="18" font-weight="800" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">34.2</text>
+</svg>
