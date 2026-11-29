@@ -331,3 +331,15 @@ def test_progression_text_on_the_deep_fill_is_light():
     for x, fill in re.findall(r'<text x="([\d.]+)" y="[\d.]+" text-anchor="middle" fill="([^"]+)" font-size="(?:13|11|8)"', svg):
         if round(float(x)) in deep_x:
             assert fill in ("var(--on-primary)", "var(--detail)"), (x, fill)
+
+
+
+
+# --- dashes never reach the drawn figure (fix 9803609) ----------------------------------
+
+def test_chart_title_and_diagram_spec_are_drawn_without_dashes():
+    chart = _chart_module()
+    svg = chart._render_chart({"values": VALUES, "chart_type": "bar"}, "Visa benchmark pass rates \u2014 overall 57.2%")
+    assert svg and "\u2014" not in svg and "pass rates, overall" in svg
+    svg = chart._render_diagram("comparison | Scope \u2014 card | Mission \u2013 order | Says how much:Says what for")
+    assert svg and "\u2014" not in svg and "\u2013" not in svg

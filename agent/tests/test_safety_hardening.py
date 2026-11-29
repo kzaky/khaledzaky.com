@@ -383,3 +383,72 @@ class TestIngestUnwrapsRedirects:
             policy=email.policy.default,
         )
         assert self.mod._get_text_body(msg).strip() == "[a](https://example.com/p)"
+
+
+# --- Ingest: hard-wrapped mail text is reflowed (fix 9803609) -------------------------
+
+class TestIngestReflowsHardWraps:
+    """The plain-text part of the post 9803609 repaired arrived wrapped at 75 columns with
+    CRLF endings. Every link was split from its URL, so no stage saw one, and four table
+    rows were cut mid-row."""
+
+    def setup_method(self):
+        import json
+        self.mod = _load("ingest")
+        case = json.loads((AGENT_DIR / "evals" / "cases" / "9803609-the-agent-stayed-in-scope-my-definition-.json").read_text())
+        self.frontmatter, self.shipped = gate.split_frontmatter(case["before"])
+
+    def _normalized(self):
+        return self.mod._normalize_text(self.shipped.replace("\n", "\r\n"))
+
+    def test_shipped_post_is_detected_as_hard_wrapped(self):
+        assert self.mod._wrap_width(self.shipped.split("\n")) == 75
+
+    def test_every_link_is_whole_and_no_table_row_is_split(self):
+        import re
+        out = self._normalized()
+        assert "\r" not in out
+        assert len(re.findall(r"\]\(https?://", out)) == len(re.findall(r"https?://", out)) == 20
+        rows = [ln for ln in out.split("\n") if ln.startswith("|")]
+        assert len(rows) == 19 and all(ln.endswith("|") and ln.count("|") == 4 for ln in rows)
+        assert "`python harness.py run --provider anthropic --model <model> --runs 3`" in out
+
+    def test_the_gate_no_longer_errors_on_the_normalized_post(self):
+        before = {f["check"] for f in gate.errors(gate.analyze("---\n" + self.frontmatter.strip("-\n") + "\n---\n\n" + self.shipped))}
+        after = gate.errors(gate.analyze("---\n" + self.frontmatter.strip("-\n") + "\n---\n\n" + self._normalized()))
+        assert {"redirect_link", "link_wrapped", "table_row_split"} <= before
+        assert after == []
+
+    def test_only_whitespace_changes(self):
+        import re
+        strip = lambda t: re.sub(r"\s+", "", self.mod._unwrap_redirects(t))  # noqa: E731
+        assert strip(self._normalized()) == strip(self.shipped)
+
+    def test_every_paragraph_is_one_line_and_block_starts_are_kept(self):
+        import re
+        out = self._normalized()
+        blocks = [b for b in re.split(r"\n\s*\n", out) if b.strip()]
+        assert [b for b in blocks if "\n" in b and not re.match(r"(\||[-*] |\d+\. )", b)] == []
+        assert len(re.findall(r"^## ", out, re.M)) == len(re.findall(r"^## ", self.shipped, re.M)) == 12
+        assert len(re.findall(r"^(?:- |\d+\. )", out, re.M)) == len(re.findall(r"^(?:- |\d+\. )", self.shipped, re.M))
+
+    def test_text_that_is_not_hard_wrapped_is_returned_unchanged(self):
+        blog = AGENT_DIR.parent / "src" / "content" / "blog"
+        if not blog.is_dir():
+            pytest.skip("site content not checked out")
+        changed = [p.name for p in sorted(blog.glob("*.md")) if self.mod._reflow_hard_wraps(p.read_text()) != p.read_text()]
+        assert changed == []
+
+    def test_short_notes_and_code_fences_are_left_alone(self):
+        notes = "Categories: ai\nTone: opinionated\n\n- one idea\n- another idea\n\nA short thought.\n"
+        assert self.mod._normalize_text(notes) == notes
+        para = " ".join(["word"] * 400)
+        import textwrap
+        wrapped = "\n".join(textwrap.wrap(para, 72))
+        code = "```\n" + "\n".join(["x = 1  # a comment that fills this code line right up to the edge of it"] * 3) + "\n```"
+        out = self.mod._normalize_text(wrapped + "\n\n" + code + "\n")
+        assert out.split("\n\n")[0] == para
+        assert code in out
+
+    def test_a_link_split_from_its_url_is_rejoined_without_reflow(self):
+        assert self.mod._normalize_text("see [a](\nhttps://example.com/p\n).") == "see [a](https://example.com/p)."

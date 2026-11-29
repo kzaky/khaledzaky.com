@@ -303,3 +303,33 @@ def test_ordinary_google_links_do_not_trip_redirect_link():
     body = "## One\n\nA [search](https://www.google.com/search?q=agents) link.\n\n## Two\n\nMore.\n"
     checks = {f["check"] for f in gate.errors(gate.structure_findings(_doc(body), published=True))}
     assert "redirect_link" not in checks
+
+
+
+
+# --- link_wrapped / table_row_split: hard-wrapped mail text (fix 9803609) -------------
+
+@pytest.mark.parametrize("published", [False, True])
+def test_link_split_from_its_url_is_an_error_in_both_modes(published):
+    body = "## One\n\nText with a [source](\nhttps://example.com/a).\n\n## Two\n\nMore text.\n"
+    checks = {f["check"] for f in gate.errors(gate.structure_findings(_doc(body), published=published))}
+    assert "link_wrapped" in checks
+
+
+@pytest.mark.parametrize("published", [False, True])
+def test_table_row_cut_mid_row_is_an_error_in_both_modes(published):
+    body = "## One\n\n| A | B |\n| --- | --- |\n| a long cell | 0 of\n39 |\n\n## Two\n\nMore text.\n"
+    checks = {f["check"] for f in gate.errors(gate.structure_findings(_doc(body), published=published))}
+    assert "table_row_split" in checks
+
+
+def test_whole_tables_and_links_do_not_trip_the_wrap_rules():
+    body = ("## One\n\n| A | B |\n| --- | --- |\n| a | b |\n\nA [link](https://example.com/a) and code:\n\n"
+            "```\n| not | a row\n[x](\nhttps://example.com)\n```\n\n## Two\n\nMore text.\n")
+    checks = {f["check"] for f in gate.errors(gate.structure_findings(_doc(body), published=True))}
+    assert not checks & {"link_wrapped", "table_row_split"}
+
+
+def test_to_summarize_is_flagged_only_as_a_sentence_opener():
+    assert not [f for f in gate.slop_findings("They required mailbox access to summarize an email.") if "summarize" in f]
+    assert [f for f in gate.slop_findings("That was long. To summarize, it works.") if "summarize" in f]

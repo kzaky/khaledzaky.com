@@ -188,9 +188,101 @@ def _unwrap_redirects(text):
     return _REDIRECT_RE.sub(lambda m: unquote(m.group(1) or m.group(2)), text)
 
 
+# Mail clients hard-wrap the plain-text part at 72 to 78 columns. Markdown reads most of
+# those breaks as spaces, but not all: a wrapped table row stops being a row, and a link
+# whose "](" and URL land on different lines is invisible to every stage that looks for
+# "](http" (Verify checked none of the 21 links in the post 9803609 repaired, and the gate
+# reported "no external links").
+_WRAP_MAX_WIDTH = 80
+_WRAP_MIN_LINES = 20
+_FENCE_RE = re.compile(r"^\s*(?:```|~~~)")
+_BLOCK_START_RE = re.compile(r"^\s*(?:#{1,6}\s|>|[-*+]\s|\d+[.)]\s|\||!\[|<!--|(?:-{3,}|\*{3,}|_{3,}|={3,})\s*$)")
+_SPLIT_LINK_RE = re.compile(r"\]\(\s+(https?://[^\s)]+)\s*\)|\]\((https?://[^\s)]+)\s+\)")
+
+
+def _wrap_width(lines):
+    """The column the text was hard-wrapped at, or 0 when it was not hard-wrapped.
+
+    Wrapped text has many lines and nearly all of them stop at the same column. Lines with
+    no space in them (a bare URL) cannot be wrapped, so they do not count either way."""
+    lengths = [len(ln) for ln in lines if " " in ln.strip()]
+    if len(lengths) < _WRAP_MIN_LINES:
+        return 0
+    fitting = [n for n in lengths if n <= _WRAP_MAX_WIDTH]
+    if len(fitting) < 0.9 * len(lengths):
+        return 0
+    # The 95th percentile, not the longest line: a few lines overshoot the client's limit
+    # by a character (3 of 233 did in the post 9803609 repaired).
+    width = sorted(fitting)[int(0.95 * (len(fitting) - 1))]
+    near = sum(1 for n in fitting if n >= width - 12)
+    return width if near >= 0.3 * len(fitting) else 0
+
+
+def _reflow_hard_wraps(text):
+    """Rejoin lines a mail client wrapped; text that was not hard-wrapped is returned as is.
+
+    A break is a wrap when the next word would not have fit on the line. A break before a
+    new block (heading, list item, quote, table row, rule) is kept, and so is everything
+    inside a code fence. Table rows are rejoined until they close with a pipe."""
+    lines = text.split("\n")
+    outside, fenced = [], False
+    for ln in lines:
+        if _FENCE_RE.match(ln):
+            fenced = not fenced
+        elif not fenced:
+            outside.append(ln)
+    width = _wrap_width(outside)
+    if not width:
+        return text
+
+    out, fenced, i = [], False, 0
+    table_pipes = 0  # pipes in the current table's first row; 0 outside a table
+    while i < len(lines):
+        cur = lines[i]
+        i += 1
+        if _FENCE_RE.match(cur):
+            fenced = not fenced
+            out.append(cur)
+            continue
+        if fenced or not cur.strip():
+            table_pipes = 0
+            out.append(cur)
+            continue
+        in_table = cur.lstrip().startswith("|")
+        last = cur  # the physical line the next break follows
+        while i < len(lines):
+            nxt = lines[i]
+            if not nxt.strip() or _FENCE_RE.match(nxt):
+                break
+            if in_table:
+                # A row is whole when it closes with a pipe and has as many cells as the
+                # first row (which is whole when the line after it starts a row).
+                closed = cur.rstrip().endswith("|")
+                if closed and (cur.count("|") >= table_pipes if table_pipes else nxt.lstrip().startswith("|")):
+                    break
+            elif (_BLOCK_START_RE.match(nxt) or last.endswith(("  ", "\\"))
+                  or len(last) + 1 + len(nxt.split()[0]) <= width):
+                break  # a new block, a deliberate hard break, or the next word would have fit
+            cur = cur.rstrip() + " " + nxt.strip()
+            last = nxt
+            i += 1
+        table_pipes = (table_pipes or cur.count("|")) if in_table else 0
+        out.append(cur)
+    return "\n".join(out)
+
+
+def _normalize_text(text):
+    """Undo what mail transport did to the author's Markdown: CRLF line endings, hard
+    wraps, links split from their URL, and tracking redirects."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = _reflow_hard_wraps(text)
+    text = _SPLIT_LINK_RE.sub(lambda m: f"]({m.group(1) or m.group(2)})", text)
+    return _unwrap_redirects(text)
+
+
 def _get_text_body(msg):
-    """Extract plain text body from email message, with mail-client redirect links unwrapped."""
-    return _unwrap_redirects(_get_raw_text_body(msg))
+    """Extract plain text body from email message, normalized for the pipeline."""
+    return _normalize_text(_get_raw_text_body(msg))
 
 
 def _get_raw_text_body(msg):

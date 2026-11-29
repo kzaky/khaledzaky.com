@@ -2702,6 +2702,22 @@ class TestSourcePreservation:
         assert inserted == 0
         assert out == body
 
+    def test_no_figure_lands_after_the_closing_paragraph(self):
+        # 9803609: a diagram and a chart both sat after the last paragraph of the post.
+        d = self._draft()
+        body = "## Intro\n\nVisa tested 22 models on 15 tasks.\n\n## Close\n\nThe Visa agents were not hacked.\n"
+        out, inserted = d._apply_placeholder_specs(body, [("The Visa agents were not hacked", "<!-- CHART: x -->")])
+        assert (out, inserted) == (body, 0)
+        out, inserted = d._apply_placeholder_specs(body, [("Visa", "<!-- CHART: x -->")])
+        assert inserted == 1 and out.index("<!-- CHART: x -->") < out.index("## Close")
+
+    def test_crlf_body_still_anchors_figures_to_their_paragraph(self):
+        d = self._draft()
+        body = "## Intro\r\n\r\nLatency fell to 43 ms.\r\n\r\n## Close\r\n\r\nLast words.\r\n"
+        out, inserted = d._apply_placeholder_specs(body, [("Latency fell", "<!-- CHART: x -->")])
+        assert inserted == 1
+        assert out.index("Latency fell") < out.index("<!-- CHART: x -->") < out.index("## Close")
+
     def test_duplicate_h1_is_dropped_from_the_published_body(self):
         """CodeBuild 56da6a8 failed the render-shape gate with '2 <h1> (expected 1)'.
         BlogPost.astro renders the frontmatter title as the page h1, and preserve mode

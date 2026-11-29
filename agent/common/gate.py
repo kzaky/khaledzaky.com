@@ -184,6 +184,9 @@ def slop_findings(body):
 
     for phrase in FORBIDDEN_PHRASES:
         n = lower.count(phrase)
+        if phrase == "to summarize":
+            # Only as a sentence opener: "access to summarize an email" is an infinitive.
+            n = len(re.findall(r"(?:^|[.!?:]\s+)to summarize\b", lower, re.MULTILINE))
         if n:
             findings.append(f'forbidden phrase "{phrase}" x{n}')
 
@@ -407,6 +410,19 @@ def structure_findings(markdown, *, min_headings=2, min_words=600, max_words=450
     redirects = len(REDIRECT_LINK_RE.findall(body))
     if redirects:
         err("redirect_link", f"{redirects} link(s) wrapped in a mail-client redirect; link the real URL")
+
+    # A hard-wrapped email body (9803609 again). A link whose "](" and URL sit on different
+    # lines still renders, but every stage that looks for "](http" misses it: Verify checked
+    # none of that post's links and this gate counted zero. A table row cut mid-row renders
+    # as loose text. Ingest reflows wrapped mail now; these catch any other route in. Zero
+    # hits on every published post.
+    wrapped_links = len(re.findall(r"\]\([ \t]*\n[ \t]*<?https?://", body_prose))
+    if wrapped_links:
+        err("link_wrapped", f"{wrapped_links} link(s) with a line break between ']( ' and the URL; "
+                            "citation checks cannot see them (the text was hard-wrapped)")
+    split_rows = sum(1 for _, ln in _prose_lines(body) if ln.lstrip().startswith("|") and not ln.rstrip().endswith("|"))
+    if split_rows:
+        err("table_row_split", f"{split_rows} table row(s) broken across lines (the text was hard-wrapped)")
 
     appendix = APPENDIX_RE.findall(body_prose)
     if appendix:

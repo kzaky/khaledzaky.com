@@ -32,11 +32,19 @@ this account ... contact AWS Sales`. AWS gates these models per account. Ask AWS
 `converse` call succeeds: `agent/scripts/update-models.sh --preset 5.5`, `check-models.sh`,
 `agent/deploy.sh`, then one end-to-end test. Rollback: `update-models.sh --preset 4.6`.
 
-## 4. Deploy the redirect-link fix to the Lambdas
+## 4. Deploy the mail-text fixes to the Lambdas
 
-Ingest now unwraps mail-client redirect links (Gmail `google.com/url?q=`, Outlook safelinks)
-before drafting, and the gate errors on any that remain (`redirect_link`). Neither reaches the
-pipeline until deployed: `agent/scripts/deploy-lambda.sh ingest`, then `draft`, `evaluate` and
-`notify` (they bundle `agent/common/gate.py`). Plain-text sends through some clients also
-hard-wrap lines at about 76 characters, which splits Markdown table rows; until ingest handles
-that, send posts from Gmail on the web, or as an attached `.md` file.
+None of this reaches the pipeline until deployed. Run `agent/scripts/deploy-lambda.sh` for
+`ingest`, `draft`, `chart`, `evaluate` and `notify` (draft, evaluate and notify bundle
+`agent/common/gate.py`).
+
+- Ingest normalizes the plain-text body before drafting: CRLF line endings, hard wraps
+  (rejoined only when the text is detected as wrapped), links split from their URL, and
+  mail-client redirect links (Gmail `google.com/url?q=`, Outlook safelinks).
+- The gate errors on what ingest should have removed if it arrives another way:
+  `redirect_link`, `link_wrapped`, `table_row_split`.
+- Draft never places a figure after the closing paragraph, and Chart draws titles and
+  diagram labels without em or en dashes.
+
+After the deploy, the first emailed post is the end-to-end test: the review email should
+list its links under citation checks and should not say "no external links".

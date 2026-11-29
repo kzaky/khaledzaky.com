@@ -460,6 +460,9 @@ def _render_chart(data_point, title):
     """Dispatch to the correct chart renderer based on chart_type."""
     values = data_point.get("values", [])
     chart_type = data_point.get("chart_type", "bar")
+    # The title is drawn into the SVG, which the gate never reads (9803609 removed a chart
+    # titled "... pass rates — overall 57.2%"; only its alt text had been de-dashed).
+    title = _dedash(title)
 
     if not values:
         return ""
@@ -476,7 +479,7 @@ def _render_diagram(spec_str, reasons=None):
     When the diagram cannot be drawn, returns None and appends why to `reasons`.
     """
     reasons = reasons if reasons is not None else []
-    parts = [p.strip() for p in spec_str.split("|")]
+    parts = [p.strip() for p in _dedash(spec_str).split("|")]
     if len(parts) < 2:
         reasons.append("the spec has no fields")
         return None

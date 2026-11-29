@@ -854,7 +854,9 @@
       "note": "All 20 links shipped wrapped in Gmail redirects (google.com/url?q=...&source=gmail), Palantir's double-encoded (%2520); hard wraps split four table rows; the diagram said a mission blocks the wrong TV, contradicting the post, and the chart title had an em dash; 'industry is converging' and 'almost always a model' overclaimed; antithesis and triad cadence; description contradicted the findings; American labeling/honoring",
       "expect": {
         "before_errors": [
-          "redirect_link"
+          "redirect_link",
+          "link_wrapped",
+          "table_row_split"
         ],
         "after_errors_empty": true
       },

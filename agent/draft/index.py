@@ -596,10 +596,16 @@ def _apply_placeholder_specs(post_body, specs):
     if not specs:
         return post_body, 0
 
-    paragraphs = post_body.split("\n\n")
+    paragraphs = post_body.replace("\r\n", "\n").split("\n\n")
     normalized = [" ".join(p.lower().split()) for p in paragraphs]
     inserted = 0
     used = set()
+    # A figure never goes after the closing paragraph: the post ends on prose. An anchor
+    # that only matches there is dropped. (9803609 moved a diagram and removed a chart that
+    # both landed after the last paragraph, where a body with no "\n\n" paragraph breaks,
+    # such as CRLF mail text, used to put every figure.)
+    closing = max((i for i, p in enumerate(paragraphs) if p.strip() and not p.lstrip().startswith("<!--")), default=-1)
+    used.add(closing)
 
     for anchor, comment in specs:
         key = " ".join(anchor.lower().split())[:60]
