@@ -1,0 +1,43 @@
+<svg class="kzc-6d69197d9f" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 430" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="Timeline of two grants for the same request. The 2-hour grant has expired by hour six and the 24-hour grant has not. Two situations arrive at hour six: a bank hold where I still want the payment, and a case where I already paid by hand. The 2-hour grant denies both. The 24-hour grant allows both.">
+<style>
+  svg.kzc-6d69197d9f { --kz-bg:#ffffff; --kz-card:#f9fafb; --kz-border:#e5e7eb; --kz-text:#111827; --kz-sub:#4b5563; --kz-muted:#9ca3af; --kz-blue:#0284c7; --kz-fill:#0369a1; --kz-tint:#f0f9ff; --kz-item:#f3f4f6; --kz-on:#ffffff; }
+  .dark svg.kzc-6d69197d9f { --kz-bg:#030712; --kz-card:#111827; --kz-border:#1f2937; --kz-text:#f9fafb; --kz-sub:#cbd5e1; --kz-muted:#6b7280; --kz-blue:#38bdf8; --kz-fill:#38bdf8; --kz-tint:#082f49; --kz-item:#1f2937; --kz-on:#082f49; }
+</style>
+<rect width="700" height="430" fill="var(--kz-bg)"/>
+<text x="350" y="30" text-anchor="middle" fill="var(--kz-text)" font-size="20" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Same hour, opposite right answers</text>
+<line x1="30" y1="42" x2="670" y2="42" stroke="var(--kz-fill)" stroke-width="2" opacity="0.35"/>
+<!-- axis: x = 150 + hours*20 -->
+<text x="30" y="84" fill="var(--kz-text)" font-size="12" font-weight="600">2-hour grant</text>
+<text x="30" y="99" fill="var(--kz-sub)" font-size="11">4 of 35 proposals</text>
+<rect x="150" y="72" width="40" height="26" rx="5" fill="var(--kz-fill)"/>
+<text x="30" y="134" fill="var(--kz-text)" font-size="12" font-weight="600">24-hour grant</text>
+<text x="30" y="149" fill="var(--kz-sub)" font-size="11">31 of 35 proposals</text>
+<rect x="150" y="122" width="480" height="26" rx="5" fill="var(--kz-fill)"/>
+<line x1="150" y1="172" x2="640" y2="172" stroke="var(--kz-border)" stroke-width="2"/>
+<g fill="var(--kz-sub)" font-size="11" text-anchor="middle">
+  <line x1="150" y1="167" x2="150" y2="177" stroke="var(--kz-muted)"/><text x="150" y="192">approved</text>
+  <line x1="190" y1="167" x2="190" y2="177" stroke="var(--kz-muted)"/><text x="190" y="192">2h</text>
+  <line x1="270" y1="167" x2="270" y2="177" stroke="var(--kz-blue)" stroke-width="2"/><text x="270" y="192" fill="var(--kz-blue)" font-weight="700">hour 6</text>
+  <line x1="630" y1="167" x2="630" y2="177" stroke="var(--kz-muted)"/><text x="630" y="192">24h</text>
+</g>
+<line x1="270" y1="60" x2="270" y2="166" stroke="var(--kz-blue)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="350" y="226" text-anchor="middle" fill="var(--kz-text)" font-size="13" font-weight="600">Two things can be true when the agent tries at hour six</text>
+<rect x="30" y="242" width="310" height="164" rx="8" fill="var(--kz-card)" stroke="var(--kz-border)"/>
+<text x="185" y="268" text-anchor="middle" fill="var(--kz-text)" font-size="13" font-weight="700">The bank held the transfer</text>
+<text x="185" y="287" text-anchor="middle" fill="var(--kz-sub)" font-size="11">Nothing has been sent. I still want it to go.</text>
+<rect x="46" y="302" width="278" height="38" rx="6" fill="var(--kz-item)"/>
+<text x="185" y="318" text-anchor="middle" fill="var(--kz-text)" font-size="11" font-weight="600">2-hour grant: denied</text>
+<text x="185" y="333" text-anchor="middle" fill="var(--kz-sub)" font-size="11">a payment I wanted is blocked</text>
+<rect x="46" y="350" width="278" height="38" rx="6" fill="var(--kz-item)"/>
+<text x="185" y="366" text-anchor="middle" fill="var(--kz-text)" font-size="11" font-weight="600">24-hour grant: allowed</text>
+<text x="185" y="381" text-anchor="middle" fill="var(--kz-sub)" font-size="11">the right outcome</text>
+<rect x="360" y="242" width="310" height="164" rx="8" fill="var(--kz-card)" stroke="var(--kz-border)"/>
+<text x="515" y="268" text-anchor="middle" fill="var(--kz-text)" font-size="13" font-weight="700">I paid my brother by hand at hour 2</text>
+<text x="515" y="287" text-anchor="middle" fill="var(--kz-sub)" font-size="11">The agent doesn't know. It tries for the first time.</text>
+<rect x="376" y="302" width="278" height="38" rx="6" fill="var(--kz-item)"/>
+<text x="515" y="318" text-anchor="middle" fill="var(--kz-text)" font-size="11" font-weight="600">2-hour grant: denied</text>
+<text x="515" y="333" text-anchor="middle" fill="var(--kz-sub)" font-size="11">the right outcome</text>
+<rect x="376" y="350" width="278" height="38" fill="var(--kz-tint)"/><rect x="376" y="350" width="4" height="38" fill="var(--kz-blue)"/>
+<text x="515" y="366" text-anchor="middle" fill="var(--kz-text)" font-size="11" font-weight="600">24-hour grant: allowed</text>
+<text x="515" y="381" text-anchor="middle" fill="var(--kz-blue)" font-size="11" font-weight="600">my brother gets $150</text>
+</svg>
