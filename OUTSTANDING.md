@@ -35,7 +35,7 @@ The account is on the Basic support plan, so a technical Support case cannot be 
 a quota increase request is the available route, and the API only accepts a value above
 the default.
 
-Filed 2026-12-01, all PENDING (us-east-1, service `bedrock`):
+Filed 2026-12-01 and all four DECLINED the same day (us-east-1, service `bedrock`):
 
 | Quota | Code | Requested | Request id |
 |---|---|---|---|
@@ -47,11 +47,19 @@ Filed 2026-12-01, all PENDING (us-east-1, service `bedrock`):
 Fable 5.2 is requested for future use. `update-models.sh` only selects the sonnet, opus
 and haiku families, so the pipeline needs a code change before it can run on Fable.
 
-Check status: `aws service-quotas list-requested-service-quota-change-history
---service-code bedrock --region us-east-1`. Two earlier requests for Opus 4.7 (2026-05-04)
-show CASE_CLOSED and did not open that model, so these may be closed too. If they are,
-the fallbacks are the AWS Sales contact in the error, or calling the Anthropic API
-directly instead of Bedrock.
+Outcome: answers to AWS's usual 15 intake questions were posted on each case (personal
+account, hobbyist, real 90-day usage). About 15 minutes later AWS closed all four with an
+automated reply: model access "may depend on factors such as regional availability,
+account history, and usage patterns. We are unable to approve your request at this time.
+Accessibility is subject to change automatically as time passes." It points to an Account
+Manager or Solutions Architect, which this account does not have. The two Opus 4.7
+requests from 2026-05-04 were different: they closed because nobody answered the intake
+questions.
+
+So nothing more can be done on the Bedrock side for now. Either re-probe now and then
+(`agent/scripts/update-models.sh --dry-run --preset 5.5`; access may open on its own), or
+call the Anthropic API directly instead of Bedrock (a change to `agent/common/llm.py`, a
+stored API key, and a redeploy).
 
 Once a `converse` call succeeds for all four models, the chosen setup is Fable 5.2 in the
 top-tier slot (research synthesis, draft generation), Opus 5.5 on the blocking fact-check
