@@ -56,7 +56,13 @@ Manager or Solutions Architect, which this account does not have. The two Opus 4
 requests from 2026-05-04 were different: they closed because nobody answered the intake
 questions.
 
-So nothing more can be done on the Bedrock side for now. Either re-probe now and then
+Last attempt on the AWS side, filed 2026-12-01: support case 179616193600089 (Account and
+billing > Service Quotas > General, free on the Basic plan), asking a human agent to set
+any non-zero quota for the three 5.5 models or say what the account needs to qualify. AWS
+replies by email and in Support Center; community reports say this rarely works for
+low-usage accounts.
+
+Apart from that case, nothing more can be done on the Bedrock side for now. Either re-probe now and then
 (`agent/scripts/update-models.sh --dry-run --preset 5.5`; access may open on its own), or
 call the Anthropic API directly instead of Bedrock (a change to `agent/common/llm.py`, a
 stored API key, and a redeploy).
