@@ -26,8 +26,30 @@ and dereference the orphaned commits, including old commit 1c1a15c. Then confirm
 The code is 5.5-ready and the Bedrock Marketplace agreements for Opus, Sonnet and Haiku
 5.5 were accepted on 2026-10-28 (status AVAILABLE, account AUTHORIZED, entitlement
 AVAILABLE), but every call still returns `AccessDeniedException: ... not available for
-this account ... contact AWS Sales`. AWS gates these models per account. Ask AWS
-(Support case under Bedrock, or the sales contact in the error) to enable
-`anthropic.claude-{opus,sonnet,haiku}-5-5` for account 243130581301 in us-east-1. Once a
-`converse` call succeeds: `agent/scripts/update-models.sh --preset 5.5`, `check-models.sh`,
-`agent/deploy.sh`, then one end-to-end test. Rollback: `update-models.sh --preset 4.6`.
+this account ... contact AWS Sales`.
+
+Cause, found 2026-12-01: the account's applied Service Quotas for these models are 0
+tokens per minute (AWS defaults are 6M, 30M and 10M). The model ids are correct. The same
+is true of Opus 4.8, Sonnet 5, Opus 5 and Fable 5.2, in us-west-2 and through `global.*`.
+The account is on the Basic support plan, so a technical Support case cannot be opened;
+a quota increase request is the available route, and the API only accepts a value above
+the default.
+
+Filed 2026-12-01, all PENDING (us-east-1, service `bedrock`):
+
+| Quota | Code | Requested | Request id |
+|---|---|---|---|
+| Cross-region TPM, Claude Sonnet 5.5 | L-94A31E46 | 6,000,001 | 84a5269372014c24bc58a6b481834978jzrHjiMj |
+| Cross-region TPM, Claude Opus 5.5 | L-A4430697 | 30,000,001 | c2f06f92b33448c380497257cdcc1ef3LkjdU79F |
+| Cross-region TPM, Claude Haiku 5.5 | L-47520EB7 | 10,000,001 | bfeed017e2c2447fa4739703694ae629YF6xPLNL |
+
+Check status: `aws service-quotas list-requested-service-quota-change-history
+--service-code bedrock --region us-east-1`. Two earlier requests for Opus 4.7 (2026-05-04)
+show CASE_CLOSED and did not open that model, so these may be closed too. If they are,
+the fallbacks are the AWS Sales contact in the error, or calling the Anthropic API
+directly instead of Bedrock.
+
+Once a `converse` call succeeds: `agent/scripts/update-models.sh --preset 5.5`,
+`check-models.sh`, `agent/deploy.sh`, then one end-to-end test (email a post in; the
+review email should list its links under citation checks and should not say "no external
+links"). Rollback: `update-models.sh --preset 4.6`.
