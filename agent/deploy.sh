@@ -70,6 +70,9 @@ _ssm_model_or_default() {
 BEDROCK_MODEL_ID=$(_ssm_model_or_default "/blog-agent/models/sonnet" "us.anthropic.claude-sonnet-5-5")
 OPUS_MODEL_ID=$(_ssm_model_or_default "/blog-agent/models/opus" "us.anthropic.claude-opus-5-5")
 HAIKU_MODEL_ID=$(_ssm_model_or_default "/blog-agent/models/haiku" "us.anthropic.claude-haiku-5-5")
+# Empty until update-models.sh has written it: evaluate then runs the fact-check seat on
+# the Sonnet model, exactly as before the parameter existed.
+FACT_CHECK_MODEL_ID=$(_ssm_model_or_default "/blog-agent/models/fact_check" "")
 # Must stay in step with template.yaml's JudgeModelId Default. When these drifted,
 # re-running deploy.sh narrowed the live judge list from three models to one —
 # silently, since a narrower list still "works" (it just falls back sooner).
@@ -79,6 +82,7 @@ echo ">> Model IDs for this deploy (from SSM if update-models.sh/update-judge-mo
 echo "   Sonnet: $BEDROCK_MODEL_ID"
 echo "   Opus:   $OPUS_MODEL_ID"
 echo "   Haiku:  $HAIKU_MODEL_ID"
+echo "   Fact check: ${FACT_CHECK_MODEL_ID:-(unset: uses Sonnet)}"
 echo "   Judge:  $JUDGE_MODEL_ID"
 
 # Artifacts bucket for the packaged template. template.yaml is over CloudFormation's
@@ -130,6 +134,7 @@ aws cloudformation deploy \
     BedrockModelId="$BEDROCK_MODEL_ID" \
     OpusModelId="$OPUS_MODEL_ID" \
     HaikuModelId="$HAIKU_MODEL_ID" \
+    FactCheckModelId="$FACT_CHECK_MODEL_ID" \
     JudgeModelId="$JUDGE_MODEL_ID" \
     ${NEW_STACK:+ManageEvaluateLogGroup=true} \
   --capabilities CAPABILITY_NAMED_IAM \

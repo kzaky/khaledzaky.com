@@ -53,7 +53,20 @@ show CASE_CLOSED and did not open that model, so these may be closed too. If the
 the fallbacks are the AWS Sales contact in the error, or calling the Anthropic API
 directly instead of Bedrock.
 
-Once a `converse` call succeeds: `agent/scripts/update-models.sh --preset 5.5`,
-`check-models.sh`, `agent/deploy.sh`, then one end-to-end test (email a post in; the
-review email should list its links under citation checks and should not say "no external
-links"). Rollback: `update-models.sh --preset 4.6`.
+Once a `converse` call succeeds for all four models, the chosen setup is Fable 5.2 in the
+top-tier slot (research synthesis, draft generation), Opus 5.5 on the blocking fact-check
+seat, Sonnet 5.5 and Haiku 5.5 elsewhere. The code for it is on master but not deployed:
+
+1. `agent/scripts/deploy-lambda.sh evaluate` (ships the code that reads `FACT_CHECK_MODEL_ID`;
+   until then the seat stays on Sonnet whatever the variable says).
+2. `agent/scripts/update-models.sh --preset 5.5-fable --dry-run`, then without `--dry-run`.
+   If only the three 5.5 requests were approved, use `--preset 5.5` instead.
+3. `agent/scripts/check-models.sh` (now also probes the fact-check seat).
+4. `agent/deploy.sh` at the next convenient point, so the stack gains the
+   `FactCheckModelId` parameter and a later deploy does not drop the variable.
+5. One end-to-end test (email a post in; the review email should list its links under
+   citation checks and should not say "no external links"). To exercise Fable, send notes
+   or bullets: a finished article skips draft generation. Watch the draft Lambda for the
+   240 second Bedrock read timeout (`BEDROCK_READ_TIMEOUT`) on the first Fable draft.
+
+Rollback: `update-models.sh --preset 4.6`.

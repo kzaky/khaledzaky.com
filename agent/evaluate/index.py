@@ -51,6 +51,12 @@ AWS_REGION = os.environ.get("AWS_REGION", "us-east-1")
 s3 = boto3.client("s3", region_name=AWS_REGION)
 
 MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "us.anthropic.claude-sonnet-5-5")
+# The blocking fact-check seat can run on its own model, so the checker is not the model
+# that planned, audited or repaired the draft (or, for a finished article, the model the
+# author drafted with). Unset or empty means MODEL_ID, which is the behaviour before this
+# variable existed. Only the fact_checker seat reads it: author_intent and the repair
+# pass stay on MODEL_ID.
+FACT_CHECK_MODEL_ID = os.environ.get("FACT_CHECK_MODEL_ID") or MODEL_ID
 DRAFTS_BUCKET = os.environ.get("DRAFTS_BUCKET", "")
 VOICE_REF_PREFIX = os.environ.get("VOICE_REF_PREFIX", "config/voice-references/")
 MAX_REPAIRS = int(os.environ.get("EVAL_MAX_REPAIRS", "1"))
@@ -275,8 +281,21 @@ def run_seat(seat, draft_body, *, research="", verdicts="", author_content="", r
         if spec["independent"]:
             text, model = invoke_judge(prompt, seat=seat, fallback_model_id=MODEL_ID, max_tokens=4000, system=spec["system"])
         else:
-            text, model = invoke_model(prompt, system=spec["system"], model_id=MODEL_ID, temperature=0.0,
-                                       max_tokens=4000, effort="medium", label=f"seat_{seat}"), MODEL_ID
+            model = FACT_CHECK_MODEL_ID if seat == "fact_checker" else MODEL_ID
+            try:
+                text = invoke_model(prompt, system=spec["system"], model_id=model, temperature=0.0,
+                                    max_tokens=4000, effort="medium", label=f"seat_{seat}")
+            except Exception as e:
+                # A fact-check model the account cannot invoke (not entitled, throttled)
+                # must not leave the blocking seat unavailable: rerun it on MODEL_ID and
+                # say so in the logs. When the seat already runs on MODEL_ID, fail as before.
+                if model == MODEL_ID:
+                    raise
+                logger.warning(json.dumps({"event": "fact_check_model_fallback", "from": model, "to": MODEL_ID,
+                                           "error": str(e)[:200]}))
+                model = MODEL_ID
+                text = invoke_model(prompt, system=spec["system"], model_id=model, temperature=0.0,
+                                    max_tokens=4000, effort="medium", label=f"seat_{seat}")
         result = _normalise(seat, _parse_json(text))
         result["model"] = model
         return result

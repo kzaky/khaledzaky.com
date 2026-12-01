@@ -19,7 +19,11 @@ Parameters:
   OpusModelId:
     Type: String
     Default: us.anthropic.claude-opus-5-5
-    Description: Opus model ID for research synthesis and draft generation
+    Description: Opus model ID for research synthesis and draft generation (the top-tier slot; update-models.sh --preset 5.5-fable puts Fable 5.2 here)
+  FactCheckModelId:
+    Type: String
+    Default: ""
+    Description: Model ID for the blocking fact-check seat in evaluate. Empty means BedrockModelId (Sonnet), the behaviour before this parameter existed.
   HaikuModelId:
     Type: String
     Default: us.anthropic.claude-haiku-5-5
@@ -1074,6 +1078,7 @@ Resources:
       Environment:
         Variables:
           BEDROCK_MODEL_ID: !Ref BedrockModelId
+          FACT_CHECK_MODEL_ID: !Ref FactCheckModelId
           DRAFTS_BUCKET: !Ref DraftsBucket
           JUDGE_MODEL_ID: !Ref JudgeModelId
           EVAL_MAX_REPAIRS: "1"

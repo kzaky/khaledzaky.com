@@ -51,14 +51,20 @@ echo "------------------------------------------------"
 # Models used by blog-agent-research
 echo "blog-agent-research:"
 check_model "BEDROCK_MODEL_ID (Sonnet)"  "$(_env blog-agent-research BEDROCK_MODEL_ID us.anthropic.claude-sonnet-5-5)"
-check_model "SYNTHESIS_MODEL_ID (Opus)"  "$(_env blog-agent-research SYNTHESIS_MODEL_ID us.anthropic.claude-opus-5-5)"
+check_model "SYNTHESIS_MODEL_ID (top tier)"  "$(_env blog-agent-research SYNTHESIS_MODEL_ID us.anthropic.claude-opus-5-5)"
 check_model "HAIKU_MODEL_ID"             "$(_env blog-agent-research HAIKU_MODEL_ID us.anthropic.claude-haiku-5-5)"
 
 echo ""
 echo "blog-agent-draft:"
 check_model "BEDROCK_MODEL_ID (Sonnet)"  "$(_env blog-agent-draft BEDROCK_MODEL_ID us.anthropic.claude-sonnet-5-5)"
-check_model "DRAFT_MODEL_ID (Opus)"      "$(_env blog-agent-draft DRAFT_MODEL_ID us.anthropic.claude-opus-5-5)"
+check_model "DRAFT_MODEL_ID (top tier)"      "$(_env blog-agent-draft DRAFT_MODEL_ID us.anthropic.claude-opus-5-5)"
 check_model "HAIKU_MODEL_ID"             "$(_env blog-agent-draft HAIKU_MODEL_ID us.anthropic.claude-haiku-5-5)"
+
+echo ""
+echo "blog-agent-evaluate:"
+# Unset on the Lambda means the seat runs on evaluate's Sonnet model.
+EVAL_SONNET="$(_env blog-agent-evaluate BEDROCK_MODEL_ID us.anthropic.claude-sonnet-5-5)"
+check_model "FACT_CHECK_MODEL_ID (fact-check seat)" "$(_env blog-agent-evaluate FACT_CHECK_MODEL_ID "$EVAL_SONNET")"
 
 echo ""
 echo "------------------------------------------------"

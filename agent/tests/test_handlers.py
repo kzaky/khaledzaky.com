@@ -3265,6 +3265,97 @@ class TestModelUpgradeInfrastructure:
         assert script.count("pat_bare") >= 2  # both the discovery pass and the accessibility-probe pass
 
 
+class TestFactCheckSeatModel:
+    """The blocking fact-check seat has its own model variable, so the top-tier slot can
+    hold Fable while Opus checks facts, and so the checker is not the model that wrote
+    or repaired the draft. Unset, it is the Sonnet model, as before the variable existed."""
+
+    def setup_method(self):
+        self.mod = _load_module("evaluate")
+
+    def _capture(self, fail_on=()):
+        seen = []
+
+        def fake_invoke_model(prompt, **kw):
+            seen.append(kw["model_id"])
+            if kw["model_id"] in fail_on:
+                raise Exception("AccessDeniedException: not available for this account")
+            return _seat_json(score=8)
+        return seen, fake_invoke_model
+
+    def test_only_the_fact_checker_seat_reads_the_fact_check_model(self):
+        assert self.mod.SEATS["fact_checker"]["independent"] is False
+        assert self.mod.SEATS["author_intent"]["independent"] is False
+        seen, fake = self._capture()
+        with patch.object(self.mod, "FACT_CHECK_MODEL_ID", "fact-model"), patch.object(self.mod, "MODEL_ID", "sonnet-model"), \
+             patch.object(self.mod, "invoke_model", side_effect=fake):
+            fc = self.mod.run_seat("fact_checker", "body")
+            intent = self.mod.run_seat("author_intent", "body", author_content="x" * 50)
+        assert seen == ["fact-model", "sonnet-model"]
+        assert fc["model"] == "fact-model" and intent["model"] == "sonnet-model"
+
+    def test_an_uninvokable_fact_check_model_falls_back_to_sonnet_and_reports_it(self):
+        seen, fake = self._capture(fail_on=("fact-model",))
+        with patch.object(self.mod, "FACT_CHECK_MODEL_ID", "fact-model"), patch.object(self.mod, "MODEL_ID", "sonnet-model"), \
+             patch.object(self.mod, "invoke_model", side_effect=fake):
+            r = self.mod.run_seat("fact_checker", "body")
+        assert seen == ["fact-model", "sonnet-model"]
+        assert r["model"] == "sonnet-model" and r["score"] is not None and "unavailable" not in r
+
+    def test_when_the_seat_already_runs_on_sonnet_a_failure_is_not_retried(self):
+        seen, fake = self._capture(fail_on=("sonnet-model",))
+        with patch.object(self.mod, "FACT_CHECK_MODEL_ID", "sonnet-model"), patch.object(self.mod, "MODEL_ID", "sonnet-model"), \
+             patch.object(self.mod, "invoke_model", side_effect=fake):
+            r = self.mod.run_seat("fact_checker", "body")
+        assert seen == ["sonnet-model"] and r["score"] is None and "unavailable" in r
+
+    def test_unset_or_empty_env_means_the_sonnet_model(self):
+        import os
+        with patch.dict("os.environ", {"BEDROCK_MODEL_ID": "sonnet-x"}):
+            os.environ.pop("FACT_CHECK_MODEL_ID", None)
+            assert _load_module("evaluate").FACT_CHECK_MODEL_ID == "sonnet-x"
+        with patch.dict("os.environ", {"BEDROCK_MODEL_ID": "sonnet-x", "FACT_CHECK_MODEL_ID": ""}):
+            assert _load_module("evaluate").FACT_CHECK_MODEL_ID == "sonnet-x"
+        with patch.dict("os.environ", {"BEDROCK_MODEL_ID": "sonnet-x", "FACT_CHECK_MODEL_ID": "opus-x"}):
+            assert _load_module("evaluate").FACT_CHECK_MODEL_ID == "opus-x"
+
+    def test_template_and_deploy_wire_the_parameter_with_an_empty_default(self):
+        tpl = _load_cfn_template()
+        param = tpl["Parameters"]["FactCheckModelId"]
+        assert param["Default"] == "" and param.get("Description")
+        template = (AGENT_DIR / "template.yaml").read_text()
+        assert template.count("FACT_CHECK_MODEL_ID: !Ref FactCheckModelId") == 1
+        deploy = (AGENT_DIR / "deploy.sh").read_text()
+        assert "/blog-agent/models/fact_check" in deploy
+        assert 'FactCheckModelId="$FACT_CHECK_MODEL_ID"' in deploy
+
+    def test_fable_preset_puts_fable_in_the_top_tier_slot_and_opus_on_the_fact_check_seat(self):
+        script = (AGENT_DIR / "scripts" / "update-models.sh").read_text()
+        block = script[script.index("  5.5-fable)"):script.index("  4.6)")]
+        assert 'PRESET_OPUS="us.anthropic.claude-fable-5-2"' in block
+        assert 'PRESET_FACT_CHECK="us.anthropic.claude-opus-5-5"' in block
+        assert 'PRESET_SONNET="us.anthropic.claude-sonnet-5-5"' in block and 'PRESET_HAIKU="us.anthropic.claude-haiku-5-5"' in block
+        # every preset defines the fact-check model (the script runs under `set -u`), and
+        # outside the fable preset it follows Sonnet, the pre-existing behaviour
+        assert script.count("PRESET_FACT_CHECK=") == 3
+        assert script.count('PRESET_FACT_CHECK="$PRESET_SONNET"') == 2
+        assert 'LATEST_FACT_CHECK="$LATEST_SONNET"' in script
+        # the pinned fact-check id is probed with the others, written to SSM, and set on evaluate
+        assert '"$PRESET_HAIKU" "$PRESET_FACT_CHECK"; do' in script
+        assert '_put_model_param "/blog-agent/models/fact_check" "$LATEST_FACT_CHECK"' in script
+        assert '"FACT_CHECK_MODEL_ID": fact_check' in script
+
+    def test_llm_treats_fable_as_top_tier(self):
+        _load_module("evaluate")  # puts agent/common on the path
+        caps = importlib.import_module("llm").model_capabilities("us.anthropic.claude-fable-5-2")
+        assert caps["family"] == "fable" and caps["version"] == (5, 2)
+        assert caps["temperature"] is False and caps["thinks_by_default"] is True and caps["effort"] is True
+
+    def test_check_models_probes_the_fact_check_seat(self):
+        script = (AGENT_DIR / "scripts" / "check-models.sh").read_text()
+        assert "blog-agent-evaluate FACT_CHECK_MODEL_ID" in script
+
+
 # ---------------------------------------------------------------------------
 # Regressions found by a live deploy attempt (2026-09-10). Each of these shipped
 # and either broke the deploy or silently did nothing; each test below fails

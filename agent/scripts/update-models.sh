@@ -2,14 +2,18 @@
 # Detect the latest Claude inference profiles available in Bedrock and update the
 # blog-agent Lambda env vars + SSM model parameters if anything changed.
 #
-# Usage: ./scripts/update-models.sh [--dry-run] [--preset 5.5|4.6]
+# Usage: ./scripts/update-models.sh [--dry-run] [--preset 5.5|5.5-fable|4.6]
 #
 # Run this whenever you want to check for newer model versions. No stack deploy
 # required — updates Lambda env vars directly. Safe to run at any time.
 #
 # --preset pins an exact, known-good model set instead of discovering the newest one:
-#   5.5  us.anthropic.claude-{sonnet,opus,haiku}-5-5   (the current tiers)
-#   4.6  Sonnet 4.6 / Opus 4.6 / Haiku 4.5             (rollback)
+#   5.5        us.anthropic.claude-{sonnet,opus,haiku}-5-5   (the current tiers)
+#   5.5-fable  as 5.5, but Fable 5.2 takes the top-tier slot (research synthesis and
+#              draft generation) and Opus 5.5 moves to the fact-check seat in evaluate
+#   4.6        Sonnet 4.6 / Opus 4.6 / Haiku 4.5             (rollback)
+# The fact-check seat (evaluate's FACT_CHECK_MODEL_ID) follows the Sonnet model in every
+# other mode, which is what it ran on before it had its own variable.
 # Each pinned id is still probed; if one isn't invokable the script stops without
 # writing anything. The Lambdas must already run the 5.5-aware common/llm.py (every
 # function whose .common-deps lists llm.py) before rolling forward: older packages
@@ -31,7 +35,7 @@ PRESET=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry-run) DRY_RUN=true ;;
-    --preset) PRESET="${2:?--preset needs 5.5 or 4.6}"; shift ;;
+    --preset) PRESET="${2:?--preset needs 5.5, 5.5-fable or 4.6}"; shift ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
   shift
@@ -43,12 +47,21 @@ case "$PRESET" in
   5.5)
     PRESET_SONNET="us.anthropic.claude-sonnet-5-5"
     PRESET_OPUS="us.anthropic.claude-opus-5-5"
-    PRESET_HAIKU="us.anthropic.claude-haiku-5-5" ;;
+    PRESET_HAIKU="us.anthropic.claude-haiku-5-5"
+    PRESET_FACT_CHECK="$PRESET_SONNET" ;;
+  5.5-fable)
+    # PRESET_OPUS is the top-tier slot (DRAFT_MODEL_ID / SYNTHESIS_MODEL_ID), not
+    # literally Opus here. common/llm.py already treats fable as top tier.
+    PRESET_SONNET="us.anthropic.claude-sonnet-5-5"
+    PRESET_OPUS="us.anthropic.claude-fable-5-2"
+    PRESET_HAIKU="us.anthropic.claude-haiku-5-5"
+    PRESET_FACT_CHECK="us.anthropic.claude-opus-5-5" ;;
   4.6)
     PRESET_SONNET="us.anthropic.claude-sonnet-4-6"
     PRESET_OPUS="us.anthropic.claude-opus-4-6-v1"
-    PRESET_HAIKU="us.anthropic.claude-haiku-4-5-20251001-v1:0" ;;
-  *) echo "Unknown preset: $PRESET (expected 5.5 or 4.6)" >&2; exit 2 ;;
+    PRESET_HAIKU="us.anthropic.claude-haiku-4-5-20251001-v1:0"
+    PRESET_FACT_CHECK="$PRESET_SONNET" ;;
+  *) echo "Unknown preset: $PRESET (expected 5.5, 5.5-fable or 4.6)" >&2; exit 2 ;;
 esac
 
 echo "=== Blog Agent Model Update Check ==="
@@ -175,7 +188,7 @@ _find_accessible() {
 
 echo ">> Probing model accessibility..."
 if [[ -n "$PRESET" ]]; then
-  for pinned in "$PRESET_SONNET" "$PRESET_OPUS" "$PRESET_HAIKU"; do
+  for pinned in "$PRESET_SONNET" "$PRESET_OPUS" "$PRESET_HAIKU" "$PRESET_FACT_CHECK"; do
     if ! _probe_accessible "$pinned"; then
       echo "!! Preset $PRESET: $pinned is not invokable in $REGION (not entitled, or wrong id). Nothing written." >&2
       exit 1
@@ -184,16 +197,19 @@ if [[ -n "$PRESET" ]]; then
   LATEST_SONNET="$PRESET_SONNET"
   LATEST_OPUS="$PRESET_OPUS"
   LATEST_HAIKU="$PRESET_HAIKU"
+  LATEST_FACT_CHECK="$PRESET_FACT_CHECK"
 else
   LATEST_SONNET=$(_find_accessible sonnet)
   LATEST_OPUS=$(_find_accessible opus)
   LATEST_HAIKU=$(_find_accessible haiku)
+  LATEST_FACT_CHECK="$LATEST_SONNET"
 fi
 
 echo "Latest available (accessible):"
 echo "  Sonnet : $LATEST_SONNET"
-echo "  Opus   : $LATEST_OPUS"
+echo "  Top tier (Opus slot) : $LATEST_OPUS"
 echo "  Haiku  : $LATEST_HAIKU"
+echo "  Fact check seat : $LATEST_FACT_CHECK"
 echo ""
 
 # ---------------------------------------------------------------------------
@@ -211,10 +227,18 @@ CURRENT_HAIKU=$(aws lambda get-function-configuration \
   --function-name "${STACK}-draft" --region "$REGION" \
   --query 'Environment.Variables.HAIKU_MODEL_ID' --output text 2>/dev/null || echo "unknown")
 
+# Unset on a stack deployed before the variable existed: evaluate then uses its Sonnet
+# model, so report that as the current value.
+CURRENT_FACT_CHECK=$(aws lambda get-function-configuration \
+  --function-name "${STACK}-evaluate" --region "$REGION" \
+  --query 'Environment.Variables.FACT_CHECK_MODEL_ID' --output text 2>/dev/null || echo "unknown")
+if [[ -z "$CURRENT_FACT_CHECK" || "$CURRENT_FACT_CHECK" == "None" ]]; then CURRENT_FACT_CHECK="$CURRENT_SONNET"; fi
+
 echo "Currently deployed:"
 echo "  Sonnet : $CURRENT_SONNET"
-echo "  Opus   : $CURRENT_OPUS"
+echo "  Top tier (Opus slot) : $CURRENT_OPUS"
 echo "  Haiku  : $CURRENT_HAIKU"
+echo "  Fact check seat : $CURRENT_FACT_CHECK"
 echo ""
 
 # ---------------------------------------------------------------------------
@@ -238,13 +262,15 @@ _write_ssm_params() {
   _put_model_param "/blog-agent/models/sonnet" "$LATEST_SONNET"
   _put_model_param "/blog-agent/models/opus"   "$LATEST_OPUS"
   _put_model_param "/blog-agent/models/haiku"  "$LATEST_HAIKU"
+  _put_model_param "/blog-agent/models/fact_check" "$LATEST_FACT_CHECK"
   echo ""
 }
 
-SONNET_CHANGED=false; OPUS_CHANGED=false; HAIKU_CHANGED=false
+SONNET_CHANGED=false; OPUS_CHANGED=false; HAIKU_CHANGED=false; FACT_CHECK_CHANGED=false
 [[ "$LATEST_SONNET" != "$CURRENT_SONNET" ]] && SONNET_CHANGED=true
 [[ "$LATEST_OPUS"   != "$CURRENT_OPUS"   ]] && OPUS_CHANGED=true
 [[ "$LATEST_HAIKU"  != "$CURRENT_HAIKU"  ]] && HAIKU_CHANGED=true
+[[ "$LATEST_FACT_CHECK" != "$CURRENT_FACT_CHECK" ]] && FACT_CHECK_CHANGED=true
 
 # SSM is written BEFORE the up-to-date early-exit below, not after. deploy.sh reads
 # these parameters as the source of truth for its --parameter-overrides; if they only
@@ -256,15 +282,16 @@ if ! $DRY_RUN; then
   _write_ssm_params
 fi
 
-if ! $SONNET_CHANGED && ! $OPUS_CHANGED && ! $HAIKU_CHANGED; then
+if ! $SONNET_CHANGED && ! $OPUS_CHANGED && ! $HAIKU_CHANGED && ! $FACT_CHECK_CHANGED; then
   echo "✓ All models are already up to date (SSM parameters refreshed). Nothing else to do."
   exit 0
 fi
 
 echo "Updates needed:"
 $SONNET_CHANGED && echo "  Sonnet : $CURRENT_SONNET  ->  $LATEST_SONNET"
-$OPUS_CHANGED   && echo "  Opus   : $CURRENT_OPUS    ->  $LATEST_OPUS"
+$OPUS_CHANGED   && echo "  Top tier (Opus slot) : $CURRENT_OPUS  ->  $LATEST_OPUS"
 $HAIKU_CHANGED  && echo "  Haiku  : $CURRENT_HAIKU   ->  $LATEST_HAIKU"
+$FACT_CHECK_CHANGED && echo "  Fact check seat : $CURRENT_FACT_CHECK  ->  $LATEST_FACT_CHECK"
 echo ""
 
 if $DRY_RUN; then
@@ -283,7 +310,8 @@ echo ">> Updating Lambda environment variables..."
 # research uses: BEDROCK_MODEL_ID (sonnet), SYNTHESIS_MODEL_ID (opus), HAIKU_MODEL_ID
 # chart uses:    BEDROCK_MODEL_ID (sonnet)
 # verify uses:   HAIKU_MODEL_ID (per-link citation verification)
-# evaluate uses: BEDROCK_MODEL_ID (sonnet — fact_checker/author_intent seats + repair)
+# evaluate uses: BEDROCK_MODEL_ID (sonnet — author_intent seat + repair),
+#                FACT_CHECK_MODEL_ID (the blocking fact_checker seat)
 # notify uses:   HAIKU_MODEL_ID (author-intent second opinion)
 #
 # evaluate and notify were added after this script; every Lambda that reads a Claude
@@ -310,6 +338,7 @@ stack  = "$STACK"
 sonnet = "$LATEST_SONNET"
 opus   = "$LATEST_OPUS"
 haiku  = "$LATEST_HAIKU"
+fact_check = "$LATEST_FACT_CHECK"
 
 # model env var name -> new value, per function
 updates = {
@@ -317,7 +346,7 @@ updates = {
     f"{stack}-research": {"BEDROCK_MODEL_ID": sonnet, "SYNTHESIS_MODEL_ID": opus, "HAIKU_MODEL_ID": haiku},
     f"{stack}-chart":    {"BEDROCK_MODEL_ID": sonnet, "HAIKU_MODEL_ID": haiku},
     f"{stack}-verify":   {"HAIKU_MODEL_ID": haiku},
-    f"{stack}-evaluate": {"BEDROCK_MODEL_ID": sonnet},
+    f"{stack}-evaluate": {"BEDROCK_MODEL_ID": sonnet, "FACT_CHECK_MODEL_ID": fact_check},
     f"{stack}-notify":   {"HAIKU_MODEL_ID": haiku},
 }
 # Only touch a function if it's actually deployed (evaluate/notify may not exist yet
