@@ -42,6 +42,10 @@ Filed 2026-12-01, all PENDING (us-east-1, service `bedrock`):
 | Cross-region TPM, Claude Sonnet 5.5 | L-94A31E46 | 6,000,001 | 84a5269372014c24bc58a6b481834978jzrHjiMj |
 | Cross-region TPM, Claude Opus 5.5 | L-A4430697 | 30,000,001 | c2f06f92b33448c380497257cdcc1ef3LkjdU79F |
 | Cross-region TPM, Claude Haiku 5.5 | L-47520EB7 | 10,000,001 | bfeed017e2c2447fa4739703694ae629YF6xPLNL |
+| Cross-region TPM, Claude Fable 5.2 | L-7358FD01 | 10,000,001 | 5a8ef281581c4cfb99691e95aba8f17bJhz2DJEi |
+
+Fable 5.2 is requested for future use. `update-models.sh` only selects the sonnet, opus
+and haiku families, so the pipeline needs a code change before it can run on Fable.
 
 Check status: `aws service-quotas list-requested-service-quota-change-history
 --service-code bedrock --region us-east-1`. Two earlier requests for Opus 4.7 (2026-05-04)
