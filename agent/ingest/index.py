@@ -15,6 +15,10 @@ Optional directives in the body (parsed and removed from content):
   Avoid: vendor comparisons, hype language  (comma-separated)
   Analogies: distributed tracing, microservices  (optional seed analogies)
 
+A finished article may start with its own frontmatter block (--- ... ---). Directives
+are then read only from the text after it; the block goes to the draft step, which uses
+its date, description and categories.
+
 Only emails from the allowed sender are processed, and only when SES's receipt
 verdicts show the message really came from that sender's domain: DMARC PASS, or both
 SPF and DKIM PASS. gmail.com publishes DMARC p=none, so the envelope sender alone is
@@ -91,41 +95,9 @@ def handler(event, context):
             raise ValueError("Empty subject line — cannot determine blog topic")
 
         # Parse directives from body
-        categories = []  # Draft Lambda infers from content if not specified via directive
-        tone = ""
-        hero = False
-        goal = ""
-        avoid = ""
-        analogies = ""
-        author_content = body
-
-        directive_lines = []
-        for line in body.split("\n"):
-            line_lower = line.lower().strip()
-            if line_lower.startswith("categories:"):
-                cats = line.split(":", 1)[1].strip()
-                categories = [c.strip().lower() for c in cats.split(",") if c.strip()]
-                directive_lines.append(line)
-            elif line_lower.startswith("tone:"):
-                tone = line.split(":", 1)[1].strip()
-                directive_lines.append(line)
-            elif line_lower.startswith("hero:"):
-                hero = line.split(":", 1)[1].strip().lower() in ("yes", "true", "1")
-                directive_lines.append(line)
-            elif line_lower.startswith("goal:"):
-                goal = line.split(":", 1)[1].strip()
-                directive_lines.append(line)
-            elif line_lower.startswith("avoid:"):
-                avoid = line.split(":", 1)[1].strip()
-                directive_lines.append(line)
-            elif line_lower.startswith("analogies:"):
-                analogies = line.split(":", 1)[1].strip()
-                directive_lines.append(line)
-
-        # Remove directive lines from author content
-        for dl in directive_lines:
-            author_content = author_content.replace(dl, "")
-        author_content = author_content.strip()
+        d, author_content = _split_directives(body)
+        categories, tone, hero = d["categories"], d["tone"], d["hero"]
+        goal, avoid, analogies = d["goal"], d["avoid"], d["analogies"]
 
         # Trigger Step Functions
         sfn_input = {
@@ -197,7 +169,62 @@ _WRAP_MAX_WIDTH = 80
 _WRAP_MIN_LINES = 20
 _FENCE_RE = re.compile(r"^\s*(?:```|~~~)")
 _BLOCK_START_RE = re.compile(r"^\s*(?:#{1,6}\s|>|[-*+]\s|\d+[.)]\s|\||!\[|<!--|(?:-{3,}|\*{3,}|_{3,}|={3,})\s*$)")
+# CommonMark: an ordered list can interrupt a paragraph only when it starts at 1. A wrapped
+# line that happens to begin "24. Haiku ..." is the rest of a sentence, not item 24.
+_ORDERED_START_RE = re.compile(r"^\s*(\d+)[.)]\s")
+_LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s")
+_FRONTMATTER_RE = re.compile(r"\A---[ \t]*\n.*?\n---[ \t]*(?:\n|\Z)", re.S)
 _SPLIT_LINK_RE = re.compile(r"\]\(\s+(https?://[^\s)]+)\s*\)|\]\((https?://[^\s)]+)\s+\)")
+
+
+def _split_directives(body):
+    """Return (directives, author_content): the optional directive lines parsed out of the
+    body, and the body without them.
+
+    A finished article can arrive with its own frontmatter block. Its `categories:` (or
+    any other key that looks like a directive) is frontmatter, not a directive: directives
+    are parsed only from the text after the block, and the block is passed through whole
+    for the draft step to read."""
+    d = {"categories": [], "tone": "", "hero": False, "goal": "", "avoid": "", "analogies": ""}
+    fm = _FRONTMATTER_RE.match(body)
+    head, rest = (fm.group(0), body[fm.end():]) if fm else ("", body)
+
+    directive_lines = []
+    for line in rest.split("\n"):
+        line_lower = line.lower().strip()
+        if line_lower.startswith("categories:"):
+            cats = line.split(":", 1)[1].strip()
+            d["categories"] = [c.strip().lower() for c in cats.split(",") if c.strip()]
+            directive_lines.append(line)
+        elif line_lower.startswith("tone:"):
+            d["tone"] = line.split(":", 1)[1].strip()
+            directive_lines.append(line)
+        elif line_lower.startswith("hero:"):
+            d["hero"] = line.split(":", 1)[1].strip().lower() in ("yes", "true", "1")
+            directive_lines.append(line)
+        elif line_lower.startswith("goal:"):
+            d["goal"] = line.split(":", 1)[1].strip()
+            directive_lines.append(line)
+        elif line_lower.startswith("avoid:"):
+            d["avoid"] = line.split(":", 1)[1].strip()
+            directive_lines.append(line)
+        elif line_lower.startswith("analogies:"):
+            d["analogies"] = line.split(":", 1)[1].strip()
+            directive_lines.append(line)
+
+    # Remove directive lines from author content (never from the frontmatter block)
+    for dl in directive_lines:
+        rest = rest.replace(dl, "")
+    return d, (head + rest).strip()
+
+
+def _starts_block(line, block_first):
+    """True when `line` opens a new Markdown block after the block that began with
+    `block_first`. A numbered marker other than 1 only starts an item inside a list."""
+    if not _BLOCK_START_RE.match(line):
+        return False
+    m = _ORDERED_START_RE.match(line)
+    return not (m and int(m.group(1)) != 1 and not _LIST_ITEM_RE.match(block_first))
 
 
 def _wrap_width(lines):
@@ -249,6 +276,7 @@ def _reflow_hard_wraps(text):
             out.append(cur)
             continue
         in_table = cur.lstrip().startswith("|")
+        first = cur  # the block's first physical line
         last = cur  # the physical line the next break follows
         while i < len(lines):
             nxt = lines[i]
@@ -260,7 +288,7 @@ def _reflow_hard_wraps(text):
                 closed = cur.rstrip().endswith("|")
                 if closed and (cur.count("|") >= table_pipes if table_pipes else nxt.lstrip().startswith("|")):
                     break
-            elif (_BLOCK_START_RE.match(nxt) or last.endswith(("  ", "\\"))
+            elif (_starts_block(nxt, first) or last.endswith(("  ", "\\"))
                   or len(last) + 1 + len(nxt.split()[0]) <= width):
                 break  # a new block, a deliberate hard break, or the next word would have fit
             cur = cur.rstrip() + " " + nxt.strip()
