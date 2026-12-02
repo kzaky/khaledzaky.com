@@ -1,0 +1,47 @@
+<svg class="kzc-2ca4242fa1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="Who sets the expiry on a grant. If I state a time, my words set it, capped by policy. If no time is stated and the action moves money or can't be undone, product policy sets it. If no time is stated and the action is low-risk and reversible, the model sets it inside a range someone chose. If a fact that matters is missing, nobody sets it yet and the system asks.">
+<style>
+  svg.kzc-2ca4242fa1 { --kz-bg:#ffffff; --kz-card:#f9fafb; --kz-border:#e5e7eb; --kz-text:#111827; --kz-sub:#4b5563; --kz-muted:#9ca3af; --kz-blue:#0284c7; --kz-tint:#f0f9ff; }
+  .dark svg.kzc-2ca4242fa1 { --kz-bg:#030712; --kz-card:#111827; --kz-border:#1f2937; --kz-text:#f9fafb; --kz-sub:#cbd5e1; --kz-muted:#6b7280; --kz-blue:#38bdf8; --kz-tint:#082f49; }
+</style>
+<rect width="700" height="380" fill="var(--kz-bg)"/>
+<text x="350" y="30" text-anchor="middle" fill="var(--kz-text)" font-size="20" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Who sets the expiry</text>
+<line x1="30" y1="42" x2="670" y2="42" stroke="var(--kz-blue)" stroke-width="2" opacity="0.35"/>
+<text x="175" y="66" text-anchor="middle" fill="var(--kz-sub)" font-size="12" font-weight="600">The request</text>
+<text x="525" y="66" text-anchor="middle" fill="var(--kz-sub)" font-size="12" font-weight="600">The owner of the value</text>
+<g>
+  <rect x="30" y="78" width="290" height="60" rx="8" fill="var(--kz-card)" stroke="var(--kz-border)"/>
+  <text x="175" y="104" text-anchor="middle" fill="var(--kz-text)" font-size="13" font-weight="700">I state a time</text>
+  <text x="175" y="122" text-anchor="middle" fill="var(--kz-sub)" font-size="12">"before 6pm today"</text>
+  <line x1="326" y1="108" x2="368" y2="108" stroke="var(--kz-muted)" stroke-width="2"/><path d="M368 103 L378 108 L368 113 Z" fill="var(--kz-muted)"/>
+  <rect x="384" y="78" width="286" height="60" rx="8" fill="var(--kz-card)" stroke="var(--kz-border)"/>
+  <text x="527" y="104" text-anchor="middle" fill="var(--kz-text)" font-size="13" font-weight="700">My words</text>
+  <text x="527" y="122" text-anchor="middle" fill="var(--kz-sub)" font-size="12">capped by policy</text>
+</g>
+<g>
+  <rect x="30" y="150" width="290" height="60" rx="8" fill="var(--kz-card)" stroke="var(--kz-border)"/>
+  <text x="175" y="176" text-anchor="middle" fill="var(--kz-text)" font-size="13" font-weight="700">No time, and it moves money</text>
+  <text x="175" y="194" text-anchor="middle" fill="var(--kz-sub)" font-size="12">or can't be undone</text>
+  <line x1="326" y1="180" x2="368" y2="180" stroke="var(--kz-blue)" stroke-width="2"/><path d="M368 175 L378 180 L368 185 Z" fill="var(--kz-blue)"/>
+  <rect x="384" y="150" width="286" height="60" fill="var(--kz-tint)"/><rect x="384" y="150" width="4" height="60" fill="var(--kz-blue)"/>
+  <text x="529" y="176" text-anchor="middle" fill="var(--kz-text)" font-size="13" font-weight="700">Product policy</text>
+  <text x="529" y="194" text-anchor="middle" fill="var(--kz-sub)" font-size="12">the model's number is a request</text>
+</g>
+<g>
+  <rect x="30" y="222" width="290" height="60" rx="8" fill="var(--kz-card)" stroke="var(--kz-border)"/>
+  <text x="175" y="248" text-anchor="middle" fill="var(--kz-text)" font-size="13" font-weight="700">No time, low-risk</text>
+  <text x="175" y="266" text-anchor="middle" fill="var(--kz-sub)" font-size="12">and reversible</text>
+  <line x1="326" y1="252" x2="368" y2="252" stroke="var(--kz-muted)" stroke-width="2"/><path d="M368 247 L378 252 L368 257 Z" fill="var(--kz-muted)"/>
+  <rect x="384" y="222" width="286" height="60" rx="8" fill="var(--kz-card)" stroke="var(--kz-border)"/>
+  <text x="527" y="248" text-anchor="middle" fill="var(--kz-text)" font-size="13" font-weight="700">The model</text>
+  <text x="527" y="266" text-anchor="middle" fill="var(--kz-sub)" font-size="12">inside a range someone chose</text>
+</g>
+<g>
+  <rect x="30" y="294" width="290" height="60" rx="8" fill="var(--kz-card)" stroke="var(--kz-border)"/>
+  <text x="175" y="320" text-anchor="middle" fill="var(--kz-text)" font-size="13" font-weight="700">A fact that matters is missing</text>
+  <text x="175" y="338" text-anchor="middle" fill="var(--kz-sub)" font-size="12">no clock, or two possible payees</text>
+  <line x1="326" y1="324" x2="368" y2="324" stroke="var(--kz-muted)" stroke-width="2"/><path d="M368 319 L378 324 L368 329 Z" fill="var(--kz-muted)"/>
+  <rect x="384" y="294" width="286" height="60" rx="8" fill="var(--kz-card)" stroke="var(--kz-border)"/>
+  <text x="527" y="320" text-anchor="middle" fill="var(--kz-text)" font-size="13" font-weight="700">Nobody yet</text>
+  <text x="527" y="338" text-anchor="middle" fill="var(--kz-sub)" font-size="12">ask before granting</text>
+</g>
+</svg>
