@@ -934,6 +934,50 @@ def _strip_review_comments(body):
     return _REVIEW_COMMENT_RE.sub("", body), texts
 
 
+_SUBMITTED_FM_RE = re.compile(r"\A\s*---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", re.S)
+_IMAGE_RE = re.compile(r"!\[[^\]]*\]\(\s*[^)\s]+[^)]*\)")
+
+
+def _submitted_frontmatter(author_content):
+    """date, description and categories from a finished article's own frontmatter.
+
+    A finished article sent with frontmatter states when it should be dated and how it
+    should be described. Without this the date was the day the pipeline ran (a post
+    reviewed on the 1st and approved on the 8th was published dated the 1st) and the
+    description was machine-written. Only well-formed values are returned; anything else
+    is ignored and the pipeline's own value is used."""
+    m = _SUBMITTED_FM_RE.match(author_content or "")
+    if not m:
+        return {}
+    out = {}
+    for line in m.group(1).split("\n"):
+        key, sep, val = line.partition(":")
+        if not sep:
+            continue
+        key, val = key.strip().lower(), val.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in "\"'":
+            val = val[1:-1].strip()
+        if key == "date":
+            try:
+                datetime.strptime(val, "%Y-%m-%d")
+            except ValueError:
+                continue
+            out["date"] = val
+        elif key == "description" and val:
+            out["description"] = val
+        elif key == "categories":
+            cats = [c.strip().strip("\"'").lower() for c in val.strip("[]").split(",")]
+            cats = [c for c in cats if re.fullmatch(r"[a-z0-9][a-z0-9-]*", c)]
+            if cats:
+                out["categories"] = cats
+    return out
+
+
+def _author_supplied_figures(body):
+    """Count of images the submitted article already embeds."""
+    return len(_IMAGE_RE.findall(body or ""))
+
+
 def _detect_finished_source(author_content):
     """True when author_content is already a finished article rather than notes.
 
@@ -1814,6 +1858,17 @@ def handler(event, context):
         preserve_source = _detect_finished_source(author_content)
         preserve_reason = "auto-detected finished markdown" if preserve_source else "notes/ideas submission"
 
+    # A finished article's own frontmatter decides its date, description and categories.
+    authored_meta = _submitted_frontmatter(author_content) if preserve_source else {}
+    if authored_meta.get("date"):
+        today = authored_meta["date"]
+    if authored_meta.get("description"):
+        suggested_description = authored_meta["description"]
+    if authored_meta.get("categories") and not categories:
+        categories = authored_meta["categories"]
+    if authored_meta:
+        logger.info(json.dumps({"event": "submitted_frontmatter_used", "fields": sorted(authored_meta)}))
+
     request_id = getattr(context, 'aws_request_id', 'local')
     logger.info(json.dumps({"event": "draft_start", "topic": topic[:100], "has_author_content": has_author_content, "is_revision": bool(previous_draft and feedback), "preserve_source": preserve_source, "preserve_reason": preserve_reason, "request_id": request_id}))
 
@@ -2058,6 +2113,16 @@ Start directly with the content."""
     def _placeholders():
         if is_revision and draft_body_for_revision:
             return _restore_placeholders(post_body, draft_body_for_revision)
+        # A finished article that already embeds its own figures gets no more. On
+        # 2026-12-01 a submission with one author-made diagram came back with two charts
+        # and two diagrams added, one titled with a rate the article never states, and
+        # the repair pass could not remove them (the diff guard counts placeholders).
+        supplied = _author_supplied_figures(post_body) if preserve_source else 0
+        if supplied:
+            logger.info(json.dumps({"event": "placeholders_skipped_author_figures", "images": supplied}))
+            _REVIEW_FINDINGS.append(
+                f"[structure/NOTE] - — no charts or diagrams added: the submitted article already embeds {supplied} figure(s)")
+            return post_body
         body = _insert_chart_placeholders(post_body, research)
         return _insert_diagram_placeholders(body)
 
@@ -2207,7 +2272,9 @@ draft: true
     # --- Final gate: compare the returned draft against the submitted source ---
     # Asserts no unauthorized URL changes, added claims, missing sections, or embedded
     # review comments. Differences are reported explicitly rather than silently accepted.
-    submitted_source = author_content if preserve_source else ""
+    # Compare bodies: the submitted frontmatter is not part of the article body (its date
+    # alone would read as a "dropped figure").
+    submitted_source = _SUBMITTED_FM_RE.sub("", author_content, count=1) if preserve_source else ""
     source_diffs = _validate_against_source(submitted_source, post_body)
     if source_diffs:
         logger.warning(json.dumps({

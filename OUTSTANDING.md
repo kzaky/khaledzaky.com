@@ -84,3 +84,28 @@ seat, Sonnet 5.5 and Haiku 5.5 elsewhere. The code for it is on master but not d
    240 second Bedrock read timeout (`BEDROCK_READ_TIMEOUT`) on the first Fable draft.
 
 Rollback: `update-models.sh --preset 4.6`.
+
+## 4. Deploy the finished-article fixes (ingest and draft)
+
+Found by the end-to-end test on 2026-12-01 (run `afd9331b`, "Both Grants Passed..."). The
+review email listed the post's 10 links under citation checks, so the mail-text deploy
+works. The same run showed four problems with a finished article, all fixed on master and
+not yet deployed:
+
+- The post was dated the day the pipeline ran, so approving it a week later would publish
+  it with the old date. A submitted frontmatter `date` is now kept.
+- The description was machine-written. A submitted frontmatter `description` is now kept.
+- Two charts and two diagrams were added to an article that already had its own figure,
+  one titled with a rate the article never states, and the repair pass could not remove
+  them. An article that embeds an image now gets no placeholders.
+- A wrapped line that began "24. " kept its line break because it looked like a list
+  item. Reflow now follows CommonMark: only "1." can interrupt a paragraph.
+
+To deploy: `agent/scripts/deploy-lambda.sh ingest` and `agent/scripts/deploy-lambda.sh draft`.
+To test: email a finished article that starts with a frontmatter block and embeds an
+image. The review email should show the submitted date and description, a note that no
+figures were added, and "submitted article preserved intact".
+
+Do not approve run `afd9331b`: it carries the old date, the machine description and the
+four added figures. Its review link expires on 2026-12-08 at 17:05 Toronto time. The post
+itself is in PR #101 as a manual post, to merge on 2026-12-08.

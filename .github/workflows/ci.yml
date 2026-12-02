@@ -8,7 +8,10 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, where the pinned Playwright (1.56.1) cannot
+    # install Chromium ("Playwright does not support chromium on ubuntu26.04-x64"), so the
+    # layout gate never ran. Move back to ubuntu-latest when Playwright is upgraded.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2
 

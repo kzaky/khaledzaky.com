@@ -450,5 +450,46 @@ class TestIngestReflowsHardWraps:
         assert out.split("\n\n")[0] == para
         assert code in out
 
+    def _wrapped_with_numbered_continuation(self, number="24"):
+        """A hard-wrapped document where one wrapped line begins '<number>. '."""
+        import textwrap
+        filler = " ".join(["word"] * 400)
+        tail = f"{number}. Haiku was less exact on the rent request and returned three different values."
+        for pad in range(1, 40):
+            para = " ".join(["pad"] * pad) + " When nothing set it, the model picked 2 or " + tail
+            lines = textwrap.wrap(para, 72)
+            if any(ln.startswith(f"{number}. ") for ln in lines[1:]):
+                return para, "\n".join(textwrap.wrap(filler, 72)) + "\n\n" + "\n".join(lines)
+        raise AssertionError("could not place the number at a wrap point")
+
+    def test_a_wrapped_line_starting_with_a_number_is_a_sentence_not_a_list_item(self):
+        """2026-12-01: '... Sonnet picked 2 or' / '24. Haiku 5.5 was ...' came back with the
+        break kept, because '24. ' looked like an ordered-list item. CommonMark lets an
+        ordered list interrupt a paragraph only when it starts at 1."""
+        para, wrapped = self._wrapped_with_numbered_continuation()
+        assert self.mod._normalize_text(wrapped).split("\n\n")[1] == para
+
+    def test_real_numbered_lists_keep_their_items(self):
+        import textwrap
+        filler = "\n".join(textwrap.wrap(" ".join(["word"] * 400), 72))
+        lst = "1. first item\n2. second item\n10. tenth item"
+        intro = "\n".join(textwrap.wrap(" ".join(["intro"] * 30), 72)) + "\n1. an item that follows a paragraph\n2. and another"
+        out = self.mod._normalize_text(filler + "\n\n" + lst + "\n\n" + intro)
+        assert lst in out
+        assert out.endswith("\n1. an item that follows a paragraph\n2. and another")
+
+    def test_directives_are_not_parsed_out_of_a_frontmatter_block(self):
+        body = ('---\ntitle: "T"\ndate: 2026-12-08\ncategories: ["ai", "identity"]\n'
+                'description: "Goal: explain it"\n---\n\nTone: opinionated\n\n## Heading\n\nBody text.\n')
+        d, content = self.mod._split_directives(body)
+        assert d["tone"] == "opinionated" and d["categories"] == [] and d["goal"] == ""
+        assert content.startswith('---\ntitle: "T"\ndate: 2026-12-08\ncategories: ["ai", "identity"]\n')
+        assert "Tone: opinionated" not in content and "## Heading" in content
+
+    def test_directives_without_frontmatter_parse_as_before(self):
+        d, content = self.mod._split_directives("Categories: AI, Identity\nHero: yes\n\nSome notes.\n")
+        assert d["categories"] == ["ai", "identity"] and d["hero"] is True
+        assert content == "Some notes."
+
     def test_a_link_split_from_its_url_is_rejoined_without_reflow(self):
         assert self.mod._normalize_text("see [a](\nhttps://example.com/p\n).") == "see [a](https://example.com/p)."

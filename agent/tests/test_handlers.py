@@ -2636,6 +2636,54 @@ class TestSourcePreservation:
         import notify.index as n
         assert n._fidelity_block({}) == ""
 
+    def test_submitted_frontmatter_supplies_date_description_and_categories(self):
+        d = self._draft()
+        fm = ('---\ntitle: "T"\ndate: 2026-12-08\nauthor: "A"\ncategories: ["AI", "identity"]\n'
+              'description: "I asked a model to turn one $75 request into a permission."\n---\n\nBody.\n')
+        assert d._submitted_frontmatter(fm) == {
+            "date": "2026-12-08", "categories": ["ai", "identity"],
+            "description": "I asked a model to turn one $75 request into a permission.",
+        }
+
+    def test_malformed_or_missing_frontmatter_values_are_ignored(self):
+        d = self._draft()
+        assert d._submitted_frontmatter("no frontmatter here") == {}
+        assert d._submitted_frontmatter("") == {}
+        assert d._submitted_frontmatter("---\ndate: next Tuesday\ndescription:\ncategories: [<script>]\n---\nx") == {}
+        # a rule line later in the body is not frontmatter
+        assert d._submitted_frontmatter("Intro.\n\n---\ndate: 2026-12-08\n---\n") == {}
+
+    def test_submitted_frontmatter_is_not_compared_as_article_body(self):
+        d = self._draft()
+        src = (Path(__file__).parent.parent / "draft" / "index.py").read_text()
+        assert 'submitted_source = _SUBMITTED_FM_RE.sub("", author_content, count=1) if preserve_source else ""' in src
+        fm = '---\ntitle: "T"\ndate: 2026-12-08\n---\n\n'
+        body = "## Results\n\nLatency fell to 43 ms across 1,200 runs. See [a](https://x.example/a).\n"
+        # with the frontmatter left in, its date reads as a figure the body dropped
+        assert d._validate_against_source(fm + body, body) != []
+        assert d._validate_against_source(d._SUBMITTED_FM_RE.sub("", fm + body, count=1), body) == []
+
+    def test_author_supplied_figures_are_counted(self):
+        d = self._draft()
+        assert d._author_supplied_figures("Text ![alt text](/postimages/charts/a.svg) and ![b](https://x.example/b.png).") == 2
+        assert d._author_supplied_figures("A [link](https://x.example) and no image.") == 0
+
+    def test_finished_article_frontmatter_and_figures_are_wired_into_the_handler(self):
+        src = (Path(__file__).parent.parent / "draft" / "index.py").read_text()
+        # frontmatter is read only for a preserved (finished) submission
+        assert "authored_meta = _submitted_frontmatter(author_content) if preserve_source else {}" in src
+        assert 'today = authored_meta["date"]' in src
+        assert 'suggested_description = authored_meta["description"]' in src
+        # the override happens before the frontmatter is built and the date is returned
+        assert src.index('today = authored_meta["date"]') < src.index("date: {today}") < src.index('"date": today,')
+        # no placeholders are inserted when the author already embedded figures
+        start = src.index("    def _placeholders():")
+        block = src[start:src.index('ckpt.run("placeholders", _placeholders)', start)]
+        assert "_author_supplied_figures(post_body) if preserve_source else 0" in block
+        assert block.index("placeholders_skipped_author_figures") < block.index("_insert_chart_placeholders(post_body, research)")
+        # revisions still restore the approved placeholders first
+        assert block.index("_restore_placeholders") < block.index("_author_supplied_figures")
+
     def test_preserve_source_is_plumbed_to_draft_and_revise(self):
         states = TestPipelineWiring()._definition()["States"]
         assert states["Draft"]["Parameters"]["Payload"]["preserve_source.$"] == "$.research_output.preserve_source"
