@@ -894,6 +894,16 @@
       "note": "'exactly the right authority' for a rubric pass; 'same mandate on 4 of 10' measured full-output identity including wording (same actions, limit and expiry was 7/10); a before/after consistency claim across different requests and runners; a title-only 48-draft count that excluded the cited AIMS WG draft; 'human-approved' where the draft also allows standing consent; the wrong TV used to illustrate over-granting",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "8523679",
+      "slug": "practicing-what-i-preach-what-i-added-and-skipped-when-auditing-my-own-blogging-agent",
+      "classes": [
+        "overclaim"
+      ],
+      "note": "Code sample named the CloudWatch namespace BlogAgent/Quality where the deployed code writes BlogAgent/Pipeline; the citation score was described as passed over reachable when it also counted auto-repaired links as passes",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."

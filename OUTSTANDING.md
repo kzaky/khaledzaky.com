@@ -109,3 +109,12 @@ figures were added, and "submitted article preserved intact".
 Do not approve run `afd9331b`: it carries the old date, the machine description and the
 four added figures. Its review link expires on 2026-12-08 at 17:05 Toronto time. The post
 itself is in PR #101 as a manual post, to merge on 2026-12-08.
+
+## 5. Deploy the citation-score fix (notify)
+
+Notify logged `CitationQualityScore` as 0 whenever Verify checked no links, so an
+unmeasured post looked the same on the dashboard as one where every citation failed.
+It now sends no citation datapoint for those runs; a real 0 (links checked, none
+passed) is still emitted, and `PostWordCount` is unchanged.
+
+To deploy: `agent/scripts/deploy-lambda.sh notify`.

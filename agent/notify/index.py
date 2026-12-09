@@ -240,13 +240,15 @@ def _scorecard_block(evaluation):
 
 
 def _emit_pipeline_metrics(quality_pct, word_count, precision_unsupported=None, min_source_age_days=None):
-    """Emit CitationQualityScore, PostWordCount and, when Verify reports them,
+    """Emit PostWordCount, CitationQualityScore when at least one link was checked
+    (quality_pct is None otherwise) and, when Verify reports them,
     PrecisionClaimsUnsupported and SourceRecencyDays to CloudWatch. Non-fatal on failure."""
     try:
-        data = [
-            {"MetricName": "CitationQualityScore", "Value": quality_pct, "Unit": "Percent"},
-            {"MetricName": "PostWordCount", "Value": word_count, "Unit": "Count"},
-        ]
+        data = [{"MetricName": "PostWordCount", "Value": word_count, "Unit": "Count"}]
+        # None means no link was checked. Emitting 0 there reads as "every citation
+        # failed" on the dashboard, so an unmeasured post sends no datapoint at all.
+        if quality_pct is not None:
+            data.append({"MetricName": "CitationQualityScore", "Value": quality_pct, "Unit": "Percent"})
         if precision_unsupported is not None:
             data.append({"MetricName": "PrecisionClaimsUnsupported", "Value": precision_unsupported, "Unit": "Count"})
         if min_source_age_days is not None:
@@ -430,7 +432,7 @@ def handler(event, context):
 
     # Build verification quality summary if available
     verification_block = ""
-    quality_pct = 0
+    quality_pct = None  # stays None when Verify checked no links
     if verification:
         total = verification.get("total_links", 0)
         passed = verification.get("passed", 0)
