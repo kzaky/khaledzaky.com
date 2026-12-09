@@ -47,6 +47,8 @@ The answer wasn't "yes" across the board.
 
 ### CloudWatch Quality Metrics
 
+> **Correction, December 2026:** The code sample in this section first named the namespace `BlogAgent/Quality`. The deployed code has always written to `BlogAgent/Pipeline`, and the sample now says so. The score was also more generous than I described. It counted a link the agent had auto-repaired as a pass, so it overstated citation quality until I turned auto-repair off in late 2026.
+
 I was already computing a citation quality percentage inside the `Notify Lambda` (passed links divided by reachable links). I was logging it and throwing it away.
 
 It took about 20 lines to emit it as an actual CloudWatch metric. `CitationQualityScore` and `PostWordCount` from the `Notify Lambda`. `HITLApproved`, `HITLRevised`, or `HITLRejected` from the `Approve Lambda` on each decision.
@@ -55,7 +57,7 @@ It took about 20 lines to emit it as an actual CloudWatch metric. `CitationQuali
 def _emit_pipeline_metrics(citation_score: float, word_count: int) -> None:
     cloudwatch = boto3.client("cloudwatch")
     cloudwatch.put_metric_data(
-        Namespace="BlogAgent/Quality",
+        Namespace="BlogAgent/Pipeline",
         MetricData=[
             {
                 "MetricName": "CitationQualityScore",

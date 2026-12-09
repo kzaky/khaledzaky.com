@@ -6,6 +6,8 @@ categories: ["cloud", "ai", "leadership"]
 description: "A deep dive into how I built a serverless AI blog agent on AWS using Step Functions, Bedrock, and Lambda. Email-triggered topics, human-in-the-loop review, one-click approval, and a revision feedback loop. Architecture, code, cost breakdown, and the product thinking behind it."
 ---
 
+> **Correction, December 2026:** Three things in this post are out of date, and I've left the original text below unchanged. The cost figure was wrong. My Amazon Bedrock bill from February to November 2026 came to $100.24 across 39 published posts, about $2.57 a post once test runs and rejected drafts are counted, not the three to four cents I quoted. That is account-level billing, so treat it as a ceiling. The pipeline has grown from seven Lambda functions to 11, with new verify and evaluate stages between draft and chart. Drafting now runs on Claude Opus, with Sonnet and Haiku for the checks and a panel of judge models from other vendors, in place of Claude 3.5 Sonnet v2.
+
 I wanted to see what it would take to build an AI agent that does not just generate text, but actually operates inside a real production workflow with human oversight, feedback loops, and zero manual deployment steps.
 
 So I built one. It polishes and publishes blog posts for this site.
