@@ -613,6 +613,23 @@ class TestNotifyEvals:
         with patch.object(self.mod.cloudwatch, "put_metric_data", side_effect=Exception("CW error")):
             self.mod._emit_pipeline_metrics(85, 1200)  # must not raise
 
+    def _emitted_metric_names(self, quality_pct):
+        calls = []
+        with patch.object(self.mod.cloudwatch, "put_metric_data", side_effect=lambda **kw: calls.append(kw)):
+            self.mod._emit_pipeline_metrics(quality_pct, 1200)
+        assert len(calls) == 1
+        return {m["MetricName"]: m["Value"] for m in calls[0]["MetricData"]}
+
+    def test_emit_metrics_skips_citation_score_when_no_link_was_checked(self):
+        """An unmeasured post (quality_pct None) must not log a 0% citation score."""
+        emitted = self._emitted_metric_names(None)
+        assert "CitationQualityScore" not in emitted
+        assert emitted["PostWordCount"] == 1200
+
+    def test_emit_metrics_keeps_a_real_zero_citation_score(self):
+        """Links were checked and none passed: 0 is a measurement and is still emitted."""
+        assert self._emitted_metric_names(0)["CitationQualityScore"] == 0
+
 
 # ---------------------------------------------------------------------------
 # Behavioral: approve — HITL metric emission
