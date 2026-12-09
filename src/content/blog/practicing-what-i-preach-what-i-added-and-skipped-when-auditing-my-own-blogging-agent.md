@@ -47,7 +47,7 @@ The answer wasn't "yes" across the board.
 
 ### CloudWatch Quality Metrics
 
-> **Correction, December 2026:** The code sample in this section first named the namespace `BlogAgent/Quality`. The deployed code has always written to `BlogAgent/Pipeline`, and the sample now says so. The score was also more generous than I described. It counted a link the agent had auto-repaired as a pass, so it overstated citation quality until I turned auto-repair off in late 2026.
+> **Correction, December 2026:** The code sample in this section first named the namespace `BlogAgent/Quality`. The deployed code has always written to `BlogAgent/Pipeline`, and the sample now says so. The score was also more generous than I described. It counted a link the agent had auto-repaired as a pass, so it overstated citation quality until I turned auto-repair off in late 2026. [I wrote up what that did to the numbers](https://khaledzaky.com/blog/my-blogging-agent-rejects-its-own-drafts).
 
 I was already computing a citation quality percentage inside the `Notify Lambda` (passed links divided by reachable links). I was logging it and throwing it away.
 

@@ -1,0 +1,79 @@
+<svg class="kzc-3ff4afcc78" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 768" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-3ff4afcc78 {
+    --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb;
+    --text: #111827; --subtext: #4b5563; --muted: #9ca3af;
+    --c0: #0369a1; --c1: #075985; --c2: #334155; --c3: #475569;
+    --c4: #0c4a6e; --c5: #64748b; --c6: #0ea5e9; --c7: #0284c7;
+    --on-primary: white; --on-accent: white; --detail: #e0f2fe; --item-bg: #f0f9ff;
+    --s1: #f0f9ff; --s2: #e0f2fe; --s3: #bae6fd; --s4: #0369a1;
+    --p0: #0369a1; --p1: #7dd3fc; --p2: #334155; --p3: #bae6fd; --p4: #0c4a6e; --p5: #cbd5e1; --p6: #475569; --p7: #38bdf8;
+  }
+  .dark svg.kzc-3ff4afcc78 {
+    --bg: #030712; --card: #111827; --border: #1f2937;
+    --text: #f9fafb; --subtext: #cbd5e1; --muted: #6b7280;
+    --c0: #38bdf8; --c1: #7dd3fc; --c2: #0ea5e9; --c3: #94a3b8;
+    --c4: #bae6fd; --c5: #cbd5e1; --c6: #0284c7; --c7: #64748b;
+    --on-primary: white; --on-accent: #082f49; --detail: #e0f2fe; --item-bg: #082f49;
+    --s1: #082f49; --s2: #0c4a6e; --s3: #075985; --s4: #0369a1;
+    --p0: #38bdf8; --p1: #075985; --p2: #cbd5e1; --p3: #0c4a6e; --p4: #bae6fd; --p5: #475569; --p6: #7dd3fc; --p7: #334155;
+  }
+</style>
+<rect width="700" height="768" fill="var(--bg)"/>
+<text x="30" y="30" text-anchor="start" fill="var(--text)" font-size="20" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Where a draft can be stopped before it reaches me</text>
+<line x1="30" y1="42" x2="670" y2="42" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="40" y="70" width="300" height="52" fill="var(--item-bg)" rx="6" stroke="var(--c0)" stroke-width="2"/>
+<text x="190" y="93" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Research: two search engines, then</text>
+<text x="190" y="108" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">synthesis</text>
+<line x1="190" y1="122" x2="190" y2="147" stroke="var(--subtext)" stroke-width="1.5"/>
+<polygon points="190,154 186,147 194,147" fill="var(--subtext)"/>
+<rect x="40" y="154" width="300" height="52" fill="var(--item-bg)" rx="6" stroke="var(--c0)" stroke-width="2"/>
+<text x="190" y="184" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Draft: plan, then full draft</text>
+<line x1="190" y1="206" x2="190" y2="231" stroke="var(--subtext)" stroke-width="1.5"/>
+<polygon points="190,238 186,231 194,231" fill="var(--subtext)"/>
+<rect x="40" y="238" width="300" height="52" fill="var(--item-bg)" rx="6" stroke="var(--c0)" stroke-width="2"/>
+<text x="190" y="261" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Verify citations: every link fetched</text>
+<text x="190" y="276" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">and checked</text>
+<line x1="190" y1="290" x2="190" y2="315" stroke="var(--subtext)" stroke-width="1.5"/>
+<polygon points="190,322 186,315 194,315" fill="var(--subtext)"/>
+<rect x="40" y="322" width="300" height="52" fill="var(--item-bg)" rx="6" stroke="var(--c0)" stroke-width="2"/>
+<text x="190" y="352" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Evaluate: five review seats</text>
+<line x1="190" y1="374" x2="190" y2="399" stroke="var(--subtext)" stroke-width="1.5"/>
+<polygon points="190,406 186,399 194,399" fill="var(--subtext)"/>
+<path d="M 340 348 H 366 V 342 H 412" fill="none" stroke="var(--subtext)" stroke-width="1.5"/>
+<polygon points="420,342 413,338 413,346" fill="var(--subtext)"/>
+<text x="370" y="336" fill="var(--subtext)" font-size="10">blocks</text>
+<rect x="420" y="322" width="240" height="40" fill="var(--card)" rx="6" stroke="var(--c1)" stroke-width="2"/>
+<text x="540" y="339" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">One repair pass, then findings go</text>
+<text x="540" y="354" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">to me</text>
+<rect x="40" y="406" width="300" height="52" fill="var(--item-bg)" rx="6" stroke="var(--c0)" stroke-width="2"/>
+<text x="190" y="436" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Charts and diagrams</text>
+<line x1="190" y1="458" x2="190" y2="483" stroke="var(--subtext)" stroke-width="1.5"/>
+<polygon points="190,490 186,483 194,483" fill="var(--subtext)"/>
+<rect x="40" y="490" width="300" height="52" fill="var(--item-bg)" rx="6" stroke="var(--c0)" stroke-width="2"/>
+<text x="190" y="513" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Release gate: placeholders, dashes,</text>
+<text x="190" y="528" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">extra H1</text>
+<line x1="190" y1="542" x2="190" y2="585" stroke="var(--subtext)" stroke-width="1.5"/>
+<polygon points="190,592 186,585 194,585" fill="var(--subtext)"/>
+<path d="M 340 516 H 366 V 510 H 412" fill="none" stroke="var(--subtext)" stroke-width="1.5"/>
+<polygon points="420,510 413,506 413,514" fill="var(--subtext)"/>
+<text x="370" y="504" fill="var(--subtext)" font-size="10">fails</text>
+<rect x="420" y="490" width="240" height="40" fill="var(--card)" rx="6" stroke="var(--c1)" stroke-width="2"/>
+<text x="540" y="514" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Run stops, no review email</text>
+<rect x="40" y="592" width="300" height="52" fill="var(--item-bg)" rx="6" stroke="var(--c0)" stroke-width="2"/>
+<text x="190" y="622" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">My review</text>
+<line x1="190" y1="644" x2="190" y2="687" stroke="var(--subtext)" stroke-width="1.5"/>
+<polygon points="190,694 186,687 194,687" fill="var(--subtext)"/>
+<path d="M 340 618 H 366 V 594 H 412" fill="none" stroke="var(--subtext)" stroke-width="1.5"/>
+<polygon points="420,594 413,590 413,598" fill="var(--subtext)"/>
+<text x="370" y="588" fill="var(--subtext)" font-size="10">revise</text>
+<rect x="420" y="574" width="240" height="40" fill="var(--card)" rx="6" stroke="var(--c1)" stroke-width="2"/>
+<text x="540" y="598" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Back to Draft</text>
+<path d="M 340 618 H 366 V 642 H 412" fill="none" stroke="var(--subtext)" stroke-width="1.5"/>
+<polygon points="420,642 413,638 413,646" fill="var(--subtext)"/>
+<text x="370" y="636" fill="var(--subtext)" font-size="10">reject</text>
+<rect x="420" y="622" width="240" height="40" fill="var(--card)" rx="6" stroke="var(--c1)" stroke-width="2"/>
+<text x="540" y="646" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Run ends</text>
+<rect x="40" y="694" width="300" height="52" fill="var(--item-bg)" rx="6" stroke="var(--c0)" stroke-width="2"/>
+<text x="190" y="724" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Publish</text>
+</svg>
