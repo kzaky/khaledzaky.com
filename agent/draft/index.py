@@ -683,7 +683,7 @@ _MIN_EVIDENCE_WORDS = 6
 
 def _plain_words(text):
     """Lower-case prose with markdown, links and punctuation removed, for exact matching."""
-    text = re.sub(r"<!--.*?-->", " ", text or "", flags=re.S)
+    text = re.sub(r"<!--.*?--!?>", " ", text or "", flags=re.S)
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"['\u2019\u2018]", "", text)
     return re.sub(r"[^a-z0-9.%$]+", " ", re.sub(r"[.,](?!\d)|(?<=\d),(?=\d)", "", text.lower())).strip()
@@ -700,7 +700,7 @@ def _grounded_diagram_specs(specs, post_body):
     body = f" {_plain_words(post_body)} "
     kept, dropped, seen = [], [], set()
     for anchor, comment in specs:
-        inner = re.sub(r"^<!--\s*DIAGRAM:\s*|\s*-->$", "", comment.strip())
+        inner = comment.strip().removeprefix("<!--").removesuffix("-->").strip().removeprefix("DIAGRAM:")
         fields = [f.strip() for f in inner.split("|")]
         meta = {}
         for f in fields:
