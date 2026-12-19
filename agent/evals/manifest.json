@@ -925,6 +925,16 @@
       "note": "Shipped with no figure: the pipeline's chart and two generic diagrams were rightly removed, but the post's only original data (five setups, two outcomes each) stayed buried in bullets. Added a four-step flow of the passkey bypass, a scorecard of the results, and the demo repo link",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "92794ce",
+      "slug": "your-customer-sent-an-agent-your-website-called-it-a-bot",
+      "classes": [
+        "visual"
+      ],
+      "note": "The core idea (four ways an agent arrives, and what the site sees each time) was only a table; added a figure with the four paths side by side and the hard case marked",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."
