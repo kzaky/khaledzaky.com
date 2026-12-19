@@ -904,6 +904,17 @@
       "note": "Code sample named the CloudWatch namespace BlogAgent/Quality where the deployed code writes BlogAgent/Pipeline; the citation score was described as passed over reachable when it also counted auto-repaired links as passes",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "f894775",
+      "slug": "your-customer-sent-an-agent-your-website-called-it-a-bot",
+      "classes": [
+        "content_loss",
+        "overclaim"
+      ],
+      "note": "Third revision skipped the requested description change, leaving a claim that blocking 'creates security gaps' which the post never shows; the repair pass also cut the transition before the Walmart example and rewrote the ladder intro into broken English ('is \"Person only\" as the floor the business sets')",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."
