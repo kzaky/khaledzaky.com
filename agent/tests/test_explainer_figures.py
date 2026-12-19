@@ -163,6 +163,12 @@ def test_numbers_and_names_the_post_uses_are_allowed(draft):
     assert kept, dropped
 
 
+@pytest.mark.parametrize("end", ["-->", "--!>"])
+def test_a_quote_from_a_hidden_comment_is_not_evidence(draft, end):
+    kept, dropped = _check(draft, f"| takeaway: A point. | evidence: {QUOTE}", body=f"Text. <!-- {QUOTE} {end} More.")
+    assert not kept and "not in the post" in dropped[0]
+
+
 def test_the_same_point_is_not_drawn_twice(draft):
     spec = f"<!-- DIAGRAM: steps | T | One | Two | takeaway: A point. | evidence: {QUOTE} -->"
     kept, dropped = draft._grounded_diagram_specs([("a", spec), ("b", spec)], BODY)
