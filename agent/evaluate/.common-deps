@@ -1,5 +1,6 @@
 llm.py
 gate.py
 artifacts.py
+intent.py
 markdown_it
 mdurl

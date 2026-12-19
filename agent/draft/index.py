@@ -44,6 +44,7 @@ from datetime import UTC, datetime
 import artifacts
 import boto3
 import gate as _gate
+import intent as _intent
 from llm import invoke_model as _llm_invoke_model
 from llm import invoke_with_opus_fallback, invoke_with_thinking
 from untrusted import DATA_ONLY_NOTICE, wrap_source
@@ -1173,8 +1174,8 @@ Check and fix the following:
 8. **Formatting:** Inline code for technical terms, config values, CLI commands. Bold sparingly: the author's own posts bold a handful of terms at most, so remove bolding that is decoration rather than a definition on first mention.
 9. **Description frontmatter:** If the draft starts with frontmatter, ensure the description field is populated, is plain text (no markdown), and is a complete sentence of at least 20 words that accurately summarises the post's central argument. A single clause, a fragment, or a generic sentence under 20 words must be replaced with a 1–2 sentence summary drawn from the post body. The description is used as a meta/OG tag — it must stand alone and communicate the post's thesis to someone who has not read it.
 
-{f'''FEEDBACK EXEMPTION — these sentences were explicitly required by the author in the reviewer feedback and MUST be preserved verbatim. Do NOT remove, rephrase, or apply any style rule to them (including contraction fixes, rhetorical-pattern removal, or punctuation changes):
-{feedback[:600]}
+{f'''FEEDBACK EXEMPTION — these sentences and links were explicitly required by the author in the reviewer feedback and MUST be preserved verbatim. Do NOT remove, rephrase, strip hyperlinks, or apply any style rule to them (including contraction fixes, rhetorical-pattern removal, or punctuation changes):
+{feedback[:5000]}
 ''' if feedback else ''}Rules:
 - Make ONLY the minimum changes needed to comply with the voice profile
 - Do NOT rewrite prose that already complies
@@ -1409,7 +1410,7 @@ DRAFT:
         return post_body
 
 
-def _audit_structure(post_body, has_author_content=False):
+def _audit_structure(post_body, has_author_content=False, no_tldr=False, end_plain=False):
     """
     Sonnet pass: structural completeness check.
     When the author provided their own draft (has_author_content=True), respects their
@@ -1417,13 +1418,16 @@ def _audit_structure(post_body, has_author_content=False):
     Auto-insert is reserved for topic-only generated posts. It never adds a closing
     line: the italic-aphorism closer it used to mandate is the exact pattern the voice
     audit forbids and the author deletes by hand (b59427e, 5f2fe38).
+    An explicit "no summary" / "no TL;DR" directive also keeps the TL;DR out.
     """
-    if has_author_content:
+    if has_author_content or no_tldr:
         tldr_rule = "1. **TL;DR block** — Check only. Do NOT add or remove. If present, leave it. If absent, leave it absent."
         next_steps_rule = "3. **Next Steps section** — Check only. Do NOT add or remove. The author chose their own closing structure."
     else:
         tldr_rule = "1. **TL;DR block** — The post MUST open with a `> **TL;DR:**` blockquote line (the author's current style). If missing, insert one immediately before the first paragraph (after any `---` separator). It must be 1-2 sentences that accurately summarise the post's core argument — not generic."
         next_steps_rule = "3. **Next Steps section** — The final section MUST be `## Next Steps` or `## Actionable Takeaways` with 3-5 actionable bullet points. If missing, add one at the end based on the post's actual advice."
+    if end_plain:
+        next_steps_rule = "3. **Next Steps section** — Check only. Do NOT add a summary, Next Steps, or closing aphorism. End where the author ended."
 
     # Tokenize CHART/DIAGRAM placeholders so the LLM can't accidentally strip them.
     # The model is instructed to preserve HTML comments but sometimes doesn't; tokenizing
@@ -1822,7 +1826,9 @@ def handler(event, context):
     categories = event.get("categories", [])
     previous_draft = event.get("previous_draft", "")
     feedback = event.get("feedback", "")
+    revision_feedback = ""
     draft_body_for_revision = ""
+    user_set_description = False
 
     if not research and not previous_draft and not author_content:
         raise ValueError("No research notes, author content, or previous draft provided")
@@ -1869,6 +1875,32 @@ def handler(event, context):
     if authored_meta:
         logger.info(json.dumps({"event": "submitted_frontmatter_used", "fields": sorted(authored_meta)}))
 
+    if previous_draft and feedback:
+        revision_feedback = _intent.record_revision_feedback(event, feedback)
+        prev_fm = _intent.parse_frontmatter_fields(previous_draft)
+        if prev_fm.get("date"):
+            today = prev_fm["date"]
+        if prev_fm.get("description"):
+            suggested_description = prev_fm["description"]
+        if prev_fm.get("title"):
+            suggested_title = prev_fm["title"]
+        if prev_fm.get("categories"):
+            categories = prev_fm["categories"]
+        fm_edits = _intent.parse_frontmatter_edits(revision_feedback or feedback)
+        if fm_edits.get("date"):
+            today = fm_edits["date"]
+        if fm_edits.get("description"):
+            suggested_description = fm_edits["description"]
+            user_set_description = True
+        if fm_edits.get("title"):
+            suggested_title = fm_edits["title"]
+        if fm_edits.get("categories"):
+            categories = fm_edits["categories"]
+        if fm_edits:
+            logger.info(json.dumps({"event": "revision_frontmatter_applied", "fields": sorted(fm_edits)}))
+
+    constraints = _intent.author_constraints(avoid, author_content, revision_feedback or feedback)
+
     request_id = getattr(context, 'aws_request_id', 'local')
     logger.info(json.dumps({"event": "draft_start", "topic": topic[:100], "has_author_content": has_author_content, "is_revision": bool(previous_draft and feedback), "preserve_source": preserve_source, "preserve_reason": preserve_reason, "request_id": request_id}))
 
@@ -1892,8 +1924,8 @@ AUTHOR'S ORIGINAL SOURCE DRAFT (the approved base — use this when feedback ask
 PREVIOUS DRAFT (the AI-generated version being revised):
 {draft_body_for_revision}
 
-REVIEWER FEEDBACK:
-{feedback}
+REVIEWER FEEDBACK (authoritative — overrides the original brief and any Avoid rule where they conflict):
+{revision_feedback or feedback}
 
 RESEARCH NOTES (for additional context):
 {DATA_ONLY_NOTICE}
@@ -1912,6 +1944,9 @@ Rules:
 - Use the voice guide in your instructions for tone, sentence structure, and vocabulary
 - Match the length of the previous draft — do NOT truncate. Output the COMPLETE revised post.
 - If the feedback specifies exact text to insert or replace, copy it VERBATIM. Do not paraphrase, summarize, or reinterpret provided text.
+- If the feedback asks to add or keep a hyperlink, keep the markdown link. Do not strip the URL.
+- Reviewer feedback overrides the original Avoid list, including a "no new citations" rule.
+- YAML frontmatter edits requested in the feedback are applied separately. Do not put frontmatter in the body.
 - Preserve the closing sentence from the previous draft verbatim (the final line in *...* or _..._, if any) unless the feedback explicitly asks to change it. Never add a closing line that was not there, and never turn the close into a three-beat slogan.
 - Use clear headings (## for main sections)
 - NEVER use AI rhetorical patterns: the "say X, then say not-X" reversal; "naming the point" closers ("And that's the gap.", "That's exactly the problem."); setup filler ("Here's the thing:", "Here's where it gets interesting:"); fake gravitas ("The reality is...", "Make no mistake"); motivational staircase fragments ("Start small. Ship fast. Iterate."); "simply" as minimizer; callback padding ("As I mentioned earlier"); stacked "not X, but Y" contrasts; an italic closing line or slogan ("A is an architecture. B is a claim. C is the evidence."), or three consecutive fragment sentences ("Plan it. Build it. Ship it."). State every point directly and end in plain prose.
@@ -1919,14 +1954,15 @@ Rules:
 
 CITATION RULES (CRITICAL):
 - Every factual claim, statistic, or external reference MUST include an inline markdown link: [descriptive text](url)
-- URLs come exclusively from the RESEARCH NOTES below. Each source entry looks like:
+- URLs may come from the RESEARCH NOTES below, the previous draft, or the REVIEWER FEEDBACK. Each research source entry looks like:
     Title: <title>
     URL: <url>          ← use this exact URL
     Verified: true/false
     Excerpt: ...
-- If there is no URL in the research for a claim, write it as the author's own perspective with NO link
+- If the feedback supplies a URL, use that exact URL even when it is absent from the research notes.
+- If there is no URL in the research, previous draft, or feedback for a claim, write it as the author's own perspective with NO link
 - NEVER fabricate a URL. NEVER invent a source name. NEVER write "according to a study" without a real link
-- Named tools/frameworks/products should link to their official site on first mention — only if that URL appears in the research
+- Named tools/frameworks/products should link to their official site on first mention — only if that URL appears in the research, previous draft, or feedback
 - NEVER use footnote syntax ([^1], [^2], [^1]: url). ONLY inline links [text](url) are allowed.
 
 {_build_site_context()}
@@ -1941,7 +1977,7 @@ Start directly with the content."""
 
 CITATION RULES (READ BEFORE ANYTHING ELSE — CRITICAL):
 - Every factual claim, statistic, or external reference MUST have an inline markdown link: [descriptive text](url)
-- URLs come exclusively from the RESEARCH & SUPPORTING DATA section below.
+- URLs come exclusively from the RESEARCH & SUPPORTING DATA section below, unless the author's Avoid list forbids new citations.
   Each source entry looks like:
     Title: <title>
     URL: <url>          ← use this exact URL
@@ -1951,6 +1987,9 @@ CITATION RULES (READ BEFORE ANYTHING ELSE — CRITICAL):
 - NEVER fabricate a URL. NEVER invent a source name. NEVER write "according to a study" without a real link
 - Named tools/frameworks/products should link to their official site on first mention — but ONLY if that URL appears in the research
 - NEVER use footnote syntax ([^1], [^2], [^1]: url). ONLY inline links [text](url) are allowed.
+{("- NEW CITATIONS ARE FORBIDDEN. Keep only URLs that already appear in the author's content. Do not add research links, internal links, charts, diagrams, or a TL;DR the author did not write." if constraints.get("no_new_citations") else "")}
+{("- Do NOT add a TL;DR, summary block, charts, or diagrams." if constraints.get("no_tldr") or constraints.get("no_charts") or constraints.get("no_diagrams") else "")}
+{("- End on the author's last question or last paragraph. No summary and no closing aphorism." if constraints.get("end_plain") else "")}
 
 {_build_site_context()}
 
@@ -2102,7 +2141,9 @@ Start directly with the content."""
     if preserve_source:
         logger.info(json.dumps({"event": "audit_skipped_preserve", "audit": "structure"}))
     elif _budget_ok() or ckpt.has("structure"):
-        post_body = ckpt.run("structure", lambda: _audit_structure(post_body, has_author_content=has_author_content))
+        post_body = ckpt.run("structure", lambda: _audit_structure(
+            post_body, has_author_content=has_author_content,
+            no_tldr=constraints.get("no_tldr"), end_plain=constraints.get("end_plain")))
     else:
         logger.warning(json.dumps({"event": "audit_skipped_budget", "audit": "structure", "remaining_s": _remaining_seconds()}))
     _heartbeat(task_token)
@@ -2123,7 +2164,15 @@ Start directly with the content."""
             _REVIEW_FINDINGS.append(
                 f"[structure/NOTE] - — no charts or diagrams added: the submitted article already embeds {supplied} figure(s)")
             return post_body
-        body = _insert_chart_placeholders(post_body, research)
+        if constraints.get("no_charts") and constraints.get("no_diagrams"):
+            logger.info(json.dumps({"event": "placeholders_skipped_avoid", "reason": "author forbade charts and diagrams"}))
+            return post_body
+        body = post_body if constraints.get("no_charts") else _insert_chart_placeholders(post_body, research)
+        if constraints.get("no_charts"):
+            logger.info(json.dumps({"event": "placeholders_skipped_avoid", "kind": "chart"}))
+        if constraints.get("no_diagrams"):
+            logger.info(json.dumps({"event": "placeholders_skipped_avoid", "kind": "diagram"}))
+            return body
         return _insert_diagram_placeholders(body)
 
     post_body = ckpt.run("placeholders", _placeholders)
@@ -2143,7 +2192,8 @@ Start directly with the content."""
     if preserve_source:
         logger.info(json.dumps({"event": "audit_skipped_preserve", "audit": "voice"}))
     else:
-        post_body = ckpt.run("voice", lambda: _audit_voice_profile(post_body, voice_profile, feedback=feedback))
+        post_body = ckpt.run("voice", lambda: _audit_voice_profile(
+            post_body, voice_profile, feedback=revision_feedback or feedback))
         # Deterministic anti-slop net: hard-fixes stray em/en dashes and flags forbidden
         # phrases / antithesis mic-drops that the probabilistic voice audit can miss.
         post_body, _ = _lint_slop(post_body)
@@ -2169,6 +2219,16 @@ Start directly with the content."""
     for _rejection in _GUARD_REJECTIONS:
         _REVIEW_FINDINGS.append(f"[structure/NOTE] - — {_rejection}")
 
+    if revision_feedback or feedback:
+        post_body = _intent.restore_feedback_links(post_body, revision_feedback or feedback)
+    allowed_urls = _intent.extract_urls(author_content) + _intent.extract_urls(revision_feedback or feedback)
+    if is_revision:
+        allowed_urls += _intent.extract_urls(previous_draft)
+    if constraints.get("no_new_citations") or constraints.get("no_internal_links"):
+        post_body = _intent.strip_unsolicited_links(post_body, allowed_urls)
+    if constraints.get("no_tldr") or constraints.get("no_charts") or constraints.get("no_diagrams"):
+        post_body = _intent.strip_forbidden_scaffolding(post_body, constraints)
+
     post_body, _stripped_annotations = _strip_review_comments(post_body)
     for _note in _stripped_annotations:
         _REVIEW_FINDINGS.append(f"[annotation/NOTE] - — {_note}")
@@ -2181,7 +2241,7 @@ Start directly with the content."""
     _desc_word_count = len(suggested_description.split()) if suggested_description else 0
     if _desc_word_count > 0 and _desc_word_count < 20:
         logger.warning(json.dumps({"event": "description_too_short", "words": _desc_word_count, "description": suggested_description[:120]}))
-    if not suggested_description or not suggested_description.strip() or _desc_word_count < 20:
+    if (not suggested_description or not suggested_description.strip() or _desc_word_count < 20) and not user_set_description:
         # Use Haiku to generate a proper 25-40 word meta description
         suggested_description = _generate_description(post_body)
         if not suggested_description:

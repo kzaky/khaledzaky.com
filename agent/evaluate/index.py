@@ -12,8 +12,9 @@ Sits between VerifyCitations and GenerateCharts. Three layers, in order:
         skeptical_expert overreach, missing counter-cases, vendor claims echoed as fact
         voice_fidelity   sentences that do not sound like the author, judged against
                          the author's own pre-agent posts (voice references from S3)
-        author_intent    the FULL author content vs the FULL draft (the Notify check
-                         only ever saw the first 3,000 characters)
+        author_intent    the FULL author content plus accepted revision feedback vs
+                         the FULL draft (the Notify check only ever saw the first
+                         3,000 characters of the original brief)
       Blocking: L0 errors, fact_checker findings marked blocking, author_intent
       score < INTENT_BLOCK_BELOW. The three taste seats are advisory by decision.
   Repair One targeted Sonnet pass fed the blocking findings, accepted only if it keeps
@@ -42,6 +43,7 @@ from concurrent.futures import ThreadPoolExecutor
 import artifacts
 import boto3
 import gate
+import intent
 from llm import invoke_judge, invoke_model
 
 logger = logging.getLogger()
@@ -148,7 +150,9 @@ FINAL DRAFT (complete):
 {draft}
 
 Compare the whole of both. Did every key claim, opinion and anecdote survive? Was anything softened, hedged, reversed, or replaced with
-generic commentary? Was any substantive claim ADDED that is neither in the author's content nor an inline-cited fact?
+generic commentary? Was any substantive claim ADDED that is neither in the author's content, nor in the author's revision instructions
+(if present), nor an inline-cited fact? Revision instructions are authoritative author intent: links, examples and sentences the
+reviewer asked to add are not drift.
 
 {rules}
 JSON schema: {{"score": <0-10, 10 = everything preserved, nothing invented>, "preserved": ["<= 4 items"], "drifted": ["<= 4 items, each quoting the draft"], "added": ["<= 4 claims not from the author"], "findings": [{{"quote": "<exact draft sentence>", "issue": "<= 25 words", "fix": "<= 25 words", "blocking": <true if the author's meaning was changed>}}]}}""",
@@ -328,17 +332,24 @@ def blocking_findings(seats, gate_findings):
     return blocks
 
 
-def repair(draft_body, findings):
+def repair(draft_body, findings, revision_feedback=""):
     """One minimal-edit pass driven by the blocking findings; shape-guarded."""
     items = "\n".join(f"- QUOTE: {f.get('quote', '')[:200]}\n  ISSUE: {f.get('issue', '')}\n  FIX: {f.get('fix', '')}" for f in findings[:12])
+    feedback_block = ""
+    if revision_feedback:
+        feedback_block = (
+            "\nAUTHOR REVISION INSTRUCTIONS (do not undo these; they are authoritative):\n"
+            f"{revision_feedback[:5000]}\n"
+        )
     prompt = f"""You are making minimal, surgical edits to a blog post. Apply ONLY the fixes listed below.
 
 FIXES REQUIRED:
 {items}
-
+{feedback_block}
 RULES:
 - Change only the quoted sentences (or the smallest surrounding span needed). Do not rewrite anything else.
 - Do not add or remove sections, links, images, or HTML comments. Do not change the author's opinions.
+- Do not revert sentences, examples, or links the author requested in revision feedback.
 - Do not add new figures, sources, or claims. Remove an unsupported figure, or reword the sentence so it no longer
   states it, instead of inventing a source.
 - Never write placeholder text about verification ("pending verification", "remains unconfirmed", "could not be
@@ -409,12 +420,14 @@ def handler(event, context):
     research = event.get("research", "")
     verification = event.get("verification") or {}
     author_content = event.get("author_content", "") or ""
+    revision_feedback = intent.load_revision_feedback(event)
+    intent_source = intent.combine_author_intent(author_content, revision_feedback)
     references = _load_voice_references()
-    has_author = len(author_content.strip()) >= 100
+    has_author = len(intent_source.strip()) >= 100
 
     seat_names = [s for s in SEATS if s != "author_intent" or has_author]
     gate_findings, seats = evaluate_once(markdown, research=research, verification=verification,
-                                         author_content=author_content, references=references, seats=seat_names)
+                                         author_content=intent_source, references=references, seats=seat_names)
     blocks = blocking_findings(seats, gate_findings)
     history = [{"iteration": 0, "blocking": len(blocks)}]
     repair_note = None
@@ -423,7 +436,10 @@ def handler(event, context):
     while blocks and iterations < MAX_REPAIRS and not gate.errors(gate_findings):
         iterations += 1
         fm, body = gate.split_frontmatter(markdown)
-        fixed_body, rejected = repair(body, blocks)
+        fixed_body, rejected = repair(body, blocks, revision_feedback=revision_feedback)
+        if not rejected and intent.repair_undoes_feedback(body, fixed_body, revision_feedback):
+            rejected = "repair undid reviewer-requested edits"
+            fixed_body = body
         if rejected:
             repair_note = f"repair {iterations} rejected by diff guard ({rejected}); original kept"
             logger.warning(json.dumps({"event": "repair_rejected", "reason": rejected, "request_id": request_id}))
@@ -431,7 +447,7 @@ def handler(event, context):
         markdown = f"---\n{fm}\n---\n\n{fixed_body.strip()}\n" if fm else fixed_body
         re_seats = [s for s in ("fact_checker", "author_intent") if s in seat_names]
         gate_findings, rerun = evaluate_once(markdown, research=research, verification=verification,
-                                             author_content=author_content, references=references, seats=re_seats)
+                                             author_content=intent_source, references=references, seats=re_seats)
         seats.update(rerun)
         blocks = blocking_findings(seats, gate_findings)
         history.append({"iteration": iterations, "blocking": len(blocks)})

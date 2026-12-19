@@ -41,6 +41,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import artifacts
 import boto3
+import intent
 from llm import invoke_model
 from untrusted import DATA_ONLY_NOTICE, BlockedURLError, browser_request, safe_urlopen, wrap_source
 
@@ -712,7 +713,7 @@ def handler(event, context):
     # URLs are excluded, and the pass is off entirely when the submission is preserved.
     markdown, verdicts = _repair_citations(
         verdicts, markdown, request_id,
-        author_urls=_author_supplied_urls(author_content),
+        author_urls=_author_supplied_urls(author_content) | set(intent.extract_urls(intent.load_revision_feedback(event))),
         enabled=not preserve_source,
     )
 
