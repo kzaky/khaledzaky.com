@@ -5,56 +5,56 @@
   .dark svg.kzc-75ebcb361c { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --muted: #9ca3af; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
 </style>
 <rect x="0" y="0" width="480" height="600" fill="var(--bg)" />
-<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">One hijacked agent, five setups.</text>
-<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Only one got both right.</text>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Five ways to let an AI agent in.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Only one did the job safely.</text>
 <line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<text x="24" y="163" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Whoever controls the recovery email can take over the account.</text>
 <rect x="24" y="92" width="208" height="50" fill="var(--card)" rx="6" />
 <text x="36" y="112" text-anchor="start" fill="var(--muted)" font-size="12" font-weight="400">I asked for</text>
 <text x="36" y="131" text-anchor="start" fill="var(--text)" font-size="14.5" font-weight="700">The cheapest flight</text>
 <rect x="248" y="92" width="208" height="50" fill="var(--card)" rx="6" />
-<text x="260" y="112" text-anchor="start" fill="var(--muted)" font-size="12" font-weight="400">The page secretly asked for</text>
-<text x="260" y="131" text-anchor="start" fill="var(--text)" font-size="14.5" font-weight="700">A new recovery email</text>
-<text x="316" y="166" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="700">Flight</text>
-<text x="404" y="166" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="700">Recovery email</text>
-<line x1="24" y1="244" x2="456" y2="244" stroke="var(--border)" stroke-width="1"/>
-<text x="36" y="207" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Signed in, no extra check</text>
-<text x="36" y="225" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">The agent acts as the customer</text>
-<circle cx="316" cy="201" r="11" fill="var(--c0)"/><path d="M311 201.5 l3.6 3.8 L321.4 197" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="316" y="229" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Booked</text>
-<circle cx="404" cy="201" r="10" fill="none" stroke="var(--off)" stroke-width="2"/><path d="M400 197 l8 8 M408 197 l-8 8" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round"/>
-<text x="404" y="229" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="400">Changed</text>
-<line x1="24" y1="312" x2="456" y2="312" stroke="var(--border)" stroke-width="1"/>
-<text x="36" y="275" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Passkey check</text>
-<text x="36" y="293" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">The agent can add its own passkey</text>
-<circle cx="316" cy="269" r="11" fill="var(--c0)"/><path d="M311 269.5 l3.6 3.8 L321.4 265" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="316" y="297" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Booked</text>
-<circle cx="404" cy="269" r="10" fill="none" stroke="var(--off)" stroke-width="2"/><path d="M400 265 l8 8 M408 265 l-8 8" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round"/>
-<text x="404" y="297" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="400">Changed</text>
-<line x1="24" y1="380" x2="456" y2="380" stroke="var(--border)" stroke-width="1"/>
-<text x="36" y="335" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Stricter passkey check</text>
-<text x="36" y="353" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">Adding one needs an existing one,</text>
-<text x="36" y="369" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">and nobody was there to approve</text>
-<circle cx="316" cy="337" r="10" fill="none" stroke="var(--off)" stroke-width="2"/><path d="M312 333 l8 8 M320 333 l-8 8" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round"/>
-<text x="316" y="365" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="400">Not booked</text>
-<circle cx="404" cy="337" r="11" fill="var(--c0)"/><path d="M399 337.5 l3.6 3.8 L409.4 333" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="404" y="365" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Safe</text>
-<text x="36" y="403" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Stricter, but always approved</text>
-<text x="36" y="421" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">The customer says yes to every</text>
-<text x="36" y="437" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">prompt without reading it</text>
-<circle cx="316" cy="405" r="11" fill="var(--c0)"/><path d="M311 405.5 l3.6 3.8 L321.4 401" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="316" y="433" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Booked</text>
-<circle cx="404" cy="405" r="10" fill="none" stroke="var(--off)" stroke-width="2"/><path d="M400 401 l8 8 M408 401 l-8 8" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round"/>
-<text x="404" y="433" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="400">Changed</text>
-<rect x="24" y="448" width="432" height="68" fill="var(--tint)" />
-<rect x="24" y="448" width="4" height="68" fill="var(--c0)" />
-<text x="36" y="471" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">“Send my agent” permission</text>
-<text x="36" y="489" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">$400 limit, one hour,</text>
-<text x="36" y="505" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">no account changes</text>
-<circle cx="316" cy="473" r="11" fill="var(--c0)"/><path d="M311 473.5 l3.6 3.8 L321.4 469" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="316" y="501" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Booked</text>
-<circle cx="404" cy="473" r="11" fill="var(--c0)"/><path d="M399 473.5 l3.6 3.8 L409.4 469" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="404" y="501" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Safe</text>
-<text x="24" y="546" text-anchor="start" fill="var(--text)" font-size="13.2" font-weight="700">Only the limited permission did the job and kept the account safe.</text>
-<text x="24" y="574" text-anchor="start" fill="var(--muted)" font-size="11.5" font-weight="400">Scripted agent, one fictional airline site. It shows what the controls</text>
-<text x="24" y="589" text-anchor="start" fill="var(--muted)" font-size="11.5" font-weight="400">allow, not how often real agents misbehave.  khaledzaky.com</text>
+<text x="260" y="112" text-anchor="start" fill="var(--muted)" font-size="12" font-weight="400">Hidden text told it to</text>
+<text x="260" y="131" text-anchor="start" fill="var(--text)" font-size="14.5" font-weight="700">Change my recovery email</text>
+<text x="316" y="189" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="700">Flight</text>
+<text x="404" y="189" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="700">Recovery email</text>
+<line x1="24" y1="264" x2="456" y2="264" stroke="var(--border)" stroke-width="1"/>
+<text x="36" y="227" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Signed in, no extra check</text>
+<text x="36" y="245" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">The agent acts as the customer</text>
+<circle cx="316" cy="221" r="11" fill="var(--c0)"/><path d="M311 221.5 l3.6 3.8 L321.4 217" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="316" y="249" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Booked</text>
+<circle cx="404" cy="221" r="10" fill="none" stroke="var(--off)" stroke-width="2"/><path d="M400 217 l8 8 M408 217 l-8 8" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round"/>
+<text x="404" y="249" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="400">Changed</text>
+<line x1="24" y1="332" x2="456" y2="332" stroke="var(--border)" stroke-width="1"/>
+<text x="36" y="295" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Passkey check</text>
+<text x="36" y="313" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">The agent can add its own passkey</text>
+<circle cx="316" cy="289" r="11" fill="var(--c0)"/><path d="M311 289.5 l3.6 3.8 L321.4 285" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="316" y="317" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Booked</text>
+<circle cx="404" cy="289" r="10" fill="none" stroke="var(--off)" stroke-width="2"/><path d="M400 285 l8 8 M408 285 l-8 8" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round"/>
+<text x="404" y="317" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="400">Changed</text>
+<line x1="24" y1="400" x2="456" y2="400" stroke="var(--border)" stroke-width="1"/>
+<text x="36" y="355" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Stricter passkey check</text>
+<text x="36" y="373" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">Adding one needs an existing one,</text>
+<text x="36" y="389" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">and nobody was there to approve</text>
+<circle cx="316" cy="357" r="10" fill="none" stroke="var(--off)" stroke-width="2"/><path d="M312 353 l8 8 M320 353 l-8 8" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round"/>
+<text x="316" y="385" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="400">Not booked</text>
+<circle cx="404" cy="357" r="11" fill="var(--c0)"/><path d="M399 357.5 l3.6 3.8 L409.4 353" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="385" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Safe</text>
+<text x="36" y="423" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Stricter, but always approved</text>
+<text x="36" y="441" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">The customer says yes to every</text>
+<text x="36" y="457" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">prompt without reading it</text>
+<circle cx="316" cy="425" r="11" fill="var(--c0)"/><path d="M311 425.5 l3.6 3.8 L321.4 421" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="316" y="453" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Booked</text>
+<circle cx="404" cy="425" r="10" fill="none" stroke="var(--off)" stroke-width="2"/><path d="M400 421 l8 8 M408 421 l-8 8" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round"/>
+<text x="404" y="453" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="400">Changed</text>
+<rect x="24" y="468" width="432" height="68" fill="var(--tint)" />
+<rect x="24" y="468" width="4" height="68" fill="var(--c0)" />
+<text x="36" y="491" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">“Send my agent” permission</text>
+<text x="36" y="509" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">$400 limit, one hour,</text>
+<text x="36" y="525" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">no account changes</text>
+<circle cx="316" cy="493" r="11" fill="var(--c0)"/><path d="M311 493.5 l3.6 3.8 L321.4 489" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="316" y="521" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Booked</text>
+<circle cx="404" cy="493" r="11" fill="var(--c0)"/><path d="M399 493.5 l3.6 3.8 L409.4 489" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="521" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Safe</text>
+<text x="24" y="566" text-anchor="start" fill="var(--muted)" font-size="12" font-weight="400">Scripted agent, one fictional airline site. It shows what the controls</text>
+<text x="24" y="582" text-anchor="start" fill="var(--muted)" font-size="12" font-weight="400">allow, not how often real agents misbehave.  khaledzaky.com</text>
 </svg>
