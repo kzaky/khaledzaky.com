@@ -3,7 +3,7 @@ title: "Your Customer Sent an Agent. Your Website Called It a Bot."
 date: 2026-12-19
 author: "Khaled Zaky"
 categories: ["agent identity", "delegation", "customer experience", "security"]
-description: "Distinguish between malicious bots and legitimate customer agents. Learn why blocking all automation creates security gaps and how to implement tiered consent based on actual risk."
+description: "Stop asking whether it's a bot. Ask who sent it, what it may do, and whether the customer can take that permission back."
 
 ---
 
@@ -48,11 +48,11 @@ If identifying yourself gets you blocked, you have a reason not to identify your
 
 In [Amazon v. Perplexity](https://www.courthousenews.com/wp-content/uploads/2026/08/amazon-v-perplexity-ninth-circuit-opinion.pdf), the dispute centered on Perplexity's choice not to signal that an AI agent was active. The Ninth Circuit found that the user, not Perplexity, was accessing Amazon. The limits are important: this was at a preliminary stage, specific to software running on the user's device, and Amazon can still regulate access through its terms of service.
 
-Meanwhile, the terms are already diverging. [One large US bank](https://www.chase.com/digital/resources/terms-of-use) says an agent must identify itself to access its systems. [Another](https://www.wellsfargo.com/online-banking/online-access-agreement/) treats an agent's instructions as the customer's own, at the customer's risk. Walmart announced [a profile for each agent](https://corporate.walmart.com/news/2026/10/Making-It-Possible-for-Agents-to-Shop-on-Behalf-of-Customers), with a spending limit. A large digital bank in Brazil now lets some customers [connect an agent and revoke it](https://nu.com/en/newsroom/company/nubank-customers-can-now-use-ai-agents-to-check-their-accounts-and-prepare-online-payments).
+Meanwhile, the terms are already diverging. [One large US bank](https://www.chase.com/digital/resources/terms-of-use) says an agent must identify itself to access its systems. [Another](https://www.wellsfargo.com/online-banking/online-access-agreement/) treats an agent's instructions as the customer's own, at the customer's risk. The first entrances are opening too. Walmart announced [a profile for each agent](https://corporate.walmart.com/news/2026/10/Making-It-Possible-for-Agents-to-Shop-on-Behalf-of-Customers), with a spending limit. A large digital bank in Brazil now lets some customers [connect an agent and revoke it](https://nu.com/en/newsroom/company/nubank-customers-can-now-use-ai-agents-to-check-their-accounts-and-prepare-online-payments).
 
 ## Let the Customer Decide, Up to a Line
 
-The table below is my proposal for how tiered consent should work, not a standard. The principle is that friction should be in proportion to consequence: an agent reading public fares needs nothing from the customer, while an agent changing account recovery settings is 'Person only' as the floor the business sets.
+The table below is my proposal for how tiered consent should work, not a standard. The principle is that friction should be in proportion to consequence: an agent reading public fares needs nothing from the customer, while an agent changing account recovery settings should need the customer in person, regardless of who sent it.
 
 | Step | Examples | Who decides | Friction |
 |---|---|---|---|
