@@ -1,0 +1,51 @@
+<svg class="kzc-7b75b497a4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-7b75b497a4 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --muted: #6b7280; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-7b75b497a4 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-7b75b497a4 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --muted: #9ca3af; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="600" fill="var(--bg)" />
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Four ways an AI agent reaches your site.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">One looks just like your customer.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<text x="88" y="101" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="700">How the agent gets in</text>
+<text x="392" y="101" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="700">What your site sees</text>
+<rect x="328" y="112" width="128" height="424" rx="6" fill="var(--card)"/>
+<line x1="54" y1="135" x2="54" y2="143" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="133" r="3" fill="var(--c0)"/><rect x="37" y="143" width="34" height="24" fill="var(--off)" rx="7" /><circle cx="47" cy="155" r="3.4" fill="var(--bg)"/><circle cx="61" cy="155" r="3.4" fill="var(--bg)"/><rect x="34" y="170" width="40" height="28" fill="var(--off)" rx="7" />
+<text x="88" y="144" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Reads your public pages</text>
+<text x="88" y="163" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">No login needed</text>
+<line x1="90" y1="188" x2="308" y2="188" stroke="var(--off)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M309 183 l6 5 l-6 5" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="199" cy="188" r="5.5" fill="var(--c0)"/>
+<rect x="375" y="132" width="34" height="26" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M392 132 v26 M375 145 h34" fill="none" stroke="var(--off)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="392" y="184" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">A visitor,</text>
+<text x="392" y="201" text-anchor="middle" fill="var(--sub)" font-size="13" font-weight="400">not signed in</text>
+<rect x="24" y="218" width="432" height="106" fill="var(--tint)" />
+<rect x="24" y="218" width="4" height="106" fill="var(--c0)" />
+<line x1="54" y1="241" x2="54" y2="249" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="239" r="3" fill="var(--c0)"/><rect x="37" y="249" width="34" height="24" fill="var(--off)" rx="7" /><circle cx="47" cy="261" r="3.4" fill="var(--bg)"/><circle cx="61" cy="261" r="3.4" fill="var(--bg)"/><rect x="34" y="276" width="40" height="28" fill="var(--off)" rx="7" /><rect x="43" y="280" width="22" height="20" fill="var(--bg)" rx="3" /><g transform="translate(54 291) scale(0.8)"><circle cx="0" cy="-4" r="4" fill="var(--text)"/><path d="M-7 8 a7 7 0 0 1 14 0 z" fill="var(--text)"/></g>
+<text x="88" y="250" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Drives the customer’s browser</text>
+<text x="88" y="269" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">Already signed in as them</text>
+<line x1="90" y1="294" x2="308" y2="294" stroke="var(--off)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M309 289 l6 5 l-6 5" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="199" cy="294" r="5.5" fill="var(--c0)"/>
+<g transform="translate(392 254) scale(1.6)"><circle cx="0" cy="-4" r="4" fill="var(--text)"/><path d="M-7 8 a7 7 0 0 1 14 0 z" fill="var(--text)"/></g>
+<text x="392" y="290" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Your customer.</text>
+<text x="392" y="307" text-anchor="middle" fill="var(--sub)" font-size="13" font-weight="400">Hard to tell apart.</text>
+<line x1="24" y1="430" x2="456" y2="430" stroke="var(--border)"/>
+<line x1="54" y1="347" x2="54" y2="355" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="345" r="3" fill="var(--c0)"/><rect x="37" y="355" width="34" height="24" fill="var(--off)" rx="7" /><circle cx="47" cy="367" r="3.4" fill="var(--bg)"/><circle cx="61" cy="367" r="3.4" fill="var(--bg)"/><rect x="34" y="382" width="40" height="28" fill="var(--off)" rx="7" /><rect x="43" y="386" width="22" height="20" fill="var(--bg)" rx="3" /><g transform="translate(54 397) scale(0.8)"><circle cx="0" cy="-4" r="4" fill="var(--text)"/><path d="M-7 8 a7 7 0 0 1 14 0 z" fill="var(--text)"/></g>
+<text x="88" y="356" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Runs a browser in the cloud</text>
+<text x="88" y="375" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">Signs in with their password</text>
+<line x1="90" y1="400" x2="308" y2="400" stroke="var(--off)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M309 395 l6 5 l-6 5" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="199" cy="400" r="5.5" fill="var(--c0)"/>
+<g transform="translate(392 360) scale(1.6)"><circle cx="0" cy="-4" r="4" fill="var(--text)"/><path d="M-7 8 a7 7 0 0 1 14 0 z" fill="var(--text)"/></g><path d="M410 367 a5 5 0 0 1 0 -10 a7 7 0 0 1 13 -1 a5.5 5.5 0 0 1 0 11 z" fill="var(--off)"/>
+<text x="392" y="396" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Your customer,</text>
+<text x="392" y="413" text-anchor="middle" fill="var(--sub)" font-size="13" font-weight="400">from a data center</text>
+<line x1="54" y1="453" x2="54" y2="461" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="451" r="3" fill="var(--c0)"/><rect x="37" y="461" width="34" height="24" fill="var(--off)" rx="7" /><circle cx="47" cy="473" r="3.4" fill="var(--bg)"/><circle cx="61" cy="473" r="3.4" fill="var(--bg)"/><rect x="34" y="488" width="40" height="28" fill="var(--off)" rx="7" /><rect x="43" y="492" width="22" height="20" fill="var(--bg)" rx="3" /><path d="M49 502 l3.6 3.8 l7 -7.6" fill="none" stroke="var(--c0)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="88" y="462" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Uses an API built for agents</text>
+<text x="88" y="481" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">Has its own limited permission</text>
+<line x1="90" y1="506" x2="308" y2="506" stroke="var(--off)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M309 501 l6 5 l-6 5" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="199" cy="506" r="5.5" fill="var(--c0)"/>
+<g transform="translate(392 464) scale(.62)"><rect x="-17" y="-22" width="34" height="24" fill="var(--c0)" rx="7" /><circle cx="-7" cy="-10" r="3.4" fill="var(--on)"/><circle cx="7" cy="-10" r="3.4" fill="var(--on)"/><rect x="-20" y="5" width="40" height="20" fill="var(--c0)" rx="6" /></g>
+<text x="392" y="502" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">An agent you can</text>
+<text x="392" y="519" text-anchor="middle" fill="var(--sub)" font-size="13" font-weight="400">limit and cancel</text>
+<text x="24" y="562" text-anchor="start" fill="var(--text)" font-size="13" font-weight="400">The last route is the one to make easiest. The others leave you</text>
+<text x="24" y="579" text-anchor="start" fill="var(--text)" font-size="13" font-weight="400">guessing who is there.  khaledzaky.com</text>
+</svg>
