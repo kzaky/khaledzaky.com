@@ -31,6 +31,8 @@ A customer who sends an agent to book a flight isn't attacking you. The agent ca
 
 Not all agent traffic looks the same, and collapsing it into one category is where the trouble starts.
 
+![Four ways an AI agent reaches your site, and what the site sees. It reads public pages with no login, and the site sees a visitor who isn't signed in. It drives the customer's browser, already signed in, and the site sees the customer, which makes the agent hard to tell apart. It runs a browser in the cloud with the customer's password, and the site sees the customer coming from a data center. It uses an API built for agents with its own limited permission, and the site sees an agent it can limit and cancel.](/postimages/charts/your-customer-sent-an-agent-your-website-called-it-a-bot-diagram-3.svg)
+
 | Arrival | Lobby version | What the site sees | What the site should do |
 |---|---|---|---|
 | Reads public pages | Looks through the window | A request with no login | Serve clean, accurate pages. Rate-limit abuse. |
