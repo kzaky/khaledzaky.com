@@ -22,6 +22,12 @@ from renderers.bar import render_bar_chart
 from renderers.bar import title_warnings as bar_title_warnings
 from renderers.comparison import render_comparison_diagram
 from renderers.convergence import render_convergence_diagram
+from renderers.explainer import (
+    explainer_alt_text,
+    render_paths_diagram,
+    render_scorecard_diagram,
+    render_steps_diagram,
+)
 from renderers.flow import render_flow_diagram
 from renderers.framework import render_framework_diagram
 from renderers.pie import render_pie_chart
@@ -203,9 +209,9 @@ def handler(event, context):
                 )
 
             # Build alt text from the spec's first field (type) and second field (title/header)
-            parts = [p.strip() for p in diagram_spec.split("|")]
-            alt_text = parts[1] if len(parts) > 1 else "Diagram"
-            replacement = f"![{_escape_xml(alt_text)}]({diagram_public_path})"
+            parts, _ = _spec_fields(diagram_spec)
+            alt_text = _diagram_alt(diagram_spec)
+            replacement = f"![{alt_text}]({diagram_public_path})"
 
             if diagram_public_path in updated_markdown:
                 logger.info("Diagram %d: image already in markdown — skipping duplicate insertion", i+1)
@@ -473,13 +479,44 @@ def _render_chart(data_point, title):
         return render_bar_chart(values, title)
 
 
+_EXPLAINERS = ("steps", "scorecard", "paths")
+
+
+def _spec_fields(spec_str):
+    """Split a spec into its drawn fields and its planning fields.
+
+    The draft stage makes the model state a takeaway and quote its evidence before it
+    picks a figure. Those two fields are for checking and alt text; they are never drawn.
+    """
+    fields, meta = [], {}
+    for part in (p.strip() for p in _dedash(spec_str).split("|")):
+        m = re.match(r"(?i)(takeaway|evidence)\s*:\s*(.*)$", part, re.S)
+        if m:
+            meta[m.group(1).lower()] = m.group(2).strip()
+        else:
+            fields.append(part)
+    return fields, meta
+
+
+def _diagram_alt(spec_str):
+    """Alt text: every row for an explainer, else the title and the takeaway."""
+    fields, meta = _spec_fields(spec_str)
+    kind = fields[0].lower() if fields else ""
+    if kind in _EXPLAINERS and len(fields) > 1:
+        return explainer_alt_text(kind, fields[1:], meta.get("takeaway", ""))
+    title = _escape_xml(fields[1]) if len(fields) > 1 else "Diagram"
+    if not meta.get("takeaway"):
+        return title
+    return f"{title.rstrip('.')}. {_escape_xml(meta['takeaway'])}".replace("[", "(").replace("]", ")")
+
+
 def _render_diagram(spec_str, reasons=None):
     """Parse a diagram spec string and dispatch to the correct renderer.
     Spec format: 'type | field1 | field2 | ...'
     When the diagram cannot be drawn, returns None and appends why to `reasons`.
     """
     reasons = reasons if reasons is not None else []
-    parts = [p.strip() for p in _dedash(spec_str).split("|")]
+    parts, _ = _spec_fields(spec_str)
     if len(parts) < 2:
         reasons.append("the spec has no fields")
         return None
@@ -488,6 +525,9 @@ def _render_diagram(spec_str, reasons=None):
     fields = parts[1:]
 
     diagram_renderers = {
+        "steps": render_steps_diagram,
+        "scorecard": render_scorecard_diagram,
+        "paths": render_paths_diagram,
         "architecture": render_architecture_diagram,
         "comparison": render_comparison_diagram,
         "progression": render_progression_diagram,

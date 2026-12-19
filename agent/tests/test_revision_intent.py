@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 # Match the rest of the suite: handlers construct boto3 clients at import time,
 # and CI does not configure a region.
 _mock_boto3 = MagicMock()
@@ -335,3 +337,20 @@ class TestDraftRevisionFrontmatter:
         assert "creates security gaps" not in out["description"]
         assert 'description: "Stop asking whether it\'s a bot.' in out["markdown"]
         assert "date: 2026-12-19" in out["markdown"]
+
+
+@pytest.mark.parametrize("feedback, charts_off, diagrams_off", [
+    ("Do not add any charts or diagrams.", True, True),
+    ("Don't include a diagram.", True, True),
+    ("Add one sentence. No new charts.", True, True),
+    ("Remove the chart. Keep the rest.", True, True),
+    ("Add a chart for the 13% figure.", False, True),
+    ("Keep the chart, but do not add links.", False, True),
+    ("Please add a diagram of the flow.", True, False),
+    ("I do not like the intro, add a chart.", False, True),
+    ("Do not add links, charts or diagrams.", True, True),
+    ("Keep it short, no chart.", True, True),
+])
+def test_feedback_that_refuses_a_figure_is_not_read_as_asking_for_one(feedback, charts_off, diagrams_off):
+    flags = intent.author_constraints("charts and diagrams", "", feedback)
+    assert (flags["no_charts"], flags["no_diagrams"]) == (charts_off, diagrams_off)
