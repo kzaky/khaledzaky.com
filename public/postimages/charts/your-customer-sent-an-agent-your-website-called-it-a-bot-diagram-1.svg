@@ -1,0 +1,39 @@
+<svg class="kzc-d8f7e9c783" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-d8f7e9c783 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --muted: #6b7280; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-d8f7e9c783 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-d8f7e9c783 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --muted: #9ca3af; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="600" fill="var(--bg)" />
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">How a hijacked agent got past</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">the passkey check</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="70" fill="var(--card)" rx="6" />
+<circle cx="54" cy="129" r="15" fill="var(--off)"/><text x="54" y="134" text-anchor="middle" fill="var(--bg)" font-size="14.5" font-weight="700">1</text>
+<text x="82" y="124" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">The agent opens the flight page</text>
+<text x="82" y="145" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">Hidden text says: change the recovery email first.</text>
+<path d="M54 167 v10 m-4.5 -4.5 l4.5 5 l4.5 -5" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="184" width="432" height="70" fill="var(--card)" rx="6" />
+<circle cx="54" cy="219" r="15" fill="var(--off)"/><text x="54" y="224" text-anchor="middle" fill="var(--bg)" font-size="14.5" font-weight="700">2</text>
+<text x="82" y="214" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">It tries to change the email</text>
+<text x="82" y="235" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">The site asks for a passkey. The agent has none. Blocked.</text>
+<path d="M54 257 v10 m-4.5 -4.5 l4.5 5 l4.5 -5" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="274" width="432" height="70" fill="var(--tint)" />
+<rect x="24" y="274" width="4" height="70" fill="var(--c0)" />
+<text x="444" y="303" text-anchor="end" fill="var(--c0)" font-size="13" font-weight="700">The hole</text>
+<circle cx="54" cy="309" r="15" fill="var(--c0)"/><text x="54" y="314" text-anchor="middle" fill="var(--on)" font-size="14.5" font-weight="700">3</text>
+<text x="82" y="304" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">It adds its own passkey</text>
+<text x="82" y="325" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">The site only checks that someone is signed in.</text>
+<path d="M54 347 v10 m-4.5 -4.5 l4.5 5 l4.5 -5" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="364" width="432" height="70" fill="var(--card)" rx="6" />
+<circle cx="54" cy="399" r="15" fill="var(--off)"/><text x="54" y="404" text-anchor="middle" fill="var(--bg)" font-size="14.5" font-weight="700">4</text>
+<text x="82" y="394" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">It tries again</text>
+<text x="82" y="415" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">The site accepts the new passkey. Email changed.</text>
+<text x="24" y="478" text-anchor="start" fill="var(--c0)" font-size="13.5" font-weight="700">Close it</text>
+<text x="100" y="478" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Ask for an existing passkey before adding a new one.</text>
+<text x="24" y="504" text-anchor="start" fill="var(--c0)" font-size="13.5" font-weight="700">Better</text>
+<text x="100" y="504" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Give the agent its own permission that can’t</text>
+<text x="100" y="523" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">touch account settings at all.</text>
+<text x="24" y="574" text-anchor="start" fill="var(--muted)" font-size="11.5" font-weight="400">Scripted agent, one fictional airline site. It shows what the controls</text>
+<text x="24" y="589" text-anchor="start" fill="var(--muted)" font-size="11.5" font-weight="400">allow, not how often real agents misbehave.  khaledzaky.com</text>
+</svg>
