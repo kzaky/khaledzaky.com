@@ -676,6 +676,65 @@ If no chart is warranted, output nothing at all."""
         return post_body
 
 
+_NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+_MAX_TAKEAWAY_WORDS = 25
+_MIN_EVIDENCE_WORDS = 6
+
+
+def _plain_words(text):
+    """Lower-case prose with markdown, links and punctuation removed, for exact matching."""
+    text = re.sub(r"<!--.*?--!?>", " ", text or "", flags=re.S)
+    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"['\u2019\u2018]", "", text)
+    return re.sub(r"[^a-z0-9.%$]+", " ", re.sub(r"[.,](?!\d)|(?<=\d),(?=\d)", "", text.lower())).strip()
+
+
+def _grounded_diagram_specs(specs, post_body):
+    """Keep only figures that state a takeaway and can prove it from the post.
+
+    Returns (specs, reasons for each one dropped). The planner used to pick a shape first,
+    which is how a post arguing that customers' agents are not attackers was given a diagram
+    titled "Agent Arrives as Attacker" (2026-12-18). A quote cannot show that a figure is a
+    good idea, only that the post really says it; the reviewer still judges the figure.
+    """
+    body = f" {_plain_words(post_body)} "
+    kept, dropped, seen = [], [], set()
+    for anchor, comment in specs:
+        inner = comment.strip().removeprefix("<!--").removesuffix("-->").strip().removeprefix("DIAGRAM:")
+        fields = [f.strip() for f in inner.split("|")]
+        meta = {}
+        for f in fields:
+            m = re.match(r"(?i)(takeaway|evidence)\s*:\s*(.*)$", f, re.S)
+            if m:
+                meta[m.group(1).lower()] = m.group(2).strip().strip("\"\u201c\u201d")
+        name = fields[1] if len(fields) > 1 else fields[0]
+        takeaway, quote = meta.get("takeaway", ""), _plain_words(meta.get("evidence", ""))
+        drawn = " | ".join(f for f in fields if not re.match(r"(?i)evidence\s*:", f))
+        # Whole tokens, so "W3C" is a name and "400" matches "$400".
+        numbers = [t.replace("$", "") for t in _plain_words(drawn).split() if re.search(r"\d", t)]
+        stray = [n for n in numbers
+                 if f" {n} " not in body.replace("$", "")
+                 and not (n.isdigit() and int(n) <= 12 and f" {_NUMBER_WORDS[int(n)]} " in body)]
+        if not takeaway:
+            why = "it has no takeaway"
+        elif len(takeaway.split()) > _MAX_TAKEAWAY_WORDS:
+            why = f"its takeaway runs to {len(takeaway.split())} words ({_MAX_TAKEAWAY_WORDS} at most)"
+        elif len(quote.split()) < _MIN_EVIDENCE_WORDS:
+            why = "it quotes no evidence from the post"
+        elif f" {quote} " not in body:
+            why = "the evidence it quotes is not in the post"
+        elif stray:
+            why = f"it shows a number the post does not have ({', '.join(stray[:3])})"
+        elif _plain_words(takeaway) in seen:
+            why = "another figure already makes the same point"
+        else:
+            seen.add(_plain_words(takeaway))
+            kept.append((anchor, f"<!-- DIAGRAM: {drawn} -->"))
+            continue
+        dropped.append(f"'{name[:60]}': {why}")
+    return kept, dropped
+
+
 def _insert_diagram_placeholders(post_body):
     """
     Third LLM pass: scan the draft for conceptual ideas that would benefit from
@@ -693,12 +752,41 @@ understanding, then insert structured diagram placeholders.
 BLOG POST DRAFT:
 {post_body}
 
+STEP 1. Decide what each figure must make the reader understand, BEFORE choosing a type.
+Write it as a takeaway: one plain sentence, 25 words at most, that makes the post's own point.
+Then copy the evidence: a run of at least 6 consecutive words from one prose paragraph (not a
+table row) that proves the takeaway. If you cannot quote the post, there is no figure there.
+The takeaway must agree with the author's argument. If the post argues a common view is wrong,
+the figure shows why it is wrong, never the common view.
+
+STEP 2. Choose the type that carries the takeaway. Try 1 to 3 first: they explain something.
+Types 4 to 10 only show a shape.
+
+Every spec ends with these two fields, which are checked by code and never drawn:
+   | takeaway: the sentence | evidence: the words copied from the post
+
 DIAGRAM TYPES you can specify:
-1. **architecture** — Conceptual system flow: inputs -> processing steps -> outputs (best for pipeline, platform, or system overviews)
+1. **steps** — What happened, in order, with the weak point marked (2 to 6 steps)
+   Format: <!-- DIAGRAM: steps | Title | Step;detail | *The weak step;detail;Short label | Step;detail | fix: what closes it | note: scope or limit | takeaway: ... | evidence: ... -->
+   Example: <!-- DIAGRAM: steps | How a hijacked agent got past the passkey check | It tries to change the email;It has no passkey, so the site blocks it. | *It adds its own passkey;The site only checks that someone is signed in.;The hole | It tries again;The site accepts the new passkey. | fix: Ask for an existing passkey before adding a new one. | takeaway: The check failed because anyone signed in could add a passkey. | evidence: requiring a passkey to change the recovery email, but not to add a new passkey, still fails -->
+
+2. **scorecard** — Options judged on one or two outcomes, with the best row marked (2 to 6 rows)
+   Format: <!-- DIAGRAM: scorecard | Title | context: one line on why it matters | cols: Outcome 1;Outcome 2 | Option;detail;yes:Word;no:Word | *Best option;detail;yes:Word;yes:Word | note: ... | takeaway: ... | evidence: ... -->
+   Every result is "yes:" or "no:" followed by a word of 12 characters at most ("yes:Booked", "no:Changed"). "yes" always means the good outcome.
+
+3. **paths** — Who arrives by which route, and what the other side sees (2 to 5 routes)
+   Format: <!-- DIAGRAM: paths | Title | heads: Left heading;Right heading | icon>icon;Route;detail;What is seen;detail | *icon>icon;The hard case;detail;What is seen;detail | note: ... | takeaway: ... | evidence: ... -->
+   Icons: robot, robot-as-person, robot-with-permission, person, person-in-cloud, window, lock.
+   Routes fit about 27 characters, what is seen about 16.
+
+In types 1 to 3, '*' marks ONE thing: the thing the takeaway is about. The title states the
+finding ("Only one did the job safely"), not the topic ("Comparison of controls").
+
+4. **architecture** — Conceptual system flow: inputs -> processing steps -> outputs (best for pipeline, platform, or system overviews)
    Format: <!-- DIAGRAM: architecture | Title | inputs: A;B | steps: S1;S2;S3;S4 | outputs: O1;O2;O3 | footer: optional infra note -->
    Example: <!-- DIAGRAM: architecture | Agent Platform Pipeline | inputs: User Request;Knowledge Base | steps: Planner;Tool Selector;Executor;Validator | outputs: Response;Audit Log;Trace | footer: All steps observed via OpenTelemetry -->
 
-2. **comparison** — Two-column comparison (e.g., "Traditional vs Modern", "Before vs After")
+5. **comparison** — Two-column comparison (e.g., "Traditional vs Modern", "Before vs After")
    Format: <!-- DIAGRAM: comparison | Left Header | Right Header | Left1:Right1 | Left2:Right2 | ... -->
    Example: <!-- DIAGRAM: comparison | Traditional Software | AI Agents | Deterministic:Probabilistic | Request/Response:Autonomous Action | Static Permissions:Dynamic Authority -->
    Row syntax: each pipe-delimited field after the two headers is ONE ROW holding BOTH cells, the left cell and the right cell joined by a colon with NO space after it ("Left cell:Right cell"). Never put one cell per field.
@@ -706,37 +794,35 @@ DIAGRAM TYPES you can specify:
    Example: <!-- DIAGRAM: comparison | NIST AI RMF Function | Rollout Stage | MAP: identify risks and context:Shadow: observe real data, no actions | GOVERN: define and exercise human authority:Suggest: human approves every output -->
    WRONG, one cell per field, which scrambles the columns: "| MAP: identify risks and context | Shadow: observe real data, no actions |"
 
-3. **progression** — Ascending stages/steps (e.g., maturity model, adoption curve)
+6. **progression** — Ascending stages/steps (e.g., maturity model, adoption curve)
    Format: <!-- DIAGRAM: progression | Title | Stage1 Name;Detail1;Detail2 | Stage2 Name;Detail1;Detail2 | ... -->
    Example: <!-- DIAGRAM: progression | Platform Maturity | Sandbox;Small experiments;Fast iteration | Guarded Pilots;Defined use cases;Basic logging | Reusable Platform;Shared controls;Self-service | axis: Increasing platform maturity -->
    The optional last field "axis: ..." labels what increases from left to right; leave it out unless the stages really measure one thing.
 
-4. **stack** — Layered horizontal bars (e.g., platform layers, architecture tiers)
+7. **stack** — Layered horizontal bars (e.g., platform layers, architecture tiers)
    Format: <!-- DIAGRAM: stack | Title | Layer1 Name;Detail | Layer2 Name;Detail | ... -->
    Example: <!-- DIAGRAM: stack | Platform Primitives | Identity & Access;Scoped permissions | Tool Controls;Allowlists and policy | Observability;Input/output logging -->
 
-5. **convergence** — Multiple items flowing into a central concept
+8. **convergence** — Multiple items flowing into a central concept
    Format: <!-- DIAGRAM: convergence | Center Label | Item1;Detail | Item2;Detail | ... -->
    Example: <!-- DIAGRAM: convergence | Agent Platform | SPIFFE;Workload Identity | Cedar;Authorization | OpenTelemetry;Observability -->
 
-6. **timeline** — Left-to-right sequence of milestones or stages (best for build journeys, feature rollouts, chronological narratives)
+9. **timeline** — Left-to-right sequence of milestones or stages (best for build journeys, feature rollouts, chronological narratives)
    Format: <!-- DIAGRAM: timeline | Title | Label;detail | Label;detail | ... -->
    Example: <!-- DIAGRAM: timeline | How We Built It | Design;Defined the spec | Prototype;First working version | Gaps found;SDK missing | Pivot;Rebuilt on mock layer | Production;Full pipeline live -->
 
-7. **venn** — 2-3 overlapping circles showing relationships
+10. **venn** — 2-3 overlapping circles showing relationships
    Format: <!-- DIAGRAM: venn | Title | Circle1 Label;trait1;trait2 | Circle2 Label;trait1;trait2 | Circle3 Label;trait1;trait2 -->
    Example: <!-- DIAGRAM: venn | Agent Identity | Human;Decisions;Accountability | Agent;Reasons like humans;Executes like machines | Machine;Deterministic;Static credentials -->
 
-Instructions:
-1. Read the draft and identify 1-3 places where a conceptual diagram would help readers grasp an idea faster
-2. Choose the BEST diagram type for each concept — use **architecture** whenever the post describes a pipeline, platform, system flow, or multi-component technical build
-3. Insert the placeholder on its own line AFTER the relevant paragraph
-4. The placeholder MUST follow the exact format above with pipe-delimited fields
-5. Only insert diagrams where they genuinely add value — NOT for simple lists or linear arguments
-6. Good candidates for architecture: any post that walks through how a system is built, how data flows, or how components connect
-7. Good candidates for other types: comparisons between two approaches, multi-stage models, layered architectures, converging trends, overlapping categories
-8. Bad candidates: simple bullet lists, chronological narratives, single-concept explanations
-9. Insert at most 3 diagram placeholders per post
+Rules:
+1. Most posts need one figure and some need none. Three is the limit. Never two figures with the same takeaway.
+2. Draw the post's own findings, tests and examples first. A generic picture of the topic is worse than no figure.
+3. Every number in the figure must already be in the post. Never add a fact, name or result.
+4. Do not draw a simple list, or repeat a table that already makes the point.
+5. If the post says something is limited, scripted or an example, say so in "note:".
+6. Keep the author's words for things. Short words, no jargon the post does not explain.
+7. The placeholder goes on its own line AFTER the paragraph it supports, in the exact format above.
 
 Do NOT output the draft. Output ONLY placeholder specs, one per line, in exactly this form:
 PLACEHOLDER|<the first 10-15 words of the paragraph the diagram should follow, copied verbatim>|<!-- DIAGRAM: ...pipe-delimited fields exactly as specified above... -->
@@ -746,11 +832,14 @@ If no diagram is warranted, output nothing at all."""
 
     try:
         # Small budget: the model returns a handful of spec lines, never the post.
-        raw = _invoke_model(insertion_prompt, temperature=0.0, max_tokens=1500, label="diagram_placeholders")
-        specs = _parse_placeholder_specs(_strip_haiku_wrapper(raw.strip()))[:3]
-        updated, inserted = _apply_placeholder_specs(post_body, specs)
+        raw = _invoke_model(insertion_prompt, temperature=0.0, max_tokens=2500, label="diagram_placeholders")
+        proposed = _parse_placeholder_specs(_strip_haiku_wrapper(raw.strip()))
+        specs, dropped = _grounded_diagram_specs(proposed, post_body)
+        updated, inserted = _apply_placeholder_specs(post_body, specs[:3])
+        for reason in dropped:
+            _REVIEW_FINDINGS.append(f"[structure/NOTE] - — figure not added: {reason}")
         logger.info(json.dumps({
-            "event": "diagram_placeholders", "proposed": len(specs), "inserted": inserted,
+            "event": "diagram_placeholders", "proposed": len(proposed), "inserted": inserted, "dropped": dropped,
         }))
         return updated
 

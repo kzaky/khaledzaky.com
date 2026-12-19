@@ -132,3 +132,14 @@ and `verify`. Then send a brief whose `Avoid:` is a bullet list forbidding chart
 and new citations, request a frontmatter description change on revision, and ask
 for a new inline link. The revised draft should keep the new description and the
 link, and Author intent should not call that link "added (not from author)".
+
+## 7. Deploy the explainer figures (chart first, then draft)
+
+The diagram pass now writes a takeaway and quotes the post before it picks a layout, and can
+draw step sequences, scorecards and who-arrives-how figures. Feedback such as "do not add any
+charts" no longer lifts the author's no-charts rule. Deploy `chart` before `draft`: an old
+chart function cannot draw the new layouts a new draft function asks for.
+
+To deploy: `agent/scripts/deploy-lambda.sh chart`, then `draft`, `evaluate`, `notify` and
+`verify` (all four load `common/intent.py`). The planner prompt has not been run against a real
+model yet, so look closely at the figures in the first draft after the deploy.

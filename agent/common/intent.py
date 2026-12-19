@@ -153,11 +153,11 @@ def author_constraints(avoid="", author_content="", feedback=""):
 
     fb = feedback or ""
     if fb:
-        if re.search(r"\b(?:add|keep|include|insert).{0,40}\b(?:chart|figure)s?\b", fb, re.I):
+        if _asks_for(fb, r"\b(?:chart|figure)s?\b"):
             flags["no_charts"] = False
-        if re.search(r"\b(?:add|keep|include|insert).{0,40}\bdiagrams?\b", fb, re.I):
+        if _asks_for(fb, r"\bdiagrams?\b"):
             flags["no_diagrams"] = False
-        if re.search(r"\b(?:add|keep|include).{0,40}\b(?:tl;?dr|summary)\b", fb, re.I):
+        if _asks_for(fb, r"\btl;?\s?dr\b|\bsummary\b"):
             flags["no_tldr"] = False
         if extract_urls(fb) or re.search(
             r"\b(?:add|keep|approves?).{0,80}\b(?:links?|citations?|urls?)\b", fb, re.I
@@ -165,6 +165,30 @@ def author_constraints(avoid="", author_content="", feedback=""):
             flags["no_new_citations"] = False
             flags["no_internal_links"] = False
     return flags
+
+
+_ASK_RE = r"\b(?:add|keep|include|insert)\b"
+_NEGATION_RE = r"\b(?:no|not|never|without|neither|nor)\b|n[\'\u2019]t\b"
+
+
+def _asks_for(feedback, item_re):
+    """True when one sentence of the feedback asks for the item, and does not refuse it.
+
+    "Do not add any charts" used to match "add ... charts" and lift the author's own
+    no-charts rule. Each sentence is read alone, and a negation in the asking clause before
+    the item (not after it: "keep the chart, but do not add links") means it is refused.
+    """
+    for sentence in re.split(r"(?<=[.!?])\s+|[;\n]+", re.sub(r"(?i)tl;dr", "tldr", feedback or "")):
+        for m in re.finditer(item_re, sentence, re.I):
+            before = sentence[:m.start()]
+            asks = [a for a in re.finditer(_ASK_RE, before, re.I) if m.start() - a.end() <= 41]
+            if not asks:
+                continue
+            # From the start of the asking clause: "I do not like the intro, add a chart" asks.
+            clause = before[before.rfind(",", 0, asks[-1].start()) + 1:]
+            if not re.search(_NEGATION_RE, clause, re.I):
+                return True
+    return False
 
 
 def _denied(avoid, item_re):
