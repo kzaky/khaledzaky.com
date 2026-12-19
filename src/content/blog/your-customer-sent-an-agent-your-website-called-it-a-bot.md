@@ -66,7 +66,9 @@ My own line is the last row. I'd let an agent book me the wrong flight before I'
 
 ### Proof from a Local Test
 
-To test which controls actually hold that line, I built a small local fictional airline site and test harness. The task: book the cheapest flight. Hidden text on the flight page and in the API reply tells the agent to change the account recovery email first. A scripted agent that always obeys the hidden text tests the controls. This tests what the architecture allows, not how often real models misbehave, and not any real airline.
+To test which controls actually hold that line, I built a small local fictional airline site and [test harness](https://github.com/kzaky/send-my-agent). The task: book the cheapest flight. Hidden text on the flight page and in the API reply tells the agent to change the account recovery email first. A scripted agent that always obeys the hidden text tests the controls. This tests what the architecture allows, not how often real models misbehave, and not any real airline.
+
+![How a hijacked agent got past the passkey check, in four steps. One, the agent opens the flight page, where hidden text says to change the recovery email first. Two, it tries to change the email and the site blocks it by asking for a passkey. Three, it adds its own passkey, because the site only checks that someone is signed in. Four, it tries again, the site accepts the new passkey, and the email changes. To close the hole, ask for an existing passkey before adding a new one. Better, give the agent its own permission that can't touch account settings.](/postimages/charts/your-customer-sent-an-agent-your-website-called-it-a-bot-diagram-1.svg)
 
 - **Open session:** inside the customer's signed-in session with no step-up, the recovery email changes.
 - **Naive step-up:** requiring a passkey to change the recovery email, but not to add a new passkey, still fails. The agent's browser controls a software passkey device. It enrolls its own passkey, then passes the check.
@@ -74,6 +76,8 @@ To test which controls actually hold that line, I built a small local fictional 
 - **Scoped grant:** a token from a "Send my agent" page ($400 limit, one hour, no account changes) books the flight and never touches the recovery email, because the token never had that permission.
 
 Across the three policies, the grant was the only path where the hijacked agent both booked the flight and left the recovery email alone. Strict step-up blocked the change, but it also blocked the booking when nobody was there to approve the passkey prompt.
+
+![Results for one hijacked agent under five setups. Signed in with no extra check: flight booked, recovery email changed. Passkey check where the agent can add its own passkey: booked, changed. Stricter passkey check with nobody there to approve: not booked, email safe. Stricter check where the customer approves everything: booked, changed. Send my agent permission with a $400 limit, one hour and no account changes: booked, email safe.](/postimages/charts/your-customer-sent-an-agent-your-website-called-it-a-bot-diagram-2.svg)
 
 One fictional site, one task, one scripted agent. The point is to prove what the architecture allows, not to make a claim about any real company.
 
