@@ -2,5 +2,6 @@ llm.py
 gate.py
 artifacts.py
 untrusted.py
+intent.py
 markdown_it
 mdurl

@@ -12,6 +12,7 @@ import urllib.parse
 import artifacts
 import boto3
 import gate as _gate
+import intent as _intent
 from llm import invoke_model
 
 logger = logging.getLogger()
@@ -37,13 +38,16 @@ def _count_words(markdown):
     return len(body.split())
 
 
-def _check_author_intent(author_content, markdown):
+def _check_author_intent(author_content, markdown, revision_feedback=""):
     """Use Haiku to check whether the final draft preserved the author's original intent.
 
     Returns dict: {"score": 0-10, "preserved": [...], "drifted": [...]}
     or None if skipped (author_content < 100 chars — e.g. topic-only CLI runs)
     or failed (non-fatal — Bedrock errors are caught and logged).
+    Revision feedback is part of author intent: edits the reviewer asked for are
+    not drift from the original brief.
     """
+    author_content = _intent.combine_author_intent(author_content, revision_feedback)
     if not author_content or len(author_content.strip()) < 100:
         return None
 
@@ -57,11 +61,13 @@ def _check_author_intent(author_content, markdown):
         "You are reviewing whether an AI-polished blog post preserved the author's original "
         "intent and key claims.\n\n"
         "AUTHOR'S ORIGINAL CONTENT (their draft/bullets/ideas):\n"
-        f"{author_content[:2000]}\n\n"
+        f"{author_content[:4000]}\n\n"
         "FINAL POLISHED DRAFT (first 3000 chars):\n"
         f"{body[:3000]}\n\n"
         "Check whether the final draft preserves the author's key claims, opinions, and "
-        "framing — or whether the agent drifted into generic commentary.\n\n"
+        "framing — or whether the agent drifted into generic commentary. "
+        "If AUTHOR REVISION INSTRUCTIONS are present, they override the original brief: "
+        "requested additions are not drift.\n\n"
         'Output ONLY valid JSON: {"score": <int 0-10>, "preserved": ["...", ...], "drifted": ["...", ...]}\n\n'
         "Score: 10 = all key claims and framing preserved, 0 = completely generic/unrecognizable.\n"
         "Cap each list at 3 concise items. Output ONLY the JSON object, nothing else."
@@ -90,7 +96,7 @@ def _check_author_intent(author_content, markdown):
 _URL_RE = re.compile(r'\[[^\]]*\]\((https?://[^)\s]+)\)')
 
 
-def _end_to_end_url_diff(author_content, markdown):
+def _end_to_end_url_diff(author_content, markdown, revision_feedback=""):
     '''Compare the final body against the original submission.
 
     The Draft Lambda validates its own output, which is necessary but not sufficient:
@@ -101,6 +107,7 @@ def _end_to_end_url_diff(author_content, markdown):
     if not author_content or not markdown:
         return [], []
     src = {u.rstrip('.,;:') for u in _URL_RE.findall(author_content)}
+    src |= {u.rstrip(".,;:)") for u in _intent.extract_urls(revision_feedback)}
     out = {u.rstrip('.,;:') for u in _URL_RE.findall(markdown)}
     return sorted(src - out), sorted(out - src)
 
@@ -128,7 +135,7 @@ def _citation_notes_block(verification, limit=12):
     return "\n".join(lines)
 
 
-def _fidelity_block(report, author_content="", markdown=""):
+def _fidelity_block(report, author_content="", markdown="", revision_feedback=""):
     """Render the draft's source-fidelity report.
 
     When the submitted article is treated as immutable, any difference between what was
@@ -155,7 +162,7 @@ def _fidelity_block(report, author_content="", markdown=""):
         lines.append(f"  \u2717 {d}")
 
     if preserved:
-        removed, added = _end_to_end_url_diff(author_content, markdown)
+        removed, added = _end_to_end_url_diff(author_content, markdown, revision_feedback)
         if removed or added:
             lines.append(
                 f"  \U0001f6a8 FINAL BODY DIFFERS FROM YOUR SUBMISSION — "
@@ -318,6 +325,8 @@ def handler(event, context):
     evaluation = event.get("evaluation") or {}
     validation_report = event.get("validation_report") or {}
     author_content = event.get("author_content", "")
+    revision_feedback = _intent.load_revision_feedback(event)
+
     charts = event.get("charts", [])
 
     if not DRAFTS_BUCKET:
@@ -519,11 +528,11 @@ def handler(event, context):
         )
 
     scorecard_block = _scorecard_block(evaluation)
-    fidelity_block = _fidelity_block(validation_report, author_content, markdown)
+    fidelity_block = _fidelity_block(validation_report, author_content, markdown, revision_feedback)
 
     # Author intent preservation check (Haiku, first 3,000 chars — kept as a cheap second
     # opinion; the Evaluate Lambda's author_intent seat reads the full text).
-    intent_check = _check_author_intent(author_content, markdown)
+    intent_check = _check_author_intent(author_content, markdown, revision_feedback)
     intent_block = ""
     if intent_check is not None:
         score = intent_check["score"]

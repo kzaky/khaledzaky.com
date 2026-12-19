@@ -118,3 +118,17 @@ It now sends no citation datapoint for those runs; a real 0 (links checked, none
 passed) is still emitted, and `PostWordCount` is unchanged.
 
 To deploy: `agent/scripts/deploy-lambda.sh notify`.
+
+## 6. Deploy the revision-intent and Avoid-directive fixes
+
+Found across three runs of the 2026-12-19 customer-agent post. Revision ignored an
+explicit frontmatter `description` change; revision feedback was not treated as
+author intent (requested links were stripped, and the rubric flagged those edits as
+drift); a multiline `Avoid:` list never reached Draft, so charts, diagrams and a
+TL;DR were added anyway. The code is on the pull request and is not deployed.
+
+To deploy: `agent/scripts/deploy-lambda.sh ingest`, `draft`, `evaluate`, `notify`,
+and `verify`. Then send a brief whose `Avoid:` is a bullet list forbidding charts
+and new citations, request a frontmatter description change on revision, and ask
+for a new inline link. The revised draft should keep the new description and the
+link, and Author intent should not call that link "added (not from author)".

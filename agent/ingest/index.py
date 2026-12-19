@@ -12,7 +12,7 @@ Optional directives in the body (parsed and removed from content):
   Tone: more technical | conversational | opinionated
   Hero: yes  (triggers hero image generation)
   Goal: what the reader should walk away understanding
-  Avoid: vendor comparisons, hype language  (comma-separated)
+  Avoid: vendor comparisons, hype language  (comma-separated, or a following bullet list)
   Analogies: distributed tracing, microservices  (optional seed analogies)
 
 A finished article may start with its own frontmatter block (--- ... ---). Directives
@@ -190,31 +190,74 @@ def _split_directives(body):
     head, rest = (fm.group(0), body[fm.end():]) if fm else ("", body)
 
     directive_lines = []
-    for line in rest.split("\n"):
+    lines = rest.split("\n")
+    i = 0
+    while i < len(lines):
+        line = lines[i]
         line_lower = line.lower().strip()
+        key = None
         if line_lower.startswith("categories:"):
-            cats = line.split(":", 1)[1].strip()
-            d["categories"] = [c.strip().lower() for c in cats.split(",") if c.strip()]
-            directive_lines.append(line)
+            key = "categories"
         elif line_lower.startswith("tone:"):
-            d["tone"] = line.split(":", 1)[1].strip()
-            directive_lines.append(line)
+            key = "tone"
         elif line_lower.startswith("hero:"):
-            d["hero"] = line.split(":", 1)[1].strip().lower() in ("yes", "true", "1")
-            directive_lines.append(line)
+            key = "hero"
         elif line_lower.startswith("goal:"):
-            d["goal"] = line.split(":", 1)[1].strip()
-            directive_lines.append(line)
+            key = "goal"
         elif line_lower.startswith("avoid:"):
-            d["avoid"] = line.split(":", 1)[1].strip()
-            directive_lines.append(line)
+            key = "avoid"
         elif line_lower.startswith("analogies:"):
-            d["analogies"] = line.split(":", 1)[1].strip()
-            directive_lines.append(line)
+            key = "analogies"
+        if not key:
+            i += 1
+            continue
+        value = line.split(":", 1)[1].strip()
+        consumed = [line]
+        # A directive whose value is empty continues onto the following list
+        # items: "Avoid:" then "- New citations, charts" was previously dropped.
+        if not value and key in ("avoid", "goal", "analogies", "categories"):
+            j = i + 1
+            extras = []
+            while j < len(lines):
+                nxt = lines[j]
+                nxt_stripped = nxt.strip()
+                nxt_lower = nxt_stripped.lower()
+                if not nxt_stripped:
+                    if extras:
+                        break
+                    j += 1
+                    continue
+                if nxt_lower.startswith(("categories:", "tone:", "hero:", "goal:", "avoid:", "analogies:")):
+                    break
+                if nxt_stripped.startswith("#"):
+                    break
+                if nxt_stripped.startswith(("-", "*")) or nxt.startswith((" ", "\t")):
+                    extras.append(nxt_stripped.lstrip("-* ").strip())
+                    consumed.append(nxt)
+                    j += 1
+                    continue
+                if not extras:
+                    extras.append(nxt_stripped)
+                    consumed.append(nxt)
+                    j += 1
+                    continue
+                break
+            value = ", ".join(x for x in extras if x)
+            i = j - 1
+        if key == "categories":
+            d["categories"] = [c.strip().lower() for c in value.split(",") if c.strip()]
+        elif key == "tone":
+            d["tone"] = value
+        elif key == "hero":
+            d["hero"] = value.lower() in ("yes", "true", "1")
+        else:
+            d[key] = value
+        directive_lines.extend(consumed)
+        i += 1
 
     # Remove directive lines from author content (never from the frontmatter block)
     for dl in directive_lines:
-        rest = rest.replace(dl, "")
+        rest = rest.replace(dl, "", 1)
     return d, (head + rest).strip()
 
 
