@@ -77,7 +77,7 @@ To test which controls actually hold that line, I built a small local fictional 
 - **Strict step-up:** requiring an existing passkey to add another closes that hole, but still fails if the customer approves prompts without reading.
 - **Scoped grant:** a token from a "Send my agent" page ($400 limit, one hour, no account changes) books the flight and never touches the recovery email, because the token never had that permission.
 
-Across the three policies, the grant was the only path where the hijacked agent both booked the flight and left the recovery email alone. Strict step-up blocked the change, but it also blocked the booking when nobody was there to approve the passkey prompt.
+Across the five setups, the grant was the only path where the hijacked agent both booked the flight and left the recovery email alone. Strict step-up blocked the change, but it also blocked the booking when nobody was there to approve the passkey prompt.
 
 ![Results for one hijacked agent under five setups. Signed in with no extra check: flight booked, recovery email changed. Passkey check where the agent can add its own passkey: booked, changed. Stricter passkey check with nobody there to approve: not booked, email safe. Stricter check where the customer approves everything: booked, changed. Send my agent permission with a $400 limit, one hour and no account changes: booked, email safe.](/postimages/charts/your-customer-sent-an-agent-your-website-called-it-a-bot-diagram-2.svg)
 
