@@ -12,6 +12,36 @@
   },
   "cases": [
     {
+      "commit": "8cba6fc",
+      "slug": "delegation-is-the-real-identity-problem-in-agentic-ai",
+      "classes": [
+        "visual"
+      ],
+      "note": "The opening figure was a box diagram that did not show the argument; replaced with keys that shrink at each handoff",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "990bb21",
+      "slug": "the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means",
+      "classes": [
+        "voice"
+      ],
+      "note": "A line described work in progress at the author's workplace; now a general statement",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "990bb21",
+      "slug": "pen-testing-my-own-infrastructure",
+      "classes": [
+        "voice"
+      ],
+      "note": "The motivation named the author's workplace platform beside its threat model; now a general statement",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
       "commit": "96ff01f",
       "slug": "your-agent-control-plane-has-a-coverage-problem",
       "classes": [

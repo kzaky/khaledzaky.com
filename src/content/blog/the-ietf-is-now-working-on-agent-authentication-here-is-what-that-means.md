@@ -56,7 +56,7 @@ A few things stand out.
 
 Organizations still wiring agents through shared API keys are already behind where the draft sets the floor. [^1]
 
-**AIMS as a conceptual stack.** The layered model (identifier → credentials → attestation → provisioning → authentication → authorization → observability → policy → compliance) is a useful frame. We have been building toward something like this at RBC Borealis but without a clean vocabulary for it.
+**AIMS as a conceptual stack.** The layered model (identifier → credentials → attestation → provisioning → authentication → authorization → observability → policy → compliance) is a useful frame. I have been thinking toward something like this, but without a clean vocabulary for it.
 
 The AIMS model gives a shared language. Not because the draft will become an RFC unchanged. Because having a name for the thing helps teams have the right conversations.
 

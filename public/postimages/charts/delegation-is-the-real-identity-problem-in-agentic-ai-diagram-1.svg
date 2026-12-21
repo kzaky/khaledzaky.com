@@ -1,55 +1,69 @@
-<svg class="kzc-b3b58659bc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 306" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<svg class="kzc-37003be938" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 640" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
 <style>
-  svg.kzc-b3b58659bc {
-    --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --subtext: #4b5563;
-    --muted: #9ca3af; --c0: #0369a1; --c1: #075985; --c2: #334155; --c3: #475569;
-    --c4: #0c4a6e; --c5: #64748b; --c6: #0ea5e9; --c7: #0284c7; --on-primary: white;
-    --detail: #e0f2fe; --item-bg: #f0f9ff; --on-accent: white; --s1: #f0f9ff;
-    --s2: #e0f2fe; --s3: #bae6fd; --s4: #0369a1; --p0: #0369a1; --p1: #7dd3fc;
-    --p2: #334155; --p3: #bae6fd; --p4: #0c4a6e; --p5: #cbd5e1; --p6: #475569;
-    --p7: #38bdf8;
-  }
-  .dark svg.kzc-b3b58659bc {
-    --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --subtext: #cbd5e1;
-    --muted: #6b7280; --c0: #38bdf8; --c1: #7dd3fc; --c2: #0ea5e9; --c3: #94a3b8;
-    --c4: #bae6fd; --c5: #cbd5e1; --c6: #0284c7; --c7: #64748b; --on-primary: white;
-    --detail: #e0f2fe; --item-bg: #082f49; --on-accent: #082f49; --s1: #082f49;
-    --s2: #0c4a6e; --s3: #075985; --s4: #0369a1; --p0: #38bdf8; --p1: #075985;
-    --p2: #cbd5e1; --p3: #0c4a6e; --p4: #bae6fd; --p5: #475569; --p6: #7dd3fc;
-    --p7: #334155;
-  }
+  svg.kzc-37003be938 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-37003be938 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-37003be938 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
 </style>
-<rect width="700" height="306" fill="var(--bg)" rx="8" stroke="var(--border)" stroke-width="1"/>
-<text x="350" y="28" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="600">Multi-Agent Delegation Problem</text>
-<rect x="175" y="44" width="170" height="50" rx="6" fill="var(--bg)" stroke="var(--border)" stroke-width="1"><title>User Request</title></rect>
-<text x="260" y="72" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">User Request</text>
-<polyline points="260,94 260,104 350,114" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<rect x="355" y="44" width="170" height="50" rx="6" fill="var(--bg)" stroke="var(--border)" stroke-width="1"><title>Agent Authority</title></rect>
-<text x="440" y="72" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Agent Authority</text>
-<polyline points="440,94 440,104 350,114" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<polygon points="350,114 346,107 354,107" fill="var(--muted)"/>
-<rect x="30" y="114" width="640" height="64" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6,3"/>
-<rect x="139" y="132" width="135" height="36" rx="5" fill="var(--bg)" stroke="var(--border)" stroke-width="1"><title>Agent A Acts</title></rect>
-<text x="206" y="153" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="400">Agent A Acts</text>
-<rect x="282" y="132" width="135" height="36" rx="5" fill="var(--bg)" stroke="var(--border)" stroke-width="1"><title>Agent A Delegates to Agent B</title></rect>
-<text x="349" y="148" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="400">Agent A Delegates</text>
-<text x="349" y="160" text-anchor="middle" fill="var(--text)" font-size="9">to Agent B</text>
-<rect x="425" y="132" width="135" height="36" rx="5" fill="var(--bg)" stroke="var(--border)" stroke-width="1"><title>Agent B Calls Downstream Service</title></rect>
-<text x="492" y="148" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="400">Agent B Calls</text>
-<text x="492" y="160" text-anchor="middle" fill="var(--text)" font-size="9">Downstream Service</text>
-<line x1="350" y1="178" x2="350" y2="196" stroke="var(--muted)" stroke-width="1.5"/>
-<line x1="144" y1="196" x2="554" y2="196" stroke="var(--muted)" stroke-width="1.5"/>
-<line x1="144" y1="196" x2="144" y2="210" stroke="var(--muted)" stroke-width="1.5"/>
-<polygon points="144,210 140,203 148,203" fill="var(--muted)"/>
-<line x1="349" y1="196" x2="349" y2="210" stroke="var(--muted)" stroke-width="1.5"/>
-<polygon points="349,210 345,203 353,203" fill="var(--muted)"/>
-<line x1="554" y1="196" x2="554" y2="210" stroke="var(--muted)" stroke-width="1.5"/>
-<polygon points="554,210 550,203 558,203" fill="var(--muted)"/>
-<rect x="47" y="210" width="195" height="58" rx="6" fill="var(--bg)" stroke="var(--border)" stroke-width="1"><title>Action Taken</title></rect>
-<text x="144" y="242" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Action Taken</text>
-<rect x="252" y="210" width="195" height="58" rx="6" fill="var(--bg)" stroke="var(--border)" stroke-width="1"><title>Audit Trail</title></rect>
-<text x="349" y="242" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Audit Trail</text>
-<rect x="457" y="210" width="195" height="58" rx="6" fill="var(--bg)" stroke="var(--border)" stroke-width="1"><title>Authority Chain</title></rect>
-<text x="554" y="242" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">Authority Chain</text>
-<text x="350" y="292" text-anchor="middle" fill="var(--subtext)" font-size="9.5">Authority must narrow at each hop; original intent must survive delegation</text>
+<rect x="0" y="0" width="480" height="640" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">When agents hand off work,</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">the permission should shrink.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<text x="24" y="106" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">What often happens</text>
+<text x="24" y="125" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">Every key gets passed along</text>
+<rect x="24" y="140" width="206" height="100" fill="var(--card)" rx="8"/>
+<g transform="translate(64 190) scale(1.35)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<text x="106" y="178" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">You</text>
+<g transform="translate(117 202) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(145 202) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(173 202) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(201 202) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M64 243 V257" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 252.5 l5 5 l5 -5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="262" width="206" height="100" fill="var(--card)" rx="8"/>
+<g transform="translate(64 308) scale(0.98)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-4 -4 h8" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="106" y="300" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Agent A</text>
+<g transform="translate(117 324) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(145 324) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(173 324) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(201 324) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M64 365 V379" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 374.5 l5 5 l5 -5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="384" width="206" height="100" fill="var(--card)" rx="8"/>
+<g transform="translate(64 430) scale(0.98)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-4 -4 h8" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="106" y="422" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Agent B</text>
+<g transform="translate(117 446) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(145 446) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(173 446) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(201 446) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M64 487 V501" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 496.5 l5 5 l5 -5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="250" y="106" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">What you want</text>
+<text x="250" y="125" text-anchor="start" fill="var(--sub)" font-size="13" font-weight="400">A smaller key at each step</text>
+<rect x="250" y="140" width="206" height="100" fill="var(--card)" rx="8"/>
+<g transform="translate(290 190) scale(1.35)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<text x="332" y="178" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">You</text>
+<g transform="translate(343 202) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(371 202) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(399 202) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(427 202) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M290 243 V257" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 252.5 l5 5 l5 -5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="262" width="206" height="100" fill="var(--card)" rx="8"/>
+<g transform="translate(290 308) scale(0.98)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-4 -4 h8" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="332" y="300" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Agent A</text>
+<g transform="translate(343 324) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(371 324) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M290 365 V379" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 374.5 l5 5 l5 -5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="384" width="206" height="100" fill="var(--card)" rx="8"/>
+<g transform="translate(290 430) scale(0.98)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-4 -4 h8" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="332" y="422" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Agent B</text>
+<g transform="translate(343 446) scale(0.95)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M290 487 V501" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 496.5 l5 5 l5 -5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="506" width="206" height="92" fill="var(--card)" rx="8"/>
+<text x="40" y="533" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">What the last system sees</text>
+<text x="40" y="557" text-anchor="start" fill="var(--text)" font-size="14.5" font-weight="700">Four keys.</text>
+<text x="40" y="579" text-anchor="start" fill="var(--text)" font-size="14.5" font-weight="700">Who asked? For what?</text>
+<rect x="250" y="506" width="206" height="92" fill="var(--tint)" rx="0"/>
+<rect x="250" y="506" width="4" height="92" fill="var(--c0)" rx="0"/>
+<text x="266" y="533" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">What the last system sees</text>
+<text x="266" y="557" text-anchor="start" fill="var(--text)" font-size="14.5" font-weight="700">One key, for one task.</text>
+<text x="266" y="579" text-anchor="start" fill="var(--text)" font-size="14.5" font-weight="700">You asked. Agent B acted.</text>
+<text x="24" y="625" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Keys stand for what each one is allowed to do.</text>
+<text x="456" y="625" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
 </svg>

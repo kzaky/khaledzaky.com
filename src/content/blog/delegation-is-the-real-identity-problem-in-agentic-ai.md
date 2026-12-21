@@ -35,7 +35,7 @@ And the most important one: are the standards we already have actually enough fo
 
 The answer, at least from what I found, isn't really.
 
-![Multi-Agent Delegation Problem](/postimages/charts/delegation-is-the-real-identity-problem-in-agentic-ai-diagram-1.svg)
+![When agents hand off work, the permission should shrink. What often happens: you hold four keys, and Agent A and Agent B each get all four. The last system sees four keys and can't tell who asked or for what. What you want: you hold four keys, Agent A gets two, and Agent B gets one. The last system sees one key for one task, and knows that you asked and Agent B acted. Keys stand for what each one is allowed to do.](/postimages/charts/delegation-is-the-real-identity-problem-in-agentic-ai-diagram-1.svg)
 
 ## I started with OAuth token exchange, but it was not built for this
 
