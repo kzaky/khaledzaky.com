@@ -154,7 +154,7 @@ written.
 - **S3** — Draft and chart storage, stage artifacts under `runs/` (expire after 60 days), plus the agent's private configuration (auto-expires drafts after 90 days; `config/` never expires)
 - **SSM Parameter Store** — Secure storage for GitHub token, Tavily API key, and Perplexity API key
 - **Tavily** — Web search API for real-time source discovery (free tier: 1,000 searches/month; runs all 5-8 queries for breadth)
-- **Perplexity** — sonar-pro API for independent synthesis and citation discovery (runs first 2 queries in parallel with Tavily; graceful degradation if key absent)
+- **Perplexity** — sonar-pro API for independent synthesis and citation discovery (runs first 2 queries in parallel with Tavily; at most `PERPLEXITY_MAX_CONCURRENCY` requests at once, default 2, and a 429 is retried with backoff; graceful degradation if key absent)
 
 ### Voice Profile
 The Draft prompts are given a private voice profile kept outside the repo; see

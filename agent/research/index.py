@@ -30,7 +30,11 @@ import html
 import json
 import logging
 import os
+import random
 import re
+import threading
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -80,6 +84,14 @@ TAVILY_API_KEY_PARAM = os.environ.get("TAVILY_API_KEY_PARAM", "/blog-agent/tavil
 PERPLEXITY_API_KEY_PARAM = os.environ.get("PERPLEXITY_API_KEY_PARAM", "/blog-agent/perplexity-api-key")
 PERPLEXITY_MODEL = os.environ.get("PERPLEXITY_MODEL", "sonar-pro")
 _perplexity_key_cache = [None]
+# Perplexity rate-limits far below what the search executor fires at once: five sonar-pro
+# requests sent together got one answer and four "429 Too Many Requests" on every run.
+# Requests therefore go through a small gate, and a 429 is retried after a wait instead of
+# being dropped. The waits are bounded so a throttled key cannot eat the Lambda's budget.
+PERPLEXITY_MAX_CONCURRENCY = max(1, int(os.environ.get("PERPLEXITY_MAX_CONCURRENCY", "2")))
+PERPLEXITY_MAX_ATTEMPTS = max(1, int(os.environ.get("PERPLEXITY_MAX_ATTEMPTS", "4")))
+PERPLEXITY_MAX_WAIT_SECONDS = 20
+_perplexity_gate = threading.BoundedSemaphore(PERPLEXITY_MAX_CONCURRENCY)
 
 
 def _smoke_test_thinking():
@@ -209,20 +221,50 @@ def perplexity_search(query):
             method="POST",
         )
 
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
-            citations = data.get("citations", [])
-            logger.info(json.dumps({
-                "event": "perplexity_search",
-                "query": query[:80],
-                "text_chars": len(text),
-                "citations": len(citations),
-            }))
-            return {"text": text, "citations": citations}
+        data = _perplexity_post(req)
+        text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
+        citations = data.get("citations", [])
+        logger.info(json.dumps({
+            "event": "perplexity_search",
+            "query": query[:80],
+            "text_chars": len(text),
+            "citations": len(citations),
+        }))
+        return {"text": text, "citations": citations}
     except Exception as e:
         logger.warning(json.dumps({"event": "perplexity_search_failed", "error": str(e)[:200]}))
         return None
+
+
+def _perplexity_retry_wait(error, attempt):
+    """Seconds to wait before retrying a 429: the server's Retry-After when it sends a
+    usable one, else exponential backoff with jitter. Capped either way."""
+    header = (error.headers.get("Retry-After") if error.headers else None) or ""
+    try:
+        wait = float(header)
+    except ValueError:
+        wait = 0.0
+    if wait <= 0:
+        wait = 2.0 * (2 ** (attempt - 1)) + random.uniform(0, 1)
+    return min(wait, PERPLEXITY_MAX_WAIT_SECONDS)
+
+
+def _perplexity_post(req):
+    """Send one Perplexity request through the concurrency gate and return the parsed
+    JSON. A 429 is retried up to PERPLEXITY_MAX_ATTEMPTS; the gate is released while
+    waiting so other queries are not held up. Any other error raises at once."""
+    for attempt in range(1, PERPLEXITY_MAX_ATTEMPTS + 1):
+        try:
+            with _perplexity_gate, urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == PERPLEXITY_MAX_ATTEMPTS:
+                raise
+            wait = _perplexity_retry_wait(e, attempt)
+            logger.info(json.dumps({"event": "perplexity_rate_limited", "attempt": attempt,
+                                    "wait_seconds": round(wait, 1)}))
+            time.sleep(wait)
+    raise RuntimeError("unreachable")
 
 
 def _format_perplexity_block(perplexity_results, tavily_urls):
