@@ -98,8 +98,8 @@ def _words(n):
 @pytest.mark.parametrize("kind, rows, value", [("contrast", 2, ""), ("cases", 4, ""), ("share", 3, "96%")])
 def test_text_at_the_planner_limits_still_fits_the_drawing(draft, chart, kind, rows, value):
     name, second, third = draft._SCENE_LIMITS[kind]
-    cells = ["robot", _words(name), value or _words(second), _words(third)] + ([_words(third)] * 3 if kind == "contrast" else [])
-    spec = " | ".join([kind, _words(draft._MAX_SCENE_TITLE), *[";".join(cells)] * rows])
+    cells = ["{icon}", _words(name), value or _words(second), _words(third)] + ([_words(third)] * 3 if kind == "contrast" else [])
+    spec = " | ".join([kind, _words(draft._MAX_SCENE_TITLE), *[";".join(cells).format(icon=i) for i in ("robot", "person", "key", "bell")[:rows]]])
     assert draft._scene_problem(f"<!-- DIAGRAM: {spec} -->") == ""
     reasons = []
     assert chart._render_diagram(spec, reasons), reasons
@@ -111,6 +111,7 @@ def test_text_at_the_planner_limits_still_fits_the_drawing(draft, chart, kind, r
     (CASES.replace("A bruise is not a broken arm.", "T " * 40), "68 at most"),
     (SHARE.replace("25/30", "most"), "share like"),
     ("contrast | T | robot;A;b;c", "2 to 2"),
+    (CONTRAST.replace("*scales;", "*camera;"), "same icon"),
     (CASES.replace("A bruise;", "Burnt toast;"), "belongs to another post"),
     ("venn | T | A;b | *C;d | close: x", "no closing line"),
 ])

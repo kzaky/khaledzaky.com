@@ -193,3 +193,9 @@ def test_the_prompt_example_can_be_drawn(draft, chart, monkeypatch):
     reasons = []
     assert chart._render_diagram(example, reasons), reasons
     assert seen[0].index("STEP 1") < seen[0].index("DIAGRAM TYPES")
+
+
+def test_a_label_that_does_not_fit_is_left_out_and_the_figure_is_kept():
+    svg = _words(_draw("steps | T | One;a | *Credentials revoked across every system we have;b;The step that most teams always skip"))
+    assert "every system we have" in svg.replace("  ", " ") or "we have" in svg
+    assert "always skip" not in svg

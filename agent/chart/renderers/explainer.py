@@ -170,9 +170,16 @@ def render_steps_diagram(fields):
             raise ExplainerSpecError(f"step {i + 1} has a label but is not the marked step")
         room = 356
         if label:
-            _fits(label, 110, 13, "bold", f"the label on step {i + 1}")
-            room -= text_width(label, 13, "bold") + 14
-        n_lines = _wrap(name, room, 16, "bold", 2, f"step {i + 1}")
+            # The label is an extra: when it does not fit beside the name it is left out whole,
+            # because losing it is better than losing the figure (4 of 5 on 2026-12-20).
+            beside = room - text_width(label, 13, "bold") - 14
+            try:
+                n_lines = _wrap(name, beside, 16, "bold", 2, "") if beside >= 180 else []
+            except ExplainerSpecError:
+                n_lines = []
+            label = label if n_lines else ""
+        if not label:
+            n_lines = _wrap(name, room, 16, "bold", 2, f"step {i + 1}")
         d_lines = _wrap(detail, 356, 13.5, "regular", 2, f"step {i + 1}'s detail") if detail else []
         h = 28 + len(n_lines) * 19 + len(d_lines) * 17
         out += _mark(y, h) if hot else [_rect(X0, y, X1 - X0, h, "card", 6)]

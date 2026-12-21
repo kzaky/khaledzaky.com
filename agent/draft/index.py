@@ -796,6 +796,8 @@ def _scene_problem(comment):
         for cell, limit in zip(cells[1:], (name, second, *[third] * 4), strict=False):
             if len(cell) > limit:
                 return f"'{cell[:40]}...' is {len(cell)} characters ({limit} at most)"
+    if kind == "contrast" and len({r.lstrip("* ").split(";")[0].strip().lower() for r in rows}) == 1:
+        return "both sides have the same icon, so the picture shows no difference"
     for f in fields[2:]:
         if re.match(r"(?i)close\s*:", f):
             for cell, limit in zip(f.split(":", 1)[1].split(";"), (120, 100), strict=False):
