@@ -22,7 +22,7 @@ The first time a team tries to move that demo into a real environment, the quest
 - How do we trace what it did and why?
 - How do we let teams move fast without opening up unnecessary risk?
 
-I see this pattern constantly at RBC Borealis. Teams come to us with a working demo and a list of production requirements they had not considered. This is the moment where organizations realize they are not dealing with an AI problem. They are dealing with a platform problem.
+I see this pattern constantly across the industry. Teams have a working demo and a list of production requirements they had not considered. This is the moment where organizations realize they are not dealing with an AI problem. They are dealing with a platform problem.
 
 ## The prompt trap
 

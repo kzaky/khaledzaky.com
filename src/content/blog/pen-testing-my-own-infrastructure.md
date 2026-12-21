@@ -16,7 +16,7 @@ The results were humbling. Eleven findings. Three critical. On a stack I had alr
 
 The honest answer: because I build agentic AI platforms for a living, and if I can't secure my own setup, I have no business advising anyone else on theirs.
 
-At RBC Borealis, I think about security across every layer of the Lumina agentic platform. LLM prompt injection, IAM boundaries, data exfiltration, supply chain risk. These are not abstract threats. They are the design constraints we work within every day.
+I spend my working days thinking about security across every layer of agentic platforms. LLM prompt injection, IAM boundaries, data exfiltration, supply chain risk. These are not abstract threats. They are the design constraints anyone building these platforms works within.
 
 My personal site runs a seven-function Lambda pipeline that takes my draft notes, enriches them with web research, generates SVG charts, and publishes polished posts. That pipeline touches Bedrock, S3, SNS, SES, API Gateway, Step Functions, and GitHub. It is a miniature version of the same attack surface I deal with at work.
 
