@@ -61,7 +61,7 @@ def test_the_alt_text_says_what_the_picture_says(chart):
     assert "?." not in chart._diagram_alt(f"{CONTRAST} {TAIL}")
 
 
-@pytest.mark.parametrize("value, drawn", [("25/30", (25, 30)), ("96%", (24, 25)), ("31.7%", (16, 50)), ("50%", (5, 10)), ("100%", (10, 10))])
+@pytest.mark.parametrize("value, drawn", [("25/30", (25, 30)), ("96%", (24, 25)), ("31.7%", (8, 25)), ("50%", (5, 10)), ("100%", (10, 10))])
 def test_the_shapes_match_the_number(value, drawn):
     assert scenes.share_units(value) == drawn
 
