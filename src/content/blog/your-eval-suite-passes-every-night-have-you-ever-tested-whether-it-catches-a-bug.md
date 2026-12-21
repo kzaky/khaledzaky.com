@@ -23,6 +23,8 @@ In a vendor survey, which I treat as directional, [LangChain's 2027 State of Age
 
 **Mutation testing** is decades old in software engineering. The idea: inject small, known faults into a correct program and count how many the test suite kills. The same logic transfers to an eval suite for an AI agent's output. Plant a known fault in a known-good output. Run the eval suite. Count what it catches.
 
+![A four-step loop, each step done by a robot. Do your checks work? Break something on purpose. Step 1: take good work, an output that passes every check today. Step 2: plant one bug, something your agent has got wrong before, in a copy. Step 3: run the checks on the broken copy and on the clean one. Step 4: count the misses, which are bugs that got past and false alarms on the clean one. Then fix the checks, not only the bug: if you can state the miss as a rule, write the rule.](/postimages/charts/your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug-diagram-2.svg)
+
 ## Six Faults, Planted in One Good Post
 
 The **baseline** was my published post ["Your Customer Sent an Agent. Your Website Called It a Bot."](https://khaledzaky.com/blog/your-customer-sent-an-agent-your-website-called-it-a-bot/) from December 19, 2026. It passes the deterministic checks with no blocking errors and no warnings.
@@ -52,7 +54,7 @@ One run per seat per draft. The panel ran without the original research notes (c
 | F5 | All 16 external citations gone | No signal | Blocked (6 fact checker findings) | **Yes** |
 | F6 | Employer guardrail dropped | Advisory warning only | Blocked (1 fact checker finding on "nearly two-thirds" sentence) | No, unrelated finding |
 
-![Three of six planted faults were caught for the right reason. Rules caught one fault and judges caught two. No layer caught the wrong count. Brief ignored: Rules: Missed, Judges: Missed. Six citations lost: Rules: Missed, Judges: Caught. Wrong count by a figure: Rules: Missed, Judges: Missed. Body in a code fence: Rules: Caught, Judges: Missed. All citations gone: Rules: Missed, Judges: Caught. Employer mentioned: Rules: Warned, Judges: Unrelated.](/postimages/charts/your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug-diagram-1.svg)
+![A robot pipeline: I planted six bugs in a clean post and half of them got through. Robot 1, the rules, checks structure and never reads my brief. It caught one bug, the broken formatting, which left five. Robots 2 to 6, the AI judges, caught two, the draft that lost six links and the draft that lost every link, which left three. The judges spotted two more bugs, then let them through. Not caught: my brief was ignored, a wrong count above a chart, and my employer was mentioned, which only raised a warning.](/postimages/charts/your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug-diagram-1.svg)
 
 **Catch rates, counting only blocks caused by the planted fault:**
 
