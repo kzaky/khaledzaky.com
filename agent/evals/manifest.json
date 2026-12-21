@@ -1126,6 +1126,56 @@
       "note": "A diagram and a chart both repeated the table; one figure replaces them",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "5b6c12c",
+      "slug": "evaluations-the-control-plane-for-ai-governance",
+      "classes": [
+        "visual"
+      ],
+      "note": "The model vs agent Venn drew Overlap as a third circle; replaced with a written test vs road test scene",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "5b6c12c",
+      "slug": "governing-autonomous-agents-is-a-platform-problem",
+      "classes": [
+        "visual"
+      ],
+      "note": "The software vs agents figure was a table drawn as a picture; replaced, and the two control types are now drawn as a fence and a lifeguard",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "5b6c12c",
+      "slug": "building-an-automated-model-evaluation-pipeline-what-worked-what-didnt",
+      "classes": [
+        "visual"
+      ],
+      "note": "The pipeline stairs figure clipped its text and repeated the architecture figure; removed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "5b6c12c",
+      "slug": "agent-identity-is-the-right-primitive-but-not-the-whole-control-plane",
+      "classes": [
+        "visual"
+      ],
+      "note": "The delegated authority figure drew a software vs agents table, and a chart mixed a ratio with percentages on one axis",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "5b6c12c",
+      "slug": "the-missing-runtime-contract-between-ai-evals-and-ai-governance",
+      "classes": [
+        "visual"
+      ],
+      "note": "Two figures sat under captions and sections that belonged to other figures",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."
