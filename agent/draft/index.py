@@ -1068,16 +1068,29 @@ def _author_supplied_figures(body):
     return len(_IMAGE_RE.findall(body or ""))
 
 
+def _scaffolding_rule(constraints):
+    """The prompt line for exactly the scaffolding the author ruled out."""
+    items = [label for flag, label in (("no_tldr", "a TL;DR or summary block"), ("no_charts", "charts"),
+                                       ("no_diagrams", "diagrams")) if constraints.get(flag)]
+    return f"- Do NOT add: {', '.join(items)}." if items else ""
+
+
 def _detect_finished_source(author_content):
     """True when author_content is already a finished article rather than notes.
 
     Biased toward preserving: a missed detection silently corrupts a finished post,
     while a false positive only means notes are not expanded, which is visible and
     recoverable. Two independent signals are enough.
+
+    A long brief in Markdown has every one of those signals. On 2026-12-20 one was
+    returned verbatim as the post, section plan included, so a submission with two or
+    more planning headings is notes. Its own frontmatter still marks an article.
     """
     if not author_content or len(author_content) < 2000:
         return False
     text = author_content
+    if not _SUBMITTED_FM_RE.match(text) and _intent.is_brief(text):
+        return False
     signals = 0
     if len(re.findall(r"^#{1,3}\s+\S", text, re.M)) >= 3:
         signals += 1
@@ -2077,7 +2090,7 @@ CITATION RULES (READ BEFORE ANYTHING ELSE — CRITICAL):
 - Named tools/frameworks/products should link to their official site on first mention — but ONLY if that URL appears in the research
 - NEVER use footnote syntax ([^1], [^2], [^1]: url). ONLY inline links [text](url) are allowed.
 {("- NEW CITATIONS ARE FORBIDDEN. Keep only URLs that already appear in the author's content. Do not add research links, internal links, charts, diagrams, or a TL;DR the author did not write." if constraints.get("no_new_citations") else "")}
-{("- Do NOT add a TL;DR, summary block, charts, or diagrams." if constraints.get("no_tldr") or constraints.get("no_charts") or constraints.get("no_diagrams") else "")}
+{_scaffolding_rule(constraints)}
 {("- End on the author's last question or last paragraph. No summary and no closing aphorism." if constraints.get("end_plain") else "")}
 
 {_build_site_context()}

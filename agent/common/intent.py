@@ -123,6 +123,29 @@ def _quoted_after(text, prefix_re):
     return val if val and not val.lower().startswith(("http://", "https://")) else ""
 
 
+# Headings that plan a post rather than belong to one, as "## Section plan" or a bare
+# "SECTION PLAN" line. A trailing parenthetical is allowed: "Cold open (draft, edit freely)".
+_PLANNING_HEADING_RE = re.compile(
+    r"(?im)^[ \t]*(?:#{1,6}[ \t]+)?(?:\*\*|__)?"
+    r"(section plan|cold open|visual concept|thesis|status of the evidence|evidence status(?: and caveats)?"
+    r"|sources to link inline|sources verified[^\n(]{0,20})"
+    r"[ \t]*(?:\([^\n)]*\))?[ \t]*:?(?:\*\*|__)?[ \t]*$"
+)
+
+
+def is_brief(text):
+    """True when the text plans a post: two or more different planning headings."""
+    return len({m.group(1).lower() for m in _PLANNING_HEADING_RE.finditer(text or "")}) >= 2
+
+
+def _requests_figure(brief):
+    """True when the brief itself specifies a figure to draw."""
+    return bool(
+        any(m.group(1).lower() == "visual concept" for m in _PLANNING_HEADING_RE.finditer(brief or ""))
+        or re.search(r"\(\s*FIGURE\s*:", brief or "")
+    )
+
+
 def author_constraints(avoid="", author_content="", feedback=""):
     """Scaffolding the author ruled out, unless later revision feedback overrides it.
 
@@ -146,6 +169,10 @@ def author_constraints(avoid="", author_content="", feedback=""):
             r"\b(?:no closing aphorism|end on the last question|no summary)\b", brief, re.I
         )),
     }
+    # "No charts that are not in this brief" is not a ban on the figure the brief specifies.
+    # Naming diagrams in the Avoid list still is.
+    if flags["no_diagrams"] and _requests_figure(author_content) and not _denied(avoid, r"\bdiagrams?\b"):
+        flags["no_diagrams"] = False
     # Closing instruction is often outside the Avoid list.
     if re.search(r"\bno summary\b", author_content or "", re.I):
         flags["no_tldr"] = True
@@ -200,8 +227,12 @@ def _forbids(text, item_re):
     """True when Avoid / no / without language names this item."""
     if not text:
         return False
-    if re.search(rf"\b(?:no|without|avoid)\b.{{0,80}}{item_re}", text, re.I | re.S):
-        return True
+    # Stay inside one sentence, list item or table cell: "| No. The seat noted the chart"
+    # and "No summary.\n\n## Visual concept (one diagram)" forbid nothing.
+    for m in re.finditer(r"\b(?:no|without|avoid)\b", text, re.I):
+        clause = re.split(r"[.!?](?=\s|$)|\||\n[ \t]*(?:\n|[-*#]|\d+[.)])", text[m.end():m.end() + 100], maxsplit=1)[0]
+        if re.search(rf"^.{{0,80}}{item_re}", clause, re.I | re.S):
+            return True
     # "Avoid: ... charts ..." as a list, including a multiline block already joined.
     avoid_m = re.search(r"(?:^|\n)\s*avoid\s*:(.*?)(?:\n\s*\n|\Z)", text, re.I | re.S)
     return bool(avoid_m and re.search(item_re, avoid_m.group(1), re.I))

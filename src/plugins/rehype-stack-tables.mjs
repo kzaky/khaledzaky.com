@@ -18,14 +18,26 @@ function cells(row) {
   return (row.children || []).filter((c) => c.type === 'element' && (c.tagName === 'td' || c.tagName === 'th'));
 }
 
+// Smart quotes are chosen by the character before them, and the text of a table runs from
+// one cell into the next, so a quote that opens a cell was drawn as a closing one.
+function openLeadingQuote(cell) {
+  let node = cell;
+  while (node && node.type !== 'text') node = (node.children || [])[0];
+  if (node) node.value = node.value.replace(/^(\s*)\u201d(?=\S)/, '$1\u201c');
+}
+
 export default function rehypeStackTables() {
   return (tree) => {
     visit(tree, 'element', (node) => {
       if (node.tagName !== 'table') return;
+      visit(node, 'element', (cell) => {
+        if (cell.tagName === 'td' || cell.tagName === 'th') openLeadingQuote(cell);
+      });
       const headRow = child(child(node, 'thead') || {}, 'tr');
       const body = child(node, 'tbody');
       if (!headRow || !body) return;
-      const heads = cells(headRow).map((c) => text(c).trim());
+      // The phone label adds its own colon, so "Can it block?" must not become "Can it block?:".
+      const heads = cells(headRow).map((c) => text(c).trim().replace(/\s*[?:]+$/, ''));
       if (heads.length < MIN_COLUMNS) return;
       node.properties.className = [...(node.properties.className || []), 'kz-stack'];
       // Safari drops table semantics for VoiceOver once CSS changes a table's display,
