@@ -23,9 +23,7 @@ That's what regulated enterprises need for their agent fleets. Not better instru
 
 The brakes work. But brakes don't drive the fleet.
 
-![Agent Operating Model](/postimages/charts/from-guardrails-to-operating-model-the-agent-control-plane-diagram-1.svg)
-
-
+![Every plane has brakes, but the airport still needs a tower. Each agent has its own logs, limits and permissions. The tower sees every agent, can ground one agent, and keeps the recording. Good agents are not the same as a safe fleet: someone has to see all of them and step in.](/postimages/charts/from-guardrails-to-operating-model-the-agent-control-plane-scene-1.svg)
 
 ## The Missing Layer
 
@@ -51,8 +49,6 @@ Academic work, including the Wang et al. survey on AgentOps, has formalized a fo
 
 ![Agent Fleet Maturity](/postimages/charts/from-guardrails-to-operating-model-the-agent-control-plane-diagram-2.svg)
 
-
-
 ## What the Control Plane Actually Does
 
 I find it useful to think about the control plane as six capabilities, each of which connects to a previous layer in this series.
@@ -70,8 +66,6 @@ I find it useful to think about the control plane as six capabilities, each of w
 **Accountability.** Evidence, audit trail, ownership, replay, post-incident review. Every action an agent takes, in the context of who delegated it, what scope it had, what guardrails evaluated it, and what humans approved it. This is the system of record. It's also the deliverable in any regulatory examination.
 
 ![Agent Control Plane Capabilities](/postimages/charts/from-guardrails-to-operating-model-the-agent-control-plane-diagram-3.svg)
-
-
 
 The reason policy deserves to be its own pillar, not folded into supervision, is that it's the layer where governance and engineering meet. Without an explicit policy capability, the control plane risks being marketed as a monitoring tool with extra screens. With policy as a first-class concern, it becomes infrastructure that the risk function can actually operate. That distinction matters more than it sounds.
 

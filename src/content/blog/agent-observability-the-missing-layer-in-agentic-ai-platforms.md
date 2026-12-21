@@ -44,8 +44,6 @@ The path through an agent workflow isn't predetermined. It emerges at runtime.
 
 This changes what observability actually needs to capture. When a traditional service fails, you're usually looking for what broke. When an agent system produces a bad outcome, you may be looking for why the agent made the choices it made along the way. That's a meaningfully different question, and current monitoring tools weren't designed to answer it.
 
-![Traditional Software vs AI Agents](/postimages/charts/agent-observability-the-missing-layer-in-agentic-ai-platforms-diagram-1.svg)
-
 One concrete failure mode worth naming: an agent can return a fluent, well-formed response while the underlying workflow produced an incorrect or incomplete result. From an APM perspective, everything looks green. No exceptions, no error rates, no latency spikes. The system appears healthy while something consequential has gone wrong.
 
 [Monte Carlo's agent trajectory analysis](https://www.montecarlodata.com/blog-agent-trajectory-monitors) describes this as the core observability challenge: behavioral failures in agents don't necessarily produce errors, which means symptom-based monitoring is structurally insufficient.
@@ -75,7 +73,7 @@ The failure implications compound quickly. [Vellum AI's production analysis](htt
 
 You can't find that problem without trajectory-level visibility.
 
-![Compounding accuracy loss - step-level accuracy vs. overall system accuracy for 10-step agent workflows](/postimages/charts/agent-observability-the-missing-layer-in-agentic-ai-platforms-chart-2.svg)
+![Every step is 97% right, but the whole job is not. One job has ten steps and each is right 97 times out of 100. Do the whole job four times and about one of them comes out wrong. The final answer can still look fine, so look at the steps and not only the result.](/postimages/charts/agent-observability-the-missing-layer-in-agentic-ai-platforms-scene-1.svg)
 *Source: Vellum AI analysis of agent behavior in production*
 
 ---

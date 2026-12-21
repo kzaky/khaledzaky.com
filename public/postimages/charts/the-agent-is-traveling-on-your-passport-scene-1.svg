@@ -1,0 +1,48 @@
+<svg class="kzc-b4d6debfa7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 604" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-b4d6debfa7 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-b4d6debfa7 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-b4d6debfa7 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="604" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Your AI agent is at the border</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">with your passport.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="214" fill="var(--card)" rx="8"/>
+<text x="44" y="124" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">Today</text>
+<text x="44" y="144" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">It logs in with your password.</text>
+<g transform="translate(86 210) scale(1.35)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-5 -5.5 q5 4.5 10 0" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 13 L34 9" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(150 218) scale(1.0)"><rect x="-19" y="-26" width="38" height="52" fill="var(--c0)" rx="5"/><circle cx="0" cy="-4" r="13" fill="var(--on)"/><g transform="translate(0 -3) scale(0.62)"><circle cx="0" cy="-9" r="8" fill="var(--c0)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--c0)"/></g><path d="M-10 17 h20" fill="none" stroke="var(--on)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="150" y="260" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">yours</text>
+<path d="M240 170 V278" fill="none" stroke="var(--off)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8"/>
+<g transform="translate(300 218) scale(1.5)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<rect x="262" y="240" width="76" height="34" fill="var(--off)" rx="5"/>
+<text x="300" y="262" text-anchor="middle" fill="var(--bg)" font-size="13" font-weight="700">Bank</text>
+<rect x="346" y="178" width="100" height="76" fill="var(--bg)" rx="8" stroke="var(--border)" stroke-width="1.2"/>
+<path d="M347 206 l-9 6 l9 6 z" fill="var(--bg)"/>
+<text x="396" y="198" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="400">I see</text>
+<text x="396" y="218" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">one person:</text>
+<text x="396" y="236" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">you</text>
+<rect x="24" y="326" width="432" height="214" fill="var(--tint)" rx="0"/>
+<rect x="24" y="326" width="4" height="214" fill="var(--c0)" rx="0"/>
+<text x="44" y="356" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">What it needs</text>
+<text x="44" y="376" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Its own ID, plus permission signed by you.</text>
+<g transform="translate(86 442) scale(1.35)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-5 -5.5 q5 4.5 10 0" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 13 L34 9" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(150 450) scale(1.0)"><rect x="-19" y="-26" width="38" height="52" fill="var(--c0)" rx="5"/><circle cx="0" cy="-4" r="13" fill="var(--on)"/><g transform="translate(0 -4) scale(0.42)"><path d="M0 -30 V-22" fill="none" stroke="var(--c0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--c0)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--c0)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--c0)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--c0)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--on)"/><circle cx="7" cy="-11" r="3.6" fill="var(--on)"/><path d="M-4 -4 h8" fill="none" stroke="var(--on)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--c0)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M-10 17 h20" fill="none" stroke="var(--on)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="180" y="430" width="40" height="46" fill="var(--bg)" rx="4" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M188 442 h24 M188 452 h24 M188 462 h14" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="202" y="492" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">your OK</text>
+<text x="150" y="492" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">its own</text>
+<path d="M240 402 V510" fill="none" stroke="var(--off)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8"/>
+<g transform="translate(300 450) scale(1.5)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<rect x="262" y="472" width="76" height="34" fill="var(--off)" rx="5"/>
+<text x="300" y="494" text-anchor="middle" fill="var(--bg)" font-size="13" font-weight="700">Bank</text>
+<rect x="346" y="410" width="100" height="76" fill="var(--bg)" rx="8" stroke="var(--border)" stroke-width="1.2"/>
+<path d="M347 438 l-9 6 l9 6 z" fill="var(--bg)"/>
+<text x="396" y="430" text-anchor="middle" fill="var(--sub)" font-size="12.5" font-weight="400">I see</text>
+<text x="396" y="450" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">an agent,</text>
+<text x="396" y="468" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">sent by you</text>
+<text x="24" y="568" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">Then the bank can stop the agent</text>
+<text x="24" y="589" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">without locking you out.</text>
+<text x="456" y="589" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>

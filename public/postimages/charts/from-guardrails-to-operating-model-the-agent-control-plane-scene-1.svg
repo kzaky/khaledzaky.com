@@ -1,0 +1,41 @@
+<svg class="kzc-80843aa263" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 574" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-80843aa263 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-80843aa263 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-80843aa263 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="574" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Every plane has brakes.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The airport still needs a tower.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="250" fill="var(--card)" rx="8"/>
+<path d="M24 322 H456" fill="none" stroke="var(--off)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(94 150) scale(1.0)"><path d="M-46 14 L-18 4 V16 Z M46 14 L18 4 V16 Z" fill="var(--off)"/></g><g transform="translate(94 150) scale(0.8)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-4 -4 h8" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(206 206) scale(1.0)"><path d="M-46 14 L-18 4 V16 Z M46 14 L18 4 V16 Z" fill="var(--off)"/></g><g transform="translate(206 206) scale(0.8)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-4 -4 h8" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(94 268) scale(1.0)"><path d="M-46 14 L-18 4 V16 Z M46 14 L18 4 V16 Z" fill="var(--off)"/></g><g transform="translate(94 268) scale(0.8)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-4 -4 h8" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M352 322 L360 210 H396 L404 322 Z" fill="var(--off)"/>
+<path d="M334 166 H422 L410 212 H346 Z" fill="var(--c0)"/>
+<path d="M344 176 H412 L406 200 H350 Z" fill="var(--bg)"/>
+<g transform="translate(378 190) scale(0.62)"><g transform="translate(0 0) scale(1)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g></g>
+<path d="M378 166 V146" fill="none" stroke="var(--off)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="378" cy="142" r="4" fill="var(--c0)"/>
+<path d="M326 176 L250 200 M326 170 L142 146" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8"/>
+<text x="24" y="376" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">On each agent</text>
+<circle cx="34" cy="398" r="8" fill="var(--c0)"/><path d="M30 398.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="403" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">Its own logs</text>
+<circle cx="34" cy="424" r="8" fill="var(--c0)"/><path d="M30 424.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="429" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">Its own limits</text>
+<circle cx="34" cy="450" r="8" fill="var(--c0)"/><path d="M30 450.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="455" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">Its own permissions</text>
+<text x="250" y="376" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">In the tower</text>
+<circle cx="260" cy="398" r="8" fill="var(--c0)"/><path d="M256 398.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="278" y="403" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">Sees every agent</text>
+<circle cx="260" cy="424" r="8" fill="var(--c0)"/><path d="M256 424.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="278" y="429" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">Can ground one agent</text>
+<circle cx="260" cy="450" r="8" fill="var(--c0)"/><path d="M256 450.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="278" y="455" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">Keeps the recording</text>
+<rect x="24" y="476" width="432" height="62" fill="var(--tint)" rx="0"/>
+<rect x="24" y="476" width="4" height="62" fill="var(--c0)" rx="0"/>
+<text x="44" y="503" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Good agents are not the same as a safe fleet.</text>
+<text x="44" y="524" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Someone has to see all of them and step in.</text>
+<text x="456" y="560" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>

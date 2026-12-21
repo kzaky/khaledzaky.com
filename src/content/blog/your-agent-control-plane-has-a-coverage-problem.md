@@ -67,7 +67,7 @@ This changes the registry from an inventory into a **coverage map**. It should s
 
 That last category matters. Coverage includes knowing where technical intervention ends.
 
-![Coverage Map](/postimages/charts/your-agent-control-plane-has-a-coverage-problem-diagram-2.svg)
+![You guarded the front door and the agent used the side door. At the front door the gateway says no and works as designed. At the side door an old API key still works and nobody was watching it. Other side doors to look for: a tool nobody registered, work handed to another agent, and a job already in the queue. Do not ask if the gate works. Ask how many ways in there are.](/postimages/charts/your-agent-control-plane-has-a-coverage-problem-scene-1.svg)
 
 ## A control plane is not one enforcement point
 

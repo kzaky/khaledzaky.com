@@ -38,11 +38,11 @@ Last week I used international travel as the analogy for agent identity. The ana
 
 The bank blocks are what happens when the traveler has no passport at all and shows up with yours. The border guard sees a valid document with your name on it. It has no way to know someone else is holding it, so it has two choices: wave everything through, or stop everyone carrying that passport who doesn't look quite right. Several large banks just chose the second option.
 
-![Whose passport is the bank checking? Today the customer hands the password to the agent, the agent signs in as the customer, and the bank sees one person it can't scope or stop separately. Needed: the customer signs a scoped, expiring grant, the agent presents its own credential plus the grant, and the bank sees two parties and can revoke the agent alone.](/postimages/charts/the-agent-is-traveling-on-your-passport-diagram-2.svg)
+![Your AI agent is at the border with your passport. Today it logs in with your password, and the bank sees one person: you. What it needs is its own ID plus permission signed by you, so the bank sees an agent sent by you. Then the bank can stop the agent without locking you out.](/postimages/charts/the-agent-is-traveling-on-your-passport-scene-1.svg)
 
-Same three parties in both rows. The only change is what the bank can see, and therefore what it can scope and stop.
+You, your agent and the bank are the same in both scenes. The only change is what the bank can see, and therefore what it can scope and stop.
 
-Regulators are already describing the second row: individual identifiers for AI agents, with their own access controls ([The Logic](https://thelogic.co/?p=2139652), [TechInformed](https://techinformed.com/fsb-calls-for-tighter-controls-on-agentic-ai-in-finance/)). You can't issue an employee badge to something traveling on the customer's passport.
+Regulators are already describing the second scene: individual identifiers for AI agents, with their own access controls ([The Logic](https://thelogic.co/?p=2139652), [TechInformed](https://techinformed.com/fsb-calls-for-tighter-controls-on-agentic-ai-in-finance/)). You can't issue an employee badge to something traveling on the customer's passport.
 
 ## Where the human model breaks
 

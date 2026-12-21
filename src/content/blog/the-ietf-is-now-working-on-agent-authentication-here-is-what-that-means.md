@@ -28,15 +28,13 @@ Key positions I found meaningful:
 
 1. Static API keys are explicitly called an **antipattern for agent identity**. Bearer artifacts, not cryptographically bound, long-lived, operationally difficult to rotate. The draft says this directly. [^1]
 
-![Static API Keys vs Short-Lived Dynamic Credentials](/postimages/charts/the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means-diagram-4.svg)
+![An API key is a house key, and your agent needs a hotel card. A house key, or static API key, works until you change the lock, lets in anyone with a copy, and is a chore to swap. A hotel card, or short-lived credential, stops working at checkout, is made for one guest, and is new each stay. The IETF draft calls static keys an antipattern for agents.](/postimages/charts/the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means-scene-1.svg)
 
 2. Agents must be **uniquely identified**: WIMSE identifier (or SPIFFE ID) as the primary. One identifier per agent. Stable for the lifetime of the workload identity. [^2]
 
 3. Credentials must be **short-lived**. Dynamic issuance, automatic rotation, no manual expiration management. The draft points to SPIFFE as a deployed reference implementation. [^3]
 
 4. Delegation has three flavors that need to be modeled explicitly: user delegates to agent (Authorization Code Grant), agent acts on its own behalf (Client Credentials), agent is invoked by another agent or system (agent-as-protected-resource). Each has a different OAuth flow. [^4]
-
-![Static API Keys vs Short-Lived Dynamic Credentials](/postimages/charts/the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means-diagram-2.svg)
 
 5. **Transaction tokens** reduce risk in multi-agent chains. Rather than passing the original access token between microservices and downstream agents, the receiver exchanges it for a transaction-scoped, downscoped token bound to a specific operation. This limits blast radius. [^5]
 

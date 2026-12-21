@@ -69,6 +69,8 @@ Its effective state is spread across an orchestrator, a model session, one or mo
 
 Ending the model session leaves queued work untouched. Stopping the orchestrator may leave a delegated credential valid. A child agent can continue under another identity, and a scheduled callback can fire after tool access is cut. None of those actions will recover an email already sent, a payment already moved, or a package already published.
 
+![You stopped the agent, but the work kept going. A person presses stop and the agent switches off. Still going somewhere else: its helper, a second agent that is still working; its key, access nobody switched off; its queue, jobs already waiting to run; and its timer, a task set to start later. Stopped means every path is closed and someone checked. A sent email stays sent.](/postimages/charts/the-halt-you-never-tested-scene-1.svg)
+
 A reliable halt behaves like a distributed transaction across the agent's **authority graph**.
 
 ![The Seven Layers of a Reliable Agent Halt](/postimages/charts/the-halt-you-never-tested-diagram-2.svg)
@@ -132,9 +134,6 @@ High-impact actions should face stronger controls. Approving each action indepen
 An agent may perform ten individually acceptable actions whose combined effect crosses the organization's risk tolerance. A fleet may keep every agent inside its local threshold while collectively exhausting the same customer's, business process's, or tenant's risk capacity.
 
 A March 2026 governance paper defined an [irreversibility budget](https://arxiv.org/abs/2603.03515) as a cumulative allowance for actions that can't be fully undone, with mandatory human reauthorization when the budget is exhausted. The term is prior work, not terminology I'm introducing here.
-
-![Fleet-level risk aggregation overshoot, per-effect gates allowing up to 48x risk limit breach while every local gate remained correct](/postimages/charts/the-halt-you-never-tested-chart-2.svg)
-*Source: arXiv:2609.00275*
 
 **Risk tier** establishes the system's assurance baseline. **Action reversibility** adds an execution-time constraint. A reversible read and an irreversible funds transfer shouldn't consume authority in the same way, and one approved payment shouldn't be governed as equivalent to ten thousand approved payments.
 

@@ -38,7 +38,7 @@ An agent can decide which tools to call, plan multi-step actions, operate asynch
 
 The system is no longer executing instructions. It is hosting actors capable of taking actions. That distinction sounds small. Operationally, it changes everything, especially in regulated industries where traceability of every action and change is a hard requirement.
 
-![Traditional Software vs AI Agents: comparison across five dimensions](/postimages/charts/agents-are-not-software-comparison.svg)
+![Software does what you wrote: step 1, step 2, step 3, the same every time. An agent decides what to do and picks its own path as it goes. It picks a tool, asks another agent, or acts again later after you stopped looking. So ask what it is allowed to do, not only what it can do.](/postimages/charts/agents-are-not-software-scene-1.svg)
 
 ---
 

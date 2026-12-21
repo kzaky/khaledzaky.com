@@ -24,6 +24,8 @@ The first time a team tries to move that demo into a real environment, the quest
 
 I see this pattern constantly across the industry. Teams have a working demo and a list of production requirements they had not considered. This is the moment where organizations realize they are not dealing with an AI problem. They are dealing with a platform problem.
 
+![The demo is the tip and the platform is the iceberg. Above the water, a robot stands on a small tip labelled the demo. Below the water are the questions that decide whether it can run for real: who is it acting for, what is it allowed to touch, what if it fails halfway, can we see what it did, and who owns it.](/postimages/charts/why-agentic-ai-needs-a-platform-mindset-scene-1.svg)
+
 ## The prompt trap
 
 Prompting matters. Good prompts improve reliability, reduce ambiguity, and make agent behavior more predictable.

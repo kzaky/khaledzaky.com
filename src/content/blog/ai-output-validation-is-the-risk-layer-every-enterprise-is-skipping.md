@@ -23,7 +23,7 @@ The second is **enterprise AI**. Advise this client on their retirement options.
 
 The problem is that most enterprise teams I talk to are building the second category with the same architectural instincts as the first. They inject a system prompt. They call the API. They check if the response is non-empty. They ship it. That's wishful thinking with a cloud bill.
 
-![Personal Productivity AI](/postimages/charts/ai-output-validation-is-the-risk-layer-every-enterprise-is-skipping-diagram-1.svg)
+![You check the AI's email, so who checks its decisions at work? With your own AI, you read the answer before you hit send, and the worst case is an awkward email. With company AI there are too many answers for anyone to read, and the worst case is a harmed customer. A wrong answer looks just like a right one, so the check has to be built in.](/postimages/charts/ai-output-validation-is-the-risk-layer-every-enterprise-is-skipping-scene-1.svg)
 
 ## What Actually Goes Wrong
 

@@ -62,7 +62,7 @@ I've talked about [why platform engineers should care about identity systems](ht
 
 **Knowledge work.** When I review my own blog agent's output (yes, [I built an AI agent that writes for this blog](https://khaledzaky.com/blog/i-built-an-ai-agent-that-writes-for-my-blog/)), I don't verify every sentence with equal intensity. Factual claims with citations get the hard look: are they real? Technical specifics get checked for correctness, and the voice gets a read for whether it actually sounds like me. Formatting and grammar get a fast scan and nothing more. The scans I skip are the ones where a mistake would not have cost much anyway.
 
-![Verification Tier Model](/postimages/charts/verification-is-a-budget-not-a-default-diagram-2.svg)
+![Do not guard the lunch menu like the vault. A summary of your own notes is easy to undo, so automatic checks are enough. A report others rely on is harder to undo, so it gets checks plus a quick human look. A payment going out cannot be undone, so it gets checks plus a named sign-off. Two questions set the budget: if this is wrong, what breaks, and can we undo it?](/postimages/charts/verification-is-a-budget-not-a-default-scene-1.svg)
 
 ## Not Every Check Should Be an LLM
 

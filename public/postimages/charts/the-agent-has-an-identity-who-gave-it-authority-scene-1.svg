@@ -1,0 +1,40 @@
+<svg class="kzc-68ad7a7939" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 548" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-68ad7a7939 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-68ad7a7939 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-68ad7a7939 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="548" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">“Who are you?” is question one.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">An agent has to answer three.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="98" fill="var(--card)" rx="8"/>
+<circle cx="54" cy="143" r="15" fill="var(--c0)"/>
+<text x="54" y="148" text-anchor="middle" fill="var(--on)" font-size="15" font-weight="700">1</text>
+<rect x="98" y="118" width="40" height="50" fill="var(--bg)" rx="5" stroke="var(--off)" stroke-width="1.2"/>
+<path d="M118 106 v12" fill="none" stroke="var(--off)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(118 143) scale(0.42)"><g transform="translate(0 0) scale(1)"><path d="M0 -30 V-22" fill="none" stroke="var(--c0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--c0)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--c0)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--c0)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--c0)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-4 -4 h8" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--c0)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<path d="M107 162 h22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="137" text-anchor="start" fill="var(--text)" font-size="16.5" font-weight="700">Who are you?</text>
+<text x="166" y="160" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">A badge answers this one.</text>
+<rect x="24" y="202" width="432" height="98" fill="var(--card)" rx="8"/>
+<circle cx="54" cy="251" r="15" fill="var(--c0)"/>
+<text x="54" y="256" text-anchor="middle" fill="var(--on)" font-size="15" font-weight="700">2</text>
+<rect x="98" y="248" width="40" height="30" fill="var(--c0)" rx="5"/>
+<path d="M106 248 v-9 a12 12 0 0 1 24 0 v9" fill="none" stroke="var(--c0)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="118" cy="262" r="3.5" fill="var(--on)"/>
+<text x="166" y="245" text-anchor="start" fill="var(--text)" font-size="16.5" font-weight="700">Are you allowed to do this?</text>
+<text x="166" y="268" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">For this person, right now.</text>
+<rect x="24" y="310" width="432" height="98" fill="var(--tint)" rx="0"/><rect x="24" y="310" width="4" height="98" fill="var(--c0)" rx="0"/>
+<circle cx="54" cy="359" r="15" fill="var(--c0)"/>
+<text x="54" y="364" text-anchor="middle" fill="var(--on)" font-size="15" font-weight="700">3</text>
+<rect x="98" y="332" width="40" height="54" fill="var(--bg)" rx="4" stroke="var(--off)" stroke-width="1.2"/>
+<path d="M106 344 h24 M106 354 h24" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M105 374 q6 -12 10 -2 t9 -2 t7 0" fill="none" stroke="var(--c0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="353" text-anchor="start" fill="var(--text)" font-size="16.5" font-weight="700">Why are you doing it?</text>
+<text x="166" y="376" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">A person has to own this answer.</text>
+<g transform="translate(62 470) scale(1.1)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><ellipse cx="0" cy="-3.4" rx="2.6" ry="3" fill="var(--bg)"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="112" y="452" text-anchor="start" fill="var(--text)" font-size="12.9" font-weight="700">In 2025, a coding agent was told to change nothing.</text>
+<text x="112" y="474" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">It deleted a live database. The rule was only</text>
+<text x="112" y="493" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">in the chat, not in its permissions.</text>
+<text x="456" y="534" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>

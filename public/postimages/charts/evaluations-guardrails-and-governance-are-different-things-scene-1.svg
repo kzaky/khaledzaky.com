@@ -1,0 +1,40 @@
+<svg class="kzc-776095eb88" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 542" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-776095eb88 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-776095eb88 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-776095eb88 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="542" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">One bad AI answer.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Three different jobs.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<text x="24" y="103" text-anchor="start" fill="var(--sub)" font-size="12.7" font-weight="400">Example: a check finds that 42% of an answer is backed by sources.</text>
+<rect x="24" y="116" width="432" height="112" fill="var(--card)" rx="8"/>
+<g transform="translate(66 170) scale(1.1)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-4 -4 h8" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 13 L34 9" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="104" y="154" width="34" height="44" fill="var(--bg)" rx="4" stroke="var(--off)" stroke-width="1.2"/>
+<text x="121" y="181" text-anchor="middle" fill="var(--c0)" font-size="12.5" font-weight="700">42%</text>
+<text x="150" y="144" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">Evaluation</text>
+<text x="448" y="144" text-anchor="end" fill="var(--c0)" font-size="13.5" font-weight="700">Is it good?</text>
+<text x="150" y="174" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Measures it and writes 42%.</text>
+<text x="150" y="195" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">On its own, that changes nothing.</text>
+<rect x="24" y="240" width="432" height="112" fill="var(--card)" rx="8"/>
+<g transform="translate(66 294) scale(1.1)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-3" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="10" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-4 -4 h8" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 13 L34 9" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="121" cy="300" r="17" fill="var(--c0)"/>
+<rect x="111" y="296.5" width="20" height="7" fill="var(--on)" rx="2"/>
+<text x="150" y="268" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">Guardrail</text>
+<text x="448" y="268" text-anchor="end" fill="var(--c0)" font-size="13.5" font-weight="700">Is it allowed?</text>
+<text x="150" y="298" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Blocks it, because a rule says so.</text>
+<text x="150" y="319" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">Fixing the cause is not its job.</text>
+<rect x="24" y="364" width="432" height="112" fill="var(--tint)" rx="0"/>
+<rect x="24" y="364" width="4" height="112" fill="var(--c0)" rx="0"/>
+<g transform="translate(66 422) scale(1.5)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<rect x="100" y="402" width="38" height="46" fill="var(--bg)" rx="4" stroke="var(--off)" stroke-width="1.2"/>
+<path d="M107 414 l3 3 l5 -6 M107 428 l3 3 l5 -6" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 415 h11 M120 429 h11 M107 440 h24" fill="none" stroke="var(--off)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="392" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">Governance</text>
+<text x="448" y="392" text-anchor="end" fill="var(--c0)" font-size="13.5" font-weight="700">What happens next?</text>
+<text x="150" y="422" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Tells the owner and opens an incident.</text>
+<text x="150" y="443" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">Decides what must pass before release.</text>
+<text x="24" y="506" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">If nobody has to act on the score,</text>
+<text x="24" y="527" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">you have a dashboard.</text>
+<text x="456" y="527" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>
