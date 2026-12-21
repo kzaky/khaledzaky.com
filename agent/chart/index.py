@@ -33,6 +33,12 @@ from renderers.framework import render_framework_diagram
 from renderers.pie import render_pie_chart
 from renderers.pie import title_warnings as pie_title_warnings
 from renderers.progression import render_progression_diagram
+from renderers.scenes import (
+    render_cases_diagram,
+    render_contrast_diagram,
+    render_share_diagram,
+    scene_alt_text,
+)
 from renderers.stack import render_stack_diagram
 from renderers.timeline import render_timeline_diagram
 from renderers.venn import render_venn_diagram
@@ -480,6 +486,7 @@ def _render_chart(data_point, title):
 
 
 _EXPLAINERS = ("steps", "scorecard", "paths")
+_SCENES = ("contrast", "cases", "share")
 
 
 def _spec_fields(spec_str):
@@ -504,6 +511,8 @@ def _diagram_alt(spec_str):
     kind = fields[0].lower() if fields else ""
     if kind in _EXPLAINERS and len(fields) > 1:
         return explainer_alt_text(kind, fields[1:], meta.get("takeaway", ""))
+    if kind in _SCENES and len(fields) > 1:
+        return scene_alt_text(kind, fields[1:], meta.get("takeaway", ""))
     title = _escape_xml(fields[1]) if len(fields) > 1 else "Diagram"
     if not meta.get("takeaway"):
         return title
@@ -525,6 +534,9 @@ def _render_diagram(spec_str, reasons=None):
     fields = parts[1:]
 
     diagram_renderers = {
+        "contrast": render_contrast_diagram,
+        "cases": render_cases_diagram,
+        "share": render_share_diagram,
         "steps": render_steps_diagram,
         "scorecard": render_scorecard_diagram,
         "paths": render_paths_diagram,

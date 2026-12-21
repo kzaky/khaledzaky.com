@@ -677,6 +677,7 @@ If no chart is warranted, output nothing at all."""
 
 
 _NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+_MIN_WORDS_FOR_SCENE = 600
 _MAX_TAKEAWAY_WORDS = 25
 _MIN_EVIDENCE_WORDS = 6
 
@@ -727,12 +728,71 @@ def _grounded_diagram_specs(specs, post_body):
             why = f"it shows a number the post does not have ({', '.join(stray[:3])})"
         elif _plain_words(takeaway) in seen:
             why = "another figure already makes the same point"
+        elif _scene_problem(comment):
+            why = _scene_problem(comment)
         else:
             seen.add(_plain_words(takeaway))
             kept.append((anchor, f"<!-- DIAGRAM: {drawn} -->"))
             continue
         dropped.append(f"'{name[:60]}': {why}")
     return kept, dropped
+
+
+# The figures that carry a post's idea to someone who never opens it. The planner has to
+# offer one of these before a grid, a stack or circles (2026-12-20 figure sweep: 17 posts
+# had shapes that repeated a table or drew labels, and had to be redrawn by hand).
+_SCENE_TYPES = ("contrast", "cases", "share")
+_SCENE_ICONS = (
+    "robot", "robot-happy", "robot-worried", "robot-asleep", "robot-team", "person", "people", "referee", "lifeguard",
+    "key", "card", "badge", "passport", "lock", "door-open", "door-closed", "fence", "shield",
+    "document", "checklist", "paper-stack", "camera", "magnifier", "dashboard", "chart-rising", "calendar", "clock", "bug",
+    "bell", "toast", "house", "house-fire", "car", "bank", "envelope", "stop-sign", "window")
+# Longest text, in characters, for (name, second cell, third cell or point). The renderer
+# refuses text that does not fit, which loses the figure, so it is caught here while the
+# model can still shorten it. test_scene_figures.py checks the two agree.
+_SCENE_LIMITS = {"contrast": (20, 44, 40), "cases": (34, 76, 32), "share": (28, 8, 50)}
+
+
+def _scene_problem(comment):
+    """Why a scene spec could not be drawn, or "" when it is fine or is not a scene."""
+    inner = comment.strip().removeprefix("<!--").removesuffix("-->").strip().removeprefix("DIAGRAM:")
+    fields = [f.strip() for f in inner.split("|")]
+    kind = fields[0].lower()
+    if kind not in _SCENE_TYPES:
+        return ""
+    if len(fields) < 3:
+        return "it has no title or no parts"
+    if len(fields[1]) > 68:
+        return f"its title is {len(fields[1])} characters (68 at most)"
+    rows = [f for f in fields[2:] if f and not re.match(r"(?i)(close|note|takeaway|evidence)\s*:", f)]
+    low, high = {"contrast": (2, 2), "cases": (2, 4), "share": (1, 3)}[kind]
+    if not low <= len(rows) <= high:
+        return f"a {kind} figure needs {low} to {high} parts, not {len(rows)}"
+    if sum(r.startswith("*") for r in rows) > 1:
+        return "it marks more than one part with '*'"
+    for r in rows:
+        cells = [c.strip() for c in r.lstrip("* ").split(";")]
+        ok = {"contrast": 4 <= len(cells) <= 7, "cases": len(cells) in (3, 4), "share": len(cells) == 4}[kind]
+        if not ok:
+            return f"the part '{cells[-1][:30]}' has {len(cells)} cells, which a {kind} figure cannot draw"
+        if cells[0].lower() not in _SCENE_ICONS:
+            return f"there is no icon called '{cells[0][:30]}'"
+        if kind == "share" and not re.fullmatch(r"\d+\s*/\s*\d+|\d+(\.\d+)?\s*%", cells[2]):
+            return f"'{cells[2][:20]}' is not a share like 25/30 or 31.7%"
+        name, second, third = _SCENE_LIMITS[kind]
+        for cell, limit in zip(cells[1:], (name, second, *[third] * 4), strict=False):
+            if len(cell) > limit:
+                return f"'{cell[:40]}...' is {len(cell)} characters ({limit} at most)"
+    for f in fields[2:]:
+        if re.match(r"(?i)close\s*:", f):
+            for cell, limit in zip(f.split(":", 1)[1].split(";"), (90, 110), strict=False):
+                if len(cell.strip()) > limit:
+                    return f"its closing line is {len(cell.strip())} characters ({limit} at most)"
+    return ""
+
+
+def _is_scene(comment):
+    return re.match(rf"<!--\s*DIAGRAM:\s*(?:{'|'.join(_SCENE_TYPES)})\b", comment, re.I) is not None
 
 
 def _insert_diagram_placeholders(post_body):
@@ -759,13 +819,42 @@ table row) that proves the takeaway. If you cannot quote the post, there is no f
 The takeaway must agree with the author's argument. If the post argues a common view is wrong,
 the figure shows why it is wrong, never the common view.
 
-STEP 2. Choose the type that carries the takeaway. Try 1 to 3 first: they explain something.
-Types 4 to 10 only show a shape.
+STEP 2. Plan the LEAD FIGURE first. It is one scene (type A, B or C) that a stranger would
+understand, remember and repost without ever opening the post. Work it out in this order:
+   a. Say the post's main point the way you would to a smart friend who does not work in tech.
+   b. Find something from ordinary life that works the same way, and that the reader has already
+      felt: a hotel card that stops at checkout, burnt toast that is not a house fire, a driving
+      test. Each part of it must match a part of the post's point. If one part does not match,
+      find another comparison. If the post already uses a comparison, use the author's.
+   c. Write a title of two short sentences, 68 characters at most in all: the everyday thing,
+      then the turn ("An API key is a house key. Your agent needs a hotel card.").
+   If a number in the post is the surprise, use type C and let the number be the title.
+   Do not reuse the comparisons in the examples below; they belong to other posts.
+Put the lead figure where the post first makes that point. Then add types 1 to 3 only if a second
+point needs a figure. Types 4 to 10 only show a shape: use one when the post describes a real
+system or sequence that the reader has to see, and never as the only figure.
 
 Every spec ends with these two fields, which are checked by code and never drawn:
    | takeaway: the sentence | evidence: the words copied from the post
 
 DIAGRAM TYPES you can specify:
+A. **contrast** — Two things side by side: the one people have and the one they need, or the everyday thing and its match
+   Format: <!-- DIAGRAM: contrast | Title | icon;Name;What it stands for;point;point | *icon;Name;What it stands for;point;point | close: The line to remember;optional plain detail | note: optional source | takeaway: ... | evidence: ... -->
+   Example: <!-- DIAGRAM: contrast | An API key is a house key. Your agent needs a hotel card. | key;House key;A static API key;Works until you change the lock;Anyone with a copy gets in | *card;Hotel card;A short-lived credential;Stops working at checkout;Made for one guest | close: Give each agent its own card. | takeaway: Agents need credentials that expire on their own. | evidence: ... -->
+   Name 20 characters at most, what it stands for 44, each point 40, 1 to 4 points a side.
+
+B. **cases** — Two to four situations that look alike and need different answers
+   Format: <!-- DIAGRAM: cases | Title | icon;Name;What it is;What to do | *icon;Name;What it is;What to do | close: ... | takeaway: ... | evidence: ... -->
+   Example: <!-- DIAGRAM: cases | Burnt toast is not a house fire. Does your AI know the difference? | toast;Burnt toast;A soft fail. The checker is not sure.;Log it or ask a person | *house-fire;House fire;A hard fail. It broke a clear rule.;Block it now | close: Decide the response before the alarm rings. | takeaway: Different failures need different responses. | evidence: ... -->
+   Name 34 characters at most, what it is 76, what to do 32.
+
+C. **share** — One surprising share, drawn as shapes that are filled or empty
+   Format: <!-- DIAGRAM: share | Title | icon;Who;25/30;what the filled ones are | *icon;Who;96%;what the filled ones are | close: ... | note: the source | takeaway: ... | evidence: ... -->
+   The value is copied from the post as "25/30" (up to 50 in total) or "31.7%". 1 to 3 rows.
+   Who 28 characters at most, what the filled ones are 50.
+
+Icons for A, B and C: {", ".join(_SCENE_ICONS)}.
+
 1. **steps** — What happened, in order, with the weak point marked (2 to 6 steps)
    Format: <!-- DIAGRAM: steps | Title | Step;detail | *The weak step;detail;Short label | Step;detail | fix: what closes it | note: scope or limit | takeaway: ... | evidence: ... -->
    Example: <!-- DIAGRAM: steps | How a hijacked agent got past the passkey check | It tries to change the email;It has no passkey, so the site blocks it. | *It adds its own passkey;The site only checks that someone is signed in.;The hole | It tries again;The site accepts the new passkey. | fix: Ask for an existing passkey before adding a new one. | takeaway: The check failed because anyone signed in could add a passkey. | evidence: requiring a passkey to change the recovery email, but not to add a new passkey, still fails -->
@@ -779,7 +868,7 @@ DIAGRAM TYPES you can specify:
    Icons: robot, robot-as-person, robot-with-permission, person, person-in-cloud, window, lock.
    Routes fit about 27 characters, what is seen about 16.
 
-In types 1 to 3, '*' marks ONE thing: the thing the takeaway is about. The title states the
+In types A to C and 1 to 3, '*' marks ONE thing: the thing the takeaway is about. The title states the
 finding ("Only one did the job safely"), not the topic ("Comparison of controls").
 
 4. **architecture** — Conceptual system flow: inputs -> processing steps -> outputs (best for pipeline, platform, or system overviews)
@@ -816,12 +905,13 @@ finding ("Only one did the job safely"), not the topic ("Comparison of controls"
    Example: <!-- DIAGRAM: venn | Agent Identity | Human;Decisions;Accountability | Agent;Reasons like humans;Executes like machines | Machine;Deterministic;Static credentials -->
 
 Rules:
-1. Most posts need one figure and some need none. Three is the limit. Never two figures with the same takeaway.
+1. A post gets its lead figure, and at most two more. Never two figures with the same takeaway. If the post is a short notice or a walkthrough with no idea to carry, output nothing.
 2. Draw the post's own findings, tests and examples first. A generic picture of the topic is worse than no figure.
 3. Every number in the figure must already be in the post. Never add a fact, name or result.
 4. Do not draw a simple list, or repeat a table that already makes the point.
 5. If the post says something is limited, scripted or an example, say so in "note:".
-6. Keep the author's words for things. Short words, no jargon the post does not explain.
+6. The everyday side of a lead figure may use plain words the post does not have. The other side may only say what the post says. Never name the author's employer or draw a brand, a real person or a film or cartoon character.
+   Keep the author's words for things. Short words, no jargon the post does not explain.
 7. The placeholder goes on its own line AFTER the paragraph it supports, in the exact format above.
 
 Do NOT output the draft. Output ONLY placeholder specs, one per line, in exactly this form:
@@ -835,6 +925,25 @@ If no diagram is warranted, output nothing at all."""
         raw = _invoke_model(insertion_prompt, temperature=0.0, max_tokens=2500, label="diagram_placeholders")
         proposed = _parse_placeholder_specs(_strip_haiku_wrapper(raw.strip()))
         specs, dropped = _grounded_diagram_specs(proposed, post_body)
+        if (proposed or len(post_body.split()) >= _MIN_WORDS_FOR_SCENE) and not any(_is_scene(c) for _, c in specs):
+            # One more try, told exactly what was wrong. A lost lead figure is the expensive
+            # failure: what is left is the grid the reader scrolls past.
+            why = "\n".join(f"- {d}" for d in dropped) or "- there was no type A, B or C figure"
+            raw = _invoke_model(
+                f"{insertion_prompt}\n\nYOUR LAST ANSWER HAD NO USABLE LEAD FIGURE:\n{why}\n"
+                "Output one line only: a corrected or new type A, B or C figure for the post's main point. "
+                "If the post truly has no idea to carry, output nothing.",
+                temperature=0.0, max_tokens=1200, label="diagram_lead_retry")
+            again = _parse_placeholder_specs(_strip_haiku_wrapper(raw.strip()))
+            retry, more = _grounded_diagram_specs(again, post_body)
+            proposed, dropped = proposed + again, dropped + more
+            points = {p for _, c in retry for p in re.findall(r"takeaway:\s*([^|]*?)\s*(?:\||-->)", c)}
+            retry = [(a, c) for a, c in retry if _is_scene(c)][:1]
+            specs = retry + [(a, c) for a, c in specs if not (retry and any(p in c for p in points))]
+            if not retry:
+                _REVIEW_FINDINGS.append("[structure/NOTE] - — no lead figure: the agent found no everyday scene for the "
+                                        "main point. Worth drawing one by hand before you share the post")
+        specs.sort(key=lambda s: not _is_scene(s[1]))  # the cut to three never drops the lead
         updated, inserted = _apply_placeholder_specs(post_body, specs[:3])
         for reason in dropped:
             _REVIEW_FINDINGS.append(f"[structure/NOTE] - — figure not added: {reason}")
