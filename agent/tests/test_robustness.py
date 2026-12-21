@@ -541,3 +541,90 @@ def test_a_ratio_in_one_row_does_not_switch_on_labelled_rows():
     rows = cmp.parse_comparison_rows(["Before", "After", "Defect cost:1:10:100 ratio", "Review:none"])
     assert all(len(r) == 2 for r in rows)
 
+
+
+# ---------------------------------------------------------------------------
+# Perplexity rate limiting: five sonar-pro requests sent at once got one answer and
+# four "429 Too Many Requests" on every run from 2026-11-28 to 2026-12-20.
+# ---------------------------------------------------------------------------
+
+class _PplxResponse:
+    def __init__(self, payload):
+        self._payload = payload
+
+    def read(self):
+        return json.dumps(self._payload).encode("utf-8")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def _pplx_429(retry_after=None):
+    headers = {"Retry-After": retry_after} if retry_after is not None else {}
+    return urllib.error.HTTPError("https://api.perplexity.ai/chat/completions", 429,
+                                  "Too Many Requests", headers, None)
+
+
+class TestPerplexityRateLimit:
+    def setup_method(self):
+        self.mod = _load("research")
+        self.mod._perplexity_key_cache[0] = "test-key"
+        self.sleeps = []
+        self._patches = [patch.object(self.mod.time, "sleep", side_effect=self.sleeps.append)]
+        for p in self._patches:
+            p.start()
+
+    def teardown_method(self):
+        for p in self._patches:
+            p.stop()
+
+    def test_a_429_is_retried_and_the_answer_is_kept(self):
+        ok = _PplxResponse({"choices": [{"message": {"content": "answer"}}], "citations": ["https://a.example"]})
+        with patch.object(self.mod.urllib.request, "urlopen", side_effect=[_pplx_429(), _pplx_429(), ok]) as opened:
+            result = self.mod.perplexity_search("q")
+        assert result == {"text": "answer", "citations": ["https://a.example"]}
+        assert opened.call_count == 3
+        assert len(self.sleeps) == 2 and self.sleeps[1] > self.sleeps[0] > 0
+
+    def test_retry_after_is_honoured_and_capped(self):
+        ok = _PplxResponse({"choices": [{"message": {"content": "x"}}]})
+        with patch.object(self.mod.urllib.request, "urlopen", side_effect=[_pplx_429("3"), _pplx_429("600"), ok]):
+            assert self.mod.perplexity_search("q")["text"] == "x"
+        assert self.sleeps == [3.0, self.mod.PERPLEXITY_MAX_WAIT_SECONDS]
+
+    def test_gives_up_after_the_attempt_limit_and_degrades_to_none(self):
+        errors = [_pplx_429() for _ in range(self.mod.PERPLEXITY_MAX_ATTEMPTS)]
+        with patch.object(self.mod.urllib.request, "urlopen", side_effect=errors) as opened:
+            assert self.mod.perplexity_search("q") is None
+        assert opened.call_count == self.mod.PERPLEXITY_MAX_ATTEMPTS
+        assert len(self.sleeps) == self.mod.PERPLEXITY_MAX_ATTEMPTS - 1
+
+    def test_other_http_errors_are_not_retried(self):
+        boom = urllib.error.HTTPError("https://api.perplexity.ai/chat/completions", 401, "Unauthorized", {}, None)
+        with patch.object(self.mod.urllib.request, "urlopen", side_effect=[boom]) as opened:
+            assert self.mod.perplexity_search("q") is None
+        assert opened.call_count == 1 and self.sleeps == []
+
+    def test_no_more_than_the_gate_allows_run_at_once(self):
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+        lock, state = threading.Lock(), {"now": 0, "peak": 0}
+        release = threading.Event()
+
+        def slow_open(req, timeout=30):
+            with lock:
+                state["now"] += 1
+                state["peak"] = max(state["peak"], state["now"])
+            release.wait(0.2)
+            with lock:
+                state["now"] -= 1
+            return _PplxResponse({"choices": [{"message": {"content": "x"}}]})
+
+        with patch.object(self.mod.urllib.request, "urlopen", side_effect=slow_open), \
+                ThreadPoolExecutor(max_workers=5) as pool:
+            results = list(pool.map(self.mod.perplexity_search, [f"q{i}" for i in range(5)]))
+        assert all(r and r["text"] == "x" for r in results)
+        assert state["peak"] <= self.mod.PERPLEXITY_MAX_CONCURRENCY
