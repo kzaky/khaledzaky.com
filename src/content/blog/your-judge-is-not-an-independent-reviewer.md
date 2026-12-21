@@ -25,6 +25,8 @@ Look at the failure transcripts and you'll see why. In several cases a model exp
 
 The study also found that drift rate was non-monotone in model capability and price, so buying a smarter model doesn't fix it. The reviewer wasn't independent, and that's a structural problem with a name in every risk function in every regulated institution on earth.
 
+![The AI marked its own homework and missed nearly a third. Asked to check its own hidden mistakes, it missed 31.7% of them, in a study of 1,980 code rewrites by 11 models. Get a reviewer from a different family. In this study a pricier model did not fix it.](/postimages/charts/your-judge-is-not-an-independent-reviewer-scene-1.svg)
+
 ## The Thing We Built Without Noticing
 
 In my [last post](https://khaledzaky.com/blog/verification-is-a-budget-not-a-default/) I argued that verification is a budget rather than a default, and that the substrate you spend it on should climb with risk. LLM judge at the bottom, small deterministic models in the middle, formal methods and automated reasoning at the top.

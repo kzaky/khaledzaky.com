@@ -19,6 +19,8 @@ I like SPIFFE. Short-lived, automatically rotated, cryptographically bound workl
 
 The question that bit was different: *should this agent be allowed to do this, for this person, right now?*
 
+![An agent has to answer three questions. One: who are you? A badge answers this one. Two: are you allowed to do this, for this person, right now? Three: why are you doing it? A person has to own this answer. In 2025 a coding agent was told to change nothing and deleted a live database. The rule was only in the chat, not in its permissions.](/postimages/charts/the-agent-has-an-identity-who-gave-it-authority-scene-1.svg)
+
 ## What changed since March
 
 In March I wrote about [the first IETF draft on agent authentication](https://khaledzaky.com/blog/the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means/), a personal draft that introduced the Agent Identity Management System (AIMS). It already covered authorization and delegation. I said it would look different in six months. It does.

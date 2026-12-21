@@ -1006,6 +1006,126 @@
       "note": "'detection jumped to 97%' implied a starting figure the study does not give; dropped the self-referential 'and I'm stating it plainly'; added the five-run rerun result",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "ebe900d",
+      "slug": "the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means",
+      "classes": [
+        "visual"
+      ],
+      "note": "Two figures both compared static keys with short-lived credentials; one house key vs hotel card scene replaces them",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "ebe900d",
+      "slug": "agents-are-not-software",
+      "classes": [
+        "visual"
+      ],
+      "note": "The comparison figure was a table drawn as a picture; replaced with a fixed path vs chosen path scene",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "ebe900d",
+      "slug": "evaluations-guardrails-and-governance-are-different-things",
+      "classes": [
+        "visual"
+      ],
+      "note": "The three-layer figure rendered only one layer; replaced with one bad answer handled by all three",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "ebe900d",
+      "slug": "ai-output-validation-is-the-risk-layer-every-enterprise-is-skipping",
+      "classes": [
+        "visual"
+      ],
+      "note": "The figure showed the personal side only and lost the enterprise side it was meant to contrast",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "ebe900d",
+      "slug": "from-guardrails-to-operating-model-the-agent-control-plane",
+      "classes": [
+        "visual"
+      ],
+      "note": "The operating model figure was a grid of labels; replaced with a control tower scene",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "ebe900d",
+      "slug": "everyone-is-building-evaluators-almost-nobody-is-building-decision-engines",
+      "classes": [
+        "visual"
+      ],
+      "note": "The eval stack figure had scrambled labels; replaced with the alarm-to-nobody flow the text describes",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "ebe900d",
+      "slug": "verification-is-a-budget-not-a-default",
+      "classes": [
+        "visual"
+      ],
+      "note": "The tier model figure clipped its text; replaced with three risk levels and the check each one gets",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "ebe900d",
+      "slug": "agent-observability-the-missing-layer-in-agentic-ai-platforms",
+      "classes": [
+        "visual"
+      ],
+      "note": "The bar chart values contradicted the sentence above it (97% per step, 72% end to end); a second figure had scrambled pairs",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "ebe900d",
+      "slug": "the-agent-is-traveling-on-your-passport",
+      "classes": [
+        "visual"
+      ],
+      "note": "The passport figure was two rows of boxes; redrawn as a border scene, with the caption reworded to match",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "ebe900d",
+      "slug": "your-agent-control-plane-has-a-coverage-problem",
+      "classes": [
+        "visual"
+      ],
+      "note": "The coverage map was a label grid; replaced with a front door and side door scene",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "ebe900d",
+      "slug": "the-halt-you-never-tested",
+      "classes": [
+        "visual"
+      ],
+      "note": "A chart with a single bar (48) carried no comparison; removed, and the paths that survive a stop are now drawn",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "ebe900d",
+      "slug": "the-model-didnt-change-the-decision-did",
+      "classes": [
+        "visual"
+      ],
+      "note": "A diagram and a chart both repeated the table; one figure replaces them",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."

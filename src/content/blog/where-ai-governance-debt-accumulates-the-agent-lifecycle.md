@@ -17,6 +17,8 @@ The agent works, so it expands. Another team copies the pattern. A model version
 
 That is governance debt.
 
+![Everyone watched the first agent, so who is watching the tenth? On launch day four people watch agent 1. Agent 10 stands alone with a new model version, a patched prompt, one more tool, and a first owner who moved teams, while the approval on file is still the first one. That gap is governance debt.](/postimages/charts/where-ai-governance-debt-accumulates-the-agent-lifecycle-scene-1.svg)
+
 [Gartner projects](https://neontri.com/blog/enterprise-ai-agents/) that 40% of enterprise applications will embed task-specific AI agents by end of 2026, up from less than 5% at the start of that year. That kind of proliferation is the exact condition under which "first agent" governance practices collapse under their own weight. [Microsoft's Cloud Adoption Framework](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/integrate-manage-operate) documents the result: without standardized rollout, monitoring, and maintenance patterns, organizations face "shadow AI proliferation, unpredictable budget overruns, and the accumulation of unused agents that expand the attack surface."
 
 ![Enterprise application AI agent embedding forecast: 5% end of 2025 vs. 40% end of 2026 (Gartner via Neontri)](/postimages/charts/where-ai-governance-debt-accumulates-the-agent-lifecycle-chart-1.svg)

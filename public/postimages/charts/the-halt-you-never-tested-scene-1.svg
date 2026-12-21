@@ -1,0 +1,47 @@
+<svg class="kzc-a512ee76cf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 584" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-a512ee76cf { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-a512ee76cf { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-a512ee76cf { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="584" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">You stopped the agent.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The work kept going.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="116" fill="var(--card)" rx="8"/>
+<g transform="translate(76 150) scale(1.45)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<path d="M90 165 L146 146" fill="none" stroke="var(--text)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="140" y="142" width="52" height="34" fill="var(--off)" rx="6"/>
+<circle cx="166" cy="142" r="15" fill="var(--c0)"/>
+<text x="166" y="196" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Stop</text>
+<path d="M206 156 H236" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M231 150.5 l6 5.5 l-6 5.5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(284 146) scale(1.2)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><path d="M-10.5 -10 q3.5 3.5 7 0 M3.5 -10 q3.5 3.5 7 0" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 -4 h8" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="334" y="146" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">The agent</text>
+<text x="334" y="166" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">has stopped.</text>
+<text x="24" y="240" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">Still going, somewhere else</text>
+<rect x="24" y="254" width="206" height="98" fill="var(--card)" rx="8"/>
+<g transform="translate(62 299) scale(0.88)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-5 -5.5 q5 4.5 10 0" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="100" y="288" text-anchor="start" fill="var(--text)" font-size="14.5" font-weight="700">Its helper</text>
+<text x="100" y="309" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">A second agent,</text>
+<text x="100" y="326" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">still working</text>
+<rect x="250" y="254" width="206" height="98" fill="var(--card)" rx="8"/>
+<g transform="translate(285 302) scale(1.9)"><circle cx="-6" cy="0" r="5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 0 H11 M7 0 V5 M11 0 V5" fill="none" stroke="var(--c0)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="326" y="288" text-anchor="start" fill="var(--text)" font-size="14.5" font-weight="700">Its key</text>
+<text x="326" y="309" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Access nobody</text>
+<text x="326" y="326" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">switched off</text>
+<rect x="24" y="366" width="206" height="98" fill="var(--card)" rx="8"/>
+<rect x="42" y="394" width="40" height="11" fill="var(--c0)" rx="3"/><rect x="42" y="409" width="40" height="11" fill="var(--off)" rx="3"/><rect x="42" y="424" width="40" height="11" fill="var(--off)" rx="3"/>
+<text x="100" y="400" text-anchor="start" fill="var(--text)" font-size="14.5" font-weight="700">Its queue</text>
+<text x="100" y="421" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Jobs already</text>
+<text x="100" y="438" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">waiting to run</text>
+<rect x="250" y="366" width="206" height="98" fill="var(--card)" rx="8"/>
+<circle cx="288" cy="414" r="20" fill="none" stroke="var(--off)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M288 402 V414 L297 420" fill="none" stroke="var(--c0)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="326" y="400" text-anchor="start" fill="var(--text)" font-size="14.5" font-weight="700">Its timer</text>
+<text x="326" y="421" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">A task set to</text>
+<text x="326" y="438" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">start later</text>
+<rect x="24" y="486" width="432" height="62" fill="var(--tint)" rx="0"/>
+<rect x="24" y="486" width="4" height="62" fill="var(--c0)" rx="0"/>
+<text x="44" y="513" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Stopped means every path is closed.</text>
+<text x="44" y="534" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">And someone checked. A sent email stays sent.</text>
+<text x="456" y="570" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>

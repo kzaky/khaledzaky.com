@@ -1,0 +1,58 @@
+<svg class="kzc-7eab8b9ef6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 508" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-7eab8b9ef6 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-7eab8b9ef6 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-7eab8b9ef6 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="508" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Every step is 97% right.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The whole job is not.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="120" fill="var(--card)" rx="8"/>
+<text x="44" y="122" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">One job, ten steps</text>
+<path d="M69 160 h11" fill="none" stroke="var(--off)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="54" cy="160" r="15" fill="var(--c0)"/>
+<path d="M48 160.5 l4.3 4.5 l8 -9.8" fill="none" stroke="var(--on)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 160 h11" fill="none" stroke="var(--off)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="160" r="15" fill="var(--c0)"/>
+<path d="M89 160.5 l4.3 4.5 l8 -9.8" fill="none" stroke="var(--on)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M151 160 h11" fill="none" stroke="var(--off)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="136" cy="160" r="15" fill="var(--c0)"/>
+<path d="M130 160.5 l4.3 4.5 l8 -9.8" fill="none" stroke="var(--on)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 160 h11" fill="none" stroke="var(--off)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="177" cy="160" r="15" fill="var(--c0)"/>
+<path d="M171 160.5 l4.3 4.5 l8 -9.8" fill="none" stroke="var(--on)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M233 160 h11" fill="none" stroke="var(--off)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="218" cy="160" r="15" fill="var(--c0)"/>
+<path d="M212 160.5 l4.3 4.5 l8 -9.8" fill="none" stroke="var(--on)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274 160 h11" fill="none" stroke="var(--off)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="259" cy="160" r="15" fill="var(--c0)"/>
+<path d="M253 160.5 l4.3 4.5 l8 -9.8" fill="none" stroke="var(--on)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315 160 h11" fill="none" stroke="var(--off)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="160" r="15" fill="var(--c0)"/>
+<path d="M294 160.5 l4.3 4.5 l8 -9.8" fill="none" stroke="var(--on)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M356 160 h11" fill="none" stroke="var(--off)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="341" cy="160" r="15" fill="var(--c0)"/>
+<path d="M335 160.5 l4.3 4.5 l8 -9.8" fill="none" stroke="var(--on)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M397 160 h11" fill="none" stroke="var(--off)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="382" cy="160" r="15" fill="var(--c0)"/>
+<path d="M376 160.5 l4.3 4.5 l8 -9.8" fill="none" stroke="var(--on)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="423" cy="160" r="15" fill="var(--c0)"/>
+<path d="M417 160.5 l4.3 4.5 l8 -9.8" fill="none" stroke="var(--on)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="198" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Each one is right 97 times out of 100.</text>
+<path d="M240 220 v16" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M235 231.5 l5 5 l5 -5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="248" width="432" height="162" fill="var(--tint)" rx="0"/><rect x="24" y="248" width="4" height="162" fill="var(--c0)" rx="0"/>
+<text x="44" y="276" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">Do the whole job four times</text>
+<g transform="translate(88 330) scale(1.1)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-5 -5.5 q5 4.5 10 0" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="118" cy="300" r="12" fill="var(--c0)"/><path d="M113 300.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(190 330) scale(1.1)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-5 -5.5 q5 4.5 10 0" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="220" cy="300" r="12" fill="var(--c0)"/><path d="M215 300.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(292 330) scale(1.1)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-5 -5.5 q5 4.5 10 0" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="322" cy="300" r="12" fill="var(--c0)"/><path d="M317 300.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(394 330) scale(1.1)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><ellipse cx="0" cy="-3.4" rx="2.6" ry="3" fill="var(--bg)"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="424" cy="300" r="11" fill="none" stroke="var(--text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M420 296 l8 8 M428 296 l-8 8" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="398" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">About one of them comes out wrong.</text>
+<text x="24" y="442" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">The final answer can still look fine.</text>
+<text x="24" y="465" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">So look at the steps, not only the result.</text>
+<text x="456" y="494" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>

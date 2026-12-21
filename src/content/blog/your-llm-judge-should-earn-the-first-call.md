@@ -13,6 +13,8 @@ A hosting-list rule scores **91.6% accuracy** on a synthetic-email phishing benc
 
 I am writing about a new model, and the baseline is already giving me homework.
 
+![A simple rule beat two AI models at sorting phishing emails in one public test on synthetic emails. One plain rule got 91.6% right, Claude Haiku 4.5 got 81.3% and Jev got 62.6%. Start with the cheapest check that passes and move up only when it cannot do the job.](/postimages/charts/your-llm-judge-should-earn-the-first-call-scene-1.svg)
+
 I rarely find these things first. Most of what I write starts when someone pokes me: a link, a question I cannot answer, a “have you seen this?” Then I go read until I can hold my own in the conversation. It is one of the best parts of working with smart people.
 
 [Karsten Economou](https://www.linkedin.com/in/karsteneconomou) starts this one. He sends me a link to Jev and says we should look at it.

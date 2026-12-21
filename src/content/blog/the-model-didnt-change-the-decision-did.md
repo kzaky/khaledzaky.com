@@ -11,12 +11,9 @@ description: "Changing how you ask a decision model a question moved its accurac
 
 The same model answered the same 1,000 requests, each with the same 150 possible answers.
 
-![Direct Formulation](/postimages/charts/the-model-didnt-change-the-decision-did-diagram-1.svg)
+![Same model and same questions, asked a different way. Asked in one step, Jev got 91% right; asked in two steps it got 68%, which is worse. Laya went from 23% to 44%, which is better. Change how you ask, and test it again: the old score belongs to the old question.](/postimages/charts/the-model-didnt-change-the-decision-did-scene-1.svg)
 
 Asked to choose the answer directly, **Jev** got 91.0% right. Asked the same thing in two steps (how likely each broad category is, then how likely each answer is inside it, combined into one result), it got 68.1% right.
-
-![Jev and Laya accuracy on CLINC150, asked directly vs in two steps](/postimages/charts/the-model-didnt-change-the-decision-did-chart-1.svg)
-*Source: arxiv:2609.33971*
 
 A second model, **Laya**, went the other way on the same restructuring: from 23.1% to 44.4%.
 

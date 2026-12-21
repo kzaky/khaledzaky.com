@@ -1,0 +1,37 @@
+<svg class="kzc-79c4097d5f" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 512" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-79c4097d5f { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-79c4097d5f { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-79c4097d5f { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="512" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Same model. Same questions.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Asked a different way.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="132" width="432" height="124" fill="var(--tint)" rx="0"/><rect x="24" y="132" width="4" height="124" fill="var(--c0)" rx="0"/>
+<g transform="translate(72 184) scale(0.98)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><ellipse cx="0" cy="-3.4" rx="2.6" ry="3" fill="var(--bg)"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="72" y="247" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">Jev</text>
+<rect x="130" y="156" width="116" height="62" fill="var(--off)" rx="8"/>
+<text x="188" y="197" text-anchor="middle" fill="var(--bg)" font-size="27" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">91%</text>
+<rect x="292" y="156" width="116" height="62" fill="var(--c0)" rx="8"/>
+<text x="350" y="197" text-anchor="middle" fill="var(--on)" font-size="27" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">68%</text>
+<path d="M252 187 h30" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M277 181.5 l6 5.5 l-6 5.5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="350" y="240" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="700">Got worse</text>
+<rect x="24" y="272" width="432" height="124" fill="var(--card)" rx="8"/>
+<g transform="translate(72 324) scale(0.98)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-5 -5.5 q5 4.5 10 0" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="72" y="387" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">Laya</text>
+<rect x="130" y="296" width="116" height="62" fill="var(--off)" rx="8"/>
+<text x="188" y="337" text-anchor="middle" fill="var(--bg)" font-size="27" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">23%</text>
+<rect x="292" y="296" width="116" height="62" fill="var(--c0)" rx="8"/>
+<text x="350" y="337" text-anchor="middle" fill="var(--on)" font-size="27" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">44%</text>
+<path d="M252 327 h30" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M277 321.5 l6 5.5 l-6 5.5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="350" y="380" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="700">Got better</text>
+<text x="188" y="117" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">In one step</text>
+<text x="350" y="117" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">In two steps</text>
+<rect x="24" y="414" width="432" height="62" fill="var(--tint)" rx="0"/>
+<rect x="24" y="414" width="4" height="62" fill="var(--c0)" rx="0"/>
+<text x="44" y="441" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Change how you ask, and test it again.</text>
+<text x="44" y="462" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">The old score belongs to the old question.</text>
+<text x="24" y="498" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Correct answers on 1,000 requests. arXiv 2609.33971.</text>
+<text x="456" y="498" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>

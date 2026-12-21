@@ -37,6 +37,8 @@ Three weeks later, during a governance review, someone asks: what controls were 
 
 That's a missing decision engine, not a technology failure.
 
+![The alarm worked and nobody knew what to do next. A check scores the answer 38% against a pass mark of 60%. The alarm goes off. The dashboard shows it, but nobody is told to act. The customer gets the answer anyway, and the review comes three weeks later. A score needs a next step: allow, rewrite, block or ask a named person.](/postimages/charts/everyone-is-building-evaluators-almost-nobody-is-building-decision-engines-scene-1.svg)
+
 This isn't hypothetical. [Galileo's 2026 State of AI Evaluations report](https://galileo.ai/blog/state-of-ai-evaluation), based on more than 500 enterprise AI practitioners, found that 84.9% of organizations experienced AI incidents within six months. The same report found that teams with 90 to 100% evaluation coverage reported much higher reliability than teams below 50% coverage.
 
 That is the point.
@@ -64,11 +66,6 @@ The eval stack answers one question: what did we observe?
 Governance has to answer a different question: what do we do about it?
 
 That distinction sounds small until you try to operate AI systems at production scale in a regulated environment.
-
-![Eval Stack](/postimages/charts/everyone-is-building-evaluators-almost-nobody-is-building-decision-engines-diagram-1.svg)
-
-
-
 
 ## A Score Is Not a Decision
 
@@ -98,8 +95,6 @@ A **soft fail** is a model-judged score below threshold. LLM-as-judge evaluators
 
 Collapsing all three into "fail → block" is how governance systems end up either blocking too aggressively or getting disabled under pressure from the business teams they were supposed to protect.
 
-
-
 ## Dashboards Do Not Govern
 
 A lot of enterprise AI programs will build dashboards before they build decision engines.
@@ -118,8 +113,6 @@ That is the operating gap.
 
 ![AI adoption vs governance maturity gap: organizations regularly using generative AI (71%) vs organizations with mature AI governance model (21%)](/postimages/charts/everyone-is-building-evaluators-almost-nobody-is-building-decision-engines-chart-2.svg)
 *Source: Deloitte, 2026 State of AI in the Enterprise*
-
-
 
 Agents are moving into production faster than the governance model around them is becoming executable. The issue isn't that enterprises lack policies. It's that many policies still don't resolve into runtime decisions.
 

@@ -35,9 +35,7 @@ Prompt filters. Content moderation. Safety classifiers. Policy enforcement. Runt
 
 The distinction matters because measurement, enforcement, and governance solve different problems. Conflating them leaves gaps that don't appear in dashboards, don't surface in reviews, and don't become visible until something fails in production.
 
-
-
-![Evaluations, Guardrails, and Governance: What Each Layer Does](/postimages/charts/evaluations-guardrails-and-governance-are-different-things-diagram-1.svg)
+![One bad AI answer, three different jobs. In this example a check finds that 42% of an answer is backed by sources. Evaluation asks if it is good: it measures the answer and writes 42%, which changes nothing on its own. A guardrail asks if it is allowed: it blocks the answer because a rule says so, and fixing the cause is not its job. Governance asks what happens next: it tells the owner, opens an incident and decides what must pass before release.](/postimages/charts/evaluations-guardrails-and-governance-are-different-things-scene-1.svg)
 
 ## Evaluations Measure
 
@@ -62,8 +60,6 @@ Unlike evaluations, guardrails act. They block. They rewrite. They restrict. The
 Guardrails act on rules. Evaluations produce evidence. These are different operations, even when implemented using the same underlying technology.
 
 [Galileo's guardrails framework](https://galileo.ai/blog/ai-agent-guardrails-framework) cites Forrester research documenting that AI agents fail 70 to 90% of the time on real-world corporate tasks requiring multi-step reasoning and tool use. Consider a guardrail that correctly blocks direct `DROP TABLE` commands in SQL output, but has no defined scope boundary on what the agent is permitted to touch through tool calls in the first place. The guardrail enforced a pattern match. Nobody defined the acceptable action scope. The gap isn't in enforcement. It's in the layer above enforcement.
-
-
 
 ![AI agent failure rates on real-world corporate tasks (70 to 90% failure range, Forrester via Galileo)](/postimages/charts/evaluations-guardrails-and-governance-are-different-things-chart-1.svg)
 *Source: Galileo AI (citing Forrester research)*
@@ -106,8 +102,6 @@ Nothing about the interrogator changed. The scoring logic remained identical. Wh
 
 The debate about whether something is "an eval or a guardrail" often produces more heat than clarity. The question isn't what the check does. The question is what happens after it fires.
 
-
-
 ## From Evidence to Action
 
 Most organizations focus heavily on the first layer. Few think through what follows.
@@ -121,8 +115,6 @@ Interrogators generate evidence. Evidence is evaluated against policy. Runtime c
 This is where most governance programs break down. The organization has measurements. It may even have alerts. But in many organizations, the problem isn't the absence of signals. It's the absence of defined actions when those signals fire.
 
 A [Deloitte AI Risk Survey found that only 27% of companies report conducting regular control testing](https://verifywise.ai/lexicon/control-testing-for-ai-governance) for their AI systems. That means 73% of organizations have controls in place that aren't regularly validated as functional: the architectural equivalent of smoke detectors nobody tests.
-
-
 
 ![Companies conducting regular AI control testing vs. those that do not (27% vs. 73%, Deloitte via VerifyWise)](/postimages/charts/evaluations-guardrails-and-governance-are-different-things-chart-2.svg)
 *Source: [Deloitte AI Risk Survey 2023 via VerifyWise](https://verifywise.ai/lexicon/control-testing-for-ai-governance)*
@@ -147,8 +139,6 @@ The individual posts in this series map directly to these layers:
 The individual concepts matter. The architecture connecting them matters more.
 
 The [Galileo State of AI Evaluation Engineering report](https://galileo.ai/blog/state-of-ai-evaluation), surveying 500+ enterprise AI practitioners, found that 84.9% of organizations experience AI incidents within six months of deployment. Even teams with 90 to 100% evaluation coverage still experience incidents, suggesting that evaluation alone, without a governance response architecture, isn't sufficient.
-
-
 
 ![Evaluation coverage vs. excellent reliability outcomes (32.4% at below 50% coverage vs. 70.3% at 90 to 100% coverage, Galileo State of AI Evaluation Engineering Report)](/postimages/charts/evaluations-guardrails-and-governance-are-different-things-chart-3.svg)
 *Source: Galileo State of AI Evaluation Engineering Report*

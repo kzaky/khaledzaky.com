@@ -1,0 +1,33 @@
+<svg class="kzc-0025e415b9" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 586" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-0025e415b9 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-0025e415b9 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-0025e415b9 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="586" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The alarm worked.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Nobody knew what to do next.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="84" fill="var(--card)" rx="8"/>
+<g transform="translate(68 134) scale(0.95)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-4 -4 h8" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="120" y="133" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">A check scores the answer 38%.</text>
+<text x="120" y="155" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">The pass mark is 60%.</text>
+<path d="M68 180 v16" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M63 191.5 l5 5 l5 -5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="198" width="432" height="84" fill="var(--card)" rx="8"/>
+<path d="M51 252 q5 -5 5 -18 a12 12 0 0 1 24 0 q0 13 5 18 z" fill="var(--c0)"/><circle cx="68" cy="258" r="4.5" fill="var(--c0)"/><path d="M44 228 q-5 8 0 16 M92 228 q5 8 0 16" fill="none" stroke="var(--off)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="237" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">The alarm goes off.</text>
+<text x="120" y="259" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">Right on time.</text>
+<path d="M68 284 v16" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M63 295.5 l5 5 l5 -5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="302" width="432" height="84" fill="var(--card)" rx="8"/>
+<rect x="42" y="324" width="52" height="38" fill="var(--off)" rx="4"/><rect x="47" y="329" width="42" height="28" fill="var(--bg)" rx="2"/><path d="M53 351 v-6 M63 351 v-12 M73 351 v-8 M83 351 v-16" fill="none" stroke="var(--c0)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 368 h20" fill="none" stroke="var(--off)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="341" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">The dashboard shows it.</text>
+<text x="120" y="363" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">Nobody is told to act.</text>
+<path d="M68 388 v16" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M63 399.5 l5 5 l5 -5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="406" width="432" height="84" fill="var(--tint)" rx="0"/><rect x="24" y="406" width="4" height="84" fill="var(--c0)" rx="0"/>
+<g transform="translate(68 450) scale(1.35)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<text x="120" y="445" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">The customer gets the answer anyway.</text>
+<text x="120" y="467" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">The review comes three weeks later.</text>
+<text x="24" y="522" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">A score needs a next step:</text>
+<text x="24" y="544" text-anchor="start" fill="var(--text)" font-size="13.8" font-weight="400">allow, rewrite, block or ask a named person.</text>
+<text x="456" y="572" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>
