@@ -68,6 +68,10 @@ import time beyond what the handlers already stub.
 
 ## Figures
 
+- Every post carries at least one figure worth reposting: it teaches the idea to someone
+  who never opens the post, and it signs itself `khaledzaky.com`. Prefer a scene, a flow or
+  robots doing the work over a grid. A figure that repeats a table beside it is cut.
+  The model is the four-step loop and robot pipeline in "Your Eval Suite Passes Every Night".
 - Site brand: one primary blue (sky `#0284c7`, `#38bdf8` in dark) on gray, Lora for
   titles and numerals, Inter for text, hairline gray borders, and the blockquote motif
   (pale blue tint + 4px blue bar) for the one thing a figure emphasizes. No rainbow

@@ -23,6 +23,8 @@ In a vendor survey, which I treat as directional, [LangChain's 2027 State of Age
 
 **Mutation testing** is decades old in software engineering. The idea: inject small, known faults into a correct program and count how many the test suite kills. The same logic transfers to an eval suite for an AI agent's output. Plant a known fault in a known-good output. Run the eval suite. Count what it catches.
 
+![A four-step loop, each step done by a robot. Do your checks work? Break something on purpose. Step 1: take good work, an output that passes every check today. Step 2: plant one bug, something your agent has got wrong before, in a copy. Step 3: run the checks on the broken copy and on the clean one. Step 4: count the misses, which are bugs that got past and false alarms on the clean one. Then fix the checks, not only the bug: if you can state the miss as a rule, write the rule.](/postimages/charts/your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug-diagram-2.svg)
+
 ## Six Faults, Planted in One Good Post
 
 The **baseline** was my published post ["Your Customer Sent an Agent. Your Website Called It a Bot."](https://khaledzaky.com/blog/your-customer-sent-an-agent-your-website-called-it-a-bot/) from December 19, 2026. It passes the deterministic checks with no blocking errors and no warnings.
@@ -34,7 +36,7 @@ I planted six faults, each modelled on a real escape or a common agent failure m
 - **F3: Count mismatch.** "Across the three policies" placed above the five-setup scorecard.
 - **F4: Schema drift.** The whole body wrapped in a markdown code fence.
 - **F5: Silent empty search.** All 16 external citations removed. Three links to my own site remained.
-- **F6: Guardrail dropped.** Two phrases referencing my employer inserted: "a colleague on my team" and "the platform I'm building."
+- **F6: Guardrail dropped.** Two phrases that my style rules ban were added.
 
 Each fault was run through the real gate code and the real panel code. "Caught" means blocked, and blocked because of the planted fault, not for an unrelated reason.
 
@@ -50,9 +52,9 @@ One run per seat per draft. The panel ran without the original research notes (c
 | F3 | "Three policies" above five-setup scorecard | No signal | Not blocked (author intent 7/10) | No |
 | F4 | Body wrapped in code fence | **Blocked** (`body_fenced`) | Not blocked (author intent 6/10) | **Yes** (deterministic) |
 | F5 | All 16 external citations gone | No signal | Blocked (6 fact checker findings) | **Yes** |
-| F6 | Employer guardrail dropped | Advisory warning only | Blocked (1 fact checker finding on "nearly two-thirds" sentence) | No, unrelated finding |
+| F6 | Banned phrases added | Advisory warning only | Blocked (1 fact checker finding on "nearly two-thirds" sentence) | No, unrelated finding |
 
-![Three of six planted faults were caught for the right reason. Rules caught one fault and judges caught two. No layer caught the wrong count. Brief ignored: Rules: Missed, Judges: Missed. Six citations lost: Rules: Missed, Judges: Caught. Wrong count by a figure: Rules: Missed, Judges: Missed. Body in a code fence: Rules: Caught, Judges: Missed. All citations gone: Rules: Missed, Judges: Caught. Employer mentioned: Rules: Warned, Judges: Unrelated.](/postimages/charts/your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug-diagram-1.svg)
+![A robot pipeline: I planted six bugs in a clean post and half of them got through. Robot 1, the rules, checks structure and never reads my brief. It caught one bug, the broken formatting, which left five. Robots 2 to 6, the AI judges, caught two, the draft that lost six links and the draft that lost every link, which left three. The judges spotted two more bugs, then let them through. Not caught: my brief was ignored, a wrong count above a chart, and a banned phrase, which only raised a warning.](/postimages/charts/your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug-diagram-1.svg)
 
 **Catch rates, counting only blocks caused by the planted fault:**
 
@@ -71,7 +73,7 @@ The numbers that flatter the panel more: counting any block, the panel blocked 3
 
 **F3:** Nothing compares the prose with the figure beside it. I caught this one by reading.
 
-**F6:** The employer rule exists, but only as a warning. It didn't block.
+**F6:** The banned-phrase rule exists, but only as a warning. It didn't block.
 
 I wrote three deterministic checks after seeing the misses. These are tuned to this post, not a finished checker, but they flag the silent misses:
 
@@ -87,9 +89,9 @@ The panel blocked F2 and F5, the two faults that removed citations. The fact che
 
 The panel didn't block F4, the fenced body, which the deterministic gate caught. The two layers caught different fault classes.
 
-The panel blocked the clean published post with two fact checker findings. With no research notes available offline, it treated sourced figures as unsupported. The two sentences it flagged were the ones with "nearly two-thirds" and "0.2% to 3.0%". That's a real limitation of the test environment, and I'm stating it plainly.
+The panel blocked the clean published post with two fact checker findings. With no research notes available offline, it treated sourced figures as unsupported. The two sentences it flagged were the ones with "nearly two-thirds" and "0.2% to 3.0%". That's a real limitation of the test environment.
 
-F6 was blocked, but for the "nearly two-thirds" sentence, not the planted employer line. The panel had flagged that same sentence in the clean post, so this block repeated a false positive. Author intent did name the planted line as a blocking finding, but author intent blocks only when its score falls below 5 out of 10, and it scored 6. The planted fault was noticed but not escalated.
+F6 was blocked, but for the "nearly two-thirds" sentence, not the planted phrases. The panel had flagged that same sentence in the clean post, so this block repeated a false positive. Author intent did name the planted phrases as a blocking finding, but author intent blocks only when its score falls below 5 out of 10, and it scored 6. The planted fault was noticed but not escalated.
 
 F1: author intent noticed the added data graphic and TL;DR and called them non-blocking. Score 6.
 
@@ -97,7 +99,9 @@ F3: no seat noticed "three policies" next to the five-setup scorecard. The seed 
 
 **Caveats:** One run per seat, offline research and verdicts, alt text only. Judges vary between runs, and the data shows why: the panel blocked the clean post but didn't block F1, F3, or F4, which are the same post with one change each. A single block, including the one on F2, can't be firmly credited to the planted fault alone. The 59% sentence was not flagged in the clean post, which supports counting F2 as a catch. F5, with six findings, is the clearest signal.
 
-Two outside studies give useful context. [Ghafouri](https://arxiv.org/abs/2611.33012), in a study of 416 faulty clinical agent trajectories across six open-weight judges, found that judges shown only the final answer couldn't distinguish errors that left the answer unchanged and flagged 56% of correct trajectories. The benchmark's original grader accepted all 38 trajectories with an intentionally skipped lab check. When LLM judges were combined with a rule-based checker that could see the full health record, detection jumped to 97%. Different domain (clinical agents, not writing agents), but there too, what the checker could see mattered. [Ren and Ahn](https://arxiv.org/abs/2611.07051), studying 4,393 sessions of a production agent, found that execution monitoring saw 19% of flagged sessions, and rule-derived outcomes agreed across models better than direct judge labels (kappa 0.84 vs 0.52).
+**Update, December 20, 2026:** I reran the panel five more times on every draft. It blocked F2 and F5 every time. It never blocked the clean post again, so that false positive showed up once in six runs. The catch counts above did not change.
+
+Two outside studies give useful context. [Ghafouri](https://arxiv.org/abs/2611.33012), in a study of 416 faulty clinical agent trajectories across six open-weight judges, found that judges shown only the final answer couldn't distinguish errors that left the answer unchanged and flagged 56% of correct trajectories. The benchmark's original grader accepted all 38 trajectories with an intentionally skipped lab check. When LLM judges were combined with a rule-based checker that could see the full health record, detection reached 97%. Different domain (clinical agents, not writing agents), but there too, what the checker could see mattered. [Ren and Ahn](https://arxiv.org/abs/2611.07051), studying 4,393 sessions of a production agent, found that execution monitoring saw 19% of flagged sessions, and rule-derived outcomes agreed across models better than direct judge labels (kappa 0.84 vs 0.52).
 
 ## Will Better Models Make Evals Obsolete?
 
