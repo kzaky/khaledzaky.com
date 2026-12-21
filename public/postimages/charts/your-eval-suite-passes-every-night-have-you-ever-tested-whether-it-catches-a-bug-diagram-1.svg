@@ -1,0 +1,75 @@
+<svg class="kzc-b4f62bd441" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 625" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-b4f62bd441 {
+    --s2m: #e0f2fe; display: block; width: min(100%, 520px); margin: 0 auto;
+    --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb;
+    --text: #111827; --subtext: #4b5563; --muted: #9ca3af;
+    --c0: #0369a1; --c1: #075985; --c2: #334155; --c3: #475569;
+    --c4: #0c4a6e; --c5: #64748b; --c6: #0ea5e9; --c7: #0284c7;
+    --on-primary: white; --on-accent: white; --detail: #e0f2fe; --item-bg: #f0f9ff;
+    --s1: #f0f9ff; --s2: #e0f2fe; --s3: #bae6fd; --s4: #0369a1;
+    --p0: #0369a1; --p1: #7dd3fc; --p2: #334155; --p3: #bae6fd; --p4: #0c4a6e; --p5: #cbd5e1; --p6: #475569; --p7: #38bdf8;
+  }
+  .dark svg.kzc-b4f62bd441 {
+    --s2m: #082f49;
+    --bg: #030712; --card: #111827; --border: #1f2937;
+    --text: #f9fafb; --subtext: #cbd5e1; --muted: #6b7280;
+    --c0: #38bdf8; --c1: #7dd3fc; --c2: #0ea5e9; --c3: #94a3b8;
+    --c4: #bae6fd; --c5: #cbd5e1; --c6: #0284c7; --c7: #64748b;
+    --on-primary: white; --on-accent: #082f49; --detail: #e0f2fe; --item-bg: #082f49;
+    --s1: #082f49; --s2: #0c4a6e; --s3: #075985; --s4: #0369a1;
+    --p0: #38bdf8; --p1: #075985; --p2: #cbd5e1; --p3: #0c4a6e; --p4: #bae6fd; --p5: #475569; --p6: #7dd3fc; --p7: #334155;
+  }
+</style>
+<rect width="480" height="625" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Three of six planted faults were caught for</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">the right reason</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<text x="24" y="104" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Six bugs planted in one clean post. Caught means blocked because</text>
+<text x="24" y="122" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">of that bug.</text>
+<text x="314" y="152" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="700">Rules</text>
+<text x="406" y="152" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="700">Judges</text>
+<line x1="24" y1="233" x2="456" y2="233" stroke="var(--border)" stroke-width="1"/>
+<text x="36" y="195.0" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Brief ignored</text>
+<text x="36" y="213.0" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">F1</text>
+<circle cx="314" cy="190.0" r="10" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 186.0 l8 8 M318 186.0 l-8 8" fill="none" stroke="var(--subtext)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="314" y="218.0" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="400">Missed</text>
+<circle cx="406" cy="190.0" r="10" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M402 186.0 l8 8 M410 186.0 l-8 8" fill="none" stroke="var(--subtext)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="406" y="218.0" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="400">Missed</text>
+<text x="36" y="263.0" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Six citations lost</text>
+<text x="36" y="281.0" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">F2</text>
+<circle cx="314" cy="258.0" r="10" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 254.0 l8 8 M318 254.0 l-8 8" fill="none" stroke="var(--subtext)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="314" y="286.0" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="400">Missed</text>
+<circle cx="406" cy="258.0" r="11" fill="var(--c0)"/><path d="M401 258.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="406" y="286.0" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Caught</text>
+<rect x="24" y="301" width="432" height="68" fill="var(--s2m)"/>
+<rect x="24" y="301" width="4" height="68" fill="var(--c0)"/>
+<text x="36" y="331.0" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Wrong count by a figure</text>
+<text x="36" y="349.0" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">F3</text>
+<circle cx="314" cy="326.0" r="10" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 322.0 l8 8 M318 322.0 l-8 8" fill="none" stroke="var(--subtext)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="314" y="354.0" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="400">Missed</text>
+<circle cx="406" cy="326.0" r="10" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M402 322.0 l8 8 M410 322.0 l-8 8" fill="none" stroke="var(--subtext)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="406" y="354.0" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="400">Missed</text>
+<line x1="24" y1="437" x2="456" y2="437" stroke="var(--border)" stroke-width="1"/>
+<text x="36" y="399.0" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Body in a code fence</text>
+<text x="36" y="417.0" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">F4</text>
+<circle cx="314" cy="394.0" r="11" fill="var(--c0)"/><path d="M309 394.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="314" y="422.0" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Caught</text>
+<circle cx="406" cy="394.0" r="10" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M402 390.0 l8 8 M410 390.0 l-8 8" fill="none" stroke="var(--subtext)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="406" y="422.0" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="400">Missed</text>
+<line x1="24" y1="505" x2="456" y2="505" stroke="var(--border)" stroke-width="1"/>
+<text x="36" y="467.0" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">All citations gone</text>
+<text x="36" y="485.0" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">F5</text>
+<circle cx="314" cy="462.0" r="10" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 458.0 l8 8 M318 458.0 l-8 8" fill="none" stroke="var(--subtext)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="314" y="490.0" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="400">Missed</text>
+<circle cx="406" cy="462.0" r="11" fill="var(--c0)"/><path d="M401 462.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="406" y="490.0" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Caught</text>
+<text x="36" y="535.0" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Employer mentioned</text>
+<text x="36" y="553.0" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">F6</text>
+<circle cx="314" cy="530.0" r="10" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 526.0 l8 8 M318 526.0 l-8 8" fill="none" stroke="var(--subtext)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="314" y="558.0" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="400">Warned</text>
+<circle cx="406" cy="530.0" r="10" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M402 526.0 l8 8 M410 526.0 l-8 8" fill="none" stroke="var(--subtext)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="406" y="558.0" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="400">Unrelated</text>
+<text x="24" y="597" text-anchor="start" fill="var(--subtext)" font-size="12" font-weight="400">One post, one run per judge, Dec 20, 2026. The judges also blocked the</text>
+<text x="24" y="613" text-anchor="start" fill="var(--subtext)" font-size="12" font-weight="400">clean post.</text>
+</svg>
