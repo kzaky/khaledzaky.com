@@ -947,6 +947,16 @@
       "gate_detectable": false
     },
     {
+      "commit": "6c56843",
+      "slug": "your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug",
+      "classes": [
+        "visual"
+      ],
+      "note": "The only figure was a scorecard that repeated the table directly above it; replaced with a robot pipeline and added a four-step loop a reader can reuse",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
       "commit": "d6563b5",
       "slug": "your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug",
       "classes": [
