@@ -1,0 +1,123 @@
+<svg class="kzc-79843e8b70" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 576" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-79843e8b70 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-79843e8b70 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-79843e8b70 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="576" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">People ignore 96% of their access.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">An AI agent will not.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="186" fill="var(--card)" rx="8"/>
+<g transform="translate(84 164) scale(2.0)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<text x="84" y="226" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="700">A person</text>
+<text x="84" y="246" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="400">opens 1 door</text>
+<rect x="200" y="108" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="217" cy="122" r="1.8" fill="var(--bg)"/>
+<rect x="236" y="108" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="253" cy="122" r="1.8" fill="var(--bg)"/>
+<rect x="272" y="108" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="289" cy="122" r="1.8" fill="var(--bg)"/>
+<rect x="308" y="108" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="325" cy="122" r="1.8" fill="var(--bg)"/>
+<rect x="344" y="108" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="361" cy="122" r="1.8" fill="var(--bg)"/>
+<rect x="200" y="140" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="217" cy="154" r="1.8" fill="var(--bg)"/>
+<rect x="236" y="140" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="253" cy="154" r="1.8" fill="var(--bg)"/>
+<rect x="272" y="140" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M272 140 L285 144 V170 L272 167 Z" fill="var(--c0)"/>
+<rect x="308" y="140" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="325" cy="154" r="1.8" fill="var(--bg)"/>
+<rect x="344" y="140" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="361" cy="154" r="1.8" fill="var(--bg)"/>
+<rect x="200" y="172" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="217" cy="186" r="1.8" fill="var(--bg)"/>
+<rect x="236" y="172" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="253" cy="186" r="1.8" fill="var(--bg)"/>
+<rect x="272" y="172" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="289" cy="186" r="1.8" fill="var(--bg)"/>
+<rect x="308" y="172" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="325" cy="186" r="1.8" fill="var(--bg)"/>
+<rect x="344" y="172" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="361" cy="186" r="1.8" fill="var(--bg)"/>
+<rect x="200" y="204" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="217" cy="218" r="1.8" fill="var(--bg)"/>
+<rect x="236" y="204" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="253" cy="218" r="1.8" fill="var(--bg)"/>
+<rect x="272" y="204" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="289" cy="218" r="1.8" fill="var(--bg)"/>
+<rect x="308" y="204" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="325" cy="218" r="1.8" fill="var(--bg)"/>
+<rect x="344" y="204" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="361" cy="218" r="1.8" fill="var(--bg)"/>
+<rect x="200" y="236" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="217" cy="250" r="1.8" fill="var(--bg)"/>
+<rect x="236" y="236" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="253" cy="250" r="1.8" fill="var(--bg)"/>
+<rect x="272" y="236" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="289" cy="250" r="1.8" fill="var(--bg)"/>
+<rect x="308" y="236" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="325" cy="250" r="1.8" fill="var(--bg)"/>
+<rect x="344" y="236" width="22" height="27" fill="var(--off)" rx="1.5"/>
+<circle cx="361" cy="250" r="1.8" fill="var(--bg)"/>
+<rect x="24" y="294" width="432" height="186" fill="var(--tint)" rx="0"/><rect x="24" y="294" width="4" height="186" fill="var(--c0)" rx="0"/>
+<g transform="translate(84 352) scale(1.45)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-5 -5.5 q5 4.5 10 0" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="84" y="440" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="700">An agent</text>
+<text x="84" y="460" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="400">tries them all</text>
+<rect x="200" y="308" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M200 308 L213 312 V338 L200 335 Z" fill="var(--c0)"/>
+<rect x="236" y="308" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M236 308 L249 312 V338 L236 335 Z" fill="var(--c0)"/>
+<rect x="272" y="308" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M272 308 L285 312 V338 L272 335 Z" fill="var(--c0)"/>
+<rect x="308" y="308" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M308 308 L321 312 V338 L308 335 Z" fill="var(--c0)"/>
+<rect x="344" y="308" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M344 308 L357 312 V338 L344 335 Z" fill="var(--c0)"/>
+<rect x="200" y="340" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M200 340 L213 344 V370 L200 367 Z" fill="var(--c0)"/>
+<rect x="236" y="340" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M236 340 L249 344 V370 L236 367 Z" fill="var(--c0)"/>
+<rect x="272" y="340" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M272 340 L285 344 V370 L272 367 Z" fill="var(--c0)"/>
+<rect x="308" y="340" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M308 340 L321 344 V370 L308 367 Z" fill="var(--c0)"/>
+<rect x="344" y="340" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M344 340 L357 344 V370 L344 367 Z" fill="var(--c0)"/>
+<rect x="200" y="372" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M200 372 L213 376 V402 L200 399 Z" fill="var(--c0)"/>
+<rect x="236" y="372" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M236 372 L249 376 V402 L236 399 Z" fill="var(--c0)"/>
+<rect x="272" y="372" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M272 372 L285 376 V402 L272 399 Z" fill="var(--c0)"/>
+<rect x="308" y="372" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M308 372 L321 376 V402 L308 399 Z" fill="var(--c0)"/>
+<rect x="344" y="372" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M344 372 L357 376 V402 L344 399 Z" fill="var(--c0)"/>
+<rect x="200" y="404" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M200 404 L213 408 V434 L200 431 Z" fill="var(--c0)"/>
+<rect x="236" y="404" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M236 404 L249 408 V434 L236 431 Z" fill="var(--c0)"/>
+<rect x="272" y="404" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M272 404 L285 408 V434 L272 431 Z" fill="var(--c0)"/>
+<rect x="308" y="404" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M308 404 L321 408 V434 L308 431 Z" fill="var(--c0)"/>
+<rect x="344" y="404" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M344 404 L357 408 V434 L344 431 Z" fill="var(--c0)"/>
+<rect x="200" y="436" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M200 436 L213 440 V466 L200 463 Z" fill="var(--c0)"/>
+<rect x="236" y="436" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M236 436 L249 440 V466 L236 463 Z" fill="var(--c0)"/>
+<rect x="272" y="436" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M272 436 L285 440 V466 L272 463 Z" fill="var(--c0)"/>
+<rect x="308" y="436" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M308 436 L321 440 V466 L308 463 Z" fill="var(--c0)"/>
+<rect x="344" y="436" width="22" height="27" fill="var(--bg)" rx="1.5" stroke="var(--c0)" stroke-width="1.2"/>
+<path d="M344 436 L357 440 V466 L344 463 Z" fill="var(--c0)"/>
+<text x="24" y="514" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">A badge says who it is.</text>
+<text x="24" y="535" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">It should not open every door.</text>
+<text x="24" y="562" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">96%: Oso. The 25 doors are an illustration.</text>
+<text x="456" y="562" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>

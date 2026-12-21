@@ -1,0 +1,34 @@
+<svg class="kzc-f3c2e1b233" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 502" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-f3c2e1b233 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-f3c2e1b233 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-f3c2e1b233 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="502" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">It passed the written test.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Can it drive?</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="132" fill="var(--card)" rx="8"/>
+<rect x="24" y="240" width="432" height="164" fill="var(--tint)" rx="0"/><rect x="24" y="240" width="4" height="164" fill="var(--c0)" rx="0"/>
+<g transform="translate(74 156) scale(1.3)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><path d="M-5 -5.5 q5 4.5 10 0" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 12 L-27 25 M20 13 L34 9" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="120" y="122" width="48" height="62" fill="var(--bg)" rx="4" stroke="var(--off)" stroke-width="1.2"/>
+<path d="M128 136 l3 3 l5 -6 M128 150 l3 3 l5 -6 M128 164 l3 3 l5 -6 M144 137 h16 M144 151 h16 M144 165 h16" fill="none" stroke="var(--c0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="194" y="130" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">The written test</text>
+<text x="194" y="150" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">A model evaluation</text>
+<text x="194" y="180" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Does it know the facts?</text>
+<text x="194" y="199" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Does it avoid harmful answers?</text>
+<path d="M36 372 H172" fill="none" stroke="var(--off)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(96 310) scale(1.0)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><ellipse cx="0" cy="-3.4" rx="2.6" ry="3" fill="var(--bg)"/><path d="M-20 12 L-27 25 M20 12 L27 25" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M44 356 V336 q0 -8 8 -8 H140 q8 0 12 8 L164 340 V356 q0 4 -4 4 H48 q-4 0 -4 -4 Z" fill="var(--c0)"/>
+<path d="M126 328 L112 300" fill="none" stroke="var(--off)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70" cy="360" r="11" fill="var(--text)"/><circle cx="138" cy="360" r="11" fill="var(--text)"/><circle cx="70" cy="360" r="4" fill="var(--tint)"/><circle cx="138" cy="360" r="4" fill="var(--tint)"/>
+<text x="194" y="276" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">The road test</text>
+<text x="194" y="296" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">An agent evaluation</text>
+<text x="194" y="326" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Does it pick the right tool?</text>
+<text x="194" y="345" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Does it recover from a mistake?</text>
+<text x="194" y="364" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Does it finish the whole trip?</text>
+<text x="24" y="438" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">Of 30 AI agents studied, 25 published</text>
+<text x="24" y="459" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">no internal safety results for the agent.</text>
+<text x="24" y="488" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">2025 AI Agent Index. arXiv 2602.17753.</text>
+<text x="456" y="488" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>

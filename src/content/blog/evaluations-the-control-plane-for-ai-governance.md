@@ -27,7 +27,7 @@ The observability layer feeds the evaluation layer, which feeds governance repor
 
 If you haven't read my earlier post on [agent observability](https://khaledzaky.com/blog/agent-observability-the-missing-layer-in-agentic-ai-platforms/), that's the prerequisite for this one. This post picks up where observability ends.
 
-![Observability-to-Evaluation Pipeline](/postimages/charts/evaluations-the-control-plane-for-ai-governance-diagram-1.svg)
+![A camera shows you the play and a referee makes the call. Observability is the camera: what did the agent do, which tools it called, what it said, how long it took. Evaluation is the referee: was that acceptable, did it follow the rules, was the answer right, would it pass tomorrow. You need both, and most teams stop at the camera. A recording is evidence, not a decision.](/postimages/charts/evaluations-the-control-plane-for-ai-governance-scene-1.svg)
 
 ---
 
@@ -65,7 +65,7 @@ Agents plan, call tools, maintain state, and adapt across multiple turns. Evalua
 
 The [2025 AI Agent Index](https://arxiv.org/html/2602.17753), which analyzed 30 deployed agent systems, found that only 4 had agent-specific system cards, and 25 of 30 agents disclosed no internal safety results for the agentic setup, only for base model components. That gap between model-level disclosure and agent-level disclosure is exactly the kind of thing that creates audit exposure in a regulated environment.
 
-![Model vs. Agent Evaluation](/postimages/charts/evaluations-the-control-plane-for-ai-governance-diagram-3.svg)
+![It passed the written test, but can it drive? A model evaluation is the written test: does it know the facts and avoid harmful answers. An agent evaluation is the road test: does it pick the right tool, recover from a mistake and finish the whole trip. Of 30 AI agents studied in the 2025 AI Agent Index, 25 published no internal safety results for the agent.](/postimages/charts/evaluations-the-control-plane-for-ai-governance-scene-2.svg)
 
 [DeepEval's framework](https://deepeval.com/guides/guides-ai-agent-evaluation) makes the layered architecture explicit, distinguishing end-to-end metrics (`PlanQualityMetric`, `TaskCompletionMetric`, `StepEfficiencyMetric`) from component-level metrics (`ToolCorrectnessMetric`, `ArgumentCorrectnessMetric`, `ToolSelectionMetric`).
 

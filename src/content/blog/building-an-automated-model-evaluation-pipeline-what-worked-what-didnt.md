@@ -33,7 +33,7 @@ Meanwhile, the teams waiting for model access are blocked. Governance becomes a 
 
 That is the bottleneck I set out to break. And as I noted in [Evaluations: The Control Plane for AI Governance](https://khaledzaky.com/blog/evaluations-the-control-plane-for-ai-governance/), the evaluation layer is where governance either becomes real or stays theoretical.
 
-![Manual Certification Process](/postimages/charts/building-an-automated-model-evaluation-pipeline-what-worked-what-didnt-diagram-1.svg)
+![Approving one AI model took weeks, and most of it was paperwork. By hand, testing is the small part and then come the forms. With a pipeline, the machine fills in about 90% of the form (scores, evidence, tables) and a person fills in 10% (judgment and sign-off). Automate the evidence and keep the decision with a person. From a prototype.](/postimages/charts/building-an-automated-model-evaluation-pipeline-what-worked-what-didnt-scene-1.svg)
 
 ---
 
@@ -46,8 +46,6 @@ The prototype had three stages, each solving a different piece of the problem.
 **Stage 2: Scoring and Normalization.** Take the raw evaluation results, normalize them against governance thresholds (which vary by category and risk appetite), and produce a pass/fail scorecard. No spreadsheet wrangling. No copying numbers between documents.
 
 **Stage 3: Auto-Documentation.** Take the scorecard and evaluation evidence and auto-populate the compliance template. The goal was to get roughly 90% of the document generated automatically, with clear visual markers for the sections that still need human judgment: business context, ownership details, governance approvals.
-
-![Model Certification Pipeline](/postimages/charts/building-an-automated-model-evaluation-pipeline-what-worked-what-didnt-diagram-2.svg)
 
 For orchestration, I chose [AWS Step Functions](https://aws.amazon.com/step-functions/). It handles parallel execution natively, which matters when you are running eight evaluation dimensions simultaneously. Evaluation logic ran in Lambda functions on Graviton2 (ARM64) processors for a meaningful cost reduction over x86. Everything stored in S3 with versioning. Monitoring through CloudWatch. Distributed tracing with X-Ray. The whole infrastructure deployed as code through CDK.
 

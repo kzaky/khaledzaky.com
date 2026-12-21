@@ -1,0 +1,49 @@
+<svg class="kzc-b11e06ded9" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 540" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-b11e06ded9 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-b11e06ded9 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-b11e06ded9 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="540" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">A pool needs a fence.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">It also needs a lifeguard.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="196" fill="var(--card)" rx="8"/>
+<rect x="24" y="226" width="432" height="64" fill="var(--tint)" rx="0"/>
+<path d="M24 228 q13 -7 27 0 t27 0 t27 0 t27 0 t27 0 t27 0 t27 0 t27 0 t27 0 t27 0 t27 0 t27 0 t27 0 t27 0 t27 0 t27 0" fill="none" stroke="var(--c0)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42 222 V154 l5 -7 l5 7 V222 Z" fill="var(--off)"/>
+<path d="M61 222 V154 l5 -7 l5 7 V222 Z" fill="var(--off)"/>
+<path d="M80 222 V154 l5 -7 l5 7 V222 Z" fill="var(--off)"/>
+<path d="M99 222 V154 l5 -7 l5 7 V222 Z" fill="var(--off)"/>
+<path d="M118 222 V154 l5 -7 l5 7 V222 Z" fill="var(--off)"/>
+<path d="M137 222 V154 l5 -7 l5 7 V222 Z" fill="var(--off)"/>
+<path d="M36 170 H152 M36 204 H152" fill="none" stroke="var(--off)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(232 214) scale(1.2)"><path d="M0 -30 V-22" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-18" y="-23" width="36" height="25" fill="var(--off)" rx="8"/><rect x="-20" y="6" width="40" height="29" fill="var(--off)" rx="8"/><rect x="-12" y="37" width="8" height="7" fill="var(--off)" rx="2"/><rect x="4" y="37" width="8" height="7" fill="var(--off)" rx="2"/><circle cx="-7" cy="-11" r="3.6" fill="var(--bg)"/><circle cx="7" cy="-11" r="3.6" fill="var(--bg)"/><ellipse cx="0" cy="-3.4" rx="2.6" ry="3" fill="var(--bg)"/><path d="M-20 12 L-27 25 M20 12 L30 -4" fill="none" stroke="var(--off)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="196" y="230" width="72" height="38" fill="var(--tint)" rx="0"/>
+<path d="M190 232 q11 -7 21 0 t21 0 t21 0 t21 0" fill="none" stroke="var(--c0)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 226 L364 160 M420 226 L408 160 M357 200 H415" fill="none" stroke="var(--text)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="352" y="154" width="68" height="8" fill="var(--text)" rx="2"/>
+<g transform="translate(386 137) scale(1.35)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<path d="M368 142 L330 156" fill="none" stroke="var(--text)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="296" cy="176" r="13" fill="none" stroke="var(--c0)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M309 170 L330 156" fill="none" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="322" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">The fence</text>
+<text x="24" y="342" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">Rules set in advance</text>
+<circle cx="33" cy="364" r="8.5" fill="var(--c0)"/><path d="M28 364.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="51" y="369" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Which tools it may use</text>
+<circle cx="33" cy="389" r="8.5" fill="var(--c0)"/><path d="M28 389.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="51" y="394" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">How much it may spend</text>
+<circle cx="33" cy="414" r="8.5" fill="var(--c0)"/><path d="M28 414.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="51" y="419" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">When its access ends</text>
+<text x="250" y="322" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">The lifeguard</text>
+<text x="250" y="342" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">Someone watching it work</text>
+<circle cx="259" cy="364" r="8.5" fill="var(--c0)"/><path d="M254 364.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="277" y="369" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Sees when it drifts</text>
+<circle cx="259" cy="389" r="8.5" fill="var(--c0)"/><path d="M254 389.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="277" y="394" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Can trace what it did</text>
+<circle cx="259" cy="414" r="8.5" fill="var(--c0)"/><path d="M254 414.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="277" y="419" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Can pull it out</text>
+<rect x="24" y="442" width="432" height="62" fill="var(--tint)" rx="0"/>
+<rect x="24" y="442" width="4" height="62" fill="var(--c0)" rx="0"/>
+<text x="44" y="469" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">A fence with nobody watching is hope.</text>
+<text x="44" y="490" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Agents need limits and live supervision.</text>
+<text x="456" y="526" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>
