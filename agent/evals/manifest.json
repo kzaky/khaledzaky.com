@@ -947,6 +947,16 @@
       "gate_detectable": false
     },
     {
+      "commit": "b219aa4",
+      "slug": "your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug",
+      "classes": [
+        "voice"
+      ],
+      "note": "The sixth fault was described by what the banned phrases refer to; it is now only 'banned phrases', in the text and the figure",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
       "commit": "6c56843",
       "slug": "your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug",
       "classes": [
