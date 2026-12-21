@@ -730,7 +730,7 @@ def _grounded_diagram_specs(specs, post_body):
             why = "another figure already makes the same point"
         elif _scene_problem(comment):
             why = _scene_problem(comment)
-        elif taken := next((c for c in _USED_COMPARISONS if c in _plain_words(drawn) and c not in body), ""):
+        elif taken := next((c for c in _USED_COMPARISONS if c in _scene_words(drawn) and c not in body), ""):
             why = f"the {taken} comparison already belongs to another post"
         elif fields[0].lower() in _SHAPE_TYPES and re.search(r"(?i)\|\s*(?:close\s*:|\*)", drawn):
             why = f"a {fields[0].lower()} figure has no closing line or marked part"
@@ -804,6 +804,11 @@ def _scene_problem(comment):
     return ""
 
 
+def _scene_words(drawn):
+    """The words a reader would see, without icon names: a referee icon is not the referee comparison."""
+    return _plain_words(" ".join(re.sub(r"^\*?\s*[a-z-]+;", "", f.strip()) for f in drawn.split("|")))
+
+
 def _is_scene(comment):
     return re.match(rf"<!--\s*DIAGRAM:\s*(?:{'|'.join(_SCENE_TYPES)})\b", comment, re.I) is not None
 
@@ -842,7 +847,7 @@ understand, remember and repost without ever opening the post. Work it out in th
    c. Write a title of two short sentences, 68 characters at most in all: the everyday thing,
       then the turn ("An API key is a house key. Your agent needs a hotel card.").
    If a number in the post is the surprise, use type C and let the number be the title.
-   The comparisons in the examples below belong to other posts, so do not use them.
+   These comparisons belong to other posts, so do not use them: {", ".join(_USED_COMPARISONS)}.
    Every icon has to show the thing it stands beside. If no icon does, use another comparison.
 Put the lead figure where the post first makes that point. Then add types 1 to 3 only if a second
 point needs a figure. Types 4 to 10 only show a shape: use one when the post describes a real
@@ -941,28 +946,33 @@ If no diagram is warranted, output nothing at all."""
         raw = _invoke_model(insertion_prompt, model_id=DRAFT_MODEL_ID, temperature=0.0, max_tokens=4000, label="diagram_placeholders")
         proposed = _parse_placeholder_specs(_strip_haiku_wrapper(raw.strip()))
         specs, dropped = _grounded_diagram_specs(proposed, post_body)
-        if (proposed or len(post_body.split()) >= _MIN_WORDS_FOR_SCENE) and not any(_is_scene(c) for _, c in specs):
-            # One more try, told exactly what was wrong. A lost lead figure is the expensive
-            # failure: what is left is the grid the reader scrolls past.
+        # Two more tries, each told exactly what was wrong. A lost lead figure is the expensive
+        # failure: what is left is the grid the reader scrolls past.
+        wanted = bool(proposed) or len(post_body.split()) >= _MIN_WORDS_FOR_SCENE
+        for _ in range(2):
+            if not wanted or any(_is_scene(c) for _, c in specs):
+                break
             why = "\n".join(f"- {d}" for d in dropped) or "- there was no type A, B or C figure"
             try:
                 raw = _invoke_model(
-                    f"{insertion_prompt}\n\nYOUR LAST ANSWER HAD NO USABLE LEAD FIGURE:\n{why}\n"
+                    f"{insertion_prompt}\n\nYOUR EARLIER ANSWERS HAD NO USABLE LEAD FIGURE:\n{why}\n"
                     "Output one line only: a corrected or new type A, B or C figure for the post's main point. "
                     "If the post truly has no idea to carry, output nothing.",
                     model_id=DRAFT_MODEL_ID, temperature=0.0, max_tokens=4000, label="diagram_lead_retry")
             except Exception as e:  # keep what the first answer gave
                 logger.warning("Lead figure retry failed: %s", e)
-                raw = ""
+                break
             again = _parse_placeholder_specs(_strip_haiku_wrapper(raw.strip()))
+            if not again:
+                break
             retry, more = _grounded_diagram_specs(again, post_body)
             proposed, dropped = proposed + again, dropped + more
-            points = {p for _, c in retry for p in re.findall(r"takeaway:\s*([^|]*?)\s*(?:\||-->)", c)}
             retry = [(a, c) for a, c in retry if _is_scene(c)][:1]
-            specs = retry + [(a, c) for a, c in specs if not (retry and any(p in c for p in points))]
-            if not retry:
-                _REVIEW_FINDINGS.append("[structure/NOTE] - — no lead figure: the agent found no everyday scene for the "
-                                        "main point. Worth drawing one by hand before you share the post")
+            points = {p for _, c in retry for p in re.findall(r"takeaway:\s*([^|]*?)\s*(?:\||-->)", c)}
+            specs = retry + [(a, c) for a, c in specs if not any(p in c for p in points)]
+        if wanted and not any(_is_scene(c) for _, c in specs):
+            _REVIEW_FINDINGS.append("[structure/NOTE] - — no lead figure: the agent found no everyday scene for the "
+                                    "main point. Worth drawing one by hand before you share the post")
         specs.sort(key=lambda s: not _is_scene(s[1]))  # the cut to three never drops the lead
         updated, inserted = _apply_placeholder_specs(post_body, specs[:3])
         for reason in dropped:

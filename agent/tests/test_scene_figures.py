@@ -194,3 +194,15 @@ def test_a_comparison_the_post_makes_itself_may_be_drawn(draft):
     spec = CASES.replace("A bruise;", "Burnt toast;")
     kept, dropped = draft._grounded_diagram_specs([("a", _spec(spec))], f"{BODY} It is burnt toast.")
     assert kept, dropped
+
+
+def test_an_icon_name_is_not_a_reused_comparison(draft):
+    spec = CONTRAST.replace("*scales;", "*referee;")
+    kept, dropped = draft._grounded_diagram_specs([("a", _spec(spec))], BODY)
+    assert kept, dropped
+
+
+def test_the_second_retry_can_still_save_the_lead_figure(draft, monkeypatch):
+    broken = _line(CASES.replace("A bruise;", "Burnt toast;"))
+    out, calls = _plan(draft, monkeypatch, broken, broken, _line(CASES))
+    assert len(calls) == 3 and "DIAGRAM: cases" in out and not any("no lead figure" in f for f in draft._REVIEW_FINDINGS)
