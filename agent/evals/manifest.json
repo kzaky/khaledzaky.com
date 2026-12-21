@@ -945,6 +945,17 @@
       "note": "The lead-in above the five-setup scorecard still said 'three policies' after strict step-up split into two rows; changed it to 'five setups' so the prose matches the figure",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "d6563b5",
+      "slug": "your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug",
+      "classes": [
+        "overclaim",
+        "voice"
+      ],
+      "note": "'detection jumped to 97%' implied a starting figure the study does not give; dropped the self-referential 'and I'm stating it plainly'; added the five-run rerun result",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."
