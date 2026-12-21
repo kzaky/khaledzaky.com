@@ -1,0 +1,32 @@
+<svg class="kzc-95ee26c05d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 536" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-95ee26c05d { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-95ee26c05d { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-95ee26c05d { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="536" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Burnt toast is not a house fire.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Does your AI know the difference?</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="106" fill="var(--card)" rx="8"/>
+<path d="M50 156 q-8 -14 8 -16 h36 q16 2 8 16 v26 q0 4 -4 4 H54 q-4 0 -4 -4 Z" fill="var(--off)"/><path d="M62 156 h28 M62 166 h20" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 132 q-6 -6 0 -12 t0 -12" fill="none" stroke="var(--off)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 132 q-6 -6 0 -12 t0 -12" fill="none" stroke="var(--off)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="136" y="124" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">Burnt toast</text>
+<text x="136" y="145" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">A soft fail. The checker is not sure.</text>
+<path d="M136 170 h18" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 165 l5 5 l-5 5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="164" y="175" text-anchor="start" fill="var(--c0)" font-size="14.5" font-weight="700">Log it, fix it or ask a person</text>
+<rect x="24" y="212" width="432" height="106" fill="var(--tint)" rx="0"/><rect x="24" y="212" width="4" height="106" fill="var(--c0)" rx="0"/>
+<path d="M42 270 L76 242 L110 270 V304 H42 Z" fill="var(--off)"/><g transform="translate(76 278) scale(1.25)"><path d="M0 -24 C4 -12 16 -8 16 6 A16 16 0 0 1 -16 6 C-16 -2 -10 -6 -8 -14 C-4 -10 -2 -12 0 -24 Z" fill="var(--c0)"/><path d="M0 0 C3 5 7 6 7 12 A7 7 0 0 1 -7 12 C-7 6 -2 6 0 0 Z" fill="var(--bg)"/></g>
+<text x="136" y="242" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">House fire</text>
+<text x="136" y="263" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">A hard fail. It broke a clear rule.</text>
+<path d="M136 288 h18" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 283 l5 5 l-5 5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="164" y="293" text-anchor="start" fill="var(--c0)" font-size="14.5" font-weight="700">Block it now</text>
+<rect x="24" y="330" width="432" height="106" fill="var(--card)" rx="8"/>
+<rect x="44" y="354" width="64" height="66" fill="var(--bg)" rx="4" stroke="var(--off)" stroke-width="1.2"/><rect x="44" y="354" width="64" height="14" fill="var(--off)" rx="4"/><rect x="52" y="404" width="8" height="8" fill="var(--c0)" rx="1"/><rect x="65" y="394" width="8" height="18" fill="var(--c0)" rx="1"/><rect x="78" y="384" width="8" height="28" fill="var(--c0)" rx="1"/><rect x="91" y="374" width="8" height="38" fill="var(--c0)" rx="1"/>
+<text x="136" y="360" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">A bit more smoke each week</text>
+<text x="136" y="381" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Drift. Each answer passes, the trend is bad.</text>
+<path d="M136 406 h18" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 401 l5 5 l-5 5" fill="none" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="164" y="411" text-anchor="start" fill="var(--c0)" font-size="14.5" font-weight="700">Test the whole system again</text>
+<text x="24" y="470" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">Decide the response before the alarm rings.</text>
+<text x="24" y="492" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">And write down who is allowed to overrule it.</text>
+<text x="456" y="522" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>

@@ -31,13 +31,13 @@ That's why delegated authorization (the OAuth-style "this app may act on my beha
 
 Agent identity is roughly at the per-application-password stage of that arc. Claude Tag gives the agent a real identity inside one product's compartments. That's genuine progress. But the lessons from human identity are already visible on the horizon: recognizing the actor is the easy 20%, delegated authority is the hard 80%, and none of it becomes infrastructure until it's portable across vendors.
 
-![The Human Identity Arc (and Where Agent Identity Sits)](/postimages/charts/agent-identity-is-the-right-primitive-but-not-the-whole-control-plane-diagram-1.svg)
-
 The [OpenID Foundation's whitepaper on Identity Management for Agentic AI](https://openid.net/wp-content/uploads/2025/10/Identity-Management-for-Agentic-AI.pdf) makes this explicit, warning that "agent identity fragmentation" across proprietary systems will "reduce developer velocity" and "compromise security by creating multiple security models."
 
 This is also why I keep coming back to the same claim: that agent identity isn't IAM plumbing, it's the substrate that makes governance enforceable. I've [written before](https://khaledzaky.com/blog/agents-are-not-software/) that agents aren't software, they're system actors, and that without a known runtime actor your policies, risk tiers, evaluations, dashboards, and approvals stay advisory. The runtime can't enforce something it can't attribute.
 
 The single question every agentic system needs to answer for any meaningful action is: **who acted, for whom, under what authority, for what task, through which tools, under which policy decision, and with what evidence left behind.**
+
+![Identity is the first of four layers. Identity asks who this actor is. Dynamic authorization asks what scope it is granted right now. Intent and policy enforcement asks if the action fits the sanctioned purpose. Observability asks what happened and who is accountable.](/postimages/charts/agent-identity-is-the-right-primitive-but-not-the-whole-control-plane-diagram-1.svg)
 
 ## What Anthropic Gets Right
 
@@ -62,7 +62,7 @@ Enterprise agent access should sit at the *intersection* of agent identity, requ
 
 The clean way to say it: agent identity is the badge. Delegated authority is the rule about which doors that badge opens, for whom, in which room, and for how long. Anthropic shipped the badge. The enterprise still needs the rules engine around it.
 
-![Delegated Authority: The Intersection That Governs Action](/postimages/charts/agent-identity-is-the-right-primitive-but-not-the-whole-control-plane-diagram-2.svg)
+![People ignore 96% of their access and an AI agent will not. Faced with 25 doors, a person opens one and an agent tries them all. A badge says who it is, but it should not open every door. The 96% figure is from Oso and the 25 doors are an illustration.](/postimages/charts/agent-identity-is-the-right-primitive-but-not-the-whole-control-plane-scene-1.svg)
 
 ## What Is Still Missing
 
@@ -104,9 +104,6 @@ For enterprise AI, the path forward requires making that identity:
 If you're at startup scale, the design question is: can your agent identity survive a model swap? If you're in the enterprise, the question is: can your identity and governance layer span every framework your teams are building on?
 
 The standards bodies are moving. [Proof joined the FIDO Alliance](https://www.proof.com/blog/proof-joins-fido-alliance-to-link-ai-agent-actions-to-verified-human-identity) in May specifically to link AI agent actions to verified human identity. [OpenAI joined FIDO's Board of Directors](https://fidoalliance.org/openai-fido/). [Google contributed its Agent Payments Protocol](https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol). These are signals, not solutions, but they point in the right direction.
-
-![Non-human identity proliferation and security risk (50% of organizations experienced breaches from compromised machine identities; 42% lack a cohesive NHI strategy)](/postimages/charts/agent-identity-is-the-right-primitive-but-not-the-whole-control-plane-chart-2.svg)
-*Source: CyberArk 2025 State of Machine Identity Security Report*
 
 We did this once already for humans. The question is whether the agent identity ecosystem learns from that history or repeats it from scratch.
 

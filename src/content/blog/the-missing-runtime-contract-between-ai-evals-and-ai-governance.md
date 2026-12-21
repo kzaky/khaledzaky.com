@@ -31,7 +31,7 @@ Collapsing these three into a single "fail" category is how you end up with syst
 
 
 
-![Binary Fail (Current State)](/postimages/charts/the-missing-runtime-contract-between-ai-evals-and-ai-governance-diagram-1.svg)
+![Burnt toast is not a house fire, and your AI should know the difference. Burnt toast is a soft fail: the checker is not sure, so log it, fix it or ask a person. A house fire is a hard fail: it broke a clear rule, so block it now. A bit more smoke each week is drift: each answer passes but the trend is bad, so test the whole system again. Decide the response before the alarm rings, and write down who may overrule it.](/postimages/charts/the-missing-runtime-contract-between-ai-evals-and-ai-governance-scene-1.svg)
 
 ## The Graded Action Ladder
 
@@ -69,8 +69,6 @@ I've been working on [agentic AI platforms](https://khaledzaky.com/blog/why-agen
 
 This isn't an eval-metadata schema. It's a decision-execution schema. The eval tells you what was tested. The contract tells you what happens when something fails.
 
-![Runtime Contract Execution Flow](/postimages/charts/the-missing-runtime-contract-between-ai-evals-and-ai-governance-diagram-2.svg)
-
 ## The Dashboard Trap
 
 Most organizations respond to the eval-governance gap by building dashboards. Dashboards show you scores. They show you trends. They don't make decisions.
@@ -103,7 +101,7 @@ The runtime contract specifies which validation checks run at which layer, and w
 
 
 
-![Validation Execution Layers](/postimages/charts/the-missing-runtime-contract-between-ai-evals-and-ai-governance-diagram-3.svg)
+![Where each check runs. Inline checks are hard-fail rules in the request path: block or allow. Online checks are model-judged and run seconds after the output: log, escalate, rewrite or notify. Nearline checks look for drift in batches: recertify or quarantine.](/postimages/charts/the-missing-runtime-contract-between-ai-evals-and-ai-governance-diagram-2.svg)
 
 ## The Shared Evidence Path
 

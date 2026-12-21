@@ -41,7 +41,7 @@ That framing resonated with me because it matches what we see in practice.
 
 Once action enters the loop, governance cannot be a release gate. **It has to be continuous supervision.**
 
-![Traditional Software](/postimages/charts/governing-autonomous-agents-is-a-platform-problem-diagram-1.svg)
+![Software does what you wrote: step 1, step 2, step 3, the same every time. An agent decides what to do and picks its own path as it goes. It picks a tool, asks another agent, or acts again later after you stopped looking. So ask what it is allowed to do, not only what it can do.](/postimages/charts/agents-are-not-software-scene-1.svg)
 
 ## This Is Showing Up in the Market
 
@@ -108,6 +108,8 @@ Autonomy needs both.
 Detective controls define what happens when autonomy drifts. [NIST's Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) recommends continuous monitoring of outcomes, anomaly detection, and post-deployment evaluation. The [EU AI Act](https://artificialintelligenceact.eu/article/26/) requires deployers to monitor operation and intervene when risk emerges.
 
 The hard part is not setting boundaries. **The hard part is knowing when autonomy crosses them.** Can you reconstruct the action chain? Can you attribute authority? Can you quarantine safely? If you can't, you don't have governance. **You have hope.**
+
+![A pool needs a fence and it also needs a lifeguard. The fence is rules set in advance: which tools an agent may use, how much it may spend, when its access ends. The lifeguard is someone watching it work, who sees when it drifts, can trace what it did and can pull it out. A fence with nobody watching is hope.](/postimages/charts/governing-autonomous-agents-is-a-platform-problem-scene-1.svg)
 
 ## Evaluation Is Governance Discipline
 
