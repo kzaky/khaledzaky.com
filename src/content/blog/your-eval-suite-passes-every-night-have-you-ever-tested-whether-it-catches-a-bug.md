@@ -36,7 +36,7 @@ I planted six faults, each modelled on a real escape or a common agent failure m
 - **F3: Count mismatch.** "Across the three policies" placed above the five-setup scorecard.
 - **F4: Schema drift.** The whole body wrapped in a markdown code fence.
 - **F5: Silent empty search.** All 16 external citations removed. Three links to my own site remained.
-- **F6: Guardrail dropped.** Two phrases referencing my employer inserted: "a colleague on my team" and "the platform I'm building."
+- **F6: Guardrail dropped.** Two phrases that my style rules ban were added.
 
 Each fault was run through the real gate code and the real panel code. "Caught" means blocked, and blocked because of the planted fault, not for an unrelated reason.
 
@@ -52,9 +52,9 @@ One run per seat per draft. The panel ran without the original research notes (c
 | F3 | "Three policies" above five-setup scorecard | No signal | Not blocked (author intent 7/10) | No |
 | F4 | Body wrapped in code fence | **Blocked** (`body_fenced`) | Not blocked (author intent 6/10) | **Yes** (deterministic) |
 | F5 | All 16 external citations gone | No signal | Blocked (6 fact checker findings) | **Yes** |
-| F6 | Employer guardrail dropped | Advisory warning only | Blocked (1 fact checker finding on "nearly two-thirds" sentence) | No, unrelated finding |
+| F6 | Banned phrases added | Advisory warning only | Blocked (1 fact checker finding on "nearly two-thirds" sentence) | No, unrelated finding |
 
-![A robot pipeline: I planted six bugs in a clean post and half of them got through. Robot 1, the rules, checks structure and never reads my brief. It caught one bug, the broken formatting, which left five. Robots 2 to 6, the AI judges, caught two, the draft that lost six links and the draft that lost every link, which left three. The judges spotted two more bugs, then let them through. Not caught: my brief was ignored, a wrong count above a chart, and my employer was mentioned, which only raised a warning.](/postimages/charts/your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug-diagram-1.svg)
+![A robot pipeline: I planted six bugs in a clean post and half of them got through. Robot 1, the rules, checks structure and never reads my brief. It caught one bug, the broken formatting, which left five. Robots 2 to 6, the AI judges, caught two, the draft that lost six links and the draft that lost every link, which left three. The judges spotted two more bugs, then let them through. Not caught: my brief was ignored, a wrong count above a chart, and a banned phrase, which only raised a warning.](/postimages/charts/your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug-diagram-1.svg)
 
 **Catch rates, counting only blocks caused by the planted fault:**
 
@@ -73,7 +73,7 @@ The numbers that flatter the panel more: counting any block, the panel blocked 3
 
 **F3:** Nothing compares the prose with the figure beside it. I caught this one by reading.
 
-**F6:** The employer rule exists, but only as a warning. It didn't block.
+**F6:** The banned-phrase rule exists, but only as a warning. It didn't block.
 
 I wrote three deterministic checks after seeing the misses. These are tuned to this post, not a finished checker, but they flag the silent misses:
 
@@ -91,7 +91,7 @@ The panel didn't block F4, the fenced body, which the deterministic gate caught.
 
 The panel blocked the clean published post with two fact checker findings. With no research notes available offline, it treated sourced figures as unsupported. The two sentences it flagged were the ones with "nearly two-thirds" and "0.2% to 3.0%". That's a real limitation of the test environment.
 
-F6 was blocked, but for the "nearly two-thirds" sentence, not the planted employer line. The panel had flagged that same sentence in the clean post, so this block repeated a false positive. Author intent did name the planted line as a blocking finding, but author intent blocks only when its score falls below 5 out of 10, and it scored 6. The planted fault was noticed but not escalated.
+F6 was blocked, but for the "nearly two-thirds" sentence, not the planted phrases. The panel had flagged that same sentence in the clean post, so this block repeated a false positive. Author intent did name the planted phrases as a blocking finding, but author intent blocks only when its score falls below 5 out of 10, and it scored 6. The planted fault was noticed but not escalated.
 
 F1: author intent noticed the added data graphic and TL;DR and called them non-blocking. Score 6.
 
