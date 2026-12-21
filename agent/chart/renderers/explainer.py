@@ -15,6 +15,9 @@ Rules they share:
     on. Nothing is cut short with an ellipsis, because a truncated claim is a wrong one.
 """
 
+import os
+import re
+
 from .metrics import text_width
 from .theme import FONT_FAMILY, FONT_FAMILY_TITLE, _dark_mode_style, _escape_xml, scope_svg
 
@@ -22,6 +25,8 @@ W = 480
 X0, X1 = 24, 456
 MIN_FONT = 12
 MAX_WIDTH_PX = 520
+# Every explainer and scene signs itself, so a reposted image still says where it is from.
+SIGNATURE = os.environ.get("FIGURE_SIGNATURE", "khaledzaky.com")
 
 
 class ExplainerSpecError(ValueError):
@@ -104,6 +109,10 @@ def _head(title):
     """Title band. Returns (svg parts, y where the body starts). Coordinates are absolute
     throughout, because scripts/check-svg.mjs measures text without following transforms."""
     lines = _wrap(title, X1 - X0, 21, "title", 2, "the title")
+    # Two short sentences read better one to a line than broken mid-sentence.
+    halves = re.split(r"(?<=[.?!])\s+", title.strip())
+    if len(halves) == 2 and all(text_width(s, 21, "title") <= X1 - X0 for s in halves):
+        lines = halves
     out = [_text(X0, 36 + i * 27, ln, 21, 700, family=FONT_FAMILY_TITLE) for i, ln in enumerate(lines)]
     rule = 36 + (len(lines) - 1) * 27 + 15
     out.append(f'<line x1="{X0}" y1="{rule}" x2="{X1}" y2="{rule}" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>')
@@ -112,10 +121,18 @@ def _head(title):
 
 def _page(parts, bottom, note):
     y = bottom + 24
-    if note:
-        for ln in _wrap(note, X1 - X0, MIN_FONT, "regular", 3, "the note"):
-            parts.append(_text(X0, y, ln, MIN_FONT, 400, "subtext"))
-            y += 16
+    lines = _wrap(note, X1 - X0, MIN_FONT, "regular", 3, "the note") if note else []
+    for ln in lines:
+        parts.append(_text(X0, y, ln, MIN_FONT, 400, "subtext"))
+        y += 16
+    if SIGNATURE:
+        # On the note's last line when there is room beside it, else on a line of its own.
+        sign_w = text_width(SIGNATURE, 12.5, "bold") + 16
+        if lines and text_width(lines[-1], MIN_FONT, "regular") <= X1 - X0 - sign_w:
+            y -= 16
+        parts.append(_text(X1, y, SIGNATURE, 12.5, 700, "c0", "end"))
+        y += 14
+    elif lines:
         y -= 4
     total = round(y)
     # --s2m is the mark's tint; in dark mode a deeper step keeps the text contrast up.
@@ -153,9 +170,16 @@ def render_steps_diagram(fields):
             raise ExplainerSpecError(f"step {i + 1} has a label but is not the marked step")
         room = 356
         if label:
-            _fits(label, 110, 13, "bold", f"the label on step {i + 1}")
-            room -= text_width(label, 13, "bold") + 14
-        n_lines = _wrap(name, room, 16, "bold", 2, f"step {i + 1}")
+            # The label is an extra: when it does not fit beside the name it is left out whole,
+            # because losing it is better than losing the figure (4 of 5 on 2026-12-20).
+            beside = room - text_width(label, 13, "bold") - 14
+            try:
+                n_lines = _wrap(name, beside, 16, "bold", 2, "") if beside >= 180 else []
+            except ExplainerSpecError:
+                n_lines = []
+            label = label if n_lines else ""
+        if not label:
+            n_lines = _wrap(name, room, 16, "bold", 2, f"step {i + 1}")
         d_lines = _wrap(detail, 356, 13.5, "regular", 2, f"step {i + 1}'s detail") if detail else []
         h = 28 + len(n_lines) * 19 + len(d_lines) * 17
         out += _mark(y, h) if hot else [_rect(X0, y, X1 - X0, h, "card", 6)]

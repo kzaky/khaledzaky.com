@@ -72,6 +72,10 @@ import time beyond what the handlers already stub.
   who never opens the post, and it signs itself `khaledzaky.com`. Prefer a scene, a flow or
   robots doing the work over a grid. A figure that repeats a table beside it is cut.
   The model is the four-step loop and robot pipeline in "Your Eval Suite Passes Every Night".
+- The blog agent plans that figure itself since 2026-12-20: a `contrast`, `cases` or `share`
+  scene (`agent/chart/renderers/scenes.py`) before any grid. It reuses a fixed set of icons, so
+  a post meant to travel still deserves a hand-drawn scene. When one uses a new everyday
+  comparison, add it to `_USED_COMPARISONS` in `agent/draft/index.py`.
 - Site brand: one primary blue (sky `#0284c7`, `#38bdf8` in dark) on gray, Lora for
   titles and numerals, Inter for text, hairline gray borders, and the blockquote motif
   (pale blue tint + 4px blue bar) for the one thing a figure emphasizes. No rainbow
