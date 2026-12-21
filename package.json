@@ -26,14 +26,14 @@
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.5.2",
-    "markdown-it": "^14.1.1",
+    "markdown-it": "^15.0.3",
     "sanitize-html": "^2.18.0",
     "sharp": "^0.35.3",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "playwright": "1.56.1",
+    "playwright": "1.64.1",
     "typescript": "^6.0.3"
   },
   "overrides": {
@@ -41,6 +41,7 @@
     "yaml": "^2.9.0",
     "@tailwindcss/typography": {
       "postcss-selector-parser": "7.1.6"
-    }
+    },
+    "css-what": "^8.1.0"
   }
 }
