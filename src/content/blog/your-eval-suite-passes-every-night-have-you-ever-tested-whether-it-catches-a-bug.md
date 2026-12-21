@@ -87,7 +87,7 @@ The panel blocked F2 and F5, the two faults that removed citations. The fact che
 
 The panel didn't block F4, the fenced body, which the deterministic gate caught. The two layers caught different fault classes.
 
-The panel blocked the clean published post with two fact checker findings. With no research notes available offline, it treated sourced figures as unsupported. The two sentences it flagged were the ones with "nearly two-thirds" and "0.2% to 3.0%". That's a real limitation of the test environment, and I'm stating it plainly.
+The panel blocked the clean published post with two fact checker findings. With no research notes available offline, it treated sourced figures as unsupported. The two sentences it flagged were the ones with "nearly two-thirds" and "0.2% to 3.0%". That's a real limitation of the test environment.
 
 F6 was blocked, but for the "nearly two-thirds" sentence, not the planted employer line. The panel had flagged that same sentence in the clean post, so this block repeated a false positive. Author intent did name the planted line as a blocking finding, but author intent blocks only when its score falls below 5 out of 10, and it scored 6. The planted fault was noticed but not escalated.
 
@@ -97,7 +97,9 @@ F3: no seat noticed "three policies" next to the five-setup scorecard. The seed 
 
 **Caveats:** One run per seat, offline research and verdicts, alt text only. Judges vary between runs, and the data shows why: the panel blocked the clean post but didn't block F1, F3, or F4, which are the same post with one change each. A single block, including the one on F2, can't be firmly credited to the planted fault alone. The 59% sentence was not flagged in the clean post, which supports counting F2 as a catch. F5, with six findings, is the clearest signal.
 
-Two outside studies give useful context. [Ghafouri](https://arxiv.org/abs/2611.33012), in a study of 416 faulty clinical agent trajectories across six open-weight judges, found that judges shown only the final answer couldn't distinguish errors that left the answer unchanged and flagged 56% of correct trajectories. The benchmark's original grader accepted all 38 trajectories with an intentionally skipped lab check. When LLM judges were combined with a rule-based checker that could see the full health record, detection jumped to 97%. Different domain (clinical agents, not writing agents), but there too, what the checker could see mattered. [Ren and Ahn](https://arxiv.org/abs/2611.07051), studying 4,393 sessions of a production agent, found that execution monitoring saw 19% of flagged sessions, and rule-derived outcomes agreed across models better than direct judge labels (kappa 0.84 vs 0.52).
+**Update, December 20, 2026:** I reran the panel five more times on every draft. It blocked F2 and F5 every time. It never blocked the clean post again, so that false positive showed up once in six runs. The catch counts above did not change.
+
+Two outside studies give useful context. [Ghafouri](https://arxiv.org/abs/2611.33012), in a study of 416 faulty clinical agent trajectories across six open-weight judges, found that judges shown only the final answer couldn't distinguish errors that left the answer unchanged and flagged 56% of correct trajectories. The benchmark's original grader accepted all 38 trajectories with an intentionally skipped lab check. When LLM judges were combined with a rule-based checker that could see the full health record, detection reached 97%. Different domain (clinical agents, not writing agents), but there too, what the checker could see mattered. [Ren and Ahn](https://arxiv.org/abs/2611.07051), studying 4,393 sessions of a production agent, found that execution monitoring saw 19% of flagged sessions, and rule-derived outcomes agreed across models better than direct judge labels (kappa 0.84 vs 0.52).
 
 ## Will Better Models Make Evals Obsolete?
 
