@@ -62,6 +62,15 @@ any non-zero quota for the three 5.5 models or say what the account needs to qua
 replies by email and in Support Center; community reports say this rarely works for
 low-usage accounts.
 
+AWS replied on that case on 2026-12-14: "the request has been approved" for "Claude 5.5
+models" in us-east-1, and resolved it. The approval was never applied. Re-probed
+2026-12-20: every `us.*` and `global.*` profile newer than the 4.6 line still returns the
+same `AccessDeniedException`, and the applied quotas are still 0 (regional codes above;
+global codes L-31AB82D0, L-A103A344, L-F26CA8D1, L-0B3FA11F). The case was reopened on
+2026-12-20 with those values, asking AWS to apply the approved quotas and to include
+Fable 5.2. Until then the pipeline runs on Sonnet 4.6, Opus 4.6 and Haiku 4.5, the newest
+set this account can call.
+
 Apart from that case, nothing more can be done on the Bedrock side for now. Either re-probe now and then
 (`agent/scripts/update-models.sh --dry-run --preset 5.5`; access may open on its own), or
 call the Anthropic API directly instead of Bedrock (a change to `agent/common/llm.py`, a
@@ -69,10 +78,11 @@ stored API key, and a redeploy).
 
 Once a `converse` call succeeds for all four models, the chosen setup is Fable 5.2 in the
 top-tier slot (research synthesis, draft generation), Opus 5.5 on the blocking fact-check
-seat, Sonnet 5.5 and Haiku 5.5 elsewhere. The code for it is on master but not deployed:
+seat, Sonnet 5.5 and Haiku 5.5 elsewhere. The code for it is on master; the model switch
+is not applied:
 
-1. `agent/scripts/deploy-lambda.sh evaluate` (ships the code that reads `FACT_CHECK_MODEL_ID`;
-   until then the seat stays on Sonnet whatever the variable says).
+1. Done 2026-12-20: `evaluate` is deployed, so the fact-check seat now follows
+   `FACT_CHECK_MODEL_ID` once it is set (unset, it stays on Sonnet).
 2. `agent/scripts/update-models.sh --preset 5.5-fable --dry-run`, then without `--dry-run`.
    If only the three 5.5 requests were approved, use `--preset 5.5` instead.
 3. `agent/scripts/check-models.sh` (now also probes the fact-check seat).
@@ -84,62 +94,3 @@ seat, Sonnet 5.5 and Haiku 5.5 elsewhere. The code for it is on master but not d
    240 second Bedrock read timeout (`BEDROCK_READ_TIMEOUT`) on the first Fable draft.
 
 Rollback: `update-models.sh --preset 4.6`.
-
-## 4. Deploy the finished-article fixes (ingest and draft)
-
-Found by the end-to-end test on 2026-12-01 (run `afd9331b`, "Both Grants Passed..."). The
-review email listed the post's 10 links under citation checks, so the mail-text deploy
-works. The same run showed four problems with a finished article, all fixed on master and
-not yet deployed:
-
-- The post was dated the day the pipeline ran, so approving it a week later would publish
-  it with the old date. A submitted frontmatter `date` is now kept.
-- The description was machine-written. A submitted frontmatter `description` is now kept.
-- Two charts and two diagrams were added to an article that already had its own figure,
-  one titled with a rate the article never states, and the repair pass could not remove
-  them. An article that embeds an image now gets no placeholders.
-- A wrapped line that began "24. " kept its line break because it looked like a list
-  item. Reflow now follows CommonMark: only "1." can interrupt a paragraph.
-
-To deploy: `agent/scripts/deploy-lambda.sh ingest` and `agent/scripts/deploy-lambda.sh draft`.
-To test: email a finished article that starts with a frontmatter block and embeds an
-image. The review email should show the submitted date and description, a note that no
-figures were added, and "submitted article preserved intact".
-
-Do not approve run `afd9331b`: it carries the old date, the machine description and the
-four added figures. Its review link expires on 2026-12-08 at 17:05 Toronto time. The post
-itself is in PR #101 as a manual post, to merge on 2026-12-08.
-
-## 5. Deploy the citation-score fix (notify)
-
-Notify logged `CitationQualityScore` as 0 whenever Verify checked no links, so an
-unmeasured post looked the same on the dashboard as one where every citation failed.
-It now sends no citation datapoint for those runs; a real 0 (links checked, none
-passed) is still emitted, and `PostWordCount` is unchanged.
-
-To deploy: `agent/scripts/deploy-lambda.sh notify`.
-
-## 6. Deploy the revision-intent and Avoid-directive fixes
-
-Found across three runs of the 2026-12-19 customer-agent post. Revision ignored an
-explicit frontmatter `description` change; revision feedback was not treated as
-author intent (requested links were stripped, and the rubric flagged those edits as
-drift); a multiline `Avoid:` list never reached Draft, so charts, diagrams and a
-TL;DR were added anyway. The code is on the pull request and is not deployed.
-
-To deploy: `agent/scripts/deploy-lambda.sh ingest`, `draft`, `evaluate`, `notify`,
-and `verify`. Then send a brief whose `Avoid:` is a bullet list forbidding charts
-and new citations, request a frontmatter description change on revision, and ask
-for a new inline link. The revised draft should keep the new description and the
-link, and Author intent should not call that link "added (not from author)".
-
-## 7. Deploy the explainer figures (chart first, then draft)
-
-The diagram pass now writes a takeaway and quotes the post before it picks a layout, and can
-draw step sequences, scorecards and who-arrives-how figures. Feedback such as "do not add any
-charts" no longer lifts the author's no-charts rule. Deploy `chart` before `draft`: an old
-chart function cannot draw the new layouts a new draft function asks for.
-
-To deploy: `agent/scripts/deploy-lambda.sh chart`, then `draft`, `evaluate`, `notify` and
-`verify` (all four load `common/intent.py`). The planner prompt has not been run against a real
-model yet, so look closely at the figures in the first draft after the deploy.
