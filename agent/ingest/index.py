@@ -177,6 +177,35 @@ _FRONTMATTER_RE = re.compile(r"\A---[ \t]*\n.*?\n---[ \t]*(?:\n|\Z)", re.S)
 _SPLIT_LINK_RE = re.compile(r"\]\(\s+(https?://[^\s)]+)\s*\)|\]\((https?://[^\s)]+)\s+\)")
 
 
+_BOLD_DIRECTIVE_RE = re.compile(
+    r"^\s*(\*\*|__)(categories|tone|hero|goal|avoid|analogies)\s*(?::\s*\1|\1\s*:)[ \t]*(.*)$", re.I)
+
+
+def _plain_header_directives(text):
+    """Rewrite ``**Goal:** ...`` as ``Goal: ...`` in the header of a Markdown brief.
+
+    A brief written in Markdown bolds its directives, and none were read (2026-12-20: the
+    Goal, Tone and Avoid blocks came back printed in the post). Only the header counts, up
+    to the first line that is not blank, the H1 title, a directive or a directive's list,
+    so a bold "Goal:" inside the prose of a finished article stays prose.
+    """
+    lines = text.split("\n")
+    in_directive = False
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        m = _BOLD_DIRECTIVE_RE.match(line)
+        if m:
+            lines[i] = f"{m.group(2)}: {m.group(3)}".rstrip()
+            in_directive = True
+        elif not stripped or re.match(r"#\s", stripped):
+            continue
+        elif re.match(r"(?i)(categories|tone|hero|goal|avoid|analogies):", stripped):
+            in_directive = True
+        elif not (in_directive and re.match(r"[-*]\s", stripped)):
+            break
+    return "\n".join(lines)
+
+
 def _split_directives(body):
     """Return (directives, author_content): the optional directive lines parsed out of the
     body, and the body without them.
@@ -188,6 +217,8 @@ def _split_directives(body):
     d = {"categories": [], "tone": "", "hero": False, "goal": "", "avoid": "", "analogies": ""}
     fm = _FRONTMATTER_RE.match(body)
     head, rest = (fm.group(0), body[fm.end():]) if fm else ("", body)
+    if not fm:
+        rest = _plain_header_directives(rest)
 
     directive_lines = []
     lines = rest.split("\n")
