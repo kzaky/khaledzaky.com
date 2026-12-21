@@ -730,6 +730,10 @@ def _grounded_diagram_specs(specs, post_body):
             why = "another figure already makes the same point"
         elif _scene_problem(comment):
             why = _scene_problem(comment)
+        elif taken := next((c for c in _USED_COMPARISONS if c in _plain_words(drawn) and c not in body), ""):
+            why = f"the {taken} comparison already belongs to another post"
+        elif fields[0].lower() in _SHAPE_TYPES and re.search(r"(?i)\|\s*(?:close\s*:|\*)", drawn):
+            why = f"a {fields[0].lower()} figure has no closing line or marked part"
         else:
             seen.add(_plain_words(takeaway))
             kept.append((anchor, f"<!-- DIAGRAM: {drawn} -->"))
@@ -742,15 +746,24 @@ def _grounded_diagram_specs(specs, post_body):
 # offer one of these before a grid, a stack or circles (2026-12-20 figure sweep: 17 posts
 # had shapes that repeated a table or drew labels, and had to be redrawn by hand).
 _SCENE_TYPES = ("contrast", "cases", "share")
+_SHAPE_TYPES = ("architecture", "comparison", "progression", "stack", "convergence", "timeline", "venn")
 _SCENE_ICONS = (
     "robot", "robot-happy", "robot-worried", "robot-asleep", "robot-team", "person", "people", "referee", "lifeguard",
     "key", "card", "badge", "passport", "lock", "door-open", "door-closed", "fence", "shield",
     "document", "checklist", "paper-stack", "camera", "magnifier", "dashboard", "chart-rising", "calendar", "clock", "bug",
-    "bell", "toast", "house", "house-fire", "car", "bank", "envelope", "stop-sign", "window")
+    "bell", "toast", "house", "house-fire", "car", "bank", "envelope", "stop-sign", "window",
+    "thermometer", "traffic-light", "plane", "scales", "receipt", "first-aid")
+# Comparisons that already belong to a published figure. A second hotel card makes both posts
+# look machine-made, and the model otherwise copies them straight from the prompt's examples.
+# A post that uses the comparison itself may still draw it.
+_USED_COMPARISONS = ("hotel card", "house key", "burnt toast", "house fire", "lifeguard", "referee", "road test", "written test",
+                     "iceberg", "control tower", "side door", "lunch menu")
 # Longest text, in characters, for (name, second cell, third cell or point). The renderer
 # refuses text that does not fit, which loses the figure, so it is caught here while the
 # model can still shorten it. test_scene_figures.py checks the two agree.
-_SCENE_LIMITS = {"contrast": (20, 44, 40), "cases": (34, 76, 32), "share": (28, 8, 50)}
+# The prompt asks for less than this, because a model overshoots by a few characters.
+_SCENE_LIMITS = {"contrast": (30, 60, 54), "cases": (56, 104, 56), "share": (50, 8, 54)}
+_MAX_SCENE_TITLE = 74
 
 
 def _scene_problem(comment):
@@ -762,7 +775,7 @@ def _scene_problem(comment):
         return ""
     if len(fields) < 3:
         return "it has no title or no parts"
-    if len(fields[1]) > 68:
+    if len(fields[1]) > _MAX_SCENE_TITLE:
         return f"its title is {len(fields[1])} characters (68 at most)"
     rows = [f for f in fields[2:] if f and not re.match(r"(?i)(close|note|takeaway|evidence)\s*:", f)]
     low, high = {"contrast": (2, 2), "cases": (2, 4), "share": (1, 3)}[kind]
@@ -785,7 +798,7 @@ def _scene_problem(comment):
                 return f"'{cell[:40]}...' is {len(cell)} characters ({limit} at most)"
     for f in fields[2:]:
         if re.match(r"(?i)close\s*:", f):
-            for cell, limit in zip(f.split(":", 1)[1].split(";"), (90, 110), strict=False):
+            for cell, limit in zip(f.split(":", 1)[1].split(";"), (120, 100), strict=False):
                 if len(cell.strip()) > limit:
                     return f"its closing line is {len(cell.strip())} characters ({limit} at most)"
     return ""
@@ -829,7 +842,8 @@ understand, remember and repost without ever opening the post. Work it out in th
    c. Write a title of two short sentences, 68 characters at most in all: the everyday thing,
       then the turn ("An API key is a house key. Your agent needs a hotel card.").
    If a number in the post is the surprise, use type C and let the number be the title.
-   Do not reuse the comparisons in the examples below; they belong to other posts.
+   The comparisons in the examples below belong to other posts, so do not use them.
+   Every icon has to show the thing it stands beside. If no icon does, use another comparison.
 Put the lead figure where the post first makes that point. Then add types 1 to 3 only if a second
 point needs a figure. Types 4 to 10 only show a shape: use one when the post describes a real
 system or sequence that the reader has to see, and never as the only figure.
@@ -868,7 +882,7 @@ Icons for A, B and C: {", ".join(_SCENE_ICONS)}.
    Icons: robot, robot-as-person, robot-with-permission, person, person-in-cloud, window, lock.
    Routes fit about 27 characters, what is seen about 16.
 
-In types A to C and 1 to 3, '*' marks ONE thing: the thing the takeaway is about. The title states the
+Types 4 to 10 have no icons, no '*' and no "close:". In types A to C and 1 to 3, '*' marks ONE thing: the thing the takeaway is about. The title states the
 finding ("Only one did the job safely"), not the topic ("Comparison of controls").
 
 4. **architecture** — Conceptual system flow: inputs -> processing steps -> outputs (best for pipeline, platform, or system overviews)
@@ -921,19 +935,25 @@ The anchor must be copied verbatim from the draft so it can be located exactly.
 If no diagram is warranted, output nothing at all."""
 
     try:
-        # Small budget: the model returns a handful of spec lines, never the post.
-        raw = _invoke_model(insertion_prompt, temperature=0.0, max_tokens=2500, label="diagram_placeholders")
+        # The drafting model, not the audit one: finding the comparison is the hard part, and on
+        # six published posts (2026-12-20) the larger model's were the better ones. The answer
+        # is a handful of spec lines, never the post.
+        raw = _invoke_model(insertion_prompt, model_id=DRAFT_MODEL_ID, temperature=0.0, max_tokens=4000, label="diagram_placeholders")
         proposed = _parse_placeholder_specs(_strip_haiku_wrapper(raw.strip()))
         specs, dropped = _grounded_diagram_specs(proposed, post_body)
         if (proposed or len(post_body.split()) >= _MIN_WORDS_FOR_SCENE) and not any(_is_scene(c) for _, c in specs):
             # One more try, told exactly what was wrong. A lost lead figure is the expensive
             # failure: what is left is the grid the reader scrolls past.
             why = "\n".join(f"- {d}" for d in dropped) or "- there was no type A, B or C figure"
-            raw = _invoke_model(
-                f"{insertion_prompt}\n\nYOUR LAST ANSWER HAD NO USABLE LEAD FIGURE:\n{why}\n"
-                "Output one line only: a corrected or new type A, B or C figure for the post's main point. "
-                "If the post truly has no idea to carry, output nothing.",
-                temperature=0.0, max_tokens=1200, label="diagram_lead_retry")
+            try:
+                raw = _invoke_model(
+                    f"{insertion_prompt}\n\nYOUR LAST ANSWER HAD NO USABLE LEAD FIGURE:\n{why}\n"
+                    "Output one line only: a corrected or new type A, B or C figure for the post's main point. "
+                    "If the post truly has no idea to carry, output nothing.",
+                    model_id=DRAFT_MODEL_ID, temperature=0.0, max_tokens=4000, label="diagram_lead_retry")
+            except Exception as e:  # keep what the first answer gave
+                logger.warning("Lead figure retry failed: %s", e)
+                raw = ""
             again = _parse_placeholder_specs(_strip_haiku_wrapper(raw.strip()))
             retry, more = _grounded_diagram_specs(again, post_body)
             proposed, dropped = proposed + again, dropped + more

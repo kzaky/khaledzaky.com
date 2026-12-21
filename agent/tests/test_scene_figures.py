@@ -21,9 +21,9 @@ QUOTE = "a person should decide what happens when the checker is not sure"
 BODY = f"We learned that {QUOTE}. Of 30 agents, 25 had no results, and people ignore 96% of their access."
 TAIL = f"| takeaway: Failures differ. | evidence: {QUOTE}"
 CONTRAST = ("contrast | The camera saw it. Who made the call? | camera;The camera;What the agent did;Which tools it used;What it said"
-            " | *referee;The referee;Was that acceptable;Did it follow the rules;Was it right | close: Record it. Then judge it.;Both are needed.")
-CASES = ("cases | Burnt toast is not a house fire. | toast;Burnt toast;The checker is not sure.;Ask a person"
-         " | *house-fire;House fire;It broke a clear rule.;Block it now | close: Decide before the alarm rings.")
+            " | *scales;The judge;Was that acceptable;Did it follow the rules;Was it right | close: Record it. Then judge it.;Both are needed.")
+CASES = ("cases | A bruise is not a broken arm. | first-aid;A bruise;The checker is not sure.;Ask a person"
+         " | *stop-sign;A broken arm;It broke a clear rule.;Block it now | close: Decide before the alarm rings.")
 SHARE = "share | People ignore 96% of their access. | person;People;96%;of access never used | *robot;Agents studied;25/30;had no results"
 
 
@@ -99,18 +99,20 @@ def _words(n):
 def test_text_at_the_planner_limits_still_fits_the_drawing(draft, chart, kind, rows, value):
     name, second, third = draft._SCENE_LIMITS[kind]
     cells = ["robot", _words(name), value or _words(second), _words(third)] + ([_words(third)] * 3 if kind == "contrast" else [])
-    spec = " | ".join([kind, _words(68), *[";".join(cells)] * rows])
+    spec = " | ".join([kind, _words(draft._MAX_SCENE_TITLE), *[";".join(cells)] * rows])
     assert draft._scene_problem(f"<!-- DIAGRAM: {spec} -->") == ""
     reasons = []
     assert chart._render_diagram(spec, reasons), reasons
 
 
 @pytest.mark.parametrize("spec, why", [
-    (CASES.replace("toast;Burnt", "dragon;Burnt"), "no icon"),
-    (CASES.replace("Ask a person", "Ask a person " * 5), "32 at most"),
-    (CASES.replace("Burnt toast is not a house fire.", "T " * 40), "68 at most"),
+    (CASES.replace("first-aid;A bruise", "dragon;A bruise"), "no icon"),
+    (CASES.replace("Ask a person", "Ask a person " * 5), "at most"),
+    (CASES.replace("A bruise is not a broken arm.", "T " * 40), "68 at most"),
     (SHARE.replace("25/30", "most"), "share like"),
     ("contrast | T | robot;A;b;c", "2 to 2"),
+    (CASES.replace("A bruise;", "Burnt toast;"), "belongs to another post"),
+    ("venn | T | A;b | *C;d | close: x", "no closing line"),
 ])
 def test_a_scene_that_could_not_be_drawn_is_caught_while_it_can_be_fixed(draft, spec, why):
     kept, dropped = draft._grounded_diagram_specs([("a", _spec(spec))], BODY)
@@ -150,7 +152,7 @@ def test_the_retry_replaces_a_figure_that_makes_the_same_point(draft, monkeypatc
 
 
 def test_a_broken_lead_figure_is_sent_back_with_the_reason(draft, monkeypatch):
-    out, calls = _plan(draft, monkeypatch, _line(CASES.replace("toast;Burnt", "dragon;Burnt")), _line(CASES))
+    out, calls = _plan(draft, monkeypatch, _line(CASES.replace("first-aid;A bruise", "dragon;A bruise")), _line(CASES))
     assert "no icon called 'dragon'" in calls[1] and "DIAGRAM: cases" in out
 
 
@@ -179,3 +181,16 @@ def test_the_prompt_examples_can_be_drawn(draft, chart, monkeypatch):
         assert draft._scene_problem(f"<!-- DIAGRAM: {example} -->") == ""
         reasons = []
         assert chart._render_diagram(example, reasons), reasons
+
+
+def test_a_failed_retry_keeps_the_figures_already_planned(draft, monkeypatch):
+    replies = iter([_line(STEPS)])
+    monkeypatch.setattr(draft, "_invoke_model", lambda *_, **__: next(replies))  # the second call raises
+    draft._REVIEW_FINDINGS.clear()
+    assert "DIAGRAM: steps" in draft._insert_diagram_placeholders(f"{BODY}\n\nThe end.")
+
+
+def test_a_comparison_the_post_makes_itself_may_be_drawn(draft):
+    spec = CASES.replace("A bruise;", "Burnt toast;")
+    kept, dropped = draft._grounded_diagram_specs([("a", _spec(spec))], f"{BODY} It is burnt toast.")
+    assert kept, dropped

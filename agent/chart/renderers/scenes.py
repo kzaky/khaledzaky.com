@@ -14,7 +14,6 @@ from .explainer import (
     X1,
     ExplainerSpecError,
     _cells,
-    _fits,
     _head,
     _mark,
     _marked,
@@ -61,7 +60,7 @@ def _close(out, y, named):
         return y
     cells = _cells(named["close"])
     y += 32
-    for ln in _wrap(cells[0], X1 - X0, 15.5, "bold", 2, "the closing line"):
+    for ln in _wrap(cells[0], X1 - X0, 15.5, "bold", 3, "the closing line"):
         out.append(_text(X0, y, ln, 15.5, 700))
         y += 21
     if len(cells) > 1 and cells[1]:
@@ -81,8 +80,8 @@ def render_contrast_diagram(fields):
         if not 4 <= len(cells) <= 7:
             raise ExplainerSpecError(f"contrast {where} needs 'icon;Name;what it stands for;1 to 4 points', got {len(cells)} cells")
         panels.append((_icon(cells[0], where), _wrap(cells[1], 172, 16, "bold", 2, f"{where}'s name"),
-                       _wrap(cells[2], 172, 13.5, "regular", 2, f"{where}'s meaning") if cells[2] else [],
-                       [_no_orphan(_wrap(c, 158, 13, "regular", 2, f"{where}'s point")) for c in cells[3:] if c]))
+                       _wrap(cells[2], 172, 13.5, "regular", 3, f"{where}'s meaning") if cells[2] else [],
+                       [_no_orphan(_wrap(c, 158, 13, "regular", 3, f"{where}'s point")) for c in cells[3:] if c]))
     # Both sides share the depth of the taller name and meaning, so their points line up.
     names, means = (max(len(p[k]) for p in panels) for k in (1, 2))
     h = 112 + names * 20 + means * 17 + 12 + max(sum(len(pt) * 16 + 5 for pt in p[3]) for p in panels) + 8
@@ -116,7 +115,7 @@ def render_cases_diagram(fields):
             raise ExplainerSpecError(f"{where} needs 'icon;Name;what it is;what to do', got {len(cells)} cells")
         icon = _icon(cells[0], where)
         name = _wrap(cells[1], 300, 16, "bold", 2, f"{where}'s name")
-        what = _wrap(cells[2], 300, 13.5, "regular", 2, f"{where}'s detail") if cells[2] else []
+        what = _wrap(cells[2], 300, 13.5, "regular", 3, f"{where}'s detail") if cells[2] else []
         todo = _wrap(cells[3], 272, 14.5, "bold", 2, f"{where}'s response") if len(cells) == 4 and cells[3] else []
         block = len(name) * 20 + len(what) * 18 + (len(todo) * 19 + 7 if todo else 0)
         h = max(94, block + 28)
@@ -170,23 +169,24 @@ def render_share_diagram(fields):
         if len(cells) != 4:
             raise ExplainerSpecError(f"{where} needs 'icon;Name;25/30 or 96%;what the filled ones are', got {len(cells)} cells")
         icon, (n, total) = _icon(cells[0], where), share_units(cells[2])
-        name = _fits(cells[1], 300, 16, "bold", f"{where}'s name")
+        name = _wrap(cells[1], 300, 16, "bold", 2, f"{where}'s name")
+        extra = (len(name) - 1) * 20
         value = re.sub(r"\s", "", cells[2]).replace("/", " of ")
         value_w = round(text_width(value, 16, "bold"))
         means = _wrap(cells[3], 300 - value_w - 8, 13.5, "regular", 2, f"{where}'s meaning")
         per = 10 if total % 10 == 0 or total > 25 else (total if total <= 10 else -(-total // 2) if total <= 20 else 9)
         lines = -(-total // per)
-        h = 46 + lines * 28 + 12 + len(means) * 18
+        h = 46 + extra + lines * 28 + 12 + len(means) * 18
         out += _mark(y, h) if hot else [_rect(X0, y, X1 - X0, h, "card", 8)]
         out.append(draw_icon(icon, 80, y + h / 2))
-        out.append(_text(138, y + 30, name, 16, 700))
+        out += [_text(138, y + 30 + j * 20, ln, 16, 700) for j, ln in enumerate(name)]
         for k in range(total):
-            ux, uy = 138 + (k % per) * 30, y + 44 + (k // per) * 28
+            ux, uy = 138 + (k % per) * 30, y + 44 + extra + (k // per) * 28
             if k < n:
                 out.append(_rect(ux, uy, 22, 22, "c0", 5))
             else:
                 out.append(f'<rect x="{ux + 1}" y="{uy + 1}" width="20" height="20" rx="4" {_stroke("subtext", 1.8)}/>')
-        ty = y + 44 + lines * 28 + 16
+        ty = y + 44 + extra + lines * 28 + 16
         out.append(_text(138, ty, value, 16, 700, "c0"))
         for ln in means:
             out.append(_text(146 + value_w, ty, ln, 13.5))
