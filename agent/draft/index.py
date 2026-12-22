@@ -129,6 +129,9 @@ Your job is to REVISE an existing draft based on the author's feedback while pre
 his voice, opinions, and personal insights.""",
     "author": """You are a copy editor for Khaled Zaky's personal technology blog.
 The author has written the content in the user message. Your ONLY job is to edit it — not rewrite it.""",
+    "notes": """You are the ghostwriter for Khaled Zaky's personal technology blog.
+The user message holds his notes for one post. Write the finished post he would write from them:
+his argument and his requests, developed with the research, in his voice.""",
     "topic": """You are an editorial assistant for Khaled Zaky's personal technology blog.
 Khaled is Head of AI Governance & Evaluations Platform Engineering at RBC Borealis, within
 RBC's AI Group, who writes about platform engineering, cloud, identity/security, AI, and leadership.""",
@@ -192,8 +195,9 @@ MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "us.anthropic.claude-sonnet-5-5")
 DRAFT_MODEL_ID = os.environ.get("DRAFT_MODEL_ID", "us.anthropic.claude-opus-5-5")
 HAIKU_MODEL_ID = os.environ.get("HAIKU_MODEL_ID", "us.anthropic.claude-haiku-5-5")
 # Effort for the Opus generation pass (sent only to the 5 generation; 4.x ignores it).
-# Opus 5.5 defaults to "medium", set explicitly; raise via env if a measured eval says so.
-DRAFT_EFFORT = os.environ.get("DRAFT_EFFORT", "medium")
+# Set explicitly because the defaults differ by model; "high" is the documented starting
+# point for Fable 5.x. Lower via env if a measured eval says so.
+DRAFT_EFFORT = os.environ.get("DRAFT_EFFORT", "high")
 # End of the static voice-guide block every generation prompt opens with; the prompt up
 # to here is identical across runs of a mode, so it is the prompt-cache breakpoint.
 _VOICE_GUIDE_END = "=== END VOICE GUIDE ==="
@@ -313,6 +317,21 @@ _VOICE_PROFILE_TTL = 50
 _VOICE_PROFILE_ERROR_BACKOFF = 10
 
 
+# The planner used to see the first 600 characters of the notes and 800 of the research, so a
+# request near the end of the notes (a comparison, a source) never reached the plan.
+_PLAN_NOTES_CHARS = 8000
+_PLAN_RESEARCH_CHARS = 6000
+# Below this many words a submission is notes to develop, not a draft to copy-edit.
+_NOTES_MAX_WORDS = 400
+
+
+def _is_notes(author_content):
+    """True for short notes. The copy-edit prompt tells the model to keep the author's length and
+    trace every sentence to him, which contradicts turning 100 words of notes into a post: the 4.x
+    models ignored the contradiction, the 5.x models follow it and return a stub."""
+    return 0 < len((author_content or "").split()) < _NOTES_MAX_WORDS
+
+
 def _thinking_plan(topic, author_content, is_revision=False, feedback="", research="", voice_profile="", goal="", avoid="", analogies=""):
     """Pass 1: short converse+thinking call to produce a drafting plan.
     Fits within the 4096 maxTokens cross-region profile cap.
@@ -342,11 +361,11 @@ Think carefully, then output a concise revision plan (max 300 words):
         if avoid:
             think_prompt += f"\nAvoid in this revision: {avoid[:200]}"
     else:
-        research_excerpt = _research_block(research[:800]) if research else "None provided"
+        research_excerpt = _research_block(research[:_PLAN_RESEARCH_CHARS]) if research else "None provided"
         think_prompt = f"""You are planning a technical blog post by Khaled Zaky.
 
 Topic: {topic[:300]}
-Author notes (excerpt): {author_content[:600] if author_content else 'None provided'}
+Author notes: {author_content[:_PLAN_NOTES_CHARS] if author_content else 'None provided'}
 Research summary (excerpt):
 {research_excerpt}
 
@@ -359,7 +378,9 @@ Think carefully, then output a concise writing plan (max 300 words):
 3. Where the research genuinely supports the author's argument (cite these) vs. where it conflicts (flag these — do NOT use conflicting research)
 4. Claims in the author notes that have NO research backing — mark these as author opinion, not fact
 5. The strongest concrete opening (avoid generic framing) and a quiet, confident closing
-6. Any voice/tone traps to avoid given this specific topic"""
+6. Any voice/tone traps to avoid given this specific topic
+7. The author's explicit requests, one per line and complete: every comparison (with each dimension
+   he names), example, source, order or exclusion he asks for, and the section that will answer it"""
         if goal:
             think_prompt += f"\n\nPost goal (reader takeaway): {goal[:300]}"
         if avoid:
@@ -2213,6 +2234,60 @@ CITATION RULES (CRITICAL):
 Write the revised blog post body in Markdown. Do NOT include frontmatter (---) blocks.
 Start directly with the content."""
 
+    elif has_author_content and _is_notes(author_content) and not constraints.get("no_new_citations"):
+        # Notes mode: develop short notes into a post. Written for the 5.x models: say what the
+        # post is and why each limit exists, rather than list patterns to avoid.
+        system = _draft_system("notes", voice_profile)
+        prompt = f"""Write the finished blog post from the author's notes below.
+
+AUTHOR'S TOPIC: {topic}
+{f"TONE DIRECTIVE: {tone}" if tone else ""}
+{f"POST GOAL (reader takeaway): {goal}" if goal else ""}
+{f"AVOID IN THIS POST: {avoid}" if avoid else ""}
+{f"OPTIONAL ANALOGIES TO WEAVE IN: {analogies}" if analogies else ""}
+
+AUTHOR'S NOTES (the argument, and everything he asked for):
+{author_content}
+
+RESEARCH (facts and URLs you may use):
+{DATA_ONLY_NOTICE}
+{research_block}
+
+{_build_site_context()}
+
+WHAT THE POST IS
+- It carries every point in the notes, in his order, and does everything the notes ask for. If he asks
+  for a comparison on named dimensions, every dimension appears. If he asks for one source, cite one.
+- Each point is developed until a reader could act on it: what it means in practice, how to do it, what
+  goes wrong without it, and where it stops working. The readers are executives and builders, so explain
+  a term the first time it matters. For notes this short that is usually 700 to 1,200 words. Stop when
+  the points are made.
+- It opens with a TL;DR, uses ## headings, and ends in plain prose.
+{_scaffolding_rule(constraints)}
+
+WHOSE WORDS THEY ARE
+He signs this post, so a reader takes every "I" as true. Write in the first person only for what the
+notes say he does, thinks or has seen. Never give him an experience, habit, tool, opinion or anecdote the
+notes don't contain. Develop the rest as plain explanation ("a read-only agent can still leak data"),
+addressed to the reader or stated generally. Where the notes ask for something without supplying the
+answer, give the general answer as explanation or from the research, not as his own practice.
+
+EVIDENCE
+- Every external fact, figure or quotation carries an inline link, [descriptive text](url), using a URL
+  exactly as it appears in the research. With no URL for it, leave the fact out or make the point as
+  reasoning.
+- Prefer the original source (a standard, paper, regulator or the vendor's own documentation) to a blog
+  describing it. Two strong sources beat five marketing pages. Say what a source shows, no more.
+- Quote only words that appear in a research excerpt. Otherwise paraphrase.
+- No footnotes.
+
+STYLE
+Follow the voice guide in your instructions. State each point directly, in varied full sentences. Skip
+slogans, "not X, it's Y" reversals, and lines that announce or sum up a point instead of making it.
+Contractions are his voice. No em or en dashes.
+
+Output only the post body in Markdown, with no frontmatter."""
+
     elif has_author_content:
         # Author-content mode — polish and structure the author's draft/bullets
         system = _draft_system("author", voice_profile)
@@ -2255,7 +2330,7 @@ Editing rules — follow in order:
 3. **Preserve the author's opinions and conclusions:** Never soften, hedge, or qualify the author's claims. If the author says "X is broken," don't change it to "X may need improvement." The author's directness is intentional.
 4. **Add supporting evidence inline:** Where research directly supports an author claim, weave in a cited fact as one sentence. If research conflicts with the author's point, skip it — do NOT correct the author with external data.
 5. **No filler additions:** Do NOT add transitional paragraphs, conclusions, or context the author didn't write. Every sentence must trace back to the author's content or a research citation.
-6. **Length:** Match the author's content length. The final post should be within ±15% of the author's word count — do NOT compress or summarise. If the author's content is under 800 words, expand by adding cited evidence, not invented commentary.
+6. **Length:** Match the author's content length. The final post should be within ±15% of the author's word count — do NOT compress or summarise.
 7. **No AI rhetorical patterns:** NEVER use: the "say X, then say not-X" reversal ("All of it is necessary. None of it is sufficient."); "naming the point" closers ("And that's the gap.", "That's exactly the problem."); setup filler ("Here's the thing:", "Here's where it gets interesting:"); fake gravitas ("The reality is...", "Make no mistake"); motivational staircase fragments ("Start small. Ship fast. Iterate."); "simply" as minimizer; callback padding ("As I mentioned earlier"); stacked "not X, but Y" contrasts; an italic closing line or slogan ("A is an architecture. B is a claim. C is the evidence."), or three consecutive fragment sentences ("Plan it. Build it. Ship it."). State every point directly and end in plain prose.
 8. **Formatting:** Bold key terms on first mention. Inline code for technical terms, config values, CLI commands.
 

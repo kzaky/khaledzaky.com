@@ -62,8 +62,8 @@ def _check_author_intent(author_content, markdown, revision_feedback=""):
         "intent and key claims.\n\n"
         "AUTHOR'S ORIGINAL CONTENT (their draft/bullets/ideas):\n"
         f"{author_content[:4000]}\n\n"
-        "FINAL POLISHED DRAFT (first 3000 chars):\n"
-        f"{body[:3000]}\n\n"
+        "FINAL POLISHED DRAFT:\n"
+        f"{body[:24000]}\n\n"
         "Check whether the final draft preserves the author's key claims, opinions, and "
         "framing — or whether the agent drifted into generic commentary. "
         "If AUTHOR REVISION INSTRUCTIONS are present, they override the original brief: "
@@ -74,7 +74,7 @@ def _check_author_intent(author_content, markdown, revision_feedback=""):
     )
 
     try:
-        raw = invoke_model(prompt, model_id=HAIKU_MODEL_ID, temperature=0.0, max_tokens=512,
+        raw = invoke_model(prompt, model_id=HAIKU_MODEL_ID, temperature=0.0, max_tokens=1000,
                            effort="low", label="intent_check").strip()
         raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.MULTILINE).strip()
         result = json.loads(raw)

@@ -151,7 +151,10 @@ FINAL DRAFT (complete):
 
 Compare the whole of both. Did every key claim, opinion and anecdote survive? Was anything softened, hedged, reversed, or replaced with
 generic commentary? Was any substantive claim ADDED that is neither in the author's content, nor in the author's revision instructions
-(if present), nor an inline-cited fact? Revision instructions are authoritative author intent: links, examples and sentences the
+(if present), nor an inline-cited fact? When the author's content is short notes, the draft is meant to develop
+them: explaining a point, or answering something he asked for without supplying the answer (a comparison, an example,
+a source), is not an addition. Words, experience, habits or opinions put in his mouth always are, and so is a
+requested item that is missing. Revision instructions are authoritative author intent: links, examples and sentences the
 reviewer asked to add are not drift.
 
 {rules}
@@ -163,6 +166,16 @@ JSON schema: {{"score": <0-10, 10 = everything preserved, nothing invented>, "pr
 def _body(markdown):
     _, body = gate.split_frontmatter(markdown)
     return body
+
+
+_ANNOTATION_COMMENT_RE = re.compile(gate.REVIEW_ANNOTATION_RE.pattern + r".*?-->[ \t]*\n?", re.IGNORECASE | re.DOTALL)
+
+
+def _reader_body(markdown):
+    """The body the seats judge: what a reader will see. Draft's review notes (INSIGHT, STRUCTURE...)
+    are stripped by Publish, but the seats read them as the author's prose: on 2026-12-22 a
+    seat's blocking finding quoted an INSIGHT note, not the post."""
+    return _ANNOTATION_COMMENT_RE.sub("", _body(markdown))
 
 
 def _load_voice_references():
@@ -332,7 +345,7 @@ def blocking_findings(seats, gate_findings):
     return blocks
 
 
-def repair(draft_body, findings, revision_feedback=""):
+def repair(draft_body, findings, revision_feedback="", author_content=""):
     """One minimal-edit pass driven by the blocking findings; shape-guarded."""
     items = "\n".join(f"- QUOTE: {f.get('quote', '')[:200]}\n  ISSUE: {f.get('issue', '')}\n  FIX: {f.get('fix', '')}" for f in findings[:12])
     feedback_block = ""
@@ -341,6 +354,11 @@ def repair(draft_body, findings, revision_feedback=""):
             "\nAUTHOR REVISION INSTRUCTIONS (do not undo these; they are authoritative):\n"
             f"{revision_feedback[:5000]}\n"
         )
+    if author_content:
+        feedback_block += (
+            "\nAUTHOR'S ORIGINAL CONTENT (everything he asks for here must still be in the post):\n"
+            f"{author_content[:5000]}\n"
+        )
     prompt = f"""You are making minimal, surgical edits to a blog post. Apply ONLY the fixes listed below.
 
 FIXES REQUIRED:
@@ -348,6 +366,9 @@ FIXES REQUIRED:
 {feedback_block}
 RULES:
 - Change only the quoted sentences (or the smallest surrounding span needed). Do not rewrite anything else.
+- Fix a problem by rewording it. Never delete a table row, list item or point that answers something the author
+  asked for: if its detail is unsupported, keep it and state it in general terms.
+- Never write a first-person claim ("I use", "I've seen") that the author's content does not contain.
 - Do not add or remove sections, links, images, or HTML comments. Do not change the author's opinions.
 - Do not revert sentences, examples, or links the author requested in revision feedback.
 - Do not add new figures, sources, or claims. Remove an unsupported figure, or reword the sentence so it no longer
@@ -361,13 +382,22 @@ POST BODY:
     # 16000: this pass outputs the complete post body (minimal edits, but the full
     # text), the same reproduction risk as Draft's audit chain — see draft/index.py.
     updated = invoke_model(prompt, model_id=MODEL_ID, temperature=0.0, max_tokens=16000,
-                           effort="low", label="eval_repair").strip()
+                           effort="medium", label="eval_repair").strip()
     kept, reason = gate.guard_rewrite(draft_body, updated)
+    # A 2026-12-22 repair met "unsupported detail" by deleting the table row the author had asked
+    # for, and the word-count guard is too coarse to notice one row.
+    rows_before, rows_after = _table_rows(draft_body), _table_rows(updated)
+    if not reason and rows_after < rows_before:
+        return draft_body, f"table rows {rows_before} -> {rows_after}"
     return kept, reason
 
 
+def _table_rows(body):
+    return sum(1 for line in body.splitlines() if line.lstrip().startswith("|"))
+
+
 def evaluate_once(markdown, *, research, verification, author_content, references, seats=None):
-    body = _body(markdown)
+    body = _reader_body(markdown)
     gate_findings = gate.analyze(markdown)
     names = seats or list(SEATS)
     verdicts = _verdict_lines(verification)
@@ -436,7 +466,8 @@ def handler(event, context):
     while blocks and iterations < MAX_REPAIRS and not gate.errors(gate_findings):
         iterations += 1
         fm, body = gate.split_frontmatter(markdown)
-        fixed_body, rejected = repair(body, blocks, revision_feedback=revision_feedback)
+        fixed_body, rejected = repair(body, blocks, revision_feedback=revision_feedback,
+                                      author_content=author_content)
         if not rejected and intent.repair_undoes_feedback(body, fixed_body, revision_feedback):
             rejected = "repair undid reviewer-requested edits"
             fixed_body = body
