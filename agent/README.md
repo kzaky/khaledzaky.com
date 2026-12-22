@@ -129,7 +129,9 @@ flowchart TD
 ```
 
 The structure audit runs before the placeholders so no `CHART`/`DIAGRAM` comment is in
-the draft yet. When the author content is already a finished article, the prose passes
+the draft yet. Notes under 400 words are developed into a post by their own prompt
+(`_is_notes`), which keeps every request in the notes and forbids first-person claims the
+notes do not contain. When the author content is already a finished article, the prose passes
 (generation, structure, voice, annotations) are skipped and the submission is kept as
 written.
 
