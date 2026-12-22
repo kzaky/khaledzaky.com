@@ -3313,6 +3313,38 @@ class TestModelUpgradeInfrastructure:
         for fn_suffix in ("draft", "research", "chart", "verify", "evaluate", "notify"):
             assert f'f"{{stack}}-{fn_suffix}"' in script, f"update-models.sh no longer updates {{stack}}-{fn_suffix}"
 
+    def test_model_scripts_cover_every_model_variable_in_the_template(self):
+        """verify read BEDROCK_MODEL_ID but update-models.sh only set its HAIKU_MODEL_ID,
+        and check-models.sh did not probe verify at all, so after the roll to 5.6 that
+        variable (read by the legacy batched path) stayed on Sonnet 4.6 with every check
+        green. Both scripts
+        are now compared with the template, the source of which function reads what."""
+        model_vars = ("BEDROCK_MODEL_ID", "HAIKU_MODEL_ID", "DRAFT_MODEL_ID", "SYNTHESIS_MODEL_ID",
+                      "FACT_CHECK_MODEL_ID")
+        update = (AGENT_DIR / "scripts" / "update-models.sh").read_text()
+        check = (AGENT_DIR / "scripts" / "check-models.sh").read_text()
+        seats = []
+        for res in _load_cfn_template()["Resources"].values():
+            if res.get("Type") != "AWS::Lambda::Function":
+                continue
+            suffix = str(res["Properties"]["FunctionName"]).split("-")[-1].rstrip("'}\" ")
+            env = res["Properties"].get("Environment", {}).get("Variables", {})
+            seats += [(suffix, var) for var in model_vars if var in env]
+        assert ("verify", "BEDROCK_MODEL_ID") in seats and len(seats) >= 11, seats
+        for suffix, var in seats:
+            line = next((ln for ln in update.splitlines() if f'f"{{stack}}-{suffix}"' in ln), "")
+            assert f'"{var}"' in line, f"update-models.sh does not set {var} on {suffix}"
+            assert f"blog-agent-{suffix} {var}" in check, f"check-models.sh does not probe {var} on {suffix}"
+
+    def test_update_models_checks_every_seat_before_calling_models_up_to_date(self):
+        """The up-to-date exit compared draft's values only, so a seat left behind on
+        another function was reported as current and never patched."""
+        script = (AGENT_DIR / "scripts" / "update-models.sh").read_text()
+        early_exit = script[script.index("SEAT_DRIFT=\"$(_model_env check)\""):script.index("already up to date")]
+        assert '[[ -z "$SEAT_DRIFT" ]]' in early_exit
+        assert "_model_env apply" in script[script.index("already up to date"):]
+        assert "/tmp/" not in script[script.index("_model_env() {"):script.index("SONNET_CHANGED=false")]
+
     def test_update_judge_model_script_exists_and_is_executable(self):
         script = AGENT_DIR / "scripts" / "update-judge-model.sh"
         assert script.exists()

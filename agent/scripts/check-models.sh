@@ -18,28 +18,45 @@ FAIL=0
 check_model() {
     local label="$1"
     local model_id="$2"
-    local out
+    local out err
+    if [ "$model_id" = "$UNREADABLE" ]; then
+        echo "  FAIL  $label (could not read the function's configuration)"
+        FAIL=$((FAIL + 1))
+        return
+    fi
     out=$(mktemp)
+    err=$(mktemp)
+    # The exit status decides, not the text of the output: with no credentials the CLI
+    # prints a message that contains neither "Exception" nor "Error", and a grep for
+    # those words used to report every model as OK.
     if aws bedrock-runtime invoke-model \
         --region "$REGION" \
         --model-id "$model_id" \
         --body "fileb://$PAYLOAD_FILE" \
         --content-type application/json \
-        "$out" 2>&1 | grep -q "Exception\|Error\|error"; then
-        echo "  FAIL  $label ($model_id)"
-        FAIL=$((FAIL + 1))
-    else
+        "$out" > "$err" 2>&1; then
         echo "  OK    $label ($model_id)"
         PASS=$((PASS + 1))
+    else
+        echo "  FAIL  $label ($model_id): $(tr '\n' ' ' < "$err" | cut -c1-160)"
+        FAIL=$((FAIL + 1))
     fi
-    rm -f "$out"
+    rm -f "$out" "$err"
 }
 
-# The model id a deployed Lambda actually uses, or the code default if it can't be read.
+# The model id a deployed Lambda actually uses. A variable that is not set on the
+# function gives the third argument (the code default, or for the fact-check seat the
+# Sonnet model). A function that cannot be read at all gives $UNREADABLE, which
+# check_model reports as a failure: probing the code default instead would print OK for
+# a seat whose real value was never seen.
+UNREADABLE="__unreadable__"
 _env() {
     local v
-    v=$(aws lambda get-function-configuration --region "$REGION" --function-name "$1" \
-        --query "Environment.Variables.$2" --output text 2>/dev/null || true)
+    if ! v=$(aws lambda get-function-configuration --region "$REGION" --function-name "$1" \
+        --query "Environment.Variables.$2" --output text 2>/dev/null); then
+        echo "$UNREADABLE"
+        return
+    fi
     if [ -z "$v" ] || [ "$v" = "None" ]; then v="$3"; fi
     echo "$v"
 }
@@ -64,7 +81,21 @@ echo ""
 echo "blog-agent-evaluate:"
 # Unset on the Lambda means the seat runs on evaluate's Sonnet model.
 EVAL_SONNET="$(_env blog-agent-evaluate BEDROCK_MODEL_ID us.anthropic.claude-sonnet-5-6)"
+check_model "BEDROCK_MODEL_ID (Sonnet)"  "$EVAL_SONNET"
 check_model "FACT_CHECK_MODEL_ID (fact-check seat)" "$(_env blog-agent-evaluate FACT_CHECK_MODEL_ID "$EVAL_SONNET")"
+
+# verify and notify were not probed before 2026-12-22, which is how verify's Sonnet
+# variable (read by its legacy batched path) sat on an older model unnoticed after a
+# model roll. Every function that reads a model variable
+# is checked here from its own environment (a test compares this list with template.yaml).
+echo ""
+echo "blog-agent-verify:"
+check_model "BEDROCK_MODEL_ID (Sonnet)"  "$(_env blog-agent-verify BEDROCK_MODEL_ID us.anthropic.claude-sonnet-5-6)"
+check_model "HAIKU_MODEL_ID"             "$(_env blog-agent-verify HAIKU_MODEL_ID us.anthropic.claude-haiku-5-5)"
+
+echo ""
+echo "blog-agent-notify:"
+check_model "HAIKU_MODEL_ID"             "$(_env blog-agent-notify HAIKU_MODEL_ID us.anthropic.claude-haiku-5-5)"
 
 echo ""
 echo "------------------------------------------------"

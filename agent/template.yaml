@@ -35,7 +35,7 @@ Parameters:
       instead of drifting per function.
   JudgeModelId:
     Type: String
-    Default: mistral.mistral-large-3-675b-instruct,us.meta.llama4-maverick-17b-instruct-v1:0,openai.gpt-oss-120b-1:0
+    Default: deepseek.v3.2,mistral.mistral-large-3-675b-instruct,openai.gpt-oss-20b-1:0
     Description: >-
       Bedrock model(s) for the independent rubric seats (target reader, skeptical
       expert, voice fidelity), reached through the Converse API so it can be a

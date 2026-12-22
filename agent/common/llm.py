@@ -437,18 +437,19 @@ def invoke_with_thinking(prompt, *, model_id, max_tokens, budget_tokens=2000, la
 # Bedrock and the pipeline picks it up immediately, with every model behind it (down
 # to the Anthropic fallback) still available if it turns out not to be accessible.
 # scripts/update-judge-model.sh discovers and maintains this list against the live
-# account/region; the default below is the one third-party Bedrock model this code
-# has verified access to — it is a starting point, not a claim about what's "best".
-# Ordered fallback chain, every entry verified invokable via Converse in the target
-# account on 2026-09-10. gpt-oss is ON_DEMAND so it takes the bare, unprefixed id; the
-# "us."-prefixed form of it does not exist and was removed after probing returned
-# ValidationException for it. Ordering is a starting hypothesis to be settled by the
-# judge-calibration pass over agent/evals, not a claim that bigger is a better judge.
-# scripts/update-judge-model.sh re-probes and rewrites this via SSM/env at any time.
+# account/region; the default below is a starting point for an account where that
+# script has not run yet, not a claim about what's "best".
+# Ordered fallback chain, used only when JUDGE_MODEL_ID is unset. It matches the list
+# live on 2026-12-22 (every entry invokable via Converse that day) and the JudgeModelId
+# default in template.yaml and deploy.sh. gpt-oss is ON_DEMAND so it takes the bare,
+# unprefixed id. Two earlier entries are gone: Llama 4 Maverick, which its provider
+# marked Legacy and which stopped being invokable here, and gpt-oss-120b, which the
+# 2026-09-21 calibration rejected (see scripts/update-judge-model.sh).
+# scripts/update-judge-model.sh re-probes and rewrites the live list via SSM/env.
 _DEFAULT_JUDGE_CANDIDATES = (
+    "deepseek.v3.2",
     "mistral.mistral-large-3-675b-instruct",
-    "us.meta.llama4-maverick-17b-instruct-v1:0",
-    "openai.gpt-oss-120b-1:0",
+    "openai.gpt-oss-20b-1:0",
 )
 
 _judge_fallback_notified = set()

@@ -18,8 +18,8 @@
 #      foundation-models-only scan would report zero OpenAI availability even with
 #      several OpenAI profiles active and invokable. This is the live, authoritative
 #      answer to "what's actually available," including anything from OpenAI newer
-#      than what this codebase currently knows about (the pipeline currently
-#      defaults to openai.gpt-oss-120b-1:0; if a newer OpenAI model — whatever it's
+#      than what this codebase currently knows about (the only OpenAI model in
+#      the priority list is openai.gpt-oss-20b-1:0; if a newer OpenAI model — whatever it's
 #      actually called, "GPT-6" or otherwise — is present and accessible, this
 #      script will find it and print it for you to add to the priority list below).
 #   2. Probes each PREFERENCE_LIST candidate (edit this list as new frontier models
@@ -68,15 +68,21 @@ DRY_RUN=false
 # 8 of its 25 calls fell back to Anthropic under throttling ("served by ... not ...") so
 # its score is partly Claude grading itself on a non-random subset. Not a usable result.
 #
-# Deliberately NOT listed: the gpt-5.6-* / gpt-6-astra profiles that appear ACTIVE in
-# this account's catalogue. All of them return AccessDeniedException on invoke, their
-# naming matches no corroborated OpenAI release convention, and they sit alongside a
-# set of other uniformly-inaccessible entries that reads like an unentitled preview
-# catalogue. Listed is not entitled. Do not add a model here on the strength of it
-# appearing in list-inference-profiles — add it once the probe below says OK.
+# Not listed yet: the newer OpenAI profiles (gpt-5.6-*, gpt-6.x-*). Until 2026-12-22
+# every one of them returned AccessDeniedException on invoke. That day the account was
+# granted access to all Bedrock models including frontier ones, and us.openai.gpt-6.3-astra,
+# us.openai.gpt-6.2-sol and us.openai.gpt-5.6-terra each answered a Converse call. They
+# are still absent on purpose: nothing here has been calibrated as a judge, and the
+# 2026-09-21 run showed that a bigger model is not automatically a better one
+# (gpt-oss-120b lost to its smaller neighbours). Run evals/calibrate_judges.py with a
+# candidate before adding it, and place it by its measured score.
+#
+# us.meta.llama4-maverick-17b-instruct-v1:0 was second in this list until 2026-12-22.
+# Its provider marked it Legacy and the account lost access ("not been actively using
+# the model in the last 30 days"), so it was removed. Its calibration row above is kept
+# as the record of why the remaining order is what it is.
 PREFERENCE_LIST=(
   "deepseek.v3.2"
-  "us.meta.llama4-maverick-17b-instruct-v1:0"
   "mistral.mistral-large-3-675b-instruct"
   # Kept only as a terminal non-Anthropic fallback: never calibrated, and the smaller
   # sibling of the one model the calibration rejected. If it is ever actually reached,
