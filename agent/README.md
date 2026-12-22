@@ -172,7 +172,7 @@ Measured from Bedrock's CloudWatch token metrics (October 2026), at list prices:
 - **Single-pass post (no revision):** about **$1.32** of Bedrock
 - **Typical post with one revise:** about **$2.26** of Bedrock (a revise re-runs Draft without the annotation audits, then Verify and Evaluate)
 
-The LLM calls per run: Research (query generation, Perplexity reshape, editorial hooks, thinking plan, synthesis on Opus, cross-reference fact-check, chart data extraction), Draft (thinking plan, full draft on Opus, structure, chart and diagram placeholders, citation review, voice, insight and named-entity audits, category inference), Verify (one Haiku call per cited link), Evaluate (five rubric seats plus at most one Sonnet repair) and Notify (the Haiku intent check). On a Step Functions retry, completed Draft passes replay from the S3 checkpoint, so a retry costs only the passes that hadn't finished.
+The LLM calls per run: Research (query generation, Perplexity reshape, editorial hooks, thinking plan, synthesis on Opus, cross-reference fact-check, chart data extraction), Draft (thinking plan, full draft on Opus, structure, chart and diagram placeholders, citation review, voice, insight and named-entity audits, category inference), Verify (one Haiku call per cited link; the legacy batched path, `VERIFY_PER_LINK=0`, makes one Sonnet call instead), Evaluate (five rubric seats plus at most one Sonnet repair) and Notify (the Haiku intent check). On a Step Functions retry, completed Draft passes replay from the S3 checkpoint, so a retry costs only the passes that hadn't finished.
 
 Everything else is close to free per post:
 - **Tavily web search:** ~$0.00 (free tier: 1,000 searches/month; 5-8 queries/run at 8 results each)

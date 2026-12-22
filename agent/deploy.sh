@@ -77,7 +77,7 @@ FACT_CHECK_MODEL_ID=$(_ssm_model_or_default "/blog-agent/models/fact_check" "")
 # re-running deploy.sh narrowed the live judge list from three models to one —
 # silently, since a narrower list still "works" (it just falls back sooner).
 JUDGE_MODEL_ID=$(_ssm_model_or_default "/blog-agent/models/judge" \
-  "mistral.mistral-large-3-675b-instruct,us.meta.llama4-maverick-17b-instruct-v1:0,openai.gpt-oss-120b-1:0")
+  "deepseek.v3.2,mistral.mistral-large-3-675b-instruct,openai.gpt-oss-20b-1:0")
 echo ">> Model IDs for this deploy (from SSM if update-models.sh/update-judge-model.sh have run, else defaults):"
 echo "   Sonnet: $BEDROCK_MODEL_ID"
 echo "   Opus:   $OPUS_MODEL_ID"
