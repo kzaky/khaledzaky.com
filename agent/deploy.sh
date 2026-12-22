@@ -67,8 +67,8 @@ done
 _ssm_model_or_default() {
   aws ssm get-parameter --name "$1" --region "$REGION" --query 'Parameter.Value'     --output text 2>/dev/null || echo "$2"
 }
-BEDROCK_MODEL_ID=$(_ssm_model_or_default "/blog-agent/models/sonnet" "us.anthropic.claude-sonnet-5-5")
-OPUS_MODEL_ID=$(_ssm_model_or_default "/blog-agent/models/opus" "us.anthropic.claude-opus-5-5")
+BEDROCK_MODEL_ID=$(_ssm_model_or_default "/blog-agent/models/sonnet" "us.anthropic.claude-sonnet-5-6")
+OPUS_MODEL_ID=$(_ssm_model_or_default "/blog-agent/models/opus" "us.anthropic.claude-opus-5-6")
 HAIKU_MODEL_ID=$(_ssm_model_or_default "/blog-agent/models/haiku" "us.anthropic.claude-haiku-5-5")
 # Empty until update-models.sh has written it: evaluate then runs the fact-check seat on
 # the Sonnet model, exactly as before the parameter existed.

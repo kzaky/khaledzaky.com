@@ -188,8 +188,8 @@ def _budget_ok(min_seconds=None):
     return rem is None or rem >= min_seconds
 
 
-MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "us.anthropic.claude-sonnet-5-5")
-DRAFT_MODEL_ID = os.environ.get("DRAFT_MODEL_ID", "us.anthropic.claude-opus-5-5")
+MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "us.anthropic.claude-sonnet-5-6")
+DRAFT_MODEL_ID = os.environ.get("DRAFT_MODEL_ID", "us.anthropic.claude-opus-5-6")
 HAIKU_MODEL_ID = os.environ.get("HAIKU_MODEL_ID", "us.anthropic.claude-haiku-5-5")
 # Effort for the Opus generation pass (sent only to the 5 generation; 4.x ignores it).
 # Opus 5.5 defaults to "medium", set explicitly; raise via env if a measured eval says so.
