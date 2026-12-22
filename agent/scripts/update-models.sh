@@ -2,13 +2,17 @@
 # Detect the latest Claude inference profiles available in Bedrock and update the
 # blog-agent Lambda env vars + SSM model parameters if anything changed.
 #
-# Usage: ./scripts/update-models.sh [--dry-run] [--preset 5.5|5.5-fable|4.6]
+# Usage: ./scripts/update-models.sh [--dry-run] [--preset 5.6|5.6-fable|5.5|5.5-fable|4.6]
 #
 # Run this whenever you want to check for newer model versions. No stack deploy
 # required — updates Lambda env vars directly. Safe to run at any time.
 #
 # --preset pins an exact, known-good model set instead of discovering the newest one:
-#   5.5        us.anthropic.claude-{sonnet,opus,haiku}-5-5   (the current tiers)
+#   5.6        Sonnet 5.6 / Opus 5.6 / Haiku 5.5             (the current tiers; there
+#              is no Haiku 5.6)
+#   5.6-fable  as 5.6, but Fable 5.2 takes the top-tier slot (research synthesis and
+#              draft generation) and Opus 5.6 moves to the fact-check seat in evaluate
+#   5.5        us.anthropic.claude-{sonnet,opus,haiku}-5-5   (the previous tiers)
 #   5.5-fable  as 5.5, but Fable 5.2 takes the top-tier slot (research synthesis and
 #              draft generation) and Opus 5.5 moves to the fact-check seat in evaluate
 #   4.6        Sonnet 4.6 / Opus 4.6 / Haiku 4.5             (rollback)
@@ -35,7 +39,7 @@ PRESET=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry-run) DRY_RUN=true ;;
-    --preset) PRESET="${2:?--preset needs 5.5, 5.5-fable or 4.6}"; shift ;;
+    --preset) PRESET="${2:?--preset needs 5.6, 5.6-fable, 5.5, 5.5-fable or 4.6}"; shift ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
   shift
@@ -44,6 +48,17 @@ done
 # Known-good pinned sets (us. cross-region profiles; global.* variants also exist).
 case "$PRESET" in
   "") ;;
+  5.6)
+    PRESET_SONNET="us.anthropic.claude-sonnet-5-6"
+    PRESET_OPUS="us.anthropic.claude-opus-5-6"
+    PRESET_HAIKU="us.anthropic.claude-haiku-5-5"
+    PRESET_FACT_CHECK="$PRESET_SONNET" ;;
+  5.6-fable)
+    # As 5.5-fable below: PRESET_OPUS is the top-tier slot, not literally Opus.
+    PRESET_SONNET="us.anthropic.claude-sonnet-5-6"
+    PRESET_OPUS="us.anthropic.claude-fable-5-2"
+    PRESET_HAIKU="us.anthropic.claude-haiku-5-5"
+    PRESET_FACT_CHECK="us.anthropic.claude-opus-5-6" ;;
   5.5)
     PRESET_SONNET="us.anthropic.claude-sonnet-5-5"
     PRESET_OPUS="us.anthropic.claude-opus-5-5"
@@ -61,7 +76,7 @@ case "$PRESET" in
     PRESET_OPUS="us.anthropic.claude-opus-4-6-v1"
     PRESET_HAIKU="us.anthropic.claude-haiku-4-5-20251001-v1:0"
     PRESET_FACT_CHECK="$PRESET_SONNET" ;;
-  *) echo "Unknown preset: $PRESET (expected 5.5, 5.5-fable or 4.6)" >&2; exit 2 ;;
+  *) echo "Unknown preset: $PRESET (expected 5.6, 5.6-fable, 5.5, 5.5-fable or 4.6)" >&2; exit 2 ;;
 esac
 
 echo "=== Blog Agent Model Update Check ==="
@@ -266,11 +281,100 @@ _write_ssm_params() {
   echo ""
 }
 
+# Which function reads which Claude model variable. Every Lambda whose template.yaml
+# environment has one of these variables must be listed with it (a test checks this
+# against the template), or a model bump misses that seat and it keeps running the old
+# model. That happened to verify: it was listed with HAIKU_MODEL_ID only, so its
+# BEDROCK_MODEL_ID stayed on Sonnet 4.6 after the 2026-12-22 roll to 5.6 until the next
+# stack deploy. Only the legacy batched path (VERIFY_PER_LINK=0) reads that variable, so
+# no run was affected, but the seat was wrong and nothing reported it.
+#
+# Usage: _model_env check   prints one line per function whose live value differs
+#        _model_env apply   patches those functions and prints what it did
+_model_env() {
+  MODE="$1" REGION="$REGION" STACK="$STACK" SONNET="$LATEST_SONNET" OPUS="$LATEST_OPUS" \
+  HAIKU="$LATEST_HAIKU" FACT_CHECK="$LATEST_FACT_CHECK" python3 - <<'PYEOF'
+import json, os, subprocess, sys, tempfile
+
+mode, region, stack = os.environ["MODE"], os.environ["REGION"], os.environ["STACK"]
+sonnet, opus, haiku, fact_check = (os.environ[k] for k in ("SONNET", "OPUS", "HAIKU", "FACT_CHECK"))
+
+# model env var name -> wanted value, per function
+updates = {
+    f"{stack}-draft":    {"BEDROCK_MODEL_ID": sonnet, "DRAFT_MODEL_ID": opus, "HAIKU_MODEL_ID": haiku},
+    f"{stack}-research": {"BEDROCK_MODEL_ID": sonnet, "SYNTHESIS_MODEL_ID": opus, "HAIKU_MODEL_ID": haiku},
+    f"{stack}-chart":    {"BEDROCK_MODEL_ID": sonnet, "HAIKU_MODEL_ID": haiku},
+    f"{stack}-verify":   {"BEDROCK_MODEL_ID": sonnet, "HAIKU_MODEL_ID": haiku},
+    f"{stack}-evaluate": {"BEDROCK_MODEL_ID": sonnet, "FACT_CHECK_MODEL_ID": fact_check},
+    f"{stack}-notify":   {"HAIKU_MODEL_ID": haiku},
+}
+# chart's code reads no model variable and template.yaml gives it none; earlier
+# versions of this script set two on it anyway. Keep those in step where they exist,
+# but never add them: on a function without them that would be drift that can never
+# clear, and the "up to date" exit would be unreachable.
+only_if_present = {f"{stack}-chart"}
+
+
+def _live_env(name):
+    """The function's environment, or None when it is not deployed (evaluate and
+    notify may not exist on an account that has not deployed the current template).
+    Any other failure (throttling, a missing permission, a wrong stack name) stops the
+    script: skipping the function would report it as up to date without having looked."""
+    proc = subprocess.run(
+        ["aws", "lambda", "get-function-configuration", "--function-name", name,
+         "--region", region, "--query", "Environment.Variables", "--output", "json"],
+        capture_output=True, text=True,
+    )
+    if proc.returncode != 0:
+        if "ResourceNotFoundException" in proc.stderr:
+            print(f"   {name}: not deployed, skipped", file=sys.stderr)
+            return None
+        sys.exit(f"!! could not read {name}: {proc.stderr.strip()[:300]}")
+    return json.loads(proc.stdout or "null") or {}
+
+
+for fn, wanted in updates.items():
+    env = _live_env(fn)
+    if env is None:
+        continue
+    if fn in only_if_present:
+        wanted = {k: v for k, v in wanted.items() if k in env}
+    stale = {k: v for k, v in wanted.items() if env.get(k) != v}
+    if not stale:
+        continue
+    if mode == "check":
+        for k, v in stale.items():
+            print(f"  {fn} {k}: {env.get(k) or '(unset)'}  ->  {v}")
+        continue
+    env.update(wanted)
+    # The whole environment goes through a private temp file that is removed afterwards:
+    # it can hold more than model ids, and /tmp is shared.
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump({"Variables": env}, f)
+        path = f.name
+    try:
+        subprocess.check_call([
+            "aws", "lambda", "update-function-configuration",
+            "--function-name", fn,
+            "--environment", f"file://{path}",
+            "--region", region, "--no-cli-pager",
+            "--query", "LastUpdateStatus", "--output", "text"
+        ])
+    finally:
+        os.unlink(path)
+    print(f"   {fn}: updated")
+PYEOF
+}
+
 SONNET_CHANGED=false; OPUS_CHANGED=false; HAIKU_CHANGED=false; FACT_CHECK_CHANGED=false
 [[ "$LATEST_SONNET" != "$CURRENT_SONNET" ]] && SONNET_CHANGED=true
 [[ "$LATEST_OPUS"   != "$CURRENT_OPUS"   ]] && OPUS_CHANGED=true
 [[ "$LATEST_HAIKU"  != "$CURRENT_HAIKU"  ]] && HAIKU_CHANGED=true
 [[ "$LATEST_FACT_CHECK" != "$CURRENT_FACT_CHECK" ]] && FACT_CHECK_CHANGED=true
+
+# The "currently deployed" values above are read from draft (and evaluate) only, so they
+# cannot show a seat on another function that was left behind. Check every seat.
+SEAT_DRIFT="$(_model_env check)"
 
 # SSM is written BEFORE the up-to-date early-exit below, not after. deploy.sh reads
 # these parameters as the source of truth for its --parameter-overrides; if they only
@@ -282,8 +386,12 @@ if ! $DRY_RUN; then
   _write_ssm_params
 fi
 
-if ! $SONNET_CHANGED && ! $OPUS_CHANGED && ! $HAIKU_CHANGED && ! $FACT_CHECK_CHANGED; then
-  echo "✓ All models are already up to date (SSM parameters refreshed). Nothing else to do."
+if ! $SONNET_CHANGED && ! $OPUS_CHANGED && ! $HAIKU_CHANGED && ! $FACT_CHECK_CHANGED && [[ -z "$SEAT_DRIFT" ]]; then
+  if $DRY_RUN; then
+    echo "✓ All models are already up to date on every function. (dry-run: nothing written)"
+  else
+    echo "✓ All models are already up to date (SSM parameters refreshed). Nothing else to do."
+  fi
   exit 0
 fi
 
@@ -292,6 +400,10 @@ $SONNET_CHANGED && echo "  Sonnet : $CURRENT_SONNET  ->  $LATEST_SONNET"
 $OPUS_CHANGED   && echo "  Top tier (Opus slot) : $CURRENT_OPUS  ->  $LATEST_OPUS"
 $HAIKU_CHANGED  && echo "  Haiku  : $CURRENT_HAIKU   ->  $LATEST_HAIKU"
 $FACT_CHECK_CHANGED && echo "  Fact check seat : $CURRENT_FACT_CHECK  ->  $LATEST_FACT_CHECK"
+if [[ -n "$SEAT_DRIFT" ]]; then
+  echo "Per function:"
+  echo "$SEAT_DRIFT"
+fi
 echo ""
 
 if $DRY_RUN; then
@@ -306,71 +418,8 @@ fi
 echo ""
 echo ">> Updating Lambda environment variables..."
 
-# draft uses:    BEDROCK_MODEL_ID (sonnet fallback), DRAFT_MODEL_ID (opus), HAIKU_MODEL_ID
-# research uses: BEDROCK_MODEL_ID (sonnet), SYNTHESIS_MODEL_ID (opus), HAIKU_MODEL_ID
-# chart uses:    BEDROCK_MODEL_ID (sonnet)
-# verify uses:   HAIKU_MODEL_ID (per-link citation verification)
-# evaluate uses: BEDROCK_MODEL_ID (sonnet — author_intent seat + repair),
-#                FACT_CHECK_MODEL_ID (the blocking fact_checker seat)
-# notify uses:   HAIKU_MODEL_ID (author-intent second opinion)
-#
-# evaluate and notify were added after this script; every Lambda that reads a Claude
-# model env var must be listed here, or a model bump silently misses it and that
-# function keeps running the old model indefinitely.
-
-python3 - <<PYEOF
-import json, subprocess, sys
-
-
-def _fn_exists(name, region):
-    try:
-        subprocess.check_output(
-            ["aws", "lambda", "get-function", "--function-name", name, "--region", region],
-            stderr=subprocess.DEVNULL,
-        )
-        return True
-    except subprocess.CalledProcessError:
-        return False
-
-
-region = "$REGION"
-stack  = "$STACK"
-sonnet = "$LATEST_SONNET"
-opus   = "$LATEST_OPUS"
-haiku  = "$LATEST_HAIKU"
-fact_check = "$LATEST_FACT_CHECK"
-
-# model env var name -> new value, per function
-updates = {
-    f"{stack}-draft":    {"BEDROCK_MODEL_ID": sonnet, "DRAFT_MODEL_ID": opus, "HAIKU_MODEL_ID": haiku},
-    f"{stack}-research": {"BEDROCK_MODEL_ID": sonnet, "SYNTHESIS_MODEL_ID": opus, "HAIKU_MODEL_ID": haiku},
-    f"{stack}-chart":    {"BEDROCK_MODEL_ID": sonnet, "HAIKU_MODEL_ID": haiku},
-    f"{stack}-verify":   {"HAIKU_MODEL_ID": haiku},
-    f"{stack}-evaluate": {"BEDROCK_MODEL_ID": sonnet, "FACT_CHECK_MODEL_ID": fact_check},
-    f"{stack}-notify":   {"HAIKU_MODEL_ID": haiku},
-}
-# Only touch a function if it's actually deployed (evaluate/notify may not exist yet
-# on an account that hasn't redeployed the current template).
-updates = {fn: v for fn, v in updates.items() if _fn_exists(fn, region)}
-
-for fn, new_vars in updates.items():
-    env = json.loads(subprocess.check_output([
-        "aws","lambda","get-function-configuration",
-        "--function-name", fn, "--region", region,
-        "--query","Environment.Variables","--output","json"
-    ]))
-    env.update(new_vars)
-    with open(f"/tmp/{fn}-env.json","w") as f:
-        json.dump({"Variables": env}, f)
-    subprocess.check_call([
-        "aws","lambda","update-function-configuration",
-        "--function-name", fn,
-        "--environment", f"file:///tmp/{fn}-env.json",
-        "--region", region, "--no-cli-pager",
-        "--query","LastUpdateStatus","--output","text"
-    ])
-    print(f"   {fn}: updated")
-PYEOF
+# The function-to-variable map is in _model_env above.
+_model_env apply
 
 echo ""
 echo "=== Done. All models updated to latest. ==="

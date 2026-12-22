@@ -52,7 +52,7 @@ logger.setLevel(logging.INFO)
 AWS_REGION = os.environ.get("AWS_REGION", "us-east-1")
 s3 = boto3.client("s3", region_name=AWS_REGION)
 
-MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "us.anthropic.claude-sonnet-5-5")
+MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "us.anthropic.claude-sonnet-5-6")
 # The blocking fact-check seat can run on its own model, so the checker is not the model
 # that planned, audited or repaired the draft (or, for a finished article, the model the
 # author drafted with). Unset or empty means MODEL_ID, which is the behaviour before this

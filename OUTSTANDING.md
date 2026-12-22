@@ -21,18 +21,56 @@ with git-filter-repo to remove `agent/voice-profile.md`, and ask them to remove 
 and dereference the orphaned commits, including old commit 1c1a15c. Then confirm
 `https://raw.githubusercontent.com/kzaky/khaledzaky.com/1c1a15c/agent/voice-profile.md` 404s.
 
-## 3. Finish the 2026-12-22 model upgrade
+## 3. Run one post through the pipeline on the new models
 
-AWS opened the newer Claude models on 2026-12-22 (requested through AWS Startup Advisor), and the
-live pipeline was switched the same day: Fable 5.2 on research synthesis and drafting, Opus 5.6 on
-the fact-check seat, Sonnet 5.6 and Haiku 5.5 elsewhere. Two account settings must stay as they are:
+Bedrock access is open. A request for all models including frontier ones, made through
+AWS Startup Advisor on 2026-12-21, was approved on 2026-12-22, and the applied quotas for
+Sonnet 5.6, Opus 5.6, Sonnet 5.5, Opus 5.5 and Haiku 5.5 went from 0 to the AWS defaults
+(6M, 30M, 6M, 30M and 10M tokens per minute, regional and global). Fable 5.2's
+quota was not read, but it answers calls. The quota increase
+requests and the support case from early December are superseded; nothing is pending
+with AWS.
 
-- Bedrock data retention in us-east-1 is `aws_review`. Fable 5.2 and Opus 5.6 reject every call without it.
+Live since 2026-12-22. The model ids were switched that day and `deploy.sh` was run
+afterwards, so the stack parameters, SSM and every Lambda agree (this layout is
+`update-models.sh --preset 5.6-fable`):
+
+| Seat | Model |
+|---|---|
+| Research synthesis, draft generation | Fable 5.2 |
+| Blocking fact-check (evaluate) | Opus 5.6 |
+| Everything else on the Sonnet seat | Sonnet 5.6 |
+| Mechanical passes | Haiku 5.5 (there is no Haiku 5.6) |
+| Independent judges | deepseek.v3.2, Mistral Large 3, gpt-oss-20b |
+
+`agent/scripts/check-models.sh` passed for all eleven seats that day.
+
+A notes run on these models finished on 2026-12-22 (`e2e-test-20261222-1`): every `llm_call`
+ended `end_turn` with no read timeout. That was before notes mode, which writes longer drafts, so
+repeat it once notes mode is deployed.
+
+Still to do, and it needs the author's inbox:
+
+1. Email a post in as notes or bullets (a finished article skips draft generation, so it
+   would not exercise Fable). The review email should list its links under citation
+   checks and should not say "no external links".
+2. Watch the draft Lambda for the 240 second Bedrock read timeout
+   (`BEDROCK_READ_TIMEOUT`) on the first Fable draft, and the `llm_call` log lines for
+   `stop_reason: end_turn` on the new ids.
+
+Keep in mind:
+
+- Bedrock data retention in us-east-1 must stay `aws_review`. Fable 5.2 and Opus 5.6 reject
+  every call without it.
 - The default payment method must be a valid card. AWS allows the first call to a new model and
-  refuses the rest with `INVALID_PAYMENT_INSTRUMENT` if its Marketplace subscription can't complete,
-  so probe a new model several times before switching to it.
+  refuses the rest with `INVALID_PAYMENT_INSTRUMENT` if its Marketplace subscription can't
+  complete, so probe a new model several times before switching to it.
+- Always pass `--preset 5.6-fable` to `update-models.sh`. Without a preset it discovers
+  the newest Sonnet, Opus and Haiku, which would put Opus back in the top-tier slot and
+  the fact-check seat back on Sonnet.
+- Newer OpenAI models (GPT 6.x, GPT 5.6) became invokable with the approval. None is in
+  the judge list: calibrate one with `agent/evals/calibrate_judges.py` before adding it.
+  Llama 4 Maverick was retired by its provider and removed from the list.
 
-Still to do: run `agent/deploy.sh` at a convenient point, so the stack gains the `FactCheckModelId`
-parameter and a later deploy does not drop the variable.
-
-Rollback: `update-models.sh --preset 4.6`.
+Rollback: `update-models.sh --preset 5.5-fable`, or `--preset 4.6` for the previous
+generation.

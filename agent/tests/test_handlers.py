@@ -1312,6 +1312,8 @@ class TestThinkingAndTemperature:
         ("us.anthropic.claude-opus-5-5", False),
         ("us.anthropic.claude-sonnet-5-5", False),
         ("us.anthropic.claude-haiku-5-5", False),
+        ("us.anthropic.claude-opus-5-6", False),
+        ("us.anthropic.claude-sonnet-5-6", False),
         ("model-x", True),
     ])
     def test_supports_temperature(self, model_id, expected):
@@ -1371,6 +1373,8 @@ class TestThinkingAndTemperature:
 OPUS_55 = "us.anthropic.claude-opus-5-5"
 SONNET_55 = "us.anthropic.claude-sonnet-5-5"
 HAIKU_55 = "us.anthropic.claude-haiku-5-5"
+OPUS_56 = "us.anthropic.claude-opus-5-6"
+SONNET_56 = "us.anthropic.claude-sonnet-5-6"
 OPUS_46 = "us.anthropic.claude-opus-4-6-v1"
 SONNET_46 = "us.anthropic.claude-sonnet-4-6"
 HAIKU_45 = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
@@ -1411,6 +1415,8 @@ class TestModel55Requests:
         (HAIKU_55, "haiku", (5, 5), False, True, True),
         ("global.anthropic.claude-opus-5-5", "opus", (5, 5), False, True, True),
         ("anthropic.claude-sonnet-5-5", "sonnet", (5, 5), False, True, True),
+        ("us.anthropic.claude-opus-5-6", "opus", (5, 6), False, True, True),
+        ("us.anthropic.claude-sonnet-5-6", "sonnet", (5, 6), False, True, True),
         (OPUS_46, "opus", (4, 6), False, False, False),
         (SONNET_46, "sonnet", (4, 6), True, False, False),
         (HAIKU_45, "haiku", (4, 5), True, False, False),
@@ -1588,18 +1594,18 @@ class TestEveryModelCallGoesThroughLLM:
         assert "llm.py" in deps
 
     @pytest.mark.parametrize("func_dir", ["research", "verify", "notify", "draft", "evaluate"])
-    def test_default_model_ids_are_the_55_profiles(self, func_dir):
+    def test_default_model_ids_are_the_current_profiles(self, func_dir):
         src = (AGENT_DIR / func_dir / "index.py").read_text()
         assert "claude-sonnet-4-6" not in src and "claude-opus-4-6" not in src and "claude-haiku-4-5" not in src
-        for var, profile in (("BEDROCK_MODEL_ID", SONNET_55), ("HAIKU_MODEL_ID", HAIKU_55),
-                             ("DRAFT_MODEL_ID", OPUS_55), ("SYNTHESIS_MODEL_ID", OPUS_55)):
+        for var, profile in (("BEDROCK_MODEL_ID", SONNET_56), ("HAIKU_MODEL_ID", HAIKU_55),
+                             ("DRAFT_MODEL_ID", OPUS_56), ("SYNTHESIS_MODEL_ID", OPUS_56)):
             if f'os.environ.get("{var}"' in src:
                 assert f'os.environ.get("{var}", "{profile}")' in src, (func_dir, var)
 
-    def test_template_defaults_are_the_55_profiles(self):
+    def test_template_defaults_are_the_current_profiles(self):
         params = _load_cfn_template()["Parameters"]
-        assert params["BedrockModelId"]["Default"] == SONNET_55
-        assert params["OpusModelId"]["Default"] == OPUS_55
+        assert params["BedrockModelId"]["Default"] == SONNET_56
+        assert params["OpusModelId"]["Default"] == OPUS_56
         assert params["HaikuModelId"]["Default"] == HAIKU_55
 
     def test_verify_per_link_request_is_valid_for_haiku_55(self, monkeypatch):
@@ -3307,6 +3313,38 @@ class TestModelUpgradeInfrastructure:
         for fn_suffix in ("draft", "research", "chart", "verify", "evaluate", "notify"):
             assert f'f"{{stack}}-{fn_suffix}"' in script, f"update-models.sh no longer updates {{stack}}-{fn_suffix}"
 
+    def test_model_scripts_cover_every_model_variable_in_the_template(self):
+        """verify read BEDROCK_MODEL_ID but update-models.sh only set its HAIKU_MODEL_ID,
+        and check-models.sh did not probe verify at all, so after the roll to 5.6 that
+        variable (read by the legacy batched path) stayed on Sonnet 4.6 with every check
+        green. Both scripts
+        are now compared with the template, the source of which function reads what."""
+        model_vars = ("BEDROCK_MODEL_ID", "HAIKU_MODEL_ID", "DRAFT_MODEL_ID", "SYNTHESIS_MODEL_ID",
+                      "FACT_CHECK_MODEL_ID")
+        update = (AGENT_DIR / "scripts" / "update-models.sh").read_text()
+        check = (AGENT_DIR / "scripts" / "check-models.sh").read_text()
+        seats = []
+        for res in _load_cfn_template()["Resources"].values():
+            if res.get("Type") != "AWS::Lambda::Function":
+                continue
+            suffix = str(res["Properties"]["FunctionName"]).split("-")[-1].rstrip("'}\" ")
+            env = res["Properties"].get("Environment", {}).get("Variables", {})
+            seats += [(suffix, var) for var in model_vars if var in env]
+        assert ("verify", "BEDROCK_MODEL_ID") in seats and len(seats) >= 11, seats
+        for suffix, var in seats:
+            line = next((ln for ln in update.splitlines() if f'f"{{stack}}-{suffix}"' in ln), "")
+            assert f'"{var}"' in line, f"update-models.sh does not set {var} on {suffix}"
+            assert f"blog-agent-{suffix} {var}" in check, f"check-models.sh does not probe {var} on {suffix}"
+
+    def test_update_models_checks_every_seat_before_calling_models_up_to_date(self):
+        """The up-to-date exit compared draft's values only, so a seat left behind on
+        another function was reported as current and never patched."""
+        script = (AGENT_DIR / "scripts" / "update-models.sh").read_text()
+        early_exit = script[script.index("SEAT_DRIFT=\"$(_model_env check)\""):script.index("already up to date")]
+        assert '[[ -z "$SEAT_DRIFT" ]]' in early_exit
+        assert "_model_env apply" in script[script.index("already up to date"):]
+        assert "/tmp/" not in script[script.index("_model_env() {"):script.index("SONNET_CHANGED=false")]
+
     def test_update_judge_model_script_exists_and_is_executable(self):
         script = AGENT_DIR / "scripts" / "update-judge-model.sh"
         assert script.exists()
@@ -3402,13 +3440,26 @@ class TestFactCheckSeatModel:
         assert 'PRESET_SONNET="us.anthropic.claude-sonnet-5-5"' in block and 'PRESET_HAIKU="us.anthropic.claude-haiku-5-5"' in block
         # every preset defines the fact-check model (the script runs under `set -u`), and
         # outside the fable preset it follows Sonnet, the pre-existing behaviour
-        assert script.count("PRESET_FACT_CHECK=") == 3
-        assert script.count('PRESET_FACT_CHECK="$PRESET_SONNET"') == 2
+        assert script.count("PRESET_FACT_CHECK=") == 5
+        assert script.count('PRESET_FACT_CHECK="$PRESET_SONNET"') == 3
         assert 'LATEST_FACT_CHECK="$LATEST_SONNET"' in script
         # the pinned fact-check id is probed with the others, written to SSM, and set on evaluate
         assert '"$PRESET_HAIKU" "$PRESET_FACT_CHECK"; do' in script
         assert '_put_model_param "/blog-agent/models/fact_check" "$LATEST_FACT_CHECK"' in script
         assert '"FACT_CHECK_MODEL_ID": fact_check' in script
+
+    def test_56_presets_pin_sonnet_and_opus_56_and_keep_haiku_55(self):
+        """There is no Haiku 5.6, so both 5.6 presets keep Haiku 5.5."""
+        script = (AGENT_DIR / "scripts" / "update-models.sh").read_text()
+        plain = script[script.index("  5.6)"):script.index("  5.6-fable)")]
+        assert 'PRESET_SONNET="us.anthropic.claude-sonnet-5-6"' in plain
+        assert 'PRESET_OPUS="us.anthropic.claude-opus-5-6"' in plain
+        assert 'PRESET_HAIKU="us.anthropic.claude-haiku-5-5"' in plain
+        assert 'PRESET_FACT_CHECK="$PRESET_SONNET"' in plain
+        fable = script[script.index("  5.6-fable)"):script.index("  5.5)")]
+        assert 'PRESET_OPUS="us.anthropic.claude-fable-5-2"' in fable
+        assert 'PRESET_FACT_CHECK="us.anthropic.claude-opus-5-6"' in fable
+        assert 'PRESET_SONNET="us.anthropic.claude-sonnet-5-6"' in fable and 'PRESET_HAIKU="us.anthropic.claude-haiku-5-5"' in fable
 
     def test_llm_treats_fable_as_top_tier(self):
         _load_module("evaluate")  # puts agent/common on the path
