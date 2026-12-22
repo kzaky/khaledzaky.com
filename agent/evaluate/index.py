@@ -154,7 +154,7 @@ generic commentary? Was any substantive claim ADDED that is neither in the autho
 (if present), nor an inline-cited fact? When the author's content is short notes, the draft is meant to develop
 them: explaining a point, or answering something he asked for without supplying the answer (a comparison, an example,
 a source), is not an addition. Words, experience, habits or opinions put in his mouth always are, and so is a
-requested item that is missing. Revision instructions are authoritative author intent: links, examples and sentences the
+requested item that is missing. A link to one of his own khaledzaky.com posts is not an addition. Revision instructions are authoritative author intent: links, examples and sentences the
 reviewer asked to add are not drift.
 
 {rules}
@@ -369,6 +369,8 @@ RULES:
 - Fix a problem by rewording it. Never delete a table row, list item or point that answers something the author
   asked for: if its detail is unsupported, keep it and state it in general terms.
 - Never write a first-person claim ("I use", "I've seen") that the author's content does not contain.
+- Keep every link: when a sentence with a link needs fixing, reword around the link. An edit that drops one is
+  rejected whole, and none of the fixes land.
 - Do not add or remove sections, links, images, or HTML comments. Do not change the author's opinions.
 - Do not revert sentences, examples, or links the author requested in revision feedback.
 - Do not add new figures, sources, or claims. Remove an unsupported figure, or reword the sentence so it no longer

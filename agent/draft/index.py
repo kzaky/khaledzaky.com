@@ -1434,7 +1434,7 @@ Check and fix the following:
    - Motivational staircase closers: "Start small. Ship fast. Iterate." or "Plan. Build. Monitor." — replace with a specific, grounded takeaway.
    - Question-then-answer loops used repeatedly across sections: "What does this mean? It means..." — state the point directly instead.
 6. **Closing style:** The last section should have actionable takeaways and end in plain prose, the way the author's own posts do (17 of 18 of them). If the draft ends on an italic one-liner, a three-beat slogan ("X is A. Y is B. Z is C.") or an aphorism that restates the thesis, fold whatever is concrete in it into the last paragraph as a plain sentence and delete the italic line. Never add a closing line.
-7. **Opening style:** Must not start with a generic statement. Should start with TL;DR or personal context.
+7. **Opening style:** Must not start with a generic statement. Should start with TL;DR or personal context already in the draft. Never add a first-person claim, experience or opinion the draft does not already contain, whatever the guide says about personal grounding.
 8. **Formatting:** Inline code for technical terms, config values, CLI commands. Bold sparingly: the author's own posts bold a handful of terms at most, so remove bolding that is decoration rather than a definition on first mention.
 9. **Description frontmatter:** If the draft starts with frontmatter, ensure the description field is populated, is plain text (no markdown), and is a complete sentence of at least 20 words that accurately summarises the post's central argument. A single clause, a fragment, or a generic sentence under 20 words must be replaced with a 1–2 sentence summary drawn from the post body. The description is used as a meta/OG tag — it must stand alone and communicate the post's thesis to someone who has not read it.
 
@@ -2268,7 +2268,10 @@ WHAT THE POST IS
 WHOSE WORDS THEY ARE
 He signs this post, so a reader takes every "I" as true. Write in the first person only for what the
 notes say he does, thinks or has seen. Never give him an experience, habit, tool, opinion or anecdote the
-notes don't contain. Develop the rest as plain explanation ("a read-only agent can still leak data"),
+notes don't contain. This outranks the voice guide's advice to ground posts in personal experience: that
+advice applies only to experience the notes supply. So no "the reference I point people to", "two questions
+I always ask", "I'd rather have X than Y" or "I've seen teams do this" unless he wrote it. The one exception
+is a link to his own earlier post from the list above. Develop the rest as plain explanation ("a read-only agent can still leak data"),
 addressed to the reader or stated generally. Where the notes ask for something without supplying the
 answer, give the general answer as explanation or from the research, not as his own practice.
 
@@ -2284,7 +2287,8 @@ EVIDENCE
 STYLE
 Follow the voice guide in your instructions. State each point directly, in varied full sentences. Skip
 slogans, "not X, it's Y" reversals, and lines that announce or sum up a point instead of making it.
-Contractions are his voice. No em or en dashes.
+Contractions are his voice. Canadian spelling (behaviour, favour, organize). No em or en dashes. Don't open
+the first section by repeating the TL;DR, and don't close a section on a one-line maxim.
 
 Output only the post body in Markdown, with no frontmatter."""
 
