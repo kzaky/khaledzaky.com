@@ -2,13 +2,17 @@
 # Detect the latest Claude inference profiles available in Bedrock and update the
 # blog-agent Lambda env vars + SSM model parameters if anything changed.
 #
-# Usage: ./scripts/update-models.sh [--dry-run] [--preset 5.5|5.5-fable|4.6]
+# Usage: ./scripts/update-models.sh [--dry-run] [--preset 5.6|5.6-fable|5.5|5.5-fable|4.6]
 #
 # Run this whenever you want to check for newer model versions. No stack deploy
 # required — updates Lambda env vars directly. Safe to run at any time.
 #
 # --preset pins an exact, known-good model set instead of discovering the newest one:
-#   5.5        us.anthropic.claude-{sonnet,opus,haiku}-5-5   (the current tiers)
+#   5.6        Sonnet 5.6 / Opus 5.6 / Haiku 5.5             (the current tiers; there
+#              is no Haiku 5.6)
+#   5.6-fable  as 5.6, but Fable 5.2 takes the top-tier slot (research synthesis and
+#              draft generation) and Opus 5.6 moves to the fact-check seat in evaluate
+#   5.5        us.anthropic.claude-{sonnet,opus,haiku}-5-5   (the previous tiers)
 #   5.5-fable  as 5.5, but Fable 5.2 takes the top-tier slot (research synthesis and
 #              draft generation) and Opus 5.5 moves to the fact-check seat in evaluate
 #   4.6        Sonnet 4.6 / Opus 4.6 / Haiku 4.5             (rollback)
@@ -35,7 +39,7 @@ PRESET=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry-run) DRY_RUN=true ;;
-    --preset) PRESET="${2:?--preset needs 5.5, 5.5-fable or 4.6}"; shift ;;
+    --preset) PRESET="${2:?--preset needs 5.6, 5.6-fable, 5.5, 5.5-fable or 4.6}"; shift ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
   shift
@@ -44,6 +48,17 @@ done
 # Known-good pinned sets (us. cross-region profiles; global.* variants also exist).
 case "$PRESET" in
   "") ;;
+  5.6)
+    PRESET_SONNET="us.anthropic.claude-sonnet-5-6"
+    PRESET_OPUS="us.anthropic.claude-opus-5-6"
+    PRESET_HAIKU="us.anthropic.claude-haiku-5-5"
+    PRESET_FACT_CHECK="$PRESET_SONNET" ;;
+  5.6-fable)
+    # As 5.5-fable below: PRESET_OPUS is the top-tier slot, not literally Opus.
+    PRESET_SONNET="us.anthropic.claude-sonnet-5-6"
+    PRESET_OPUS="us.anthropic.claude-fable-5-2"
+    PRESET_HAIKU="us.anthropic.claude-haiku-5-5"
+    PRESET_FACT_CHECK="us.anthropic.claude-opus-5-6" ;;
   5.5)
     PRESET_SONNET="us.anthropic.claude-sonnet-5-5"
     PRESET_OPUS="us.anthropic.claude-opus-5-5"
@@ -61,7 +76,7 @@ case "$PRESET" in
     PRESET_OPUS="us.anthropic.claude-opus-4-6-v1"
     PRESET_HAIKU="us.anthropic.claude-haiku-4-5-20251001-v1:0"
     PRESET_FACT_CHECK="$PRESET_SONNET" ;;
-  *) echo "Unknown preset: $PRESET (expected 5.5, 5.5-fable or 4.6)" >&2; exit 2 ;;
+  *) echo "Unknown preset: $PRESET (expected 5.6, 5.6-fable, 5.5, 5.5-fable or 4.6)" >&2; exit 2 ;;
 esac
 
 echo "=== Blog Agent Model Update Check ==="
