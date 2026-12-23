@@ -514,6 +514,53 @@ def _generate_description(post_body):
         return ""
 
 
+_CHART_IMG_RE = re.compile(r'(!\[[^\]]*\]\(/postimages/charts/)([^)\s]+\.svg)(\))')
+_CHART_SUFFIX_RE = re.compile(r'-((?:chart|diagram)-\d+\.svg)$')
+
+
+def _pin_chart_images(new_body, prev_body):
+    """In revision mode, keep every chart image pointing at a file that exists.
+
+    The SVGs are rendered once and stored under their first names. On 2026-12-23 a
+    revision that changed the title also asked for new file names; the model rewrote
+    seven image paths to the new slug, no file had those names, and Notify stopped the
+    run ("chart image(s) in markdown not in charts list"). A revision can move, keep or
+    drop a figure, never rename it: a path the previous draft did not have is mapped
+    back to the previous file with the same -chart-N / -diagram-N ending.
+    """
+    prev_files = [m.group(2) for m in _CHART_IMG_RE.finditer(prev_body or "")]
+    if not prev_files:
+        return new_body
+    known = set(prev_files)
+    by_suffix = {}
+    for name in prev_files:
+        m = _CHART_SUFFIX_RE.search(name)
+        if m:
+            by_suffix.setdefault(m.group(1), set()).add(name)
+    pinned = []
+
+    def _fix(m):
+        name = m.group(2)
+        if name in known:
+            return m.group(0)
+        sm = _CHART_SUFFIX_RE.search(name)
+        candidates = by_suffix.get(sm.group(1), set()) if sm else set()
+        if len(candidates) == 1:
+            original = next(iter(candidates))
+            pinned.append((name, original))
+            return f"{m.group(1)}{original}{m.group(3)}"
+        return m.group(0)
+
+    out = _CHART_IMG_RE.sub(_fix, new_body)
+    if pinned:
+        logger.info(json.dumps({"event": "revision_chart_paths_pinned", "count": len(pinned),
+                                "examples": [f"{a} -> {b}" for a, b in pinned[:3]]}))
+        _REVIEW_FINDINGS.append(
+            f"[structure/NOTE] - — kept {len(pinned)} figure path(s) on their rendered files; "
+            "a revision can move or drop a figure but not rename it")
+    return out
+
+
 def _restore_placeholders(new_body, prev_body):
     """In revision mode, restore chart/diagram placeholder lines from the previous
     approved draft instead of re-running non-deterministic LLM insertion passes.
@@ -2563,6 +2610,9 @@ Start directly with the content."""
         post_body = _intent.strip_unsolicited_links(post_body, allowed_urls)
     if constraints.get("no_tldr") or constraints.get("no_charts") or constraints.get("no_diagrams"):
         post_body = _intent.strip_forbidden_scaffolding(post_body, constraints)
+
+    if is_revision and draft_body_for_revision:
+        post_body = _pin_chart_images(post_body, draft_body_for_revision)
 
     post_body, _stripped_annotations = _strip_review_comments(post_body)
     for _note in _stripped_annotations:
