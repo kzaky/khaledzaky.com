@@ -3,9 +3,11 @@ title: "Ten AI Engineers Passed Every Check. A Fake Meeting Found What They Miss
 date: 2026-12-23
 author: "Khaled Zaky"
 categories: ["agentic engineering", "ai governance", "software factories"]
-description: "Jude's studio passed every review on a booking fix, yet the fix was never switched on. Here's what that gap reveals about checking AI-built software, and why a live test after shipping matters."
+description: "A booking fix passed every check and was never switched on. What a software factory is, why the line is the same at every company size, and the check most factories skip."
 
 ---
+
+> **TL;DR:** My wife Jude runs [Sansa Interiors](https://www.sansainteriors.com), a Toronto interior design studio. I gave it a software factory: ten AI engineers that plan, build and review every change the business needs. The line they run is the same one a regulated enterprise runs; only the gates scale. Agents handle built and reviewed. The third kind of done, true in production, took a fake meeting on a Monday night.
 
 At 7:25 on a Monday night, Jude asked me why her calendar was filling up with bookings and cancellations. I told her the agents were at work. That was true, and it wasn't the whole story.
 
@@ -31,6 +33,8 @@ So I hired my wife's design studio a software company: ten AI engineers, each wi
 
 The ten roles are product manager, UX designer, UI designer, architect, backend engineer, frontend engineer, integrations engineer, QA engineer, security engineer and reliability engineer. They're written briefs that one agent works through in turn, not ten machines. The builder and the reviewer always run separately.
 
+![A design studio now has a software company behind it. Jude asks for a change in plain words. Three stations of agents plan, build and check it, each holding a request in flight: Plan (product, UX, UI, architect), Build (backend, frontend, integrations on a copy with fake data), Check (QA, security, reliability). Khaled sits at the merge: anything touching money, clients, logins or data waits for a person to say yes. Then a check on the live site about 20 minutes later. Agents propose; a plain script with no AI does the writing.](/postimages/charts/ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed-scene-1.svg)
+
 One rule comes before anything else: the factory's agents never touch the real business. They build and test on fake data, never see a client name, fee or invoice, and have no access to the live system.
 
 Inside the factory, they can't post a comment or move a ticket on their own. They propose. A plain script with no AI checks each proposal against a short list of allowed actions and does the writing.
@@ -47,14 +51,7 @@ Two terms come up from here on. A **pull request** is a proposed change waiting 
 
 Jude already runs a line like this. Her design delivery line maps to the software line, station by station.
 
-| Jude's design line | The software line |
-|---|---|
-| Client brief | Request |
-| Concept | Plan |
-| Trades build | Agents build on a copy |
-| Inspector | Reviewer |
-| Sign-off | Merge |
-| Walk-through at handover | The live check |
+![She already runs a factory. Jude's design line and the software line, station by station: client brief is the request, concept is the plan, trades build is agents building on a copy, inspector is the reviewer, sign-off is the merge, and the walk-through at handover is the live check. Software needs the walk-through too.](/postimages/charts/ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed-scene-4.svg)
 
 A client brief becomes a concept. Trades build it, an inspector checks it, the client signs off, and there's a walk-through at handover. None of those stations is new to her, and the software line asks for the same things in the same order.
 
@@ -74,12 +71,7 @@ Sansa's agents run the same line a regulated enterprise runs. Ask, plan, build, 
 
 What changes as the stakes rise is how many gates a change must pass, and how much evidence each gate leaves.
 
-| Company size | Gates it adds | What it gets |
-|---|---|---|
-| Small business | A request in plain words, plus one owner deciding what ships | The owner still decides, without being the one who builds |
-| Startup team | Independent review and tests on every change | A second look before anything ships |
-| Scale-up | Risk zones plus automatic rollback | Low-risk work keeps moving, and a bad release gets undone |
-| Regulated company | Separation of duties and evidence an auditor can follow | A trail from the request to the release |
+![The line stays the same. The gates scale. Four steps, each keeping every gate below it. Small business: a request in plain words, one owner decides what ships. Startup team: independent review, tests on every change. Scale-up, where Sansa is today: risk zones, automatic rollback. Regulated company: separation of duties, evidence an auditor can follow. Under every step runs the same line: ask, plan, build, check, ship.](/postimages/charts/ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed-scene-2.svg)
 
 Each step keeps every gate below it. A scale-up still needs the plain-words request. A regulated company still needs the reviewer and the tests.
 
@@ -113,7 +105,7 @@ A contractor installs an alarm. The inspector signs it off. It's still not armed
 
 Software has the same three states.
 
-1. **Built.** The code exists and the tests pass. Builders are good at this.
+1. **Built.** The code exists and the tests pass. My builders usually get this far.
 2. **Reviewed.** A separate agent, then a human, agree it's right. It catches real bugs. The reviewer caught one the same day. It also called work ready on first look that still needed fixes, 15 times out of 21.
 3. **True in production.** No station checked this. Every gate passed and the protection still wasn't on.
 
@@ -137,7 +129,7 @@ The one failure was a release the pre-release tests had stopped: one timing test
 
 The live check is honest about its limit. It never logs in, so it proves the site is up and nothing public broke, not that the change itself works.
 
-Proving that needs a safe copy of the system. I decided against one for now. It adds a monthly bill, and a copy wired to the real integrations would start syncing real email and invoices on its own.
+Proving that automatically, every time, would need a safe copy of the system. I decided against one for now. It adds a monthly bill, and a copy wired to the real integrations would start syncing real email and invoices on its own.
 
 At a studio this size, a check after release and a careful look are the cheaper gate. A regulated enterprise should make the opposite call.
 
@@ -173,9 +165,9 @@ Risky ones still wait for me to merge them, because 15 of 21 "ready" verdicts st
 
 The step up is calculated, and calculated means written down. The rule I set, and am wiring into the factory: one revert, one failed live check or one incident on a green change, and everything waits for me again until I've read why.
 
-The numbers are early and encouraging: 0 reverts in a small sample of 51 changes, and 18 of 19 live checks passed in a one-day window; the one failure was a blocked deploy. Those live checks only prove the site is up and nothing public broke. One number I don't lean on alone: a revert count would never have caught nine follow-ups sitting with no owner. That's why the check after release matters more than the count.
+The numbers allowed it: 0 reverts in 51 changes, and 18 of 19 live checks passed; the one failure was a blocked deploy. One number I don't lean on alone: a revert count would never have caught nine follow-ups sitting with no owner. Neither would the automated live check; it never logs in. A real booking caught them.
 
-I accepted the risk on low-risk changes because mistakes there are cheap and early results showed no reverts.
+The gates didn't get weaker. They got good enough that I could stop standing at one of them.
 
 ## Build your own: the minimum viable factory
 
@@ -192,14 +184,7 @@ Add gates as the stakes rise, not before. A solo founder with bank-grade gates s
 
 Here's the reference architecture, in six vendor-neutral layers. Take it, change the labels, make it yours.
 
-| Layer | What sits in it |
-|---|---|
-| Intake | Requests |
-| Orchestration | Labels and the queue |
-| Agent roles | The written briefs for plan, build and check |
-| Guardrails | Allowed-actions script, risk zones, separate reviewer |
-| Release | Human merge for red, automatic for green, rollback |
-| Verification and evidence | Live check, scorecard, written record |
+![A software factory in six layers, vendor-neutral. 1 Intake: requests in plain words, with what done means. 2 Orchestration: labels on each ticket, a queue of three. 3 Agent roles: written briefs to plan, build and check. 4 Guardrails: allowed-actions script, risk zones, separate reviewer. 5 Release: a person merges risky work, low-risk ships, rollback. 6 Verification and evidence: live check after release, scorecard, written record. The sixth layer is the one that caught my bug.](/postimages/charts/ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed-scene-3.svg)
 
 ## What I changed
 
