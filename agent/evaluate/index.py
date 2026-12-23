@@ -151,18 +151,50 @@ FINAL DRAFT (complete):
 
 Compare the whole of both. Did every key claim, opinion and anecdote survive? Was anything softened, hedged, reversed, or replaced with
 generic commentary? Was any substantive claim ADDED that is neither in the author's content, nor in the author's revision instructions
-(if present), nor an inline-cited fact? Revision instructions are authoritative author intent: links, examples and sentences the
-reviewer asked to add are not drift.
+(if present), nor an inline-cited fact?
+{mode_rule}
+Words, experience, habits or opinions put in his mouth are always additions, and so is a requested item that is
+missing. A link to one of his own khaledzaky.com posts is not an addition. Revision instructions are authoritative
+author intent: links, examples and sentences the reviewer asked to add are not drift.
 
 {rules}
-JSON schema: {{"score": <0-10, 10 = everything preserved, nothing invented>, "preserved": ["<= 4 items"], "drifted": ["<= 4 items, each quoting the draft"], "added": ["<= 4 claims not from the author"], "findings": [{{"quote": "<exact draft sentence>", "issue": "<= 25 words", "fix": "<= 25 words", "blocking": <true if the author's meaning was changed>}}]}}""",
+JSON schema: {{"score": <0-10, 10 = everything preserved, nothing invented>, "preserved": ["<= 4 items"], "drifted": ["<= 4 items, each quoting the draft"], "added": ["<= 4 claims not from the author"], "findings": [{{"quote": "<exact draft sentence>", "issue": "<= 25 words", "fix": "<= 25 words", "blocking": <true if the author's meaning was changed or a stance was added>}}]}}""",
     },
+}
+
+
+# Draft decides between developing notes and copy-editing a finished draft with
+# intent.is_notes; the author-intent seat is told which one ran instead of guessing.
+_MODE_RULES = {
+    True: """Draft ran in NOTES MODE: the author's content is short notes, and the draft is meant to develop them.
+Explaining one of his points, giving general and checkable background, or answering something he asked for without
+supplying the answer (a comparison, an example, a source) is not an addition. A recommendation ("teams should..."),
+a judgement, a prediction or a stance the notes don't state or clearly imply IS an addition, however impersonally it
+is worded, unless it is an inline-cited fact from a source.""",
+    False: """Draft ran in COPY-EDIT MODE: the author's content is his own draft, and the post should keep its length
+and substance. Explanation, recommendations, judgements or stances he did not write are additions unless they are
+an inline-cited fact from a source.""",
 }
 
 
 def _body(markdown):
     _, body = gate.split_frontmatter(markdown)
     return body
+
+
+# An annotation runs to its "-->" only within its own paragraph and before the next comment;
+# an unclosed one is cut at the end of its line, so it can never swallow the prose after it.
+_ANNOTATION_COMMENT_RE = re.compile(
+    gate.REVIEW_ANNOTATION_RE.pattern + r"(?:(?:(?!<!--|\n[ \t]*\n).)*?-->|[^\n]*)[ \t]*\n?",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def _reader_body(markdown):
+    """The body the seats judge: what a reader will see. Draft's review notes (INSIGHT, STRUCTURE...)
+    are stripped by Publish, but the seats read them as the author's prose: on 2026-12-22 a
+    seat's blocking finding quoted an INSIGHT note, not the post."""
+    return _ANNOTATION_COMMENT_RE.sub("", _body(markdown))
 
 
 def _load_voice_references():
@@ -268,13 +300,14 @@ def _normalise(seat, data):
     return out
 
 
-def run_seat(seat, draft_body, *, research="", verdicts="", author_content="", references=None):
+def run_seat(seat, draft_body, *, research="", verdicts="", author_content="", references=None, notes_mode=False):
     spec = SEATS[seat]
     refs = references or []
     ref_block = "\n\n---\n\n".join(f"Reference {chr(65 + i)}:\n{r}" for i, r in enumerate(refs)) if refs else "(no references available)"
     prompt = spec["prompt"].format(
         draft=draft_body[:_MAX_DRAFT_CHARS], research=(research or "")[:6000], verdicts=verdicts or "(none)",
         author_content=(author_content or "(none provided)")[:_MAX_DRAFT_CHARS], references=ref_block, rules=JSON_RULES,
+        mode_rule=_MODE_RULES[bool(notes_mode)],
     )
     # 4000, not 2000: a seat returning its full 10-finding allowance (quote <= 300 chars
     # + issue <= 200 + fix <= 200, plus a learned/pushback/missing/etc. array of up to 4
@@ -332,7 +365,7 @@ def blocking_findings(seats, gate_findings):
     return blocks
 
 
-def repair(draft_body, findings, revision_feedback=""):
+def repair(draft_body, findings, revision_feedback="", author_content=""):
     """One minimal-edit pass driven by the blocking findings; shape-guarded."""
     items = "\n".join(f"- QUOTE: {f.get('quote', '')[:200]}\n  ISSUE: {f.get('issue', '')}\n  FIX: {f.get('fix', '')}" for f in findings[:12])
     feedback_block = ""
@@ -341,6 +374,11 @@ def repair(draft_body, findings, revision_feedback=""):
             "\nAUTHOR REVISION INSTRUCTIONS (do not undo these; they are authoritative):\n"
             f"{revision_feedback[:5000]}\n"
         )
+    if author_content:
+        feedback_block += (
+            "\nAUTHOR'S ORIGINAL CONTENT (everything he asks for here must still be in the post):\n"
+            f"{author_content[:5000]}\n"
+        )
     prompt = f"""You are making minimal, surgical edits to a blog post. Apply ONLY the fixes listed below.
 
 FIXES REQUIRED:
@@ -348,6 +386,11 @@ FIXES REQUIRED:
 {feedback_block}
 RULES:
 - Change only the quoted sentences (or the smallest surrounding span needed). Do not rewrite anything else.
+- Fix a problem by rewording it. Never delete a table row, list item or point that answers something the author
+  asked for: if its detail is unsupported, keep it and state it in general terms.
+- Never write a first-person claim ("I use", "I've seen") that the author's content does not contain.
+- Keep every link: when a sentence with a link needs fixing, reword around the link. An edit that drops one is
+  rejected whole, and none of the fixes land.
 - Do not add or remove sections, links, images, or HTML comments. Do not change the author's opinions.
 - Do not revert sentences, examples, or links the author requested in revision feedback.
 - Do not add new figures, sources, or claims. Remove an unsupported figure, or reword the sentence so it no longer
@@ -361,20 +404,30 @@ POST BODY:
     # 16000: this pass outputs the complete post body (minimal edits, but the full
     # text), the same reproduction risk as Draft's audit chain — see draft/index.py.
     updated = invoke_model(prompt, model_id=MODEL_ID, temperature=0.0, max_tokens=16000,
-                           effort="low", label="eval_repair").strip()
+                           effort="medium", label="eval_repair").strip()
     kept, reason = gate.guard_rewrite(draft_body, updated)
+    # A 2026-12-22 repair met "unsupported detail" by deleting the table row the author had asked
+    # for, and the word-count guard is too coarse to notice one row.
+    rows_before, rows_after = _table_rows(draft_body), _table_rows(updated)
+    if not reason and rows_after < rows_before:
+        return draft_body, f"table rows {rows_before} -> {rows_after}"
     return kept, reason
 
 
-def evaluate_once(markdown, *, research, verification, author_content, references, seats=None):
-    body = _body(markdown)
+def _table_rows(body):
+    return sum(1 for line in body.splitlines() if line.lstrip().startswith("|"))
+
+
+def evaluate_once(markdown, *, research, verification, author_content, references, seats=None, notes_mode=False):
+    body = _reader_body(markdown)
     gate_findings = gate.analyze(markdown)
     names = seats or list(SEATS)
     verdicts = _verdict_lines(verification)
     results = {}
     with ThreadPoolExecutor(max_workers=len(names)) as ex:
         futures = {name: ex.submit(run_seat, name, body, research=research, verdicts=verdicts,
-                                   author_content=author_content, references=references) for name in names}
+                                   author_content=author_content, references=references, notes_mode=notes_mode)
+                   for name in names}
         for name, fut in futures.items():
             results[name] = ground_findings(fut.result(), body)
     return gate_findings, results
@@ -424,10 +477,13 @@ def handler(event, context):
     intent_source = intent.combine_author_intent(author_content, revision_feedback)
     references = _load_voice_references()
     has_author = len(intent_source.strip()) >= 100
+    # The same rule Draft routed with, from the original submission (not the revision notes).
+    notes_mode = intent.is_notes(author_content)
 
     seat_names = [s for s in SEATS if s != "author_intent" or has_author]
     gate_findings, seats = evaluate_once(markdown, research=research, verification=verification,
-                                         author_content=intent_source, references=references, seats=seat_names)
+                                         author_content=intent_source, references=references, seats=seat_names,
+                                         notes_mode=notes_mode)
     blocks = blocking_findings(seats, gate_findings)
     history = [{"iteration": 0, "blocking": len(blocks)}]
     repair_note = None
@@ -436,18 +492,23 @@ def handler(event, context):
     while blocks and iterations < MAX_REPAIRS and not gate.errors(gate_findings):
         iterations += 1
         fm, body = gate.split_frontmatter(markdown)
-        fixed_body, rejected = repair(body, blocks, revision_feedback=revision_feedback)
+        fixed_body, rejected = repair(body, blocks, revision_feedback=revision_feedback,
+                                      author_content=author_content)
         if not rejected and intent.repair_undoes_feedback(body, fixed_body, revision_feedback):
             rejected = "repair undid reviewer-requested edits"
             fixed_body = body
         if rejected:
-            repair_note = f"repair {iterations} rejected by diff guard ({rejected}); original kept"
+            # The guard keeps or drops the whole edit, so name every fix that did not land.
+            dropped = "; ".join(f'"{(b.get("quote") or "")[:80]}" ({(b.get("issue") or "")[:80]})' for b in blocks)
+            repair_note = (f"repair {iterations} rejected by diff guard ({rejected}); original kept; "
+                           f"{len(blocks)} fix(es) not applied: {dropped}")
             logger.warning(json.dumps({"event": "repair_rejected", "reason": rejected, "request_id": request_id}))
             break
         markdown = f"---\n{fm}\n---\n\n{fixed_body.strip()}\n" if fm else fixed_body
         re_seats = [s for s in ("fact_checker", "author_intent") if s in seat_names]
         gate_findings, rerun = evaluate_once(markdown, research=research, verification=verification,
-                                             author_content=intent_source, references=references, seats=re_seats)
+                                             author_content=intent_source, references=references, seats=re_seats,
+                                             notes_mode=notes_mode)
         seats.update(rerun)
         blocks = blocking_findings(seats, gate_findings)
         history.append({"iteration": iterations, "blocking": len(blocks)})
@@ -465,6 +526,7 @@ def handler(event, context):
         "iterations": iterations,
         "history": history,
         "repair_note": repair_note,
+        "notes_mode": notes_mode,
         "gate": {"errors": [f for f in gate.errors(gate_findings)], "warnings": len(gate.warnings(gate_findings))},
         "seats": seats,
         "voice_references": len(references),

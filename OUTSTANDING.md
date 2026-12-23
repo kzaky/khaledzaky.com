@@ -45,6 +45,10 @@ afterwards, so the stack parameters, SSM and every Lambda agree (this layout is
 
 `agent/scripts/check-models.sh` passed for all eleven seats that day.
 
+A notes run on these models finished on 2026-12-22 (`e2e-test-20261222-1`): every `llm_call`
+ended `end_turn` with no read timeout. That was before notes mode, which writes longer drafts, so
+repeat it once notes mode is deployed.
+
 Still to do, and it needs the author's inbox:
 
 1. Email a post in as notes or bullets (a finished article skips draft generation, so it
@@ -56,6 +60,11 @@ Still to do, and it needs the author's inbox:
 
 Keep in mind:
 
+- Bedrock data retention in us-east-1 must stay `aws_review`. Fable 5.2 and Opus 5.6 reject
+  every call without it.
+- The default payment method must be a valid card. AWS allows the first call to a new model and
+  refuses the rest with `INVALID_PAYMENT_INSTRUMENT` if its Marketplace subscription can't
+  complete, so probe a new model several times before switching to it.
 - Always pass `--preset 5.6-fable` to `update-models.sh`. Without a preset it discovers
   the newest Sonnet, Opus and Haiku, which would put Opus back in the top-tier slot and
   the fact-check seat back on Sonnet.

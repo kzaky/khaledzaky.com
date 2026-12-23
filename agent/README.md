@@ -129,7 +129,12 @@ flowchart TD
 ```
 
 The structure audit runs before the placeholders so no `CHART`/`DIAGRAM` comment is in
-the draft yet. When the author content is already a finished article, the prose passes
+the draft yet. Notes are developed into a post by their own prompt (`intent.is_notes`: under
+400 words, or a bullet outline under 800, unless it already reads as finished prose). That
+prompt keeps every request in the notes and forbids anything the notes don't contain in his
+name: first-person claims, and also recommendations, judgements or stances however impersonally
+worded. Finished prose of any length is copy-edited to within 15% of its length. Evaluate's
+author-intent seat and Notify's intent check are told which mode ran. When the author content is already a finished article, the prose passes
 (generation, structure, voice, annotations) are skipped and the submission is kept as
 written.
 
