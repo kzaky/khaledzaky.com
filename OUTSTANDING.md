@@ -74,3 +74,10 @@ Keep in mind:
 
 Rollback: `update-models.sh --preset 5.5-fable`, or `--preset 4.6` for the previous
 generation.
+
+## 4. Deploy the chart and draft Lambdas (revision keeps figure paths)
+
+The fix that stops a revision from renaming figure files is merged but not live. From the
+repo on the Mac: `agent/scripts/deploy-lambda.sh chart`, then
+`agent/scripts/deploy-lambda.sh draft`. Until then, a revision that changes the title can
+still fail at NotifyForReview with "chart image(s) in markdown not in charts list".
