@@ -1176,6 +1176,18 @@
       "note": "Two figures sat under captions and sections that belonged to other figures",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "783eede",
+      "slug": "ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed",
+      "classes": [
+        "voice",
+        "overclaim",
+        "visual"
+      ],
+      "note": "Revision repair pass hedged and replaced the author's verbatim staircase lines ('The numbers allowed it', 'The gates didn't get weaker') with invented rationale; claimed the live check would have caught follow-ups it never logs in to see; staircase, reference architecture and design-line mapping shipped as tables, replaced with hand-drawn scenes",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."
