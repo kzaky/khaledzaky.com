@@ -151,15 +151,29 @@ FINAL DRAFT (complete):
 
 Compare the whole of both. Did every key claim, opinion and anecdote survive? Was anything softened, hedged, reversed, or replaced with
 generic commentary? Was any substantive claim ADDED that is neither in the author's content, nor in the author's revision instructions
-(if present), nor an inline-cited fact? When the author's content is short notes, the draft is meant to develop
-them: explaining a point, or answering something he asked for without supplying the answer (a comparison, an example,
-a source), is not an addition. Words, experience, habits or opinions put in his mouth always are, and so is a
-requested item that is missing. A link to one of his own khaledzaky.com posts is not an addition. Revision instructions are authoritative author intent: links, examples and sentences the
-reviewer asked to add are not drift.
+(if present), nor an inline-cited fact?
+{mode_rule}
+Words, experience, habits or opinions put in his mouth are always additions, and so is a requested item that is
+missing. A link to one of his own khaledzaky.com posts is not an addition. Revision instructions are authoritative
+author intent: links, examples and sentences the reviewer asked to add are not drift.
 
 {rules}
-JSON schema: {{"score": <0-10, 10 = everything preserved, nothing invented>, "preserved": ["<= 4 items"], "drifted": ["<= 4 items, each quoting the draft"], "added": ["<= 4 claims not from the author"], "findings": [{{"quote": "<exact draft sentence>", "issue": "<= 25 words", "fix": "<= 25 words", "blocking": <true if the author's meaning was changed>}}]}}""",
+JSON schema: {{"score": <0-10, 10 = everything preserved, nothing invented>, "preserved": ["<= 4 items"], "drifted": ["<= 4 items, each quoting the draft"], "added": ["<= 4 claims not from the author"], "findings": [{{"quote": "<exact draft sentence>", "issue": "<= 25 words", "fix": "<= 25 words", "blocking": <true if the author's meaning was changed or a stance was added>}}]}}""",
     },
+}
+
+
+# Draft decides between developing notes and copy-editing a finished draft with
+# intent.is_notes; the author-intent seat is told which one ran instead of guessing.
+_MODE_RULES = {
+    True: """Draft ran in NOTES MODE: the author's content is short notes, and the draft is meant to develop them.
+Explaining one of his points, giving general and checkable background, or answering something he asked for without
+supplying the answer (a comparison, an example, a source) is not an addition. A recommendation ("teams should..."),
+a judgement, a prediction or a stance the notes don't state or clearly imply IS an addition, however impersonally it
+is worded, unless it is an inline-cited fact from a source.""",
+    False: """Draft ran in COPY-EDIT MODE: the author's content is his own draft, and the post should keep its length
+and substance. Explanation, recommendations, judgements or stances he did not write are additions unless they are
+an inline-cited fact from a source.""",
 }
 
 
@@ -168,7 +182,12 @@ def _body(markdown):
     return body
 
 
-_ANNOTATION_COMMENT_RE = re.compile(gate.REVIEW_ANNOTATION_RE.pattern + r".*?-->[ \t]*\n?", re.IGNORECASE | re.DOTALL)
+# An annotation runs to its "-->" only within its own paragraph and before the next comment;
+# an unclosed one is cut at the end of its line, so it can never swallow the prose after it.
+_ANNOTATION_COMMENT_RE = re.compile(
+    gate.REVIEW_ANNOTATION_RE.pattern + r"(?:(?:(?!<!--|\n[ \t]*\n).)*?-->|[^\n]*)[ \t]*\n?",
+    re.IGNORECASE | re.DOTALL,
+)
 
 
 def _reader_body(markdown):
@@ -281,13 +300,14 @@ def _normalise(seat, data):
     return out
 
 
-def run_seat(seat, draft_body, *, research="", verdicts="", author_content="", references=None):
+def run_seat(seat, draft_body, *, research="", verdicts="", author_content="", references=None, notes_mode=False):
     spec = SEATS[seat]
     refs = references or []
     ref_block = "\n\n---\n\n".join(f"Reference {chr(65 + i)}:\n{r}" for i, r in enumerate(refs)) if refs else "(no references available)"
     prompt = spec["prompt"].format(
         draft=draft_body[:_MAX_DRAFT_CHARS], research=(research or "")[:6000], verdicts=verdicts or "(none)",
         author_content=(author_content or "(none provided)")[:_MAX_DRAFT_CHARS], references=ref_block, rules=JSON_RULES,
+        mode_rule=_MODE_RULES[bool(notes_mode)],
     )
     # 4000, not 2000: a seat returning its full 10-finding allowance (quote <= 300 chars
     # + issue <= 200 + fix <= 200, plus a learned/pushback/missing/etc. array of up to 4
@@ -398,7 +418,7 @@ def _table_rows(body):
     return sum(1 for line in body.splitlines() if line.lstrip().startswith("|"))
 
 
-def evaluate_once(markdown, *, research, verification, author_content, references, seats=None):
+def evaluate_once(markdown, *, research, verification, author_content, references, seats=None, notes_mode=False):
     body = _reader_body(markdown)
     gate_findings = gate.analyze(markdown)
     names = seats or list(SEATS)
@@ -406,7 +426,8 @@ def evaluate_once(markdown, *, research, verification, author_content, reference
     results = {}
     with ThreadPoolExecutor(max_workers=len(names)) as ex:
         futures = {name: ex.submit(run_seat, name, body, research=research, verdicts=verdicts,
-                                   author_content=author_content, references=references) for name in names}
+                                   author_content=author_content, references=references, notes_mode=notes_mode)
+                   for name in names}
         for name, fut in futures.items():
             results[name] = ground_findings(fut.result(), body)
     return gate_findings, results
@@ -456,10 +477,13 @@ def handler(event, context):
     intent_source = intent.combine_author_intent(author_content, revision_feedback)
     references = _load_voice_references()
     has_author = len(intent_source.strip()) >= 100
+    # The same rule Draft routed with, from the original submission (not the revision notes).
+    notes_mode = intent.is_notes(author_content)
 
     seat_names = [s for s in SEATS if s != "author_intent" or has_author]
     gate_findings, seats = evaluate_once(markdown, research=research, verification=verification,
-                                         author_content=intent_source, references=references, seats=seat_names)
+                                         author_content=intent_source, references=references, seats=seat_names,
+                                         notes_mode=notes_mode)
     blocks = blocking_findings(seats, gate_findings)
     history = [{"iteration": 0, "blocking": len(blocks)}]
     repair_note = None
@@ -474,13 +498,17 @@ def handler(event, context):
             rejected = "repair undid reviewer-requested edits"
             fixed_body = body
         if rejected:
-            repair_note = f"repair {iterations} rejected by diff guard ({rejected}); original kept"
+            # The guard keeps or drops the whole edit, so name every fix that did not land.
+            dropped = "; ".join(f'"{(b.get("quote") or "")[:80]}" ({(b.get("issue") or "")[:80]})' for b in blocks)
+            repair_note = (f"repair {iterations} rejected by diff guard ({rejected}); original kept; "
+                           f"{len(blocks)} fix(es) not applied: {dropped}")
             logger.warning(json.dumps({"event": "repair_rejected", "reason": rejected, "request_id": request_id}))
             break
         markdown = f"---\n{fm}\n---\n\n{fixed_body.strip()}\n" if fm else fixed_body
         re_seats = [s for s in ("fact_checker", "author_intent") if s in seat_names]
         gate_findings, rerun = evaluate_once(markdown, research=research, verification=verification,
-                                             author_content=intent_source, references=references, seats=re_seats)
+                                             author_content=intent_source, references=references, seats=re_seats,
+                                             notes_mode=notes_mode)
         seats.update(rerun)
         blocks = blocking_findings(seats, gate_findings)
         history.append({"iteration": iterations, "blocking": len(blocks)})
@@ -498,6 +526,7 @@ def handler(event, context):
         "iterations": iterations,
         "history": history,
         "repair_note": repair_note,
+        "notes_mode": notes_mode,
         "gate": {"errors": [f for f in gate.errors(gate_findings)], "warnings": len(gate.warnings(gate_findings))},
         "seats": seats,
         "voice_references": len(references),

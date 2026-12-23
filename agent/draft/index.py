@@ -321,15 +321,17 @@ _VOICE_PROFILE_ERROR_BACKOFF = 10
 # request near the end of the notes (a comparison, a source) never reached the plan.
 _PLAN_NOTES_CHARS = 8000
 _PLAN_RESEARCH_CHARS = 6000
-# Below this many words a submission is notes to develop, not a draft to copy-edit.
-_NOTES_MAX_WORDS = 400
+# Below this many words a submission is notes to develop, unless it is already finished prose.
+_NOTES_MAX_WORDS = _intent.NOTES_MAX_WORDS
 
 
 def _is_notes(author_content):
-    """True for short notes. The copy-edit prompt tells the model to keep the author's length and
+    """True for notes to develop. The copy-edit prompt tells the model to keep the author's length and
     trace every sentence to him, which contradicts turning 100 words of notes into a post: the 4.x
-    models ignored the contradiction, the 5.x models follow it and return a stub."""
-    return 0 < len((author_content or "").split()) < _NOTES_MAX_WORDS
+    models ignored the contradiction, the 5.x models follow it and return a stub. Finished prose of
+    any length is copy-edited instead: developing it would pad his essay with words he didn't write.
+    The rule lives in common/intent.py so Evaluate tells its author-intent seat the same answer."""
+    return _intent.is_notes(author_content)
 
 
 def _thinking_plan(topic, author_content, is_revision=False, feedback="", research="", voice_profile="", goal="", avoid="", analogies=""):
@@ -1169,10 +1171,14 @@ def _guard_rewrite(stage, before, after, **limits):
 # so an unresolved issue holds publication instead of triggering a rewrite.
 _REVIEW_FINDINGS = []
 
-_REVIEW_COMMENT_RE = re.compile(
-    r"[ \t]*<!--\s*(?:CITATION FAIL|VERIFY|CITATION_AUDIT|\u26a0\ufe0f\s*STRUCTURE|INSIGHT|ENTITY)\b.*?-->[ \t]*\n?",
-    re.S,
-)
+# The audit passes write their notes with a leading emoji ("<!-- \u26a1 INSIGHT:", "<!-- \U0001f50d ENTITY
+# CHECK:"); the optional symbol run before the keyword is what lets those be lifted, the same
+# prefix common/gate.py's REVIEW_ANNOTATION_RE allows. Without it they reached the seats as prose.
+# A note on a line of its own takes its newline with it; one at the end of a prose line leaves
+# the line break, so the next line is not joined to it.
+_REVIEW_NOTE = (r"<!--\s*(?:[^\w\s<>-]+\s*)?"
+                r"(?:CITATION[ _](?:FAIL|WARN|NOTE|REPLACED|AUDIT)|VERIFY|STRUCTURE|INSIGHT|ENTITY)\b.*?-->")
+_REVIEW_COMMENT_RE = re.compile(rf"^[ \t]*{_REVIEW_NOTE}[ \t]*\n?|[ \t]*{_REVIEW_NOTE}", re.S | re.M)
 
 
 def _strip_review_comments(body):
@@ -2234,7 +2240,8 @@ CITATION RULES (CRITICAL):
 Write the revised blog post body in Markdown. Do NOT include frontmatter (---) blocks.
 Start directly with the content."""
 
-    elif has_author_content and _is_notes(author_content) and not constraints.get("no_new_citations"):
+    elif (has_author_content and not preserve_source and _is_notes(author_content)
+          and not constraints.get("no_new_citations")):
         # Notes mode: develop short notes into a post. Written for the 5.x models: say what the
         # post is and why each limit exists, rather than list patterns to avoid.
         system = _draft_system("notes", voice_profile)
@@ -2258,10 +2265,10 @@ RESEARCH (facts and URLs you may use):
 WHAT THE POST IS
 - It carries every point in the notes, in his order, and does everything the notes ask for. If he asks
   for a comparison on named dimensions, every dimension appears. If he asks for one source, cite one.
-- Each point is developed until a reader could act on it: what it means in practice, how to do it, what
-  goes wrong without it, and where it stops working. The readers are executives and builders, so explain
-  a term the first time it matters. For notes this short that is usually 700 to 1,200 words. Stop when
-  the points are made.
+- Each of his points is developed so a reader understands it: what it means, how the mechanism works,
+  and the context a reader needs. The readers are executives and builders, so explain a term the first
+  time it matters. For notes this short that is usually 700 to 1,200 words. Stop when the points are
+  made, and stop sooner rather than add a point he didn't make.
 - It opens with a TL;DR, uses ## headings, and ends in plain prose.
 {_scaffolding_rule(constraints)}
 
@@ -2274,6 +2281,12 @@ I always ask", "I'd rather have X than Y" or "I've seen teams do this" unless he
 is a link to his own earlier post from the list above. Develop the rest as plain explanation ("a read-only agent can still leak data"),
 addressed to the reader or stated generally. Where the notes ask for something without supplying the
 answer, give the general answer as explanation or from the research, not as his own practice.
+
+The same rule holds when nothing says "I". A reader takes every recommendation, judgement, prediction
+and stance in the post as his, however impersonally it is worded. Developing a point may explain it and
+give general, checkable background. It must not add a recommendation ("teams should..."), a judgement
+("X is the better choice", "this is overrated"), a prediction, or a position the notes don't state or
+clearly imply. Anything beyond the notes is either a fact cited from the research or left out.
 
 EVIDENCE
 - Every external fact, figure or quotation carries an inline link, [descriptive text](url), using a URL

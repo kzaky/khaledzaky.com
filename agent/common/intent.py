@@ -138,6 +138,72 @@ def is_brief(text):
     return len({m.group(1).lower() for m in _PLANNING_HEADING_RE.finditer(text or "")}) >= 2
 
 
+# Notes mode (Draft develops the submission into a post) versus copy-edit mode (Draft keeps
+# the author's length within 15%). Draft routes with this and Evaluate tells the author-intent
+# seat which one ran, so both read the same rule rather than the seat guessing.
+NOTES_MAX_WORDS = 400
+# Between NOTES_MAX_WORDS and this, a submission that is mostly bullets or fragments is still
+# notes: a 600-word outline copy-edited to within 15% comes back as an outline.
+OUTLINE_MAX_WORDS = 800
+
+_BULLET_LINE_RE = re.compile(r"^\s*(?:[-*+\u2022]|\d{1,3}[.)])\s+")
+_SENTENCE_END_RE = re.compile(r"[.!?][\"'\u201d\u2019)\]]*(?=\s|$)")
+# Wording that addresses the writer rather than the reader: a request, not a finished piece.
+_REQUEST_RE = re.compile(
+    r"(?i)\b(?:write|draft) (?:me )?(?:a|an|the|this) (?:blog )?(?:post|article|piece)\b"
+    r"|\b(?:the|this|my) (?:blog )?(?:post|article|piece|draft) (?:should|must|needs? to)\b"
+    r"|\bI want (?:you|the post|this post|it) to\b|\b(?:TODO|TBD)\b|\[\s*\.\.\.\s*\]"
+)
+
+
+def _prose_shape(text):
+    """(words, note_line_share, prose_paragraphs, prose_sentences, prose_word_share) of the body."""
+    body = _FM_RE.sub("", text or "", count=1)
+    body = re.sub(r"```.*?```", "", body, flags=re.S)
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    words = len(body.split())
+    lines = [ln for ln in body.splitlines() if ln.strip() and not ln.lstrip().startswith(("#", "|", ">"))]
+    # A bullet, or a short line that does not end a sentence, is a note rather than prose.
+    note_lines = sum(1 for ln in lines if _BULLET_LINE_RE.match(ln)
+                     or (len(ln.split()) < 12 and not _SENTENCE_END_RE.search(ln.rstrip())))
+    paragraphs = sentences = prose_words = 0
+    for block in re.split(r"\n\s*\n", body):
+        block_lines = [ln for ln in block.splitlines() if ln.strip()]
+        if not block_lines or block_lines[0].lstrip().startswith(("#", "|", ">")) or _BULLET_LINE_RE.match(block_lines[0]):
+            continue
+        count = len(_SENTENCE_END_RE.findall(block))
+        if count >= 2 and len(block.split()) >= 25:
+            paragraphs += 1
+            sentences += count
+            prose_words += len(block.split())
+    return words, (note_lines / len(lines)) if lines else 0.0, paragraphs, sentences, prose_words / max(words, 1)
+
+
+def reads_as_finished_prose(text):
+    """True for a complete piece in continuous paragraphs: copy-edit it, never expand it.
+
+    Two or more real paragraphs, most of the words in them, few bullets or fragments, and no
+    wording addressed to the writer ("the post should", "write a post", TODO)."""
+    if is_brief(text) or _REQUEST_RE.search(text or ""):
+        return False
+    _, note_share, paragraphs, sentences, prose_share = _prose_shape(text)
+    return paragraphs >= 2 and sentences >= 6 and prose_share >= 0.75 and note_share <= 0.25
+
+
+def is_notes(author_content):
+    """True when Draft should develop the submission into a post rather than copy-edit it.
+
+    Under NOTES_MAX_WORDS anything but finished prose is notes. Up to OUTLINE_MAX_WORDS a
+    submission that is mostly bullets or fragments, or plans a post, still is."""
+    text = author_content or ""
+    words = len(text.split())
+    if words == 0 or words >= OUTLINE_MAX_WORDS or reads_as_finished_prose(text):
+        return False
+    if words < NOTES_MAX_WORDS:
+        return True
+    return is_brief(text) or _prose_shape(text)[1] >= 0.5
+
+
 def _requests_figure(brief):
     """True when the brief itself specifies a figure to draw."""
     return bool(

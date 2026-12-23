@@ -47,9 +47,24 @@ def _check_author_intent(author_content, markdown, revision_feedback=""):
     Revision feedback is part of author intent: edits the reviewer asked for are
     not drift from the original brief.
     """
+    # Same rule as Draft's routing and Evaluate's author-intent seat, so the email never
+    # calls developed notes "drift" while the seats passed them, or the reverse.
+    notes_mode = _intent.is_notes(author_content)
     author_content = _intent.combine_author_intent(author_content, revision_feedback)
     if not author_content or len(author_content.strip()) < 100:
         return None
+    if notes_mode:
+        mode_rule = (
+            "The author's content is short notes and the draft was meant to develop them: explaining one "
+            "of his points, giving general checkable background, or answering something he asked for is "
+            "not drift. A recommendation, judgement, prediction or stance the notes don't state or clearly "
+            "imply IS drift, however impersonally worded, unless it is an inline-cited fact; list it under drifted. "
+        )
+    else:
+        mode_rule = (
+            "The author's content is his own draft: explanation, recommendations or stances he did not write "
+            "are drift unless they are an inline-cited fact. "
+        )
 
     body = markdown
     if markdown.startswith("---"):
@@ -66,6 +81,7 @@ def _check_author_intent(author_content, markdown, revision_feedback=""):
         f"{body[:24000]}\n\n"
         "Check whether the final draft preserves the author's key claims, opinions, and "
         "framing — or whether the agent drifted into generic commentary. "
+        f"{mode_rule}"
         "If AUTHOR REVISION INSTRUCTIONS are present, they override the original brief: "
         "requested additions are not drift.\n\n"
         'Output ONLY valid JSON: {"score": <int 0-10>, "preserved": ["...", ...], "drifted": ["...", ...]}\n\n'
