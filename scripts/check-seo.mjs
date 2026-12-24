@@ -25,12 +25,6 @@ if (!existsSync(join(dist, 'index.html'))) {
   process.exit(2);
 }
 
-// Dead links in published posts that wait for the author to choose the right target.
-// Printed on every run; delete the entry when the post is fixed.
-const AWAITING_AUTHOR = new Set([
-  `${SITE}/blog/from-governance-is-a-platform-problem-to-governance-is-infrastructure/`,
-]);
-
 const failures = [];
 const read = (p) => readFileSync(join(dist, p), 'utf8');
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -105,10 +99,7 @@ for (const [file, { html, canonical, noindex }] of pages) {
     if (!internal) continue;
     links++;
     if (canonicalHref(href) !== href) failures.push(`${file}: link is not canonical: ${href}`);
-    if (!fileFor(href)) {
-      if (AWAITING_AUTHOR.has(href)) console.log(`check-seo: known dead link, needs the author: ${file} -> ${href}`);
-      else failures.push(`${file}: link target does not exist: ${href}`);
-    }
+    if (!fileFor(href)) failures.push(`${file}: link target does not exist: ${href}`);
   }
 }
 
