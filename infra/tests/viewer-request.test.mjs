@@ -42,9 +42,27 @@ const serves = (from, origin) => test(`${from} serves ${origin}`, () => assert.d
 
 test('fits the 10 KB CloudFront Function limit', () => assert.ok(Buffer.byteLength(code) < 10240));
 
-for (const page of ['/blog', '/about', '/work', '/trust', '/trust/evals', '/blog/agents-are-not-software', '/blog/category/ai%20governance']) {
+for (const page of ['/blog', '/about', '/work', '/trust', '/trust/evals', '/blog/agents-are-not-software', '/blog/category/ai']) {
   redirects(page, `${page}/`);
   redirects(page, `${page}/`, 'www.khaledzaky.com');
+}
+redirects('/topics/ai-governance', '/topics/ai-governance/');
+
+// Categories merged on 2026-12-24. Each old page goes to one that still has posts.
+const merged = {
+  'agent%20identity': 'identity', delegation: 'identity', 'customer%20experience': 'identity',
+  'agent%20reliability': 'ai', 'agentic%20engineering': 'ai', 'agentic-ai': 'ai', 'ai%20evals': 'ai',
+  'ai%20governance': 'ai', 'software%20factories': 'ai', tech: 'ai',
+  'platform%20engineering': 'platform-engineering', product: 'career',
+};
+for (const [from, to] of Object.entries(merged)) {
+  redirects(`/blog/category/${from}/`, `/blog/category/${to}/`);
+  redirects(`/blog/category/${from}`, `/blog/category/${to}/`, 'www.khaledzaky.com');
+}
+redirects('/blog/category/ai+evals/', '/blog/category/ai/');
+redirects('/blog/category/tech/?utm_source=x', '/blog/category/ai/?utm_source=x');
+for (const kept of ['ai', 'blockchain', 'career', 'cloud', 'devops', 'identity', 'leadership', 'platform-engineering', 'security', 'constructor']) {
+  serves(`/blog/category/${kept}/`, `/blog/category/${kept}/index.html`);
 }
 redirects('/blog/a?utm_source=linkedin&utm_medium=social&utm_campaign=x&utm_content=y', '/blog/a/?utm_source=linkedin&utm_medium=social&utm_campaign=x&utm_content=y');
 redirects('/blog/a?t=1&t=2&q=%20a%26b%3D', '/blog/a/?t=1&t=2&q=%20a%26b%3D');
