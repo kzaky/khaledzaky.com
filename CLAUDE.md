@@ -26,6 +26,7 @@ npx astro check && npm run build
 npm run check:render                         # built-HTML gate (also runs in CodeBuild)
 npm run test:unit && npm run check:seo       # canonical URLs: sitemap, metadata, internal links (CI only)
 npm run check:svg                            # figure overflow; at 375px: sideways scroll, words split mid-word (CI only)
+npm run check:analytics                      # GA4 loads on the live host only; events fire as documented (CI only)
 ```
 
 The Python checks need Python 3.11+ (the Lambdas run 3.12 and use `datetime.UTC`); macOS's
