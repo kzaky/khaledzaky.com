@@ -5,8 +5,10 @@ its own. And nothing it does, including crashing, changes a draft or keeps it fr
 reviewer.
 """
 
+import io
 import json
 import re
+import tracemalloc
 from pathlib import Path
 
 import discover
@@ -100,7 +102,8 @@ def test_feed_parsing_reads_escaped_and_cdata_fields():
 <description><![CDATA[One & two]]></description><category>ai</category><category>r&amp;d</category>
 <content:encoded>&lt;p&gt;Body text&lt;/p&gt;</content:encoded></item>
 <item><title>Elsewhere</title><link>https://example.com/blog/x/</link></item></channel></rss>"""
-    (post,) = discover.parse_feed(xml)
+    (post,) = discover.parse_feed([xml])
+    assert discover.parse_feed(list(xml)) == [post], "splitting the stream must not change the result"
     assert post["slug"] == "q-and-a" and post["title"] == 'Q&A: "Why"'
     assert post["description"] == "One & two" and post["categories"] == ["ai", "r&d"]
     assert post["text"].strip() == "Body text"
@@ -135,6 +138,24 @@ def test_feed_errors_are_swallowed(monkeypatch):
 
     monkeypatch.setattr(discover.urllib.request, "urlopen", refuse)
     assert discover.fetch_published() == []
+
+
+def test_the_feed_is_read_within_a_small_memory_budget(monkeypatch):
+    """Notify peaks near 105 of its 128 MB, and running out of memory can't be caught."""
+    monkeypatch.undo()
+    item = ("<item><title>Post {0}</title><link>https://khaledzaky.com/blog/post-{0}/</link><description>d</description>"
+            "<content:encoded>" + "caf\u00e9 token agent word{0} " * 1500 + "</content:encoded></item>")
+    raw = ("<rss>" + "".join(item.format(i) for i in range(150)) + "</rss>").encode()
+    assert len(raw) > 4_000_000
+    monkeypatch.setattr(discover.urllib.request, "urlopen", lambda *_a, **_k: io.BytesIO(raw))
+    tracemalloc.start()
+    try:
+        notes = discover.review_block(GOOD)
+        peak = tracemalloc.get_traced_memory()[1]
+    finally:
+        tracemalloc.stop()
+    assert "suggestions only" in notes
+    assert peak < 6 * 1024 * 1024, f"peak {peak / 1e6:.1f} MB"
 
 
 def test_it_is_skipped_when_the_lambda_is_nearly_out_of_time(monkeypatch):

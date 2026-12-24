@@ -24,6 +24,7 @@ The list of published posts comes from the site's own public feed, so it is curr
 without a copy to maintain and needs no AWS permission.
 """
 
+import codecs
 import html
 import logging
 import math
@@ -38,7 +39,12 @@ logger = logging.getLogger()
 SITE = "https://khaledzaky.com"
 FEED_URL = f"{SITE}/rss.xml"
 _FEED_LIMIT = 8 * 1024 * 1024
-# With their real links hidden, 26 of the 35 published posts that link to another post
+# Notify has 128 MB and already peaks near 105 MB on a real run. Running out of memory
+# kills the Lambda and no except clause catches it, so the feed (about 1 MB, most of it
+# article text) is read in pieces and only this much of each post's text is kept.
+_CHUNK = 32 * 1024
+_TEXT_KEPT = 9000
+# With their real links hidden, 28 of the 35 published posts that link to another post
 # got at least one of those links back in the top three (2026-12-24).
 RELATED_MIN = 0.12
 
@@ -111,28 +117,54 @@ def parse_frontmatter(markdown):
 # What is already published
 # ---------------------------------------------------------------------------
 
-def parse_feed(xml):
-    """[{slug, title, description, categories, text}] from the site's RSS."""
-    posts = []
-    for item in re.findall(r"<item>(.*?)</item>", xml, re.DOTALL):
-        def field(tag, item=item):
-            m = re.search(rf"<{tag}>(.*?)</{tag}>", item, re.DOTALL)
-            return html.unescape(re.sub(r"^<!\[CDATA\[|\]\]>$", "", m.group(1).strip())) if m else ""
-        m = _POST_URL.match(field("link"))
-        if m:
-            posts.append({
-                "slug": m.group(1), "title": field("title"), "description": field("description"),
-                "categories": [html.unescape(c) for c in re.findall(r"<category>(.*?)</category>", item)],
-                "text": re.sub(r"<[^>]+>", " ", field("content:encoded")),
-            })
+def _parse_item(item):
+    def field(tag, limit=None):
+        start = item.find(f"<{tag}>")
+        end = item.find(f"</{tag}>", start)
+        if start < 0 or end < 0:
+            return ""
+        start += len(tag) + 2
+        value = item[start:end if limit is None else min(end, start + limit)].strip()
+        return html.unescape(value.removeprefix("<![CDATA[").removesuffix("]]>"))
+
+    m = _POST_URL.match(field("link"))
+    if not m:
+        return None
+    return {
+        "slug": m.group(1), "title": field("title"), "description": field("description"),
+        "categories": [html.unescape(c) for c in re.findall(r"<category>(.*?)</category>", item)],
+        "text": re.sub(r"<[^>]*>?", " ", field("content:encoded", 2 * _TEXT_KEPT))[:_TEXT_KEPT],
+    }
+
+
+def parse_feed(chunks):
+    """[{slug, title, description, categories, text}] from the site's RSS, read in pieces."""
+    posts, buffer = [], ""
+    for chunk in chunks:
+        buffer += chunk
+        while (end := buffer.find("</item>")) >= 0:
+            start = buffer.find("<item>")
+            if 0 <= start < end and (post := _parse_item(buffer[start:end])):
+                posts.append(post)
+            buffer = buffer[end + len("</item>"):]
     return posts
+
+
+def _decoded(stream):
+    """Text chunks from a byte stream, up to the size limit. A character split across two
+    reads is held back by the incremental decoder."""
+    decoder = codecs.getincrementaldecoder("utf-8")("replace")
+    left = _FEED_LIMIT
+    while left > 0 and (data := stream.read(min(_CHUNK, left))):
+        left -= len(data)
+        yield decoder.decode(data)
 
 
 def fetch_published(timeout=5):
     """Published posts from the live feed, or [] when it can't be read."""
     try:
         with urllib.request.urlopen(FEED_URL, timeout=timeout) as resp:  # noqa: S310 - fixed https URL
-            return parse_feed(resp.read(_FEED_LIMIT).decode("utf-8", "replace"))
+            return parse_feed(_decoded(resp))
     except Exception as e:
         logger.warning("discover: feed unavailable (%s)", str(e)[:120])
         return []
@@ -141,13 +173,19 @@ def fetch_published(timeout=5):
 def related_posts(meta, body, published, limit=3):
     """Published posts closest to this one that it doesn't link yet (tf-idf cosine)."""
     linked = {m.group(1) for _, url in _LINK.findall(body) if (m := _POST_URL.match(url))}
-    docs = {p["slug"]: Counter(_words(f"{p['title']} {p['title']} {p['description']} {p['text']}")) for p in published}
-    if not docs:
+    if not published:
         return []
-    seen = Counter(w for d in docs.values() for w in d)
+
+    def counts_of(p):
+        return Counter(_words(f"{p['title']} {p['title']} {p['description']} {p['text']}"))
+
+    # Two passes, one post's words in memory at a time.
+    seen = Counter()
+    for p in published:
+        seen.update(set(counts_of(p)))
 
     def vector(counts):
-        v = {w: (1 + math.log(n)) * math.log((1 + len(docs)) / (1 + seen[w])) for w, n in counts.items() if seen[w]}
+        v = {w: (1 + math.log(n)) * math.log((1 + len(published)) / (1 + seen[w])) for w, n in counts.items() if seen[w]}
         norm = math.sqrt(sum(x * x for x in v.values())) or 1.0
         return {w: x / norm for w, x in v.items()}
 
@@ -156,7 +194,7 @@ def related_posts(meta, body, published, limit=3):
     for p in published:
         if p["slug"] in linked:
             continue
-        theirs = vector(docs[p["slug"]])
+        theirs = vector(counts_of(p))
         scored.append((sum(x * theirs.get(w, 0.0) for w, x in mine.items()), p))
     scored.sort(key=lambda s: (-s[0], s[1]["slug"]))
     return [p for score, p in scored[:limit] if score >= RELATED_MIN]
