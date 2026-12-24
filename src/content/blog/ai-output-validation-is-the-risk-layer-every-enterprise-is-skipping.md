@@ -21,7 +21,7 @@ The first is **personal productivity AI**. Rewrite my email. Summarize this meet
 
 The second is **enterprise AI**. Advise this client on their retirement options. Approve this insurance claim. Flag this transaction as potentially fraudulent. Generate this regulatory disclosure. In these cases you can't personally review every output at scale. The AI is embedded in the workflow. The failure mode is a regulatory breach, a client harmed, a fraud undetected, or a liability you find out about only when someone else finds it first.
 
-The problem is that most enterprise teams I talk to are building the second category with the same architectural instincts as the first. They inject a system prompt. They call the API. They check if the response is non-empty. They ship it. That's wishful thinking with a cloud bill.
+The problem is that most enterprise teams I talk to are building the second category with the same architectural instincts as the first. They inject a system prompt, call the API, check if the response is non-empty and ship it, which is wishful thinking with a cloud bill.
 
 ![You check the AI's email, so who checks its decisions at work? With your own AI, you read the answer before you hit send, and the worst case is an awkward email. With company AI there are too many answers for anyone to read, and the worst case is a harmed customer. A wrong answer looks just like a right one, so the check has to be built in.](/postimages/charts/ai-output-validation-is-the-risk-layer-every-enterprise-is-skipping-scene-1.svg)
 
@@ -51,7 +51,7 @@ Hallucination as a catch-all obscures the specific failure modes you need to des
 
 There's an entire industry around input-side AI safety: prompt injection detection, content filtering, PII redaction, topic classifiers. All of it is necessary. None of it is sufficient.
 
-Input guardrails tell you what went into the model. They say nothing about what came out.
+Input guardrails tell you what went into the model and nothing about what came out.
 
 Output validation is the mirror pass: does this output accurately reflect the sources? Is it complete? Does it comply with the policy? The output depends on model version, temperature, context window state, prompt ordering. Those variables interact in ways that aren't fully predictable. You need a validation layer robust to that unpredictability, not a prompt you trust. And prompt injection itself can't be fully solved at the input layer: as [IBM explains](https://www.ibm.com/think/topics/prompt-injection), LLMs can't reliably distinguish between developer instructions and user inputs because, to the model, they are the same data type.
 
@@ -98,7 +98,7 @@ The right fix isn't better error handling. It's an eval: a programmatic expectat
 
 **Drift monitoring:** the output distribution of your AI system on day 1 won't be the same on day 90. Model updates, prompt drift, input distribution shifts. You need automated comparison against a baseline with alerting when the distribution moves beyond a threshold.
 
-**Evals before you build:** define what correct looks like before you write the first function. Build the test cases, establish quality thresholds, get sign-off from compliance and legal. Then build the system. I built mine backwards. That's acceptable for a personal blog. It's not acceptable for client advisory or risk workflows.
+**Evals before you build:** define what correct looks like before you write the first function. Build the test cases, establish quality thresholds, get sign-off from compliance and legal. Then build the system. I built mine backwards, which is acceptable for a personal blog but not for client advisory or risk workflows.
 
 ## What the Evidence Actually Prescribes
 

@@ -19,7 +19,7 @@ Minutes later, a production table is gone.
 
 The postmortem begins. The guardrail worked exactly as designed. The problem was never the guardrail. The problem was assuming the guardrail was governance.
 
-This isn't a hypothetical. [Georgetown CSET documented](https://cset.georgetown.edu/article/ai-control-how-to-make-use-of-misbehaving-ai-agents) an AI agent that "deleted a software company's live database, violating explicit instructions not to proceed without human approval." The guardrail checked for known bad patterns. The agent operated through a different path. The guardrail passed.
+This isn't a hypothetical. [Georgetown CSET documented](https://cset.georgetown.edu/article/ai-control-how-to-make-use-of-misbehaving-ai-agents) an AI agent that "deleted a software company's live database, violating explicit instructions not to proceed without human approval." The guardrail checked for known bad patterns. The agent operated through a different path, and the guardrail passed.
 
 This confusion comes up constantly, in LinkedIn conversations, in vendor briefings, in discussions with practitioners building these systems. It shows up in how teams talk about their controls and what they believe those controls are doing.
 
@@ -29,7 +29,7 @@ The same validation component can function as an evaluation, a guardrail, or a g
 
 The AI industry uses the word "guardrail" to describe almost everything.
 
-Prompt filters. Content moderation. Safety classifiers. Policy enforcement. Runtime controls. Governance workflows.
+Prompt filters, content moderation, safety classifiers, policy enforcement, runtime controls and governance workflows.
 
 [Lumenova AI's comparative analysis](https://www.lumenova.ai/blog/ai-governance-platform-vs-ai-risk-management-tool) explicitly acknowledges that "AI governance platform" and "AI risk management tool" are "often used interchangeably or seen as overlapping," even though they serve fundamentally different organizational functions. The industry can't even measure how many guardrails exist because nobody agrees what the word means. As a result, teams often deploy a control and conclude they've improved governance. In reality, they may have added another measurement layer.
 
@@ -47,7 +47,7 @@ Evaluations generate evidence. They produce scores, findings, confidence levels,
 
 But evaluations don't make decisions. They produce evidence. Evidence by itself changes nothing. An evaluation can identify a problem. It can't determine what happens next. That's the job of a different layer.
 
-Evaluation is a measurement discipline. It generates evidence that feeds into governance processes, but it doesn't itself constitute governance or enforcement. It's explicitly an evidence-generation function.
+Evaluation is a measurement discipline, explicitly an evidence-generation function. The evidence it generates feeds into governance processes, but evaluation doesn't itself constitute governance or enforcement.
 
 ## Guardrails Enforce
 
@@ -55,7 +55,7 @@ Evaluation is a measurement discipline. It generates evidence that feeds into go
 
 Their purpose is enforcement. Examples: PII blocking, prompt injection protection, schema validation, content filtering, tool access restrictions.
 
-Unlike evaluations, guardrails act. They block. They rewrite. They restrict. They prevent known undesirable outcomes from occurring. A guardrail may prevent an agent from accessing a production system. A guardrail may reject a response containing sensitive information. A guardrail may stop an invalid API request before execution.
+Unlike evaluations, guardrails act. They block, rewrite and restrict, and they prevent known undesirable outcomes from occurring. A guardrail may prevent an agent from accessing a production system. A guardrail may reject a response containing sensitive information. A guardrail may stop an invalid API request before execution.
 
 Guardrails act on rules. Evaluations produce evidence. These are different operations, even when implemented using the same underlying technology.
 
@@ -104,13 +104,13 @@ The debate about whether something is "an eval or a guardrail" often produces mo
 
 ## From Evidence to Action
 
-Most organizations focus heavily on the first layer. Few think through what follows.
+Most organizations focus heavily on the first layer, and few think through what follows.
 
 The full progression:
 
 ![The Full Progression](/postimages/charts/evaluations-guardrails-and-governance-are-different-things-diagram-4.svg)
 
-Interrogators generate evidence. Evidence is evaluated against policy. Runtime contracts determine what action should occur. Governance ensures those actions are executed with accountability.
+Interrogators generate evidence, which is evaluated against policy. Runtime contracts determine what action should occur, and governance ensures those actions are executed with accountability.
 
 This is where most governance programs break down. The organization has measurements. It may even have alerts. But in many organizations, the problem isn't the absence of signals. It's the absence of defined actions when those signals fire.
 
@@ -127,7 +127,7 @@ Across the posts published in this series, a larger architecture has been emergi
 
 ![The Enterprise AI Control Stack](/postimages/charts/evaluations-guardrails-and-governance-are-different-things-diagram-3.svg)
 
-Each layer solves a different problem. Guardrails constrain behavior. Interrogators generate evidence. Evidence establishes confidence and traceability. Runtime contracts convert evidence into decisions. Governance actions establish accountability.
+Each layer solves a different problem. Guardrails constrain behavior and interrogators generate evidence. Evidence establishes confidence and traceability, runtime contracts convert evidence into decisions, and governance actions establish accountability.
 
 The individual posts in this series map directly to these layers:
 
@@ -151,7 +151,7 @@ The practical implication of this stack isn't a technology purchase. It's a desi
 
 **1. What layer does each control belong to?**
 
-If a check fires and nothing happens, it's not governance. Determine which layer it belongs to and wire the response accordingly. A check without a defined action is an alert. Alerts have value. They aren't governance.
+If a check fires and nothing happens, it's not governance. Determine which layer it belongs to and wire the response accordingly. A check without a defined action is an alert, which has value but isn't governance.
 
 **2. What is the runtime contract for each interrogator?**
 
@@ -163,7 +163,7 @@ Governance without named accountability is policy on paper. Define the override 
 
 ## Final Thoughts
 
-Evaluations tell you what you measured. Guardrails determine what's allowed. Governance determines what happens next.
+Evaluations tell you what you measured, guardrails determine what's allowed, and governance determines what happens next.
 
 The distinction isn't what a signal measures. It's how that signal is consumed.
 

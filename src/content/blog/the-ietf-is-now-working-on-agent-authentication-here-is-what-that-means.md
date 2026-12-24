@@ -20,7 +20,7 @@ The draft core position: agents are workloads. Not users. Not services in the tr
 
 It builds on existing standards rather than inventing new ones: **WIMSE (Workload Identity in Multi-System Environments)**, **SPIFFE**, **OAuth 2.0**, **Transaction Tokens**, **OpenID CIBA**, **HTTP Message Signatures**, **Shared Signals Framework**. The argument is that the primitives mostly already exist. The gap is in how they are composed and applied specifically to the agent case.
 
-The authors define an **Agent Identity Management System (AIMS)**: not a product, but a conceptual stack of components: identifier, credentials, attestation, provisioning, authentication, authorization, observability, policy, compliance. In that order. Each layer depends on the one below it.
+The authors define an **Agent Identity Management System (AIMS)**: not a product, but a conceptual stack of components where each layer depends on the one below it, in this order: identifier, credentials, attestation, provisioning, authentication, authorization, observability, policy, compliance.
 
 ![Agent Identity Management System (AIMS)](/postimages/charts/the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means-diagram-1.svg)
 
@@ -58,7 +58,7 @@ Organizations still wiring agents through shared API keys are already behind whe
 
 The AIMS model gives a shared language. Not because the draft will become an RFC unchanged. Because having a name for the thing helps teams have the right conversations.
 
-**Transaction tokens for agent chains.** This one deserves more attention than it usually gets. In a multi-agent system, you have authority propagating across hops. Agent A gets an access token from the user. Agent A calls Agent B. Agent B calls a service. 
+**Transaction tokens for agent chains.** This one deserves more attention than it usually gets. In a multi-agent system, you have authority propagating across hops. Agent A gets an access token from the user, then calls Agent B, which in turn calls a service.
 
 If A's original token flows all the way through, you have a token with broad scope sitting in logs, crash dumps, and trace outputs across every hop. Transaction tokens scope each hop to its specific operation. The blast radius of a compromise shrinks dramatically. This is the delegation-chain security model I was trying to describe in ['Agents Are Not Software'](https://khaledzaky.com/blog/agents-are-not-software), now with a concrete mechanism. [^5]
 

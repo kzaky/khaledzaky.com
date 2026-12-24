@@ -9,7 +9,7 @@ description: "Jev changed how I think about the first evaluation call. Qualify e
 
 > **TL;DR:** I thought Jev was hype, then my own untuned safety testing returned ROC AUC between 0.96 and 0.99. The [public phishing data](https://raw.githubusercontent.com/anisselbd/jev-phishing-bench/main/results/report.md) tells a different story, with Jev losing to Haiku on another task. The lesson is to qualify each decision, then start with the least expensive evaluator that clears the bar and escalate from there. That makes the [verification budget](https://khaledzaky.com/blog/verification-is-a-budget-not-a-default) something you allocate within a workflow, not just when you design it.
 
-A hosting-list rule scores **91.6% accuracy** on a synthetic-email phishing benchmark. Jev’s broad verdict scores **62.6%**. Claude Haiku 4.5 scores **81.3%**. [Both models lose to the simpler check](https://raw.githubusercontent.com/anisselbd/jev-phishing-bench/main/results/report.md).
+On a synthetic-email phishing benchmark, Jev’s broad verdict scores **62.6%** and Claude Haiku 4.5 scores **81.3%**. [Both models lose to the simpler check](https://raw.githubusercontent.com/anisselbd/jev-phishing-bench/main/results/report.md), a hosting-list rule that scores **91.6% accuracy**.
 
 I am writing about a new model, and the baseline is already giving me homework.
 
@@ -175,7 +175,7 @@ Two honest caveats before I turn those wins into an architecture.
 
 First, these are narrow comparisons: synthetic emails and a vendor’s own 20-row RAG sample measured on one day. RAG means the system retrieves documents before answering, so that sample tests a different job than phishing. The jevals comparison changes the evaluation implementation, and its [README records a completion-count mismatch in Ragas’ answer-relevancy call](https://github.com/openlayer-ai/jevals#numbers). Treat it as a comparison of the tested implementations, rather than an isolated measure of model superiority.
 
-Second, the budget belongs to the complete path. Deferred cases still need processing. Errors still need correcting. Measure those costs alongside the first-call wins.
+Second, the budget belongs to the complete path. Measure the costs of processing deferred cases and correcting errors alongside the first-call wins.
 
 ## Then I Read the Accuracy Results
 

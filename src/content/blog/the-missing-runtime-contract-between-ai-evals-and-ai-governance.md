@@ -21,7 +21,7 @@ The missing piece isn't another dashboard. It's a decision framework that trigge
 
 The reason most systems default to on/off blocking is that they treat all validation failures as equivalent. They're not. There are at least three distinct failure types, and each one demands a different response:
 
-**Hard fail:** A deterministic rule fires. Schema violation, policy-backed exact match, deterministic prohibited-content rule. There's no ambiguity here. The output violated a bright-line constraint. The appropriate action is well-defined and doesn't require judgment.
+**Hard fail:** A deterministic rule fires. Schema violation, policy-backed exact match, deterministic prohibited-content rule. There's no ambiguity here. The output violated a bright-line constraint, and the appropriate action is well-defined and doesn't require judgment.
 
 **Soft fail:** A model-judged score falls below threshold. This is where it gets complicated. LLM-as-judge evaluations carry known biases: position bias, verbosity preference, self-preference, and in some studies, same-family preference. A soft fail carries less certainty than a hard fail. The action attached to it should reflect that uncertainty.
 
@@ -71,7 +71,7 @@ This isn't an eval-metadata schema. It's a decision-execution schema. The eval t
 
 ## The Dashboard Trap
 
-Most organizations respond to the eval-governance gap by building dashboards. Dashboards show you scores. They show you trends. They don't make decisions.
+Most organizations respond to the eval-governance gap by building dashboards, which show you scores and trends but don't make decisions.
 
 I've seen teams invest months in beautiful observability layers that surface every validation score in real time, then route exactly zero of those signals to an automated action. The dashboard becomes a comfort object: governance teams can point to it during audits, but no output was ever blocked, escalated, or rewritten because of what it showed.
 
@@ -85,7 +85,7 @@ This creates two problems. First, it's brittle. A single threshold governs wildl
 
 Second, it's invisible. Blocked outputs often leave no meaningful record beyond a counter increment. Nobody knows what was blocked, why, whether the block was appropriate, or whether legitimate traffic was suppressed. There's no evidence trail, no override mechanism, no escalation path.
 
-The runtime contract replaces the binary with a gradient. Block is one option, not the only option.
+The runtime contract replaces the binary with a gradient where block is one option, not the only option.
 
 ## Inline, Online, Nearline
 
@@ -133,7 +133,7 @@ When you retain structured evidence from every validation event, you can answer 
 - Which model versions show drift earliest?
 - Which risk tiers generate the most quarantine events?
 
-These are the questions that turn reactive compliance into proactive governance. They're only answerable if the per-output decision is structured, retained, and queryable. The contract generates the data. The platform aggregates it. Governance teams consume it.
+These are the questions that turn reactive compliance into proactive governance. They're only answerable if the per-output decision is structured, retained, and queryable. The contract generates the data, which the platform aggregates and governance teams consume.
 
 ## The Regulatory Anchors
 

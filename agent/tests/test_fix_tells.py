@@ -23,8 +23,6 @@ sys.path[:0] = [str(AGENT), str(AGENT / "common")]
 
 import gate  # noqa: E402
 
-FACTORY = "ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed"
-
 
 @pytest.fixture
 def draft():
@@ -69,9 +67,8 @@ I read [the report](https://x.example/r) twice before I believed it. Tests passe
 # --- detection ---------------------------------------------------------------
 
 def test_the_post_a_reader_called_agent_written_is_now_caught():
-    body = gate.split_frontmatter((POSTS / f"{FACTORY}.md").read_text())[1]
-    if "The habit isn't yet." not in body:
-        pytest.skip("the published post has since been edited")
+    case = json.loads((AGENT / "evals" / "cases" / "721c66f-ten-ai-engineers-passed-every-check-a-fa.json").read_text())
+    body = gate.split_frontmatter(case["before"])[1]
     assert any("The habit isn't yet." in t["text"] for t in gate.tell_paragraphs(body))
     assert any("two short sentences" in f for f in gate.slop_findings(body))
 
