@@ -36,7 +36,9 @@ const read = (p) => readFileSync(join(dist, p), 'utf8');
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]);
 const files = new Set(walk(dist).map((f) => relative(dist, f).split(sep).join('/')));
-const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#38;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const ENTITIES = { '&amp;': '&', '&#38;': '&', '&quot;': '"', '&#39;': "'" };
+// One pass, so "&amp;quot;" becomes "&quot;" and is not decoded a second time.
+const decode = (s) => s.replace(/&(?:amp|#38|quot|#39);/g, (entity) => ENTITIES[entity]);
 
 /** The dist/ file a site URL is served from, or null when the URL is not a built file. */
 function fileFor(url) {
