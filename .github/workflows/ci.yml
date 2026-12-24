@@ -20,6 +20,10 @@ jobs:
           node-version: 22
           cache: npm
 
+      # The function code is read out of infra/template.yaml, so this tests what deploys.
+      - name: Edge redirect tests
+        run: node --test infra/tests/viewer-request.test.mjs
+
       - name: Install dependencies
         run: npm ci
 

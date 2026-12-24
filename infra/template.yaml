@@ -105,13 +105,8 @@ Resources:
 
   # ============================================================
   # CloudFront — Functions
-  # The old IndexRewriteFunction resource was imported with Name
-  # "khaledzaky.com-index-rewrite", but the live function is
-  # "khaledzaky-index-rewrite" (a dot is not allowed in a function name).
-  # Name is create-only, so CloudFormation could neither update that resource
-  # nor rename it without a replacement that collides with the live name. It is
-  # dropped from the template (Retain: the live function is kept, unattached)
-  # and replaced by two functions with valid, new names.
+  # The live, unattached "khaledzaky-index-rewrite" is the predecessor of these two.
+  # It is no longer in the template: Name is create-only and its imported one was invalid.
   # viewer-request can return a redirect but cannot add response headers, so
   # the /drop X-Robots-Tag is set by a separate viewer-response function.
   # ============================================================
@@ -123,7 +118,7 @@ Resources:
       Name: khaledzaky-viewer-request
       AutoPublish: true
       FunctionConfig:
-        Comment: 301 www to apex, /feed.xml to /rss.xml, /trust to /trust/; index.html rewrite
+        Comment: 301 to the canonical URL (apex, trailing slash, legacy posts); index.html rewrite
         Runtime: cloudfront-js-2.0
       FunctionCode: |
         function redirect(location) {
@@ -143,20 +138,31 @@ Resources:
           }
           return parts.length ? '?' + parts.join('&') : '';
         }
+        // Old Jekyll posts, /<categories>/yyyy/mm/dd/<Title>/, that still exist.
+        var SAME = /^(what-is-(cloud|bitcoin|ethereum)|buying-bitcoin-in-canada|how-can-i-get-bitcoin|understanding-blockchain|digital-signage-solution-with-raspberry-pi|my-website-is-now-serverless|learn-from-a-real-product-manager-at-brainstation|4-months-with-amazon-web-services|challenges-with-mfa-adoption)$/;
+        var MOVED = {
+          'top-10-crytpos': 'top-10-cryptos',
+          'coinbase-shutting-down-bitcoin-trading-is-it-even-legal': 'coinbase-shutting-down-bitcoin-trading',
+          'you-can-assign-multiple-mfa-devices-in-aws-iam': 'multiple-mfa-devices-in-aws-iam'
+        };
+        function canonicalPath(uri) {
+          if (uri === '/feed.xml') return '/rss.xml';
+          var old = uri.match(/^(?:\/[a-z-]+)+\/\d{4}\/\d\d\/\d\d\/([^\/]+)\/?$/i);
+          if (old) {
+            var title = old[1].toLowerCase().replace(/(!|%21)$/, '');
+            var slug = SAME.test(title) ? title : Object.keys(MOVED).includes(title) && MOVED[title];
+            if (slug) return '/blog/' + slug + '/';
+          }
+          return /^\/(about|blog|trust|work)(\/[^.]*)?$/.test(uri) && !uri.endsWith('/') ? uri + '/' : uri;
+        }
         function handler(event) {
           var request = event.request;
           var uri = request.uri;
           var host = request.headers.host ? request.headers.host.value : '';
-          if (host === 'www.khaledzaky.com') {
-            return redirect('https://khaledzaky.com' + uri + querystring(request.querystring));
-          }
-          if (uri === '/feed.xml') {
-            return redirect('/rss.xml');
-          }
-          // /trust -> /trust/ so the workshop page's relative resources resolve
-          // when the QR code or slides link without the slash.
-          if (uri === '/trust') {
-            return redirect('/trust/');
+          var path = canonicalPath(uri);
+          // Absolute location: //other.example can never redirect off the site.
+          if (host === 'www.khaledzaky.com' || path !== uri) {
+            return redirect('https://khaledzaky.com' + path + querystring(request.querystring));
           }
           if (uri.endsWith('/')) {
             request.uri += 'index.html';
