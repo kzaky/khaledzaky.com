@@ -1198,6 +1198,166 @@
       "note": "Scorecard said 'Requests filed by Jude: 0' and 'I filed all of them', implying she asked for nothing; much of the backlog was her asks, filed through the author",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "agent-identity-is-the-right-primitive-but-not-the-whole-control-plane",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "agent-observability-the-missing-layer-in-agentic-ai-platforms",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "agents-are-not-software",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "ai-output-validation-is-the-risk-layer-every-enterprise-is-skipping",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "building-an-automated-model-evaluation-pipeline-what-worked-what-didnt",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "delegation-is-the-real-identity-problem-in-agentic-ai",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "evaluations-guardrails-and-governance-are-different-things",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "evaluations-the-control-plane-for-ai-governance",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "everyone-is-building-evaluators-almost-nobody-is-building-decision-engines",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "from-guardrails-to-operating-model-the-agent-control-plane",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "governing-autonomous-agents-is-a-platform-problem",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "the-missing-runtime-contract-between-ai-evals-and-ai-governance",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "721c66f",
+      "slug": "your-llm-judge-should-earn-the-first-call",
+      "classes": [
+        "ai_pattern"
+      ],
+      "note": "Author-approved scrub: runs of short punchy sentences, split not-X-it's-Y contrasts and slogans reworded as plain prose; no fact, link, number or caveat changed",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."
