@@ -109,9 +109,16 @@ import time beyond what the handlers already stub.
 
 - `/topics/<slug>/` pages come from `src/lib/topics.mjs`: 3 to 6 posts each, in reading
   order, each with a reason checked against the post. Add a new post there by hand when it
-  belongs in the first six; the agent only suggests it.
+  belongs among the best six; nothing adds it for you.
 - Name Khaled in JSON-LD through `src/lib/site-schema.mjs` (`PERSON`), never a new object:
   check:seo fails a second author `@id`.
+
+## Discoverability review
+
+`agent/common/discover.py` writes the DISCOVERABILITY block of the review email (Notify). It
+is advice: it never raises, never edits a draft and never feeds `gate.py`. Keep it that way.
+Title and description length are display facts, not targets. A new check needs a fixture that
+trips it in `test_discover.py` and no false alarm on the published posts.
 
 ## Gate rules live in two places
 

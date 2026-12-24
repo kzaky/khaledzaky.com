@@ -503,7 +503,7 @@ Categories:"""
 
 
 def _generate_description(post_body):
-    """Generate a 25-40 word meta description via Haiku when the description is
+    """Generate a 20-28 word meta description via Haiku when the description is
     missing or too short to stand alone as a meta/OG tag."""
     body = post_body
     if post_body.startswith("---"):
@@ -513,13 +513,14 @@ def _generate_description(post_body):
     prompt = (
         "Write a meta description for the blog post below.\n\n"
         "Requirements:\n"
-        "- 25-40 words\n"
+        "- 20-28 words, with the main point in the first 15: search results cut the rest\n"
         "- Plain text only (no markdown, no quotes)\n"
         "- States the post's central argument or key insight directly\n"
-        "- Written for someone who hasn't read the post yet\n"
-        "- Avoids generic openers like 'In this post' or 'This article explores'\n\n"
+        "- Written for someone who hasn't read the post yet: what was found, argued or tested\n"
+        "- Uses only facts and numbers the post states, no stronger than it states them\n"
+        "- No generic openers ('In this post', 'This article explores', 'I have been thinking about')\n\n"
         "Output ONLY the description text. Nothing else.\n\n"
-        f"POST (first 2000 chars):\n{body[:2000]}"
+        f"POST (first 4000 chars):\n{body[:4000]}"
     )
     try:
         desc = _invoke_haiku(prompt, max_tokens=120, temperature=0.0, label="description").strip()
@@ -2903,7 +2904,7 @@ Start directly with the content."""
     if _desc_word_count > 0 and _desc_word_count < 20:
         logger.warning(json.dumps({"event": "description_too_short", "words": _desc_word_count, "description": suggested_description[:120]}))
     if (not suggested_description or not suggested_description.strip() or _desc_word_count < 20) and not user_set_description:
-        # Use Haiku to generate a proper 25-40 word meta description
+        # Use Haiku to generate a proper 20-28 word meta description
         suggested_description = _generate_description(post_body)
         if not suggested_description:
             # Last-resort fallback: first meaningful sentence from post body

@@ -39,6 +39,8 @@ these blocks instead:
 - **RUBRIC PANEL** — the five seats' scores and findings. If the header says any
   BLOCKING finding remains after the repair pass, do not approve as-is.
 - **INTENT CHECK** — whether the draft kept your claims and framing.
+- **DISCOVERABILITY** — suggestions only (see section 5a). The pipeline changes nothing and
+  blocks nothing on these.
 
 Any blocking rubric finding, citation FAIL, unsupported precision claim or chart finding →
 revise or fix by hand. Advisory findings → use judgment.
@@ -50,6 +52,21 @@ Check the top of the draft for:
 - `date:` — correct date?
 - `categories` — relevant tags?
 - `draft: true` — should NOT be present in the final (Publish Lambda strips it, but verify)
+
+## 5a. Discoverability
+The review email runs these checks for pipeline posts. For a post written by hand, go through
+them yourself. Never add a claim, a citation or a FAQ to satisfy one.
+- Description: does its first sentence say what the post found or argues, in facts the post
+  states? About 160 characters show in results. There is no length target for titles.
+- TL;DR: does it answer the question that brought the reader here?
+- Acronyms: spelled out the first time (WIMSE, CIBA, HITL).
+- Links: one or two to your own posts where a sentence already calls for it, with words that
+  say where they go. None is better than a forced one.
+- Categories: from the usual seven. A new one creates a page with one post on it.
+- Figures: alt text that would make sense read aloud.
+- Limits: if you measured something, say what it doesn't show.
+- Topic pages: does this belong among the best few on a `/topics/` page? Edit
+  `src/lib/topics.mjs` if so.
 
 ## 6. Personal info scan (for manually written posts only)
 If this post was written outside the pipeline:

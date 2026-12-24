@@ -1721,6 +1721,18 @@ class TestNotifyReleaseGate:
         assert "1 chart finding(s)" in message
         assert "t-chart-1.svg: chart title names Jev and Laya" in message
 
+    def test_discoverability_advice_is_in_the_email_and_the_draft_is_untouched(self):
+        self.mod.handler(self._event(_GOOD_POST), _LambdaContext())
+        message = self.mod.sns.publish.call_args.kwargs["Message"]
+        assert "DISCOVERABILITY (suggestions only; nothing was changed)" in message
+        assert self.mod.s3.put_object.call_args.kwargs["Body"] == _GOOD_POST.encode("utf-8")
+
+    def test_a_broken_discoverability_review_still_sends_the_email(self, monkeypatch):
+        monkeypatch.setattr(self.mod._discover, "review", MagicMock(side_effect=RuntimeError("boom")))
+        self.mod.handler(self._event(_GOOD_POST), _LambdaContext())
+        message = self.mod.sns.publish.call_args.kwargs["Message"]
+        assert "DISCOVERABILITY (not run; nothing else is affected)" in message
+
     def test_lint_findings_appear_on_the_email(self):
         md = _GOOD_POST.rstrip("\n") + "\n\n*Coverage is a claim. Closure is the evidence. Proof is the control.*\n"
         self.mod.handler(self._event(md), _LambdaContext())

@@ -4,3 +4,4 @@ artifacts.py
 intent.py
 markdown_it
 mdurl
+discover.py
