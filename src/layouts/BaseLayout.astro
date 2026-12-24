@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -20,6 +21,8 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// The upload page asks for a passphrase: no third-party script belongs on it.
+const isPrivate = /^\/drop(\/|$)/.test(Astro.url.pathname);
 ---
 
 <!DOCTYPE html>
@@ -76,13 +79,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   </main>
   <Footer />
 
-  <!-- Google Analytics (deferred to avoid blocking render) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-M61R9XFPK6"></script>
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-M61R9XFPK6');
-  </script>
+  {!isPrivate && <Analytics />}
 </body>
 </html>

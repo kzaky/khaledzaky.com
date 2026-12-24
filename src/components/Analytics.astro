@@ -1,0 +1,68 @@
+---
+/**
+ * Google Analytics 4. Loads on https://khaledzaky.com only, so CI's layout check,
+ * local previews and forks never send page views to the live property.
+ * BaseLayout leaves this component out of /drop.
+ *
+ * Events beyond GA4's own (each at most once per page view, except clicks):
+ *   article_read_qualified  30 s with the tab visible AND 60% of the article body reached
+ *   related_article_click   a[data-related-slug] clicked
+ *   share_click             a share link clicked. Intent: says nothing about an actual share
+ *   contact_intent          a mailto link clicked. Intent: says nothing about a sent email
+ *
+ * No personal data goes into any parameter. scripts/check-analytics.mjs tests all of this.
+ */
+const GA_ID = 'G-M61R9XFPK6';
+---
+
+<script is:inline define:vars={{ GA_ID }}>
+  (function () {
+    if (location.hostname !== 'khaledzaky.com') return;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(tag);
+    window.gtag('js', new Date());
+    // Browsers that declare themselves automated are labelled, never dropped.
+    window.gtag('config', GA_ID, navigator.webdriver ? { declared_automation: 'true' } : {});
+
+    var post = location.pathname.match(/^\/blog\/([^/]+)\/?$/);
+    var slug = post ? post[1] : undefined;
+    function send(name, params) {
+      if (slug) params.article_slug = slug;
+      window.gtag('event', name, params);
+    }
+
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[href]');
+      if (!link) return;
+      if (link.dataset.relatedSlug) {
+        send('related_article_click', { target_slug: link.dataset.relatedSlug });
+      } else if (/^https:\/\/www\.linkedin\.com\/sharing\//.test(link.href)) {
+        send('share_click', { network: 'linkedin' });
+      } else if (/^https:\/\/(twitter|x)\.com\/intent\//.test(link.href)) {
+        send('share_click', { network: 'x' });
+      } else if (link.protocol === 'mailto:') {
+        send('contact_intent', { contact_method: 'email' });
+      }
+    });
+
+    var body = slug && document.querySelector('article .prose');
+    if (!body) return;
+    var visibleSeconds = 0;
+    var reached = false;
+    var timer = setInterval(function () {
+      if (document.visibilityState !== 'visible') return;
+      visibleSeconds += 1;
+      var box = body.getBoundingClientRect();
+      if (box.height > 0 && window.innerHeight - box.top >= box.height * 0.6) reached = true;
+      if (visibleSeconds >= 30 && reached) {
+        clearInterval(timer);
+        send('article_read_qualified', {});
+      }
+    }, 1000);
+  })();
+</script>

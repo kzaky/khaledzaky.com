@@ -49,6 +49,10 @@ jobs:
       - name: Figure and phone-layout gate
         run: npm run check:svg
 
+      # CI only: GA4 loads on the live host alone, and each event fires when it should.
+      - name: Analytics gate
+        run: npm run check:analytics
+
   python-lint:
     runs-on: ubuntu-latest
     steps:
