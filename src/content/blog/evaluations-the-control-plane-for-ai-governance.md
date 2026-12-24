@@ -45,7 +45,7 @@ The [Ada Lovelace Institute](https://www.adalovelaceinstitute.org/blog/post-depl
 
 Runtime evaluation in practice means continuous monitoring of quality metrics at sampled rates, scheduled evaluation against benchmark datasets to detect drift, escalation rate tracking, guardrail activation logging, and periodic red teaming. [Microsoft's Azure AI Foundry documentation](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/generally-available-evaluations-monitoring-and-tracing-in-microsoft-foundry/4502760) covers this pattern in detail, noting that production agent behavior is a function of many things that change independently of your code.
 
-The feedback loop between build-time and runtime is where the real value compounds. Production failures become test cases. Human feedback calibrates LLM judges. Traces from novel edge cases expand scenario coverage.
+The real value compounds in the feedback loop between build-time and runtime, where production failures become test cases, human feedback calibrates LLM judges and traces from novel edge cases expand scenario coverage.
 
 The cycle is continuous, and it makes both layers stronger over time.
 
@@ -93,7 +93,7 @@ This is why agent-level evaluation (testing the complete trajectory rather than 
 
 Evaluating only the final output misses critical failure modes. The [TRACE framework](https://arxiv.org/html/2602.21230v1) identifies what it calls a "high-score illusion": metrics like Pass@1 reward correct final answers regardless of reasoning process.
 
-An agent can achieve a high score through inefficient, circuitous, or even unsound trajectories that rely on hallucinated evidence. The answer is right. The path was wrong. In a regulated context, the path matters.
+An agent can achieve a high score and get the right answer through inefficient, circuitous, or even unsound trajectories that rely on hallucinated evidence, and in a regulated context that wrong path matters.
 
 Production tools have adopted trajectory evaluation as a first-class concern. [LangChain's AgentEvals](https://docs.langchain.com/langsmith/trajectory-evals) provides trajectory matching evaluators with both strict mode (identical messages, same order, same tool calls) and LLM-judge mode (qualitative validation against a rubric).
 
@@ -101,7 +101,7 @@ Production tools have adopted trajectory evaluation as a first-class concern. [L
 
 [Anthropic's guidance](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) adds a useful nuance here: grade what the agent produced, not the path it took, because agents find valid approaches that designers didn't anticipate.
 
-The resolution is to evaluate outcomes (final environment state) while using trajectory analysis for debugging and improvement, not as the primary success criterion. Trajectory analysis is a diagnostic tool. Outcome evaluation is the governance gate.
+The resolution is to make evaluation of outcomes (final environment state) the governance gate and use trajectory analysis as a diagnostic tool for debugging and improvement, not as the primary success criterion.
 
 ---
 

@@ -107,4 +107,4 @@ The standards bodies are moving. [Proof joined the FIDO Alliance](https://www.pr
 
 We did this once already for humans. The question is whether the agent identity ecosystem learns from that history or repeats it from scratch.
 
-*The badge is shipped. The rules engine is not. Build accordingly.*
+Build knowing that the badge is shipped but the rules engine is not.

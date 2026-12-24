@@ -11,7 +11,7 @@ description: "The eval stack is maturing. The decision engine, the layer that tu
 
 The AI industry is getting better at evaluations. That's progress.
 
-Evaluations don't make decisions. They produce evidence.
+Evaluations produce evidence and don't make decisions.
 
 The harder enterprise problem is what happens after the evidence arrives. Should the output be allowed, rewritten, blocked, escalated, quarantined, recertified, or retired? Who is allowed to override the action? What policy version applies? What evidence is retained? What happens if the same failure repeats?
 
@@ -23,17 +23,17 @@ For regulated enterprises scaling agentic AI, building this layer well may be th
 
 ## The Moment Nobody Designed For
 
-An enterprise agent completes a financial planning workflow. A grounding interrogator scores the response at 38%. The threshold is 60%.
+An enterprise agent completes a financial planning workflow, and a grounding interrogator scores the response at 38% against a threshold of 60%.
 
 The signal fires.
 
-The dashboard shows it. The evaluation log records it. The alert reaches the monitoring queue.
+The dashboard shows it, the evaluation log records it and the alert reaches the monitoring queue.
 
 Nothing else happens.
 
-The response ships. The customer sees it.
+The response ships and the customer sees it.
 
-Three weeks later, during a governance review, someone asks: what controls were in place? The team points to the evaluation layer. The evaluation layer produced a signal. The signal went to a dashboard. The dashboard didn't know what to do with it.
+Three weeks later, during a governance review, someone asks: what controls were in place? The team points to the evaluation layer. The evaluation layer produced a signal, which went to a dashboard that didn't know what to do with it.
 
 That's a missing decision engine, not a technology failure.
 
@@ -43,7 +43,7 @@ This isn't hypothetical. [Galileo's 2026 State of AI Evaluations report](https:/
 
 That is the point.
 
-Evaluations matter. Coverage matters. But coverage isn't control.
+Evaluations and coverage matter, but coverage isn't control.
 
 An evaluation can tell you something failed. It can't, by itself, decide what the enterprise is allowed to do next.
 
@@ -57,7 +57,7 @@ That has changed.
 
 The eval stack is now real. Traces, datasets, scorer frameworks, prompt experiments, production monitoring, online evaluations, human review workflows, and trace-to-dataset loops. Teams can compare models, test prompt changes, measure regressions, and turn failed production examples into future regression tests.
 
-That's meaningful progress. It's also creating a new trap.
+That meaningful progress is also creating a new trap.
 
 Because the eval stack is getting better, it's easy to mistake it for the governance platform. It isn't.
 
@@ -101,7 +101,7 @@ A lot of enterprise AI programs will build dashboards before they build decision
 
 I understand why. Dashboards are visible. Easy to show. They make governance feel tangible. You can point to a chart and say: we're monitoring groundedness, safety, latency, hallucination risk, and policy compliance.
 
-That's useful. Visibility isn't control.
+That's useful, but visibility isn't control.
 
 A dashboard that shows a failing score without triggering a governed response is a monitoring surface, not a governance mechanism. The organization can see the risk, but the system doesn't know what to do with it.
 
@@ -118,15 +118,15 @@ Agents are moving into production faster than the governance model around them i
 
 In agentic systems, the cost of that gap compounds quickly. Agents don't just generate text. They call tools, retrieve data, delegate tasks, modify state, and trigger business workflows. A bad output can become a bad action before it surfaces on any dashboard.
 
-The next governance primitive can't be another screen. It has to be a decision layer.
+The next governance primitive has to be a decision layer, and another screen won't do.
 
 ## Blocking Everything Is Not Governance Either
 
 The opposite trap is just as common.
 
-A team wires a validation check to a single action: block. The groundedness score is below threshold. Block. The policy classifier fires. Block. The confidence score drops. Block.
+A team wires a validation check to a single action: block. Whether the groundedness score is below threshold, the policy classifier fires or the confidence score drops, the action is block.
 
-This feels safe. It's simple. It creates the impression of control.
+This feels safe and simple, and it creates the impression of control.
 
 But binary blocking breaks down quickly.
 
@@ -136,7 +136,7 @@ Second, it creates pressure to loosen the control. If the system blocks too much
 
 Third, it often leaves poor evidence. A counter increments. A request fails. Nobody can answer what was blocked, why it was blocked, whether the block was correct, who could have overridden it, or whether the same pattern is recurring fleet-wide.
 
-Block is a valid action. Block isn't an operating model.
+Block is a valid action, but it isn't an operating model.
 
 A mature decision engine needs a broader vocabulary: allow, allow and log, rewrite, constrain, escalate, block, quarantine, require recertification, retire. The point isn't the length of the list. Different failures require different responses, and those responses have to be defined before production traffic hits them.
 
@@ -164,7 +164,7 @@ That's backwards.
 
 A decision engine isn't an engineering artifact first. It's the executable form of an authority model.
 
-The platform can route the signal. It can apply the policy. It can store the evidence. It can trigger the workflow. It can enforce the block.
+The platform can route the signal, apply the policy, store the evidence, trigger the workflow and enforce the block.
 
 But it can't invent the organization's risk appetite. It can't decide who is allowed to override a Tier 1 governance action. It can't decide whether silence from a human reviewer means default allow or default block. It can't decide when a quarantined agent is safe to re-enter production.
 
@@ -192,7 +192,7 @@ Decision engines are cross-functional work. The engineering is the straightforwa
 
 In my experience across enterprise AI programs, the differentiator isn't the technology. It's named owners for each accountability zone: who is responsible for what, with what authority, under what conditions. Organizations with explicit accountability for responsible AI achieve measurably higher governance maturity than those with diffuse or unclear ownership.
 
-Build the authority model first. Then build the decision engine on top of it.
+Build the authority model first, before you build the decision engine on top of it.
 
 ## What a Decision Engine Needs to Know
 
@@ -202,7 +202,7 @@ At minimum, it needs six categories of information.
 
 **Evidence.** The score, the evaluator, the judge model, the judge prompt, the deterministic rule, the dataset version, the trace, the input, the output, and the confidence behind the finding. A groundedness score from a calibrated evaluator isn't the same as a quick LLM-as-judge opinion from an unversioned prompt. Evidence without provenance isn't evidence. It's a claim.
 
-**Risk tier.** The same failure means different things in different workflows. A hallucinated citation in an internal research assistant is one kind of problem. A hallucinated citation in a regulatory disclosure workflow is another. Risk can't be an afterthought. It's the routing key.
+**Risk tier.** The same failure means different things in different workflows. A hallucinated citation in an internal research assistant is one kind of problem. A hallucinated citation in a regulatory disclosure workflow is another. Risk is the routing key and can't be an afterthought.
 
 **Policy mapping.** Which policy applies, not just "safe" or "unsafe," but the full control set: data handling rules, model-use restrictions, approval requirements, human oversight obligations, retention rules, geographic constraints, and business-specific risk appetite. This is where governance has to become machine-readable. A policy that only lives in a document can guide humans. It can't govern runtime behavior at scale.
 
@@ -216,7 +216,7 @@ At minimum, it needs six categories of information.
 
 This problem exists for all AI systems, but agents make it sharper.
 
-A model produces an output. An agent produces a trajectory.
+A model produces an output, and an agent produces a trajectory.
 
 An agent may plan, call tools, retrieve data, delegate work, invoke an MCP server, ask another agent for help, write to a system of record, or trigger a downstream workflow. The risk isn't only in the final answer. It's in the path.
 
@@ -232,7 +232,7 @@ Interoperability without decisioning is a larger blast radius.
 
 [Singapore’s Model AI Governance Framework for Agentic AI](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/new-model-ai-governance-framework-for-agentic-ai), launched at the World Economic Forum in January 2026 as the first national governance framework specifically designed for agentic systems, provides technical and non-technical measures for deploying agents responsibly, while emphasizing that humans remain ultimately accountable for their agents’ behaviors.
 
-That accountability cannot live only in a policy document. It has to show up in the runtime path. The decision engine is how it gets there.
+That accountability cannot live only in a policy document. It has to show up in the runtime path, and the decision engine is how it gets there.
 
 ## Human Oversight Needs Routing, Not Theatre
 
@@ -282,7 +282,7 @@ But engineering cannot decide the organization’s risk appetite alone.
 
 Someone has to define the action vocabulary. Someone has to decide which failures require escalation. Someone has to define override authority. Someone has to approve exception duration. Someone has to decide when a system is no longer allowed to operate. Someone has to accept residual risk.
 
-Those are governance decisions. The platform makes them executable. It should not invent them in isolation.
+Those are governance decisions, which the platform makes executable and should not invent in isolation.
 
 Organizations that shortcut this sequence (engineering builds the decision engine, governance approves it retrospectively) produce platforms that governance teams do not trust, do not use, and eventually route around.
 
@@ -304,7 +304,7 @@ I would start with the narrowest version that proves the loop.
 
 **Fourth, build the evidence schema before the dashboard.** Input, output, trace, evaluator, score, policy version, risk tier, action taken, authority used, override status, timestamp, affected workflow. The dashboard is a view. The evidence record is the primitive.
 
-**Fifth, wire one runtime path end-to-end.** A deterministic policy rule, a schema violation, a restricted data class. Wire that signal to a bounded action and an evidence record. Prove the loop works. Then expand.
+**Fifth, wire one runtime path end-to-end.** A deterministic policy rule, a schema violation, a restricted data class. Wire that signal to a bounded action and an evidence record, and prove the loop works before you expand.
 
 ## The Architecture Is Becoming Clear
 

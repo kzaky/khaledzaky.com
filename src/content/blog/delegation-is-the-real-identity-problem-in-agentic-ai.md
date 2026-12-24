@@ -57,7 +57,7 @@ It doesn't solve for trust domain boundaries.
 
 And while it can record chain information, those nested claims aren't really meant to become the authorization model itself.
 
-That gap matters a lot more in multi-agent systems than it does in traditional service-to-service architectures. Because in agent systems, delegation isn't a side case. It's the workload.
+That gap matters a lot more in multi-agent systems than it does in traditional service-to-service architectures, because in agent systems delegation is the workload itself.
 
 ![OAuth 2.0 Token Exchange (RFC 8693)](/postimages/charts/delegation-is-the-real-identity-problem-in-agentic-ai-diagram-2.svg)
 
@@ -69,7 +69,7 @@ The base draft has matured significantly, and the idea is surprisingly practical
 
 That sounds subtle, but it changes the model in an important way.
 
-A **Transaction Token** isn't trying to be a general passport. It's much closer to a constrained authorization artifact for one bounded transaction. It carries context about the request, the requester, and the chain of workloads involved. It has a unique transaction identifier. It's supposed to expire quickly. And most importantly, replacement flows aren't allowed to expand scope as the token moves downstream.
+A **Transaction Token** is much closer to a constrained authorization artifact for one bounded transaction than to a general passport. It carries context about the request, the requester, and the chain of workloads involved. It has a unique transaction identifier. It's supposed to expire quickly. And most importantly, replacement flows aren't allowed to expand scope as the token moves downstream.
 
 That last part is critical.
 
@@ -109,7 +109,7 @@ One of the reasons I find this space so interesting is that the authorization pr
 
 Or context rot. Or intent drift. Different people use different terms, but the underlying issue is similar.
 
-Agents accumulate context. They explore. They call tools. They retry. They reason across intermediate outputs. They hand off to other agents. Over time, the original user request can become increasingly distant from the current execution path.
+Agents accumulate context. They explore, call tools and retry. They also reason across intermediate outputs and hand off to other agents. Over time, the original user request can become increasingly distant from the current execution path.
 
 Even if the relevant information is technically still in context, it may no longer be salient.
 
@@ -217,4 +217,4 @@ If you are building or evaluating agent platforms and want to pressure-test the 
 - **Read the Transaction Token drafts.** The [IETF work here](https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/) is practical and grounded. It's worth understanding even if you're not implementing it today, because it will shape how enterprise agent platforms handle authorization over the next few years.
 - **Do not wait for the frameworks to solve this for you.** Orchestration frameworks solve routing and tool use. The authorization architecture is still your responsibility.
 
-*The hardest part of building agentic platforms is making them accountable. Delegation is where that work actually lives.*
+Making agentic platforms accountable is the hardest part of building them, and delegation is where that work actually lives.

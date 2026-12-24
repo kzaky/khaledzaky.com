@@ -43,7 +43,7 @@ The prototype had three stages, each solving a different piece of the problem.
 
 **Stage 1: Automated Evaluation.** Run hundreds of test scenarios against a foundation model across multiple risk dimensions, all executing simultaneously. Not a dozen spot-checks. Hundreds of structured prompts covering eight evaluation dimensions: quality and correctness, groundedness, safety, privacy and PII handling, structured output compliance, bias and fairness, robustness against adversarial inputs, and explainability.
 
-**Stage 2: Scoring and Normalization.** Take the raw evaluation results, normalize them against governance thresholds (which vary by category and risk appetite), and produce a pass/fail scorecard. No spreadsheet wrangling. No copying numbers between documents.
+**Stage 2: Scoring and Normalization.** Take the raw evaluation results, normalize them against governance thresholds (which vary by category and risk appetite), and produce a pass/fail scorecard with no spreadsheet wrangling and no copying numbers between documents.
 
 **Stage 3: Auto-Documentation.** Take the scorecard and evaluation evidence and auto-populate the compliance template. The goal was to get roughly 90% of the document generated automatically, with clear visual markers for the sections that still need human judgment: business context, ownership details, governance approvals.
 
@@ -98,7 +98,7 @@ I had a choice: wait for AWS to ship SDK support (no timeline commitment), or fi
 
 Instead of waiting, I made a decision that ended up being one of the most valuable lessons of the entire project: mock the evaluation API calls, but build everything else real.
 
-The Step Functions workflow uses `Pass` states where the Bedrock evaluation calls would go. These `Pass` states return synthetic results that are structurally identical to what the real API would return. Same JSON shape. Same field names. Same score ranges. Same status codes.
+The Step Functions workflow uses `Pass` states where the Bedrock evaluation calls would go. These `Pass` states return synthetic results that are structurally identical to what the real API would return, with the same JSON shape, field names, score ranges and status codes.
 
 ```json
 {
@@ -122,7 +122,7 @@ This crystallized something I keep coming back to: **you can validate a producti
 
 ## The Coverage Gap Nobody Expected
 
-With the architecture validated, I turned to the evaluation datasets. The initial prototype had a handful of test scenarios per category. Enough to prove the flow. Not enough to be meaningful.
+With the architecture validated, I turned to the evaluation datasets. The initial prototype had a handful of test scenarios per category, which was enough to prove the flow but not enough to be meaningful.
 
 When I audited the coverage, I found something uncomfortable: two of the eight evaluation dimensions, privacy and structured output, had exactly one test case each. One. For an evaluation pipeline that was supposed to demonstrate enterprise-grade rigor.
 
@@ -156,7 +156,7 @@ The evaluation pipeline was working. The scorecard was clean. Then I started bui
 
 In environments with formal model risk governance, the documentation template is a regulatory artifact. It has a specific structure, specific section numbering, specific subsection titles, and specific content expectations. Every section exists for a regulatory reason. The ordering is deliberate. "Close enough" does not exist.
 
-My first pass at the document generator produced a reasonable-looking Word document. It had the right general sections. It looked professional. It contained all the evaluation data. And it was not right.
+My first pass at the document generator produced a reasonable-looking Word document. It looked professional, had the right general sections and contained all the evaluation data, but it was not right.
 
 The section numbering did not match the official template. Subsections were missing or misordered. The table of contents structure was wrong. Appendices were incomplete. It was 80% of the way there, which in a regulatory context is the same as 0%.
 
@@ -238,4 +238,4 @@ Three things anchored this build.
 
 ---
 
-*This took a day to build. The governance problem it addresses took weeks to feel. That gap is the whole point.*
+*The whole point is the gap between the day this took to build and the weeks it took to feel the governance problem it addresses.*
