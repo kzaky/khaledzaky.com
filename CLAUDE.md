@@ -105,6 +105,14 @@ import time beyond what the handlers already stub.
   current renderer in `agent/chart/renderers/`; check that every label and value
   survives, and never draw numbers the post or its source does not support.
 
+## Topic pages and author identity
+
+- `/topics/<slug>/` pages come from `src/lib/topics.mjs`: 3 to 6 posts each, in reading
+  order, each with a reason checked against the post. Add a new post there by hand when it
+  belongs in the first six; the agent only suggests it.
+- Name Khaled in JSON-LD through `src/lib/site-schema.mjs` (`PERSON`), never a new object:
+  check:seo fails a second author `@id`.
+
 ## Gate rules live in two places
 
 `agent/common/gate.py` (Markdown, in the pipeline and the eval harness) and

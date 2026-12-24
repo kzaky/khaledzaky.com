@@ -1,5 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { BLOG_ID, PERSON, authorFor } from '../lib/site-schema.mjs';
+import { topicsFor } from '../lib/topics.mjs';
 
 interface Props {
   title: string;
@@ -17,8 +19,10 @@ const { title, date, author, categories, description, readingTime, wordCount, up
 
 const slug = Astro.url.pathname.replace(/^\/blog\//, '').replace(/\/$/, '');
 const ogImage = `/og/${slug}.jpg`;
+const topics = topicsFor(slug);
 
 const formattedDate = date.toLocaleDateString('en-US', {
+  timeZone: 'UTC',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -39,10 +43,11 @@ const jsonLd = JSON.stringify({
   "headline": title,
   "description": description,
   "inLanguage": "en-US",
-  "author": { "@type": "Person", "name": author, "url": "https://khaledzaky.com/about/" },
+  "author": authorFor(author),
   "datePublished": date.toISOString(),
   "dateModified": (updated ?? date).toISOString(),
-  "publisher": { "@type": "Person", "name": "Khaled Zaky", "url": "https://khaledzaky.com" },
+  "publisher": PERSON,
+  "isPartOf": { "@id": BLOG_ID },
   "url": `https://khaledzaky.com${Astro.url.pathname}`,
   "image": `https://khaledzaky.com${ogImage}`,
   "mainEntityOfPage": { "@type": "WebPage", "@id": `https://khaledzaky.com${Astro.url.pathname}` },
@@ -82,7 +87,9 @@ const jsonLd = JSON.stringify({
       </h1>
 
       <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-        <span>{author}</span>
+        {author === PERSON.name
+          ? <a href="/about/" rel="author" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{author}</a>
+          : <span>{author}</span>}
         <span>&middot;</span>
         <time datetime={date.toISOString()}>{formattedDate}</time>
         {readingTime && (
@@ -98,6 +105,15 @@ const jsonLd = JSON.stringify({
     <div class="prose prose-lg dark:prose-invert prose-headings:font-serif prose-headings:tracking-tight prose-a:text-primary-600 dark:prose-a:text-primary-400 max-w-none">
       <slot />
     </div>
+
+    {topics.length > 0 && (
+      <p class="mt-16 text-gray-600 dark:text-gray-400">
+        Part of a reading path:{' '}
+        {topics.map((topic, i) => (
+          <Fragment>{i > 0 && ', '}<a href={`/topics/${topic.slug}/`} class="font-medium text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors">{topic.title}</a></Fragment>
+        ))}
+      </p>
+    )}
 
     {related.length > 0 && (
       <nav aria-labelledby="read-next" class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">

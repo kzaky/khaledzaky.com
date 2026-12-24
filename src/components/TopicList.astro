@@ -1,0 +1,14 @@
+---
+import { topics } from '../lib/topics.mjs';
+---
+
+<ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+  {topics.map((topic) => (
+    <li>
+      <a href={`/topics/${topic.slug}/`} class="group block">
+        <span class="block font-medium text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">{topic.title}</span>
+        <span class="block mt-1 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{topic.short}</span>
+      </a>
+    </li>
+  ))}
+</ul>
