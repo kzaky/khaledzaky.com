@@ -9,7 +9,7 @@ description: "A score is not a control. An alert is not accountability. When an 
 
 ## The Moment Nobody Designed For
 
-Picture the failure: your agentic system generates a response, a validation layer scores it below threshold, and the platform needs to act. Right now. Not in a quarterly review. Not during the next audit cycle. Right now.
+Picture the failure: your agentic system generates a response, a validation layer scores it below threshold, and the platform needs to act. Right now, before the next quarterly review or audit cycle.
 
 I've seen what actually happens in most setups. The checker fires, logs a metric, and the output ships anyway because nobody wired the scorer to a blocking decision. Or the system drops the response silently, the user sees nothing, and no record exists of what was suppressed or why. Or you have a hard kill switch that treats a borderline confidence score the same as a clear policy violation, blocking legitimate traffic with no nuance.
 
@@ -47,7 +47,7 @@ If "fail" isn't one thing, then "block" can't be the only response. The vocabula
 | **Recertify** | Drift threshold crossed at the aggregate level | System flagged for re-evaluation; existing traffic may continue under elevated monitoring |
 | **Quarantine** | Novel failure pattern with no existing policy match | Output held; incident record created; governance team notified for policy determination |
 
-Governance becomes real not in the existence of a score, but in the decision attached to the score. The action ladder is the core of the runtime contract. Without it, you have metrics. With it, you have control.
+Governance becomes real in the decision attached to the score. The action ladder is the core of the runtime contract. Without it, all you have is metrics.
 
 ## What the Contract Should Contain
 
@@ -67,7 +67,7 @@ I've been working on [agentic AI platforms](https://khaledzaky.com/blog/why-agen
 
 **What evidence is retained:** The original output, the validation score, the rule or model that produced the score, the action taken, the actor who authorized it (human or automated), and the timestamp. This is the audit trail that makes governance demonstrable after the fact.
 
-This isn't an eval-metadata schema. It's a decision-execution schema. The eval tells you what was tested. The contract tells you what happens when something fails.
+This is a decision-execution schema. The eval tells you what was tested. The contract tells you what happens when something fails.
 
 ## The Dashboard Trap
 
@@ -124,7 +124,7 @@ This record is the shared artifact. Eval teams can query it to understand how th
 
 ## From One Output to a Pattern
 
-A single contract execution is an event. A thousand contract executions are a signal. The runtime contract isn't just a per-output decision mechanism; it's the data source for aggregate governance intelligence.
+A single contract execution is an event, and a thousand of them are a signal. The runtime contract isn't just a per-output decision mechanism; it's the data source for aggregate governance intelligence.
 
 When you retain structured evidence from every validation event, you can answer questions that no dashboard or periodic review can:
 

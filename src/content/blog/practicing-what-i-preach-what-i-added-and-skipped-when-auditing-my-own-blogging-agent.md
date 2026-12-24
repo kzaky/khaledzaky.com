@@ -25,7 +25,7 @@ What I found when I opened the code was something else entirely. The `Draft Lamb
 
 On top of that, there's a dedicated `Verify Lambda` that fetches every URL in the post and LLM-checks each claim against the actual page content, a `Chart Lambda` that renders SVGs in five visual styles, and a category inference pass.
 
-It had grown. A lot.
+It had grown a lot.
 
 ---
 
@@ -108,15 +108,15 @@ If the agent softened a contrarian take, I catch it before approving. One Haiku 
 
 ## What I Deliberately Skipped (and Why)
 
-**Golden dataset evals.** This would require labeling historical posts, defining what "correct" looks like, and maintaining a test suite over time. For 4 to 6 posts per month on a personal blog, the maintenance overhead exceeds the benefit. HITL is my eval. I see every post.
+**Golden dataset evals.** This would require labeling historical posts, defining what "correct" looks like, and maintaining a test suite over time. For 4 to 6 posts per month on a personal blog, the maintenance overhead exceeds the benefit. I see every post, and that HITL step is my eval.
 
-**Automated acceptance criteria on LLM output.** Same reasoning. The pipeline already has a human exit gate. I'm the acceptance test.
+**Automated acceptance criteria on LLM output.** Same reasoning. The pipeline already has a human exit gate, with me as the acceptance test.
 
 **A/B prompt testing.** I'm the only user. There's no statistical significance to chase. When I update a prompt and the next post is better, that's my signal.
 
 **External eval platforms.** I'd spend more time integrating and maintaining the eval infrastructure than writing posts. This is a personal blog, not a production AI product.
 
-The through-line in everything I skipped: the value of these tools scales with volume, team size, and the invisibility of failures. My pipeline has low volume, one user, and a mandatory human review gate. The proportional response is surgical, lightweight checks, not enterprise-grade eval harnesses.
+The through-line in everything I skipped: the value of these tools scales with volume, team size, and the invisibility of failures. My pipeline has low volume, one user, and a mandatory human review gate. The proportional response is surgical, lightweight checks.
 
 ![Practitioner-reported top bottlenecks in AI content pipelines (hallucination detection vs. citation verification vs. voice consistency)](/postimages/charts/practicing-what-i-preach-what-i-added-and-skipped-when-auditing-my-own-blogging-agent-chart-1.svg)
 *Source: State of AI Report 2025*
@@ -149,7 +149,7 @@ They're not automatically right here.
 
 Real engineering judgment is knowing when not to build something. The most important architecture decision I made today was the list of things I chose not to implement.
 
-Auditing your own systems is different from auditing someone else's. There's no stakeholder to impress, no design review to pass. The only question is whether the system actually serves its purpose. Mine does. I made it slightly better. I stopped there.
+Auditing your own systems is different from auditing someone else's. There's no stakeholder to impress, no design review to pass. The only question is whether the system actually serves its purpose. Mine does, and I stopped after making it slightly better.
 
 ---
 
@@ -160,4 +160,3 @@ Auditing your own systems is different from auditing someone else's. There's no 
 - **Intent preservation is underrated.** If your pipeline takes human input and transforms it, you need at least one check that the transformation preserved the original framing. A single lightweight LLM pass at the end of the pipeline is enough.
 - **Proportionality is a design principle.** Match your eval infrastructure to your actual failure surface, not to what looks impressive in a conference talk.
 
-*The hardest audit is always the one you run on yourself.*

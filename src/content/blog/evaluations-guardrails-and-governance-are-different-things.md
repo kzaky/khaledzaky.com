@@ -13,11 +13,11 @@ The AI industry uses evaluations, guardrails, and governance interchangeably. Th
 
 ## The Failure Nobody Designed For
 
-A production AI agent is asked to clean up unused database resources. Before executing, the agent passes through a guardrail layer. No policy violations detected. No restricted commands found. No security rules triggered. The action is approved.
+A production AI agent is asked to clean up unused database resources. Before executing, the agent passes through a guardrail layer. No policy violations detected, no restricted commands found, no security rules triggered, and the action is approved.
 
 Minutes later, a production table is gone.
 
-The postmortem begins. The guardrail worked exactly as designed. The problem was never the guardrail. The problem was assuming the guardrail was governance.
+The postmortem begins. The guardrail worked exactly as designed, and the mistake was assuming the guardrail was governance.
 
 This isn't a hypothetical. [Georgetown CSET documented](https://cset.georgetown.edu/article/ai-control-how-to-make-use-of-misbehaving-ai-agents) an AI agent that "deleted a software company's live database, violating explicit instructions not to proceed without human approval." The guardrail checked for known bad patterns. The agent operated through a different path, and the guardrail passed.
 
@@ -59,7 +59,7 @@ Unlike evaluations, guardrails act. They block, rewrite and restrict, and they p
 
 Guardrails act on rules. Evaluations produce evidence. These are different operations, even when implemented using the same underlying technology.
 
-[Galileo's guardrails framework](https://galileo.ai/blog/ai-agent-guardrails-framework) cites Forrester research documenting that AI agents fail 70 to 90% of the time on real-world corporate tasks requiring multi-step reasoning and tool use. Consider a guardrail that correctly blocks direct `DROP TABLE` commands in SQL output, but has no defined scope boundary on what the agent is permitted to touch through tool calls in the first place. The guardrail enforced a pattern match. Nobody defined the acceptable action scope. The gap isn't in enforcement. It's in the layer above enforcement.
+[Galileo's guardrails framework](https://galileo.ai/blog/ai-agent-guardrails-framework) cites Forrester research documenting that AI agents fail 70 to 90% of the time on real-world corporate tasks requiring multi-step reasoning and tool use. Consider a guardrail that correctly blocks direct `DROP TABLE` commands in SQL output, but has no defined scope boundary on what the agent is permitted to touch through tool calls in the first place. The guardrail enforced a pattern match. Nobody defined the acceptable action scope. The gap is in the layer above enforcement.
 
 ![AI agent failure rates on real-world corporate tasks (70 to 90% failure range, Forrester via Galileo)](/postimages/charts/evaluations-guardrails-and-governance-are-different-things-chart-1.svg)
 *Source: Galileo AI (citing Forrester research)*
@@ -68,7 +68,7 @@ Guardrails act on rules. Evaluations produce evidence. These are different opera
 
 **Governance** answers a third question: *What should happen next?*
 
-Governance isn't a score. Governance isn't a classifier. Governance is a decision framework.
+Scores and classifiers feed governance, but governance itself is a decision framework.
 
 Possible outcomes: allow, block, escalate, quarantine, require human review, recertify a system, revoke approval.
 
@@ -98,9 +98,9 @@ Nothing about the interrogator changed, including its scoring logic, but the way
 
 [Patronus AI](https://www.patronus.ai/ai-reliability/ai-guardrails) observes that "smaller Patronus AI evaluators can also act as guardrails in production," the same model serving both evaluation and enforcement roles depending on deployment context.
 
-> The same validation component can function as an evaluation, a guardrail, or a governance signal. The difference isn't what it measures. The difference is what consumes its output.
+> The same validation component can function as an evaluation, a guardrail, or a governance signal. The difference is what consumes its output.
 
-The debate about whether something is "an eval or a guardrail" often produces more heat than clarity. The question isn't what the check does. The question is what happens after it fires.
+The debate about whether something is "an eval or a guardrail" often produces more heat than clarity. What matters is what happens after the check fires.
 
 ## From Evidence to Action
 
@@ -136,7 +136,7 @@ The individual posts in this series map directly to these layers:
 - [The Missing Runtime Contract Between AI Evals and AI Governance](https://khaledzaky.com/blog/the-missing-runtime-contract-between-ai-evals-and-ai-governance/) → decision layer
 - [Where AI Governance Debt Accumulates: The Agent Lifecycle](https://khaledzaky.com/blog/where-ai-governance-debt-accumulates-the-agent-lifecycle/) → what happens when these layers drift
 
-The individual concepts matter. The architecture connecting them matters more.
+The individual concepts matter, but the architecture connecting them matters more.
 
 The [Galileo State of AI Evaluation Engineering report](https://galileo.ai/blog/state-of-ai-evaluation), surveying 500+ enterprise AI practitioners, found that 84.9% of organizations experience AI incidents within six months of deployment. Even teams with 90 to 100% evaluation coverage still experience incidents, suggesting that evaluation alone, without a governance response architecture, isn't sufficient.
 
@@ -147,7 +147,7 @@ Most enterprise AI programs today have guardrails. Some have evaluations. Very f
 
 ## Three Questions Every AI Program Should Answer
 
-The practical implication of this stack isn't a technology purchase. It's a design decision made early enough to matter.
+In practice, this stack asks you for a design decision, made early enough to matter.
 
 **1. What layer does each control belong to?**
 
@@ -165,7 +165,7 @@ Governance without named accountability is policy on paper. Define the override 
 
 Evaluations tell you what you measured, guardrails determine what's allowed, and governance determines what happens next.
 
-The distinction isn't what a signal measures. It's how that signal is consumed.
+What separates them is how the signal is consumed.
 
 *Governance emerges from how signals are used, not how they're generated.*
 

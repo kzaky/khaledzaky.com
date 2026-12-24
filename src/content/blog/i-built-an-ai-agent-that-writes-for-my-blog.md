@@ -14,7 +14,7 @@ So I built one. It polishes and publishes blog posts for this site.
 
 Not a chatbot. Not a prompt wrapper. A fully autonomous pipeline that takes my draft (bullets, ideas, or rough prose), enriches it with research and data, generates charts, sends it to me for review, accepts my feedback, revises the draft, and when I approve, commits it to GitHub and deploys it live. All triggered by sending an email.
 
-The key design decision: the agent is an editorial assistant, not a ghostwriter. I provide the ideas, the opinions, and the framing. The agent enriches, polishes, and handles the publishing mechanics. A voice profile extracted from my existing posts ensures the output sounds like me.
+The key design decision: the agent is an editorial assistant. I provide the ideas, the opinions, and the framing. The agent enriches, polishes, and handles the publishing mechanics. A voice profile extracted from my existing posts ensures the output sounds like me.
 
 This post is a detailed walkthrough of how it works, how it is built, and the decisions behind it. If you are a technical leader thinking about agentic AI in production, or an engineer who wants to see what a real end-to-end agent looks like beyond the demo stage, this is for you.
 
@@ -89,7 +89,7 @@ graph TD
     P --> GH --> CB --> S3W
 ```
 
-Seven Lambda functions. One state machine. Zero servers. The entire thing runs on AWS serverless primitives and costs about four cents per blog post.
+The entire thing is seven Lambda functions and one state machine with zero servers. It runs on AWS serverless primitives and costs about four cents per blog post.
 
 ## The State Machine
 
@@ -119,11 +119,11 @@ stateDiagram-v2
 
 A few things worth noting about this design:
 
-**The revision loop is unbounded.** I can request revisions as many times as I want. Each cycle goes through Draft, Chart, Notify, Wait, and Check. The agent sees the previous draft and my specific feedback, so each revision is targeted, not a full rewrite.
+**The revision loop is unbounded.** I can request revisions as many times as I want. Each cycle goes through Draft, Chart, Notify, Wait, and Check. The agent sees the previous draft and my specific feedback, so each revision is targeted.
 
 **The wait is a native Step Functions feature.** The `waitForTaskToken` pattern means the state machine literally pauses. No polling, no cron jobs, no idle compute. It waits up to 7 days for a human to click a link. AWS charges nothing for the wait time.
 
-**Each Lambda does exactly one thing.** Research researches. Draft drafts. Chart renders. Notify notifies. This is not just clean architecture, it is a cost optimization. Each function has its own memory allocation and timeout tuned to its workload.
+**Each Lambda does exactly one thing.** Research researches. Draft drafts. Chart renders. Notify notifies. It keeps the architecture clean, and it saves money too. Each function has its own memory allocation and timeout tuned to its workload.
 
 ## How the Email Trigger Works
 
@@ -161,7 +161,7 @@ The Research and Draft Lambdas use **Claude 3.5 Sonnet v2** via Amazon Bedrock's
 
 **Research Lambda** operates in two modes. When I provide author content (the primary path), it enriches my specific points with supporting data, statistics, and citations. When I provide only a topic, it falls back to open research mode. In both cases, it extracts structured quantitative data points (with labels, values, sources, and chart types) that feed into chart generation.
 
-**Draft Lambda** is where the voice profile matters most. The agent loads a detailed voice and style profile from S3 (`config/voice-profile.md` in the drafts bucket) that was extracted from analysis of 20+ existing blog posts. It covers my tone, sentence structure, opening/closing patterns, vocabulary preferences, and specific rules (no em dashes, 4-line paragraph max, mandatory Next Steps sections). The Draft Lambda uses my author content as the skeleton and the research as supporting material, then polishes the result through the voice profile. In revision mode, it receives the previous draft plus my feedback and produces a targeted revision, not a full rewrite.
+**Draft Lambda** is where the voice profile matters most. The agent loads a detailed voice and style profile from S3 (`config/voice-profile.md` in the drafts bucket) that was extracted from analysis of 20+ existing blog posts. It covers my tone, sentence structure, opening/closing patterns, vocabulary preferences, and specific rules (no em dashes, 4-line paragraph max, mandatory Next Steps sections). The Draft Lambda uses my author content as the skeleton and the research as supporting material, then polishes the result through the voice profile. In revision mode, it receives the previous draft plus my feedback and produces a targeted revision.
 
 **Chart Lambda** is a non-AI step that parses the structured data points from the research output and renders SVG charts that match the site's design system (bold colors, clean typography, dark mode support). It replaces `<!-- CHART: description -->` placeholders in the draft with image references and saves the SVGs to S3. The Publish Lambda later commits these alongside the markdown to GitHub.
 
@@ -292,8 +292,8 @@ Agentic AI in the enterprise requires building the **platform layer** that makes
 
 The blog agent is a toy. But the architecture (event-driven orchestration, human checkpoints, feedback-driven iteration, serverless execution) is exactly what production agentic systems need.
 
-If you're building agents at your organization, start with the platform, not the prompt. The model is the easy part. The hard part is everything around it.
+If you're building agents at your organization, start with the platform, not the prompt. The model is the easy part compared with everything around it.
 
 ---
 
-*This post was written by me, not the agent (though I will admit the irony of writing about an AI writing agent by hand). The agent is real, deployed, and running. You can see the full source code [on GitHub](https://github.com/kzaky/khaledzaky.com/tree/master/agent).*
+This post was written by me, not the agent (though I will admit the irony of writing about an AI writing agent by hand). The agent is real, deployed, and running, and you can see the full source code [on GitHub](https://github.com/kzaky/khaledzaky.com/tree/master/agent).

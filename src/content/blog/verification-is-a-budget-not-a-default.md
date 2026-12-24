@@ -42,7 +42,7 @@ When I'm advising teams on where to spend their verification budget, I use three
 
 **Stakes:** What's the blast radius if this output is wrong? A customer-facing financial recommendation has different stakes than an internal summary document. Whatever the content type, the verification depth should reflect the consequence.
 
-**Reversibility:** Can you undo the decision if verification catches an error later? A draft blog post is reversible. A model deployed to production scoring credit applications is not (or at least, not cheaply). Irreversible decisions get more verification budget upfront.
+**Reversibility:** Can you undo the decision if verification catches an error later? A draft blog post is reversible. A model deployed to production scoring credit applications can't be reversed, at least not cheaply. Irreversible decisions get more verification budget upfront.
 
 **Epistemic uncertainty:** How confident are you in the system producing this output? A well-tested, constrained model with guardrails on a narrow domain needs less per-output verification than a general-purpose LLM operating in an open-ended context. I've written about this dynamic in [the context of guardrails and governance](https://khaledzaky.com/blog/evaluations-guardrails-and-governance-are-different-things/): knowing where your system's confidence drops is itself a verification input.
 
@@ -56,7 +56,7 @@ Treat these as a triage heuristic rather than a formula. In practice, you can cl
 
 I've written more about what it takes to build this kind of pipeline in [building an automated model evaluation pipeline](https://khaledzaky.com/blog/building-an-automated-model-evaluation-pipeline-what-worked-what-didnt/). The design bar there was simple: allocate compute and reviewer time to the outputs that justify it, and automate the rest.
 
-**Identity systems.** A step-up authentication flow is verification budgeting in action. Low-risk session activity (browsing, reading) gets minimal re-verification. High-risk actions (fund transfer, permission change) trigger additional factors. During low-risk moments the system isn't "trusting less"; it's spending its verification budget where the expected loss is highest.
+**Identity systems.** A step-up authentication flow is verification budgeting in action. Low-risk session activity (browsing, reading) gets minimal re-verification. High-risk actions (fund transfer, permission change) trigger additional factors. The system is spending its verification budget where the expected loss is highest.
 
 I've talked about [why platform engineers should care about identity systems](https://khaledzaky.com/blog/why-platform-engineers-should-care-about-identity-systems/) before, and this is the core reason: identity is the substrate that makes risk-proportionate verification possible.
 
@@ -70,7 +70,7 @@ Once you accept that verification is a budget, the next question is what you spe
 
 It is also the slowest and most expensive option, and it is probabilistic. A judge is a second inference stacked on the first: you pay for its tokens whether or not it catches anything, and every response it inspects waits on it before it reaches the user. That can materially increase both token cost and tail latency. How much depends on judge size, prompt length, retrieved context, and caching. The direction does not change: an extra inference is never free. And there is a deeper problem: an LLM judge shares correlated failure modes with the output it judges, because it is the same class of system. Using an LLM to certify an LLM is asking a probabilistic system to vouch for a probabilistic system.
 
-That may be sufficient when the stakes are low. It becomes insufficient as the sole control when the stakes rise, and the answer is a different substrate, not a bigger judge. Think of it as a ladder you climb only as far as the risk tier demands.
+That may be sufficient when the stakes are low. It becomes insufficient as the sole control when the stakes rise, and the answer is a different substrate. Think of it as a ladder you climb only as far as the risk tier demands.
 
 | Rung | Substrate | Nature | Cost and latency | Best for |
 |------|-----------|--------|------------------|----------|
@@ -96,7 +96,7 @@ The top rung comes with real limits. Automated reasoning works only where you ca
 
 There is a reason evaluation feels like a data-science problem. The people who can specify what a correct answer looks like are usually not the people who can build an evaluator. A compliance officer knows the disclosure rule cold. A relationship manager knows what a suitable recommendation is. Neither of them writes prompts or SMT formulas, so "what good looks like" gets translated, lossily, by an engineer who does not own the risk.
 
-The most important thing about the Zelkova model was never the solver; it was the interface. AWS did not ask customers to write logic. Its services [ask the questions on the customer's behalf](https://www.amazon.science/blog/a-billion-smt-queries-a-day), so a customer gets a mathematical guarantee without knowing what an SMT solver is. Byron Cook makes the same point about the generative-AI version. In [a conversation with Werner Vogels](https://www.allthingsdistributed.com/2026/02/a-chat-with-byron-cook-on-automated-reasoning-and-trust-in-ai-systems.html) he frames the goal as putting automated reasoning in the hands of non-scientists.
+The most important thing about the Zelkova model was its interface. AWS did not ask customers to write logic. Its services [ask the questions on the customer's behalf](https://www.amazon.science/blog/a-billion-smt-queries-a-day), so a customer gets a mathematical guarantee without knowing what an SMT solver is. Byron Cook makes the same point about the generative-AI version. In [a conversation with Werner Vogels](https://www.allthingsdistributed.com/2026/02/a-chat-with-byron-cook-on-automated-reasoning-and-trust-in-ai-systems.html) he frames the goal as putting automated reasoning in the hands of non-scientists.
 
 That is the design principle an enterprise evaluation platform needs. The business owner authors the policy in language they own. The platform compiles it down to the right substrate for the risk tier: a prompt for the judge, a rule for the deterministic check, a formal policy for the solver. The owner never sees the substrate. They see whether the answer met the bar they set. AI is a business transformation, and evaluation only earns that word when the business can state its own definition of good and trust that the machinery underneath enforces it.
 

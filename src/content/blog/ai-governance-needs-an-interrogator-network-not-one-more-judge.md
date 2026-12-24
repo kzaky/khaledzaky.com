@@ -17,7 +17,7 @@ Most teams start AI evaluation with a simple question:
 
 *Did the model give a good answer?*
 
-That question is useful. It's also not enough.
+That's a useful question that still isn't enough.
 
 A model can give an answer that looks good and still be wrong. An agent can complete a task and still exceed its authority. A workflow can produce a polished response while relying on weak evidence, missing a policy constraint, leaking sensitive context, or taking a path no one would approve if they saw the full trace.
 
@@ -45,7 +45,7 @@ Most evaluation systems stall here. They can produce a score but can't explain w
 
 ## Risk Lives in the Path, Not the Output
 
-Traditional software usually fails in ways we can isolate. A service is down. A dependency timed out. A permission check failed. A schema changed.
+Traditional software usually fails in ways we can isolate, like a service being down, a dependency timing out, a failed permission check or a changed schema.
 
 Agentic systems fail differently.
 
@@ -62,7 +62,7 @@ For agentic systems, the thing we need to evaluate isn't only the response. It's
 - What output it produced
 - What action the system took after evaluation
 
-Once you accept that, the evaluation architecture changes. You stop thinking about one judge. You start thinking about a network of specialized interrogators.
+Once you accept that, the evaluation architecture changes. You go from one judge to a network of specialized interrogators.
 
 ## What I Mean by an Interrogator
 
@@ -90,7 +90,7 @@ Each one has a narrow job. That narrowness is the point.
 
 The mistake is asking one evaluator to behave like a general-purpose governance system. It will miss things. Or it will become so broad that the score is hard to interpret. Or it will produce a rationale that sounds reasonable without giving the platform a clear decision.
 
-Specialized interrogators create sharper signals. They make it possible to say: this answer is fluent, but not grounded. This action is correct, but the user didn't have the right authority. This workflow completed, but the evidence trail isn't sufficient for production use. This response can ship after a rewrite. This one needs escalation. This one should be blocked.
+Specialized interrogators create sharper signals. They make it possible to say: this answer is fluent, but not grounded. This action is correct, but the user didn't have the right authority. This workflow completed, but the evidence trail isn't sufficient for production use. This response can ship after a rewrite, this one needs escalation, and this one should be blocked.
 
 That's the level of precision enterprise AI needs.
 
@@ -112,7 +112,7 @@ It answers questions like: What must be tested before release? What must be chec
 
 The [California Management Review's "Agentic Operating Model"](https://cmr.berkeley.edu/2026/03/governing-the-agentic-enterprise-a-new-operating-model-for-autonomous-ai-at-scale) proposes four interdependent layers (cognitive specialization, coordination architecture, real-time control, and organizational governance), arguing that failures in agentic systems typically arise from misalignment across these layers rather than from deficiencies in model performance. That aligns with what I've seen: the platform must orchestrate specialized checks, not just score outputs.
 
-Without that decision layer, evaluations remain signals. Useful signals, but still signals. The platform turns them into action.
+Without that decision layer, evaluations remain signals. They're useful, but the platform has to turn them into action.
 
 ![Governance Platform: From Signal to Action](/postimages/charts/ai-governance-needs-an-interrogator-network-not-one-more-judge-diagram-3.svg)
 
@@ -152,7 +152,7 @@ A runtime evaluator without a runtime action is only an alert. Alerts have value
 
 The most important asset in this model isn't one model, one judge, or one dashboard. It's the **library of reusable interrogators**.
 
-If every team builds its own checks from scratch, governance becomes fragmented. One team has a good grounding rubric. Another has a better privacy check. Another has strong human review workflows. Another has a useful adversarial dataset. But nothing compounds across the organization. The same failure modes get rediscovered. The same controls get rebuilt. The same evidence gets collected in different formats.
+If every team builds its own checks from scratch, governance becomes fragmented. One team has a good grounding rubric. Another has a better privacy check. Another has strong human review workflows. Another has a useful adversarial dataset. But nothing compounds across the organization. The same failure modes get rediscovered, the same controls get rebuilt, and the same evidence gets collected in different formats.
 
 [IBM's Cost of a Data Breach Report 2025](https://www.cloudfuze.com/agentic-ai-security-risks) found that 63% of companies lack proper AI governance policies. If most organizations can't maintain governance policies consistently, the fragmentation of evaluation approaches across teams is the predictable failure mode.
 
@@ -161,7 +161,7 @@ If every team builds its own checks from scratch, governance becomes fragmented.
 
 A platform approach changes that. A new privacy failure becomes a reusable privacy interrogator. A new tool-use issue becomes a reusable tool-use check. A new policy requirement becomes a reusable policy evaluator. A new production incident becomes a regression case for every similar system. A new human review pattern becomes training data for a better future evaluator.
 
-This is how the organization moves from bespoke governance to shared infrastructure. Not because every AI system is the same. Because many failure modes repeat.
+This is how the organization moves from bespoke governance to shared infrastructure. AI systems differ, but many failure modes repeat.
 
 ## The Human Role Changes, But It Does Not Disappear
 
@@ -173,7 +173,7 @@ Humans should define the policies. Humans should approve risk thresholds. Humans
 
 But humans shouldn't have to manually rediscover the same failure mode across every new AI use case. That's what the platform should absorb.
 
-The best governance systems will combine automated checks, human review, evidence capture, and runtime controls into one loop. The human doesn't disappear. The human gets leverage.
+The best governance systems will combine automated checks, human review, evidence capture, and runtime controls into one loop. The human stays in it, with more leverage.
 
 ## Why This Matters Now
 
@@ -186,7 +186,7 @@ That shift from answering to acting changes the governance problem.
 
 When an AI system only drafts a response, the risk is mostly in the content. When an AI system retrieves data, calls tools, delegates to other agents, updates records, generates recommendations, or triggers downstream actions, the risk moves into the workflow.
 
-Evaluation has to follow that shift. A static checklist won't be enough. A single judge won't be enough. A dashboard won't be enough.
+Evaluation has to follow that shift. A static checklist, a single judge or a dashboard won't be enough.
 
 Enterprises need an evaluation layer that can challenge agent behaviour from multiple angles, route failures to the right control, and preserve the evidence needed to explain what happened.
 
@@ -204,4 +204,4 @@ Five things I'd do before the next model rotation:
 
 5. **Let the governance platform decide which interrogators apply.** Not every workflow needs every check. Risk tier, data classification, tool permissions, and user role should drive interrogator selection dynamically.
 
-*The trusted path should be the fastest path. The interrogator network is how you make that true at scale.*
+The trusted path should be the fastest path, and the interrogator network is how you make that true at scale.

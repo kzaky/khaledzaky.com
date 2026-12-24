@@ -87,7 +87,7 @@ That's where the draft for Transaction Tokens for agents gets interesting.
 
 It introduces explicit claims for the **actor**, the **principal**, and what it calls **agentic context**.
 
-That may sound like a minor extension, but I think it gets at the heart of the problem.
+I think the core of the problem is in that extension, small as it may sound.
 
 The actor is the agent doing the work. The principal is the human or system on whose behalf the work began. And the agentic context starts to describe the operational intent and constraints around that action.
 
@@ -145,7 +145,7 @@ When I looked across frameworks like [SR 11-7](https://www.federalreserve.gov/su
 
 You need traceability. You need explainability. You need human oversight in meaningful places. You need to know what systems are in play, how decisions are made, and how to audit them later. You need post-deployment monitoring, not just one-time approval.
 
-And once agents start taking actions across systems, those expectations don't become less relevant. They become more relevant.
+And once agents start taking actions across systems, those expectations become more relevant.
 
 That's why I don't see delegation as just a standards curiosity. I see it as one of the infrastructure questions underneath enterprise agentic AI. If the platform can't preserve intent, constrain authority, and produce a reliable audit trail across delegated actions, then the governance story is going to collapse under real usage. I explored some of this in [governing agents in financial services](https://khaledzaky.com/blog/agentic-ai-in-financial-services/), but the identity thread deserves its own treatment.
 
@@ -217,4 +217,4 @@ If you are building or evaluating agent platforms and want to pressure-test the 
 - **Read the Transaction Token drafts.** The [IETF work here](https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/) is practical and grounded. It's worth understanding even if you're not implementing it today, because it will shape how enterprise agent platforms handle authorization over the next few years.
 - **Do not wait for the frameworks to solve this for you.** Orchestration frameworks solve routing and tool use. The authorization architecture is still your responsibility.
 
-Making agentic platforms accountable is the hardest part of building them, and delegation is where that work actually lives.
+Making agentic platforms accountable is the hardest part of building them, and most of that work is in delegation.

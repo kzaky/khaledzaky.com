@@ -35,7 +35,7 @@ The response ships and the customer sees it.
 
 Three weeks later, during a governance review, someone asks: what controls were in place? The team points to the evaluation layer. The evaluation layer produced a signal, which went to a dashboard that didn't know what to do with it.
 
-That's a missing decision engine, not a technology failure.
+What's missing is a decision engine.
 
 ![The alarm worked and nobody knew what to do next. A check scores the answer 38% against a pass mark of 60%. The alarm goes off. The dashboard shows it, but nobody is told to act. The customer gets the answer anyway, and the review comes three weeks later. A score needs a next step: allow, rewrite, block or ask a named person.](/postimages/charts/everyone-is-building-evaluators-almost-nobody-is-building-decision-engines-scene-1.svg)
 
@@ -65,7 +65,7 @@ The eval stack answers one question: what did we observe?
 
 Governance has to answer a different question: what do we do about it?
 
-That distinction sounds small until you try to operate AI systems at production scale in a regulated environment.
+You feel that difference once you operate AI systems at production scale in a regulated environment.
 
 ## A Score Is Not a Decision
 
@@ -89,7 +89,7 @@ Before the action vocabulary can be defined, the failure taxonomy has to be. As 
 
 A **hard fail** is a deterministic rule violation: schema error, prohibited-content match, restricted data class. The appropriate action is well-defined and doesn't require judgment.
 
-A **soft fail** is a model-judged score below threshold. LLM-as-judge evaluators carry [documented failure modes](https://khaledzaky.com/blog/the-evaluation-stack-is-not-the-governance-platform/): position preference, verbosity preference, self-preference. A soft fail means the evidence warrants a response, not necessarily a block. The risk tier and failure context should determine the action.
+A **soft fail** is a model-judged score below threshold. LLM-as-judge evaluators carry [documented failure modes](https://khaledzaky.com/blog/the-evaluation-stack-is-not-the-governance-platform/): position preference, verbosity preference, self-preference. A soft fail means the evidence warrants a response, and the risk tier and failure context should determine whether that's a block or another action.
 
 **Drift** isn't a single-output failure. It's an aggregate signal: production scores trending away from the certified baseline over days or weeks. No individual output crossed a threshold, but the system has moved. Drift signals recertification, not blocking of individual responses.
 
@@ -105,7 +105,7 @@ That's useful, but visibility isn't control.
 
 A dashboard that shows a failing score without triggering a governed response is a monitoring surface. The organization can see the risk, but the system doesn't know what to do with it.
 
-That isn't runtime governance. It's delayed awareness.
+Finding out later isn't runtime governance.
 
 [Deloitte's 2026 State of AI in the Enterprise](https://www2.deloitte.com/us/en/pages/consulting/articles/state-of-generative-ai-in-enterprise.html) found that nearly three-quarters of companies plan to deploy agentic AI within two years, while only 21% report having a mature governance model for autonomous agents.
 
@@ -130,7 +130,7 @@ This feels safe and simple, and it creates the impression of control.
 
 But binary blocking breaks down quickly.
 
-First, it treats very different situations the same way. A slightly under-threshold internal summary and a high-risk customer recommendation with unsupported claims get identical responses. That isn't risk-based governance. It's a blunt instrument.
+First, it treats very different situations the same way. A slightly under-threshold internal summary and a high-risk customer recommendation with unsupported claims get identical responses. Applied that way, it's a blunt instrument.
 
 Second, it creates pressure to loosen the control. If the system blocks too much legitimate work, teams route around it. They lower thresholds, add exceptions, move workflows outside the platform, or disable checks that create too much friction. The control disappears quietly.
 
@@ -208,7 +208,7 @@ At minimum, it needs six categories of information.
 
 **Authority.** Who can deploy the agent? Who can approve an exception? Who can override a block? Who can restart a quarantined workflow? Who accepts residual risk? This isn't just RBAC. It's governance authority. An engineer with admin access shouldn't automatically have the authority to override a high-risk governance control. Authority has to be explicit, scoped, and recorded, and defined before the decision engine is built.
 
-**Operating state.** A single soft failure may trigger allow-and-log. Ten similar failures in an hour may trigger escalation. A recurring failure after a prompt change may trigger rollback. A drift pattern over a week may trigger recertification. One event is a decision. Many events are intelligence. The decision engine should accumulate evidence across the fleet, not evaluate each request in isolation.
+**Operating state.** A single soft failure may trigger allow-and-log. Ten similar failures in an hour may trigger escalation. A recurring failure after a prompt change may trigger rollback. A drift pattern over a week may trigger recertification. One event leads to a decision, and many events together show you a pattern. The decision engine should accumulate evidence across the fleet, not evaluate each request in isolation.
 
 **Available actions.** Not every action is valid at every execution layer. Inline checks can block or allow, but they can't wait for committee review without breaking the user experience. Online checks can log, rewrite, notify, or escalate after the fact. Nearline checks can detect drift and trigger recertification at the workflow level. The decision engine should know which actions are technically and operationally valid at each point in the system.
 
@@ -258,7 +258,7 @@ In regulated environments, the question is rarely: do you have a dashboard?
 
 The question is closer to: show me what happened. Show me what the system knew at the time. Show me which control applied. Show me who approved the system. Show me who owned the workflow. Show me what action was taken. Show me who could override it. Show me whether the override was used. Show me how long the exception lasted. Show me whether this failure happened before. Show me why the system was allowed to keep operating.
 
-That is not a monitoring problem. It is an evidence and decisioning problem.
+That is an evidence and decisioning problem.
 
 The eval team needs evidence to improve the system. The governance team needs evidence to demonstrate control. The risk team needs evidence to understand exposure. The incident team needs evidence to reconstruct what happened. The business owner needs evidence to decide whether the workflow should continue.
 
@@ -302,7 +302,7 @@ I would start with the narrowest version that proves the loop.
 
 **Third, map actions to risk tiers.** A soft failure in a low-risk internal workflow may be allowed and logged. The same failure in a high-risk customer workflow may require escalation. Risk tier is what makes the decision model proportional.
 
-**Fourth, build the evidence schema before the dashboard.** Input, output, trace, evaluator, score, policy version, risk tier, action taken, authority used, override status, timestamp, affected workflow. The dashboard is a view. The evidence record is the primitive.
+**Fourth, build the evidence schema before the dashboard.** Input, output, trace, evaluator, score, policy version, risk tier, action taken, authority used, override status, timestamp, affected workflow. The evidence record is the primitive, and the dashboard only displays it.
 
 **Fifth, wire one runtime path end-to-end.** A deterministic policy rule, a schema violation, a restricted data class. Wire that signal to a bounded action and an evidence record, and prove the loop works before you expand.
 
@@ -316,7 +316,7 @@ The decision engine is what makes the last two layers operational.
 
 It is the layer that turns evidence into an authorized action.
 
-Without it, the stack produces signals but not control. With it, governance becomes executable.
+The stack produces signals either way, and this is what makes governance executable.
 
 The hard work now is connecting evidence to decisions, decisions to authority, and authority to action.
 

@@ -6,11 +6,11 @@ categories: ["cloud", "devops", "security"]
 description: "After hardening and pen testing my cloud infrastructure, I ran ten separate operational audits covering pipeline reliability, accessibility, cost, and more. Here is what I found."
 ---
 
-I thought I was done. After [hardening my cloud infrastructure](/blog/a-sunday-well-spent-hardening-my-cloud-infrastructure) and then [pen testing the entire stack](/blog/pen-testing-my-own-infrastructure), the setup felt solid. S3 locked down. Per-function IAM roles. Path traversal patched. Security headers everywhere. 
+I thought I was done. After [hardening my cloud infrastructure](/blog/a-sunday-well-spent-hardening-my-cloud-infrastructure) and then [pen testing the entire stack](/blog/pen-testing-my-own-infrastructure), the setup felt solid, with S3 locked down, per-function IAM roles, path traversal patched and security headers everywhere.
 
 Then I started asking a different question: what else is wrong?
 
-Not from a security lens. From an everything-else lens. Does the pipeline actually tell me when something fails? Can I rebuild this from scratch? Would a keyboard user be able to navigate my site? How much am I paying for Lambda memory I am not using?
+I'd covered security, so this time I looked at everything else. Does the pipeline actually tell me when something fails? Can I rebuild this from scratch? Would a keyboard user be able to navigate my site? How much am I paying for Lambda memory I am not using?
 
 I ended up running ten separate audits. Each one was scoped, structured, and turned up things I did not expect. Here is the story of what I found.
 
@@ -47,7 +47,7 @@ if not SNS_TOPIC_ARN:
 sns.publish(...)
 ```
 
-Same pattern for `DRAFTS_BUCKET`. Same fix.
+It's the same pattern and the same fix for `DRAFTS_BUCKET`.
 
 **The Publish Lambda returned error dicts instead of raising.** Invalid slug? `{"published": False, "reason": "Invalid slug"}`. Missing draft key? Same thing. Step Functions does not inspect your return value. If the Lambda returns 200, the state succeeds. The post was never published, but the pipeline reported success.
 
@@ -67,7 +67,7 @@ The Cost dive was short but satisfying.
 
 I pulled CloudWatch metrics for all seven Lambda functions and compared actual memory usage against provisioned memory. Research, Draft, and Chart were all set to 256 MB. Actual peak usage: 86 to 98 MB. I dropped all three to 128 MB.
 
-At arm64 pricing, this saves a few cents per month. The dollar amount is not the point. The habit of checking what you actually use against what you are paying for is the point. That same habit, applied to a production account with hundreds of functions, finds real money.
+At arm64 pricing, this saves a few cents per month. The dollar amount is small. I care more about the habit of checking what you actually use against what you are paying for. That same habit, applied to a production account with hundreds of functions, finds real money.
 
 | Function | Before | Actual Peak | After |
 |----------|--------|-------------|-------|
@@ -83,15 +83,15 @@ The Disaster Recovery dive produced one file: `RECOVERY.md`. It documents how to
 
 The key realization: my infrastructure is fully rebuildable from three CloudFormation stacks (`khaledzaky-infra`, `khaledzaky-storage`, `blog-agent`) plus a handful of CLI commands for things that cannot be managed in CloudFormation (log retention, CodeBuild timeout, budget alerts).
 
-**RPO is effectively zero.** All content is in Git. All infrastructure is in CloudFormation templates. All secrets are in SSM Parameter Store. 
+**RPO is effectively zero.** All content is in Git, all infrastructure is in CloudFormation templates and all secrets are in SSM Parameter Store.
 
 **RTO is about 30 minutes.** Most of that is waiting for the CloudFront distribution to deploy.
 
-Writing the runbook took 20 minutes. The value is not the document itself. It is the confidence that comes from having verified the rebuild path before you need it at 2 AM.
+Writing the runbook took 20 minutes. The value is the confidence that comes from having verified the rebuild path before you need it at 2 AM.
 
 ## Adding a Test Suite to a Lambda Codebase (in 0.02 Seconds)
 
-Seven Lambda functions. Zero tests. Zero linting. That was the state of the Python codebase before this dive.
+Before this dive, the state of the Python codebase was seven Lambda functions with zero tests and zero linting.
 
 I added [Ruff](https://docs.astral.sh/ruff/) for linting (first run: zero issues, which says more about code simplicity than about my discipline) and wrote 16 smoke tests with pytest:
 
@@ -118,7 +118,7 @@ I also added a GitHub Actions workflow that runs both the Node.js build (Astro +
 
 I have built enough enterprise software to know accessibility matters. But I had never sat down and actually audited my own site against WCAG. This dive was humbling.
 
-**Color contrast failed on date timestamps and category labels.** The site used Tailwind's `text-gray-400` (#9CA3AF) on a white background. That is a **2.7:1** contrast ratio. WCAG AA requires 4.5:1 for normal text.
+**Color contrast failed on date timestamps and category labels.** The site used Tailwind's `text-gray-400` (#9CA3AF) on a white background, which is a **2.7:1** contrast ratio where WCAG AA requires 4.5:1 for normal text.
 
 The fix was one Tailwind class: `text-gray-500` (#6B7280) gives **4.6:1**. In dark mode, `text-gray-400` on `gray-950` is 7.8:1, so only the light-mode value needed to change. A subtle difference visually, but a meaningful one for anyone with low vision.
 

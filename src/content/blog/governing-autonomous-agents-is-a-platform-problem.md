@@ -8,7 +8,7 @@ description: "When agents have delegated authority and can act inside your syste
 
 ## TL;DR
 
-If agents are actors with delegated authority, then governance is not a compliance layer. It is architecture.
+If agents are actors with delegated authority, then governance has to be part of the architecture.
 
 I've been thinking about this a lot lately.
 
@@ -47,7 +47,7 @@ Once action enters the loop, governance cannot be a release gate and has to be c
 
 You can spot this pattern pretty quickly.
 
-[Gartner projects that more than 40 percent of agentic AI projects will be canceled by 2027](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) due to cost and unclear value, even while predicting heavy enterprise penetration. **The core issue is the operating model, not model quality.**
+[Gartner projects that more than 40 percent of agentic AI projects will be canceled by 2027](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) due to cost and unclear value, even while predicting heavy enterprise penetration. The core issue is the operating model.
 
 Microsoft has been [building agent identity and governance into its platform](https://blogs.microsoft.com/blog/2025/05/19/microsoft-build-2025-the-age-of-ai-agents-and-building-the-open-agentic-web/) since Build 2025, and later [introduced a control plane that can track, measure ROI for, and even quarantine AI agents](https://www.microsoft.com/en-us/microsoft-365/blog/2025/11/18/microsoft-agent-365-the-control-plane-for-ai-agents/). When vendors start talking about quarantine, you are not in deployment land anymore. **You are in governance land.**
 
@@ -68,7 +68,7 @@ The [AI RMF Playbook](https://airc.nist.gov/docs/AI_RMF_Playbook.pdf) calls for:
 
 NIST also [highlights how AI risks differ from traditional software risks](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf): drift, opacity, emergent behavior, and difficulty knowing what to test. That line stuck with me. Not knowing what to test means you can't rely on static gates and need living governance.
 
-The [EU AI Act](https://artificialintelligenceact.eu/article/14/) reinforces this with explicit requirements for human oversight and post-market monitoring for high-risk systems. This is supervision over time. **Not a checklist.**
+The [EU AI Act](https://artificialintelligenceact.eu/article/14/) reinforces this with explicit requirements for human oversight and post-market monitoring for high-risk systems. This is supervision over time, which a checklist can't give you.
 
 ## Governance as Code
 
@@ -107,13 +107,13 @@ Autonomy needs both.
 
 Detective controls define what happens when autonomy drifts. [NIST's Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) recommends continuous monitoring of outcomes, anomaly detection, and post-deployment evaluation. The [EU AI Act](https://artificialintelligenceact.eu/article/26/) requires deployers to monitor operation and intervene when risk emerges.
 
-The hard part is not setting boundaries. **The hard part is knowing when autonomy crosses them.** Can you reconstruct the action chain? Can you attribute authority? Can you quarantine safely? If you can't, you don't have governance. **You have hope.**
+The hard part is knowing when autonomy crosses the boundaries you set. Can you reconstruct the action chain? Can you attribute authority? Can you quarantine safely? If you can't, you don't have governance. **You have hope.**
 
 ![A pool needs a fence and it also needs a lifeguard. The fence is rules set in advance: which tools an agent may use, how much it may spend, when its access ends. The lifeguard is someone watching it work, who sees when it drifts, can trace what it did and can pull it out. A fence with nobody watching is hope.](/postimages/charts/governing-autonomous-agents-is-a-platform-problem-scene-1.svg)
 
 ## Evaluation Is Governance Discipline
 
-I've become convinced that evaluation is not just model testing. **It is governance discipline.**
+I've become convinced that evaluation is a governance discipline as much as it is model testing.
 
 [NIST's TEVV framework](https://www.nist.gov/ai-test-evaluation-validation-and-verification-tevv) treats testing, evaluation, verification, and validation as lifecycle work, including operational phase monitoring and incident tracking. That breaks down into two layers:
 

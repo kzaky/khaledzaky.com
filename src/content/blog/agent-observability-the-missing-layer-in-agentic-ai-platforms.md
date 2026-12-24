@@ -3,16 +3,16 @@ title: "Agent Observability: The Missing Layer in Agentic AI Platforms"
 date: 2026-03-13
 author: "Khaled Zaky"
 categories: ["ai", "platform-engineering", "cloud"]
-description: "Once agents can act, the ability to see what they're doing becomes infrastructure, not a nice-to-have. Traditional application monitoring was designed for deterministic systems. Agent systems behave differently."
+description: "Once agents can act, the ability to see what they're doing becomes infrastructure. Traditional application monitoring was designed for deterministic systems. Agent systems behave differently."
 ---
 
 ## TL;DR
 
-Once agents can act, the ability to see what they're doing becomes infrastructure, not a nice-to-have. Traditional application monitoring was designed for deterministic systems. Agent systems behave differently. Debugging, auditing, and governing agents requires new telemetry primitives built around **trajectories**, not just outputs. Without this layer, production agent systems become very difficult to trust, operate, or explain.
+Once agents can act, the ability to see what they're doing becomes infrastructure. Traditional application monitoring was designed for deterministic systems. Agent systems behave differently. Debugging, auditing, and governing agents requires new telemetry primitives built around **trajectories**, not just outputs. Without this layer, production agent systems become very difficult to trust, operate, or explain.
 
 ---
 
-There is something quietly disorienting about watching a capable agent system deployed into production with minimal observability. The agent is doing real work, invoking real systems, producing real outcomes. And yet if you ask what exactly it did and why, the honest answer is often: we can see the result, but we cannot fully reconstruct the path.
+It's disorienting to watch a capable agent system go into production with minimal observability. The agent is doing real work, invoking real systems, producing real outcomes. And yet if you ask what exactly it did and why, the honest answer is often: we can see the result, but we cannot fully reconstruct the path.
 
 That asymmetry between capability and visibility is a foundational problem. And I think we're only beginning to understand how far it reaches into governance, trust, and operating model design.
 
@@ -135,7 +135,7 @@ That's better than nothing, but it's not enough to operate these systems safely 
 
 [Fiddler AI's analysis of agentic applications](https://www.fiddler.ai/blog/monitoring-controlling-agentic-applications) catalogs the failure modes that evaluation frameworks need to catch: hallucinations, incorrect tool invocations, data leakage, prompt injection. Each of these requires visibility into the internal execution path, not just the terminal output.
 
-Without that, you're measuring the shadow of agent behavior, not the behavior itself.
+Without that, you're only measuring the shadow of agent behavior.
 
 Evaluation is a higher-level capability. Observability is what makes it credible. I'll come back to evaluations more directly in the next post in this series.
 
@@ -153,6 +153,6 @@ It's easier to answer these questions before the platform is built. Once agent w
 
 The teams that get this right early will be in a much stronger position to extend agent capability over time. The teams that skip it will eventually hit a ceiling where governance requirements can't be satisfied, failures can't be explained, and trust in the system erodes.
 
-At that point, the issue isn't the model. It never really was.
+At that point, the model isn't the issue.
 
 Observability became infrastructure for distributed systems the moment services started calling each other across boundaries we couldn't see, and agents crossed that boundary the moment they started reasoning across steps we didn't write.

@@ -77,7 +77,7 @@ The trap is the belief I heard in that conversation: that issuing an identity so
 
 But identity isn't disposable either. Knowing which agents exist, who owns them, and when their authority should end is still hard. The workload, the logical agent, the running instance, the requesting user, and the accountable owner can be five different things. A single runtime credential can't represent all of them. Reliable identity is the reference point everything above it depends on.
 
-Notice where vendors are putting the price tags. Microsoft's [Conditional Access for agents](https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id) requires a premium license tier (Microsoft 365 E7, or a Microsoft Agent 365 license paired with at least Microsoft Entra P1 or Microsoft 365 E3). The identity is table stakes. The controls on top of it are the product.
+Notice where vendors are putting the price tags. Microsoft's [Conditional Access for agents](https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id) requires a premium license tier (Microsoft 365 E7, or a Microsoft Agent 365 license paired with at least Microsoft Entra P1 or Microsoft 365 E3). The identity is table stakes, and the controls on top of it are the product.
 
 ### 2. Gateways are the most visible control point, not the only one
 
@@ -105,13 +105,13 @@ The best version of the "SPIFFE solves it" view is this: SPIFFE plus a policy en
 
 For a bounded deployment, I agree. The conditions are demanding, though. The policy engine needs trusted context about the user and the task. The policy has to encode the constraints that matter. Enforcement has to cover every path the agent can take: tools, direct APIs, code execution, queues. And the downstream systems still need their own checks.
 
-So my disagreement isn't with SPIFFE. It's with stopping at SPIFFE.
+So I have no quarrel with SPIFFE, only with stopping there.
 
 ## The itinerary can't be outsourced
 
 In June my one-liner was that the badge had shipped and the rules engine hadn't. Rules engines are now shipping. The question has moved: do the policy, the delegated grant, the resource check, and the audit evidence all describe the same approved task?
 
-The most important line in the new AIMS draft is one most people will skim past. In the Agent Mission section, the authors say an agent receives a mission, usually in natural language, and that turning it into concrete authorization requirements is out of scope. [Karl McGuinness's writing on "mission shaping"](https://notes.karlmcguinness.com/notes/the-mission-shaping-problem/) is credited as the inspiration.
+The most important line in the new AIMS draft is easy to skim past. In the Agent Mission section, the authors say an agent receives a mission, usually in natural language, and that turning it into concrete authorization requirements is out of scope. [Karl McGuinness's writing on "mission shaping"](https://notes.karlmcguinness.com/notes/the-mission-shaping-problem/) is credited as the inspiration.
 
 I think the authors are right to leave it out, and vendors are already working on parts of it. But three responsibilities stay with the enterprise no matter what you buy:
 
@@ -128,7 +128,7 @@ The data suggests most organizations aren't there yet. These are vendor-commissi
 - In a Cloud Security Alliance study commissioned by Zenity, [53% of organizations](https://cloudsecurityalliance.org/press-releases/2026/04/16/more-than-half-of-organizations-experience-ai-agent-scope-violations-cloud-security-alliance-study-finds) reported agents exceeding their intended permissions at least occasionally.
 - In a separate CSA study commissioned by Token Security, [82% reported finding AI agents they didn't know about](https://cloudsecurityalliance.org/press-releases/2026/04/21/new-cloud-security-alliance-survey-reveals-82-of-enterprises-have-unknown-ai-agents-in-their-environments), and only 21% had a formal process for decommissioning them.
 
-Scope violations are an authority failure, not an identity failure.
+Scope violations are an authority failure.
 
 ## What I'd do now
 

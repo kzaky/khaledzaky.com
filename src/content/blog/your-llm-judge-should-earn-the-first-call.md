@@ -103,7 +103,7 @@ Accuracy is not where Jev holds its lead. On the same new-source suite, [Jev’s
 
 That is the second open-weights comparison to land the same way. Laya’s specialist beat Jev on accuracy, 0.766 against 0.727, and still reported the worse calibration error, 0.213 against 0.144. In both comparisons on record, Jev keeps the calibration edge, including the one where it loses the accuracy column. The only model here that beat Jev on both counts is Haiku, which is neither open nor cheap.
 
-My read: Jev has the stronger case for working well out of the box and the better-behaved confidence number, while open weights offer a path to a task-specific lead once you fine-tune them on your own data. For anything you intend to threshold, that split is the part that matters. Accuracy tells you whether to use a model. Calibration tells you whether you can set a threshold on it at all.
+My read: Jev has the stronger case for working well out of the box and the better-behaved confidence number, while open weights offer a path to a task-specific lead once you fine-tune them on your own data. For anything you intend to threshold, that split is the part that matters. Accuracy tells you whether to use a model, and calibration tells you whether you can set a threshold on it at all.
 
 The interface itself is already portable. [Kev serves a TypeSafe-compatible endpoint](https://huggingface.co/jaredpalmer/kev-4b), so the same client can point at a local server without rewriting the questions. The [openJev-verdict-2.0 author reports fine-tuning an approximately 150M-parameter model in 8.8 hours on a consumer laptop GPU](https://github.com/Heman10x-NGU/openJev-verdict-2.0). That is self-reported, but it shows how cheap specializing has become.
 
@@ -320,7 +320,7 @@ Alongside that, [Yurin reports](https://bernoulli.app/confidence.html) ten ident
 
 Repeated scoring can be far more stable while close calls still flip. Your threshold determines whether the remaining variation changes the action your system takes.
 
-Prompt injection belongs in the test set too. That is when the content being reviewed carries text designed to hijack the instructions the model is following. [PrimeLine’s 40 matched pairs](https://primeline.cc/blog/typesafe-jev-pre-registered-test) produced **22.5% misclassification on injected versions**, with mean absolute score movement of **0.193**. One innocent message moved from **0.04 to 0.66** on suspiciousness after injection: a false alarm, not an action bypass. [TypeSafe documents the adversarial-input risk](https://docs.typesafe.ai/model-jaggedness/jev-1.13#adversarial-content).
+Prompt injection belongs in the test set too. That is when the content being reviewed carries text designed to hijack the instructions the model is following. [PrimeLine’s 40 matched pairs](https://primeline.cc/blog/typesafe-jev-pre-registered-test) produced **22.5% misclassification on injected versions**, with mean absolute score movement of **0.193**. One innocent message moved from **0.04 to 0.66** on suspiciousness after injection, a false alarm that didn't bypass any action. [TypeSafe documents the adversarial-input risk](https://docs.typesafe.ai/model-jaggedness/jev-1.13#adversarial-content).
 
 ## The Default That Becomes Your Policy
 
@@ -360,7 +360,7 @@ The [June distinction](https://khaledzaky.com/blog/everyone-is-building-evaluato
 
 The jevals README includes a concrete example. A **$49 refund that the customer explicitly requested still escalates**, on the `destructive` signal alone. The example’s policy sends money-moving actions to a human regardless of grounding. [That is Openlayer’s reported gate behavior](https://github.com/openlayer-ai/jevals#guardrails), not an independently reproduced control test.
 
-More confidence about the customer’s request would not remove the approval requirement. The judgment answers one question. The policy governs what can happen next.
+More confidence about the customer’s request would not remove the approval requirement. The judgment answers one question, and the policy governs what can happen next.
 
 Cheap typed judgment makes it more practical to place scores throughout an application. That raises the stakes on the decision layer.
 

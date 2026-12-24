@@ -10,7 +10,7 @@ description: "This is the fourth post in a series on agentic AI platforms. In Ma
 
 This is the fourth post in a series that started with why [agentic AI needs a platform mindset](https://khaledzaky.com/blog/agents-are-not-software), then explored how the conversation immediately went to identity and delegation, and then landed on the core claim: agents are not software, they are system actors.
 
-In March 2026, an IETF Internet-Draft landed that I think is a meaningful signal: [draft-klrc-aiagent-auth-00](https://datatracker.ietf.org/doc/html/draft-klrc-aiagent-auth-00), authored by [Pieter Kasselman](https://www.linkedin.com/in/pieter-kasselman-0259862/), [Jean-François Lombardo](https://www.linkedin.com/in/jflombardo/), [Yaroslav Rosomakho](https://www.linkedin.com/in/yaroslavrosomakho/), and [Brian Campbell](https://www.linkedin.com/in/bcampbell/). The document is titled 'AI Agent Authentication and Authorization.' It is an early draft, expires September 2026, and carries no IETF consensus yet. But the fact that it exists matters.
+In March 2026, an IETF Internet-Draft landed that I think is a meaningful signal: [draft-klrc-aiagent-auth-00](https://datatracker.ietf.org/doc/html/draft-klrc-aiagent-auth-00), authored by [Pieter Kasselman](https://www.linkedin.com/in/pieter-kasselman-0259862/), [Jean-François Lombardo](https://www.linkedin.com/in/jflombardo/), [Yaroslav Rosomakho](https://www.linkedin.com/in/yaroslavrosomakho/), and [Brian Campbell](https://www.linkedin.com/in/bcampbell/). The document is titled 'AI Agent Authentication and Authorization.' It is an early draft, expires September 2026, and carries no IETF consensus yet. It still helps that it exists.
 
 Here are my reflections.
 
@@ -56,7 +56,7 @@ Organizations still wiring agents through shared API keys are already behind whe
 
 **AIMS as a conceptual stack.** The layered model (identifier → credentials → attestation → provisioning → authentication → authorization → observability → policy → compliance) is a useful frame. I have been thinking toward something like this, but without a clean vocabulary for it.
 
-The AIMS model gives a shared language. Not because the draft will become an RFC unchanged. Because having a name for the thing helps teams have the right conversations.
+The AIMS model gives a shared language. I don't expect the draft to become an RFC unchanged, but having a name for the thing helps teams have the right conversations.
 
 **Transaction tokens for agent chains.** This one deserves more attention than it usually gets. In a multi-agent system, you have authority propagating across hops. Agent A gets an access token from the user, then calls Agent B, which in turn calls a service.
 
@@ -76,7 +76,7 @@ This draft is evidence of that happening. WIMSE, SPIFFE, OAuth Token Exchange, T
 
 ![Agent Identity &amp; Authorization Framework](/postimages/charts/the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means-diagram-3.svg)
 
-That is how internet standards usually work. HTTP existed before REST. OAuth existed before it became the default for API authorization. The primitive arrives first. The integration pattern gets specified second. Adoption follows.
+That is how internet standards usually work. HTTP existed before REST. OAuth existed before it became the default for API authorization. The primitive arrives first, the integration pattern gets specified second, and adoption follows.
 
 For agent identity and authorization, the primitives are here. The integration patterns are being written now. The draft-klrc-aiagent-auth is an early version of that specification work.
 

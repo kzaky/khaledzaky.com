@@ -109,8 +109,8 @@ Five priorities, in order of what you can act on now:
 
 ## Where This Leaves the Series
 
-The decision engine I described last week needs identity to function, not as a feature integration but as the layer that makes authority fields resolvable, quarantine decisions enforceable, and delegation depth visible. The [runtime contract](https://khaledzaky.com/blog/the-missing-runtime-contract-between-ai-evals-and-ai-governance/) can't be explicit about who holds override authority if "who" isn't a cryptographically verifiable answer.
+To function, the decision engine I described last week needs identity as the layer that makes authority fields resolvable, quarantine decisions enforceable, and delegation depth visible. The [runtime contract](https://khaledzaky.com/blog/the-missing-runtime-contract-between-ai-evals-and-ai-governance/) can't be explicit about who holds override authority if "who" isn't a cryptographically verifiable answer.
 
 The industry is far enough along to build concretely within a single trust domain. Not far enough to claim cross-domain delegation is solved. That's the honest position, and it's more useful than either silence or overclaiming.
 
-*The governance stack isn't broken. It was built on an assumption nobody wrote down. Now you can write it down.*
+The governance stack was built on an assumption nobody wrote down, and now you can write it down.

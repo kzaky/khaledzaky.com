@@ -81,4 +81,4 @@ If you are running a similar agent setup, here is what I would prioritize:
 
 ---
 
-*All of these changes were made, tested, and deployed in a single evening session. Total cost of the upgrades: $0.00 (Tavily free tier, Bedrock pay-per-use, everything else serverless). The agent wrote and published a separate post tonight using the new pipeline, with real citations and zero manual intervention after approval.*
+All of these changes were made, tested, and deployed in a single evening session, at a total upgrade cost of $0.00 (Tavily free tier, Bedrock pay-per-use, everything else serverless). Using the new pipeline, the agent wrote and published a separate post tonight with real citations and zero manual intervention after approval.

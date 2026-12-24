@@ -21,7 +21,7 @@ I want to start with a concession, because the easy move is to dunk on the tooli
 
 The tooling landscape has genuinely converged on these capabilities. Tools like LangSmith, Braintrust, Langfuse, and MLflow each approach them differently, with different center-of-gravity assumptions, different deployment models, and different integration patterns. I'm not here to rank them or score them. I find the diversity of approaches genuinely interesting, and I think the right tool for a given team depends heavily on where they are and what they're optimizing for. What I want to explore is what all of them share: a category boundary that matters more than any feature-level difference between them.
 
-That convergence is useful. It also makes the eval stack look like the governance platform. It isn't.
+That convergence is useful, but it also makes the eval stack look like the governance platform, which it isn't.
 
 ![Eval Stack](/postimages/charts/the-evaluation-stack-is-not-the-governance-platform-diagram-1.svg)
 
@@ -43,7 +43,7 @@ The questions a governance layer has to answer:
 
 The eval stack supports parts of this, but it doesn't own the regulated decision model end-to-end. Not as a failure of the tools, as a category boundary. The tools were built to help engineers ship better AI systems. They weren't built to be the system of record for an enterprise's risk posture on AI.
 
-That distinction is the post.
+That's what this post is about.
 
 
 
@@ -59,7 +59,7 @@ An eval result is a signal. A governance platform turns that signal into a decis
 
 None of those decisions emerge from the eval result alone. They emerge from the eval result combined with the risk tier, the policy mapping, the approval state, the change-class routing logic, and the named role authorized to execute the action. That assembly is governance. The eval stack feeds it.
 
-This is also the layer where most platform programs underbuild. Running the eval is the visible work. Wiring the eval result into a graded set of runtime actions, with named decision authority and defensible evidence, is the invisible work. The visible work gets shipped. The invisible work gets postponed until risk asks where it lives.
+This is also the layer where most platform programs underbuild. Running the eval is the visible work. Wiring the eval result into a graded set of runtime actions, with named decision authority and defensible evidence, is the invisible work. The visible work gets shipped, and the invisible work gets postponed until risk asks where it lives.
 
 
 
@@ -80,7 +80,7 @@ LLM-as-judge is useful. It's also a measurement instrument with documented failu
 - *Judge versioning and regression testing:* the judge is treated as code; when the judge changes, eval results from the previous version aren't directly comparable
 - *Evidence of how the score was produced:* judge identity, version, prompt, temperature, ensemble configuration, and calibration state recorded alongside every score
 
-The framing that follows is straightforward: the judge is part of the system under governance. It needs versioning, calibration, independence rules, human baselines, deterministic checks, and monitoring. A governance platform that records eval scores without recording the judge that produced them is recording opinions, not evidence.
+The framing that follows is straightforward: the judge is part of the system under governance. It needs versioning, calibration, independence rules, human baselines, deterministic checks, and monitoring. A governance platform that records eval scores without recording the judge that produced them is recording opinions.
 
 The question isn't whether Claude can judge Claude. The question is whether that judgment is independent enough to be admissible as governance evidence. In my experience, same-family judgment is rarely sufficient on its own for any control that matters.
 
@@ -190,4 +190,4 @@ I want to be careful not to overstate this as a criticism of any particular vend
 - Identify which governance objects are missing: certification gates, exception workflows with expiry, three-owner accountability records, evidence-pack assembly. The build/buy boundary above is a reasonable starting checklist.
 - If you're inheriting MLflow or another pre-LLM eval infrastructure, be explicit about the gap between what it was built for and what LLM-native governance requires before extending it.
 
-*The eval stack is real. The governance layer above it still has to be built.*
+The eval stack is real, and the governance layer above it still has to be built.

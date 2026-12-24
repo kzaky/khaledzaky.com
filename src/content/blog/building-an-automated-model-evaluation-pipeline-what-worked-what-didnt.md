@@ -216,7 +216,7 @@ export AWS_SECRET_ACCESS_KEY=$(echo $CREDS | jq -r .Credentials.SecretAccessKey)
 export AWS_SESSION_TOKEN=$(echo $CREDS | jq -r .Credentials.SessionToken)
 ```
 
-It works. It is not CI/CD friendly. A production solution needs dedicated service roles with programmatic access, not human credentials with MFA tokens.
+It works. It is not CI/CD friendly. A production solution needs dedicated service roles with programmatic access.
 
 **Custom evaluation rubrics have limits.** Bedrock's built-in metrics cover accuracy, toxicity, coherence, and relevance. They do not cover PII detection scoring or JSON schema validation, which are two of my eight evaluation dimensions. For those, you need custom Lambda evaluators, potentially backed by [AWS Comprehend](https://aws.amazon.com/comprehend/) for entity recognition or custom validation logic for structured output. The architecture supports plugging these in. I have not built them yet.
 
@@ -230,7 +230,7 @@ It works. It is not CI/CD friendly. A production solution needs dedicated servic
 
 Three things anchored this build.
 
-**Do not wait for the vendor.** The Bedrock SDK gap could have been a project-ending blocker. Instead, it became a forcing function for better architecture. By mocking at the right abstraction layer, I proved the full pipeline without depending on a single vendor API timeline. When that API ships, the migration is a swap, not a rewrite. Design for the interface you need, not the one that is available today.
+**Do not wait for the vendor.** The Bedrock SDK gap could have been a project-ending blocker. Instead, it became a forcing function for better architecture. By mocking at the right abstraction layer, I proved the full pipeline without depending on a single vendor API timeline. When that API ships, the migration is a simple swap. Design for the interface you need, not the one that is available today.
 
 **Automation in regulated environments demands precision, not approximation.** The template rebuild was humbling. My first instinct was to generate something "good enough" and iterate later. That instinct was wrong. In governance contexts, the structure of the document is as regulated as its content. The section numbering matters. The appendix order matters. If you are automating in a regulated domain, match the template exactly or do not bother.
 

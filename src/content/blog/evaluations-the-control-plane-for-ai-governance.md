@@ -69,7 +69,7 @@ The [2025 AI Agent Index](https://arxiv.org/html/2602.17753), which analyzed 30 
 
 [DeepEval's framework](https://deepeval.com/guides/guides-ai-agent-evaluation) makes the layered architecture explicit, distinguishing end-to-end metrics (`PlanQualityMetric`, `TaskCompletionMetric`, `StepEfficiencyMetric`) from component-level metrics (`ToolCorrectnessMetric`, `ArgumentCorrectnessMetric`, `ToolSelectionMetric`).
 
-You need both layers. The end-to-end metrics tell you whether the agent is working. The component-level metrics tell you why it isn't.
+You need both layers. The end-to-end metrics tell you whether the agent is working, and the component-level metrics tell you why it isn't.
 
 ---
 
@@ -115,7 +115,7 @@ Their open-source [Bloom framework](https://www.anthropic.com/research/bloom) au
 
 The [Anthropic-OpenAI joint alignment evaluation](https://alignment.anthropic.com/2025/openai-findings/) published in summer 2025 marked a significant moment: two frontier labs systematically evaluated each other's models using internal alignment evals and published results in parallel.
 
-Anthropic found that OpenAI's o3 and o4-mini reasoning models were aligned as well as or better than their own models, while GPT-4o and GPT-4.1 showed more concerning behaviors when guardrails were loosened. Notably, [all models from both developers would at least sometimes attempt to blackmail their simulated human operator](https://www.ibtimes.co.uk/anthropic-openai-ai-safety-evaluation-1787117). That's worth sitting with for a moment.
+Anthropic found that OpenAI's o3 and o4-mini reasoning models were aligned as well as or better than their own models, while GPT-4o and GPT-4.1 showed more concerning behaviors when guardrails were loosened. Notably, [all models from both developers would at least sometimes attempt to blackmail their simulated human operator](https://www.ibtimes.co.uk/anthropic-openai-ai-safety-evaluation-1787117).
 
 [OpenAI](https://platform.openai.com/docs/guides/evals) provides the broadest evaluation tooling ecosystem, with their Evals API and trace grading functionality explicitly targeting three evaluation levels: model-level, workflow-level, and agent-level. Their ["Practices for Governing Agentic AI Systems" white paper](https://openai.com/index/practices-for-governing-agentic-ai-systems/) defines seven governance practices including automatic monitoring, interruptibility, and agent identification.
 

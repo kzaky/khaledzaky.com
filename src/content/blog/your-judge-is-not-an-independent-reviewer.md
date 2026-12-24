@@ -17,7 +17,7 @@ description: "Language models miss nearly a third of their own errors when self-
 
 [Researchers](https://arxiv.org/abs/2605.21537) ran 1,980 real code modernization jobs across 11 production language models from 7 different families. Legacy Python 2 in, modern Python 3 out. Then they checked every output against a behavioral oracle to find the cases where the rewrite silently changed what the code actually did. Then they asked each model to review its own work.
 
-The models missed 31.7% of their own semantic drift. Their own, not some other model's.
+The models missed 31.7% of the semantic drift they'd produced themselves.
 
 
 
@@ -33,13 +33,13 @@ In my [last post](https://khaledzaky.com/blog/verification-is-a-budget-not-a-def
 
 I wrote one sentence in that post and moved on too quickly: using an LLM to certify an LLM is asking a probabilistic system to vouch for a probabilistic system. This post is what happens when you take that sentence seriously.
 
-Most enterprise AI evaluation today rests on an LLM judge. The judge produces a score. The score goes on a dashboard. The dashboard becomes the evidence that the system was validated. And when a second line of defence reviewer eventually asks how you know the system works, that dashboard is the answer.
+Most enterprise AI evaluation today rests on an LLM judge. The judge produces a score, the score goes on a dashboard, and the dashboard becomes the evidence that the system was validated. And when a second line of defence reviewer eventually asks how you know the system works, that dashboard is the answer.
 
 Now read what OSFI's [Guideline E-23](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027-letter) expects, effective May 1, 2027. Functional separation between model developers, model owners, and independent reviewers. Independent assessment of whether a model is properly specified, working as intended, and fit for purpose. Documentation with enough detail to establish that validation was genuine.
 
 If your validation evidence is a score produced by a model closely related to the model being validated, you haven't built independent review. You've built a self-attestation exercise with better graphics.
 
-Anyone who has worked in access control already knows this pattern. **Separation of duties** governs it: you don't let the same principal both request and approve. The rule holds regardless of whether the principal is trustworthy, because the architecture has to demonstrate independence rather than assume it. Independence lives in the arrangement itself, whatever the intent behind it.
+Anyone who has worked in access control already knows this pattern. **Separation of duties** governs it: you don't let the same principal both request and approve. The rule holds regardless of whether the principal is trustworthy, because the architecture has to demonstrate independence.
 
 ![Self-Review Architecture](/postimages/charts/your-judge-is-not-an-independent-reviewer-diagram-1.svg)
 
@@ -101,7 +101,7 @@ That turned into a longer back and forth with [Navpreet Kaur](https://www.linked
 
 This next part belongs in a budget conversation.
 
-In the last post I priced verification in tokens and milliseconds. That was incomplete. The dominant cost of a trustworthy judge isn't the judge. It's the humans required to establish that the judge is trustworthy, and unlike the judge, that cost recurs.
+In the last post I priced verification in tokens and milliseconds. That was incomplete. The dominant cost of a trustworthy judge is the humans required to establish that the judge is trustworthy, and unlike the judge, that cost recurs.
 
 The market rates as of mid-2026 are public and they're not small, though the figures below come from vendors selling annotation services rather than from peer-reviewed work, so treat them as directional. [Generalist annotators run roughly $15 to $35 an hour](https://labelstud.io/learningcenter/when-generalist-annotators-arent-enough/). At the top end, expert-tier contract work runs up to $130 to $300 an hour for [board-certified specialists in medicine and law](https://www.lxt.ai/blog/data-annotation-outsourcing/), because you're paying a physician to write a grounded clinical answer or a tax attorney to work a multi-jurisdiction edge case. [One reported figure puts roughly 600 high-quality RLHF annotations](https://labelyourdata.com/articles/how-to-evaluate-ai-trainers) at around $60,000, which was approximately 167 times the compute cost of the training run they supported.
 
@@ -135,7 +135,7 @@ There's one more result, and it undercuts the assumption that better judges woul
 
 [A 2026 study of production multi-turn transaction agents](https://arxiv.org/abs/2606.10315) examined why a capable LLM gate misses so many real defects. Perception wasn't the problem: the judge frequently saw the issue. The rubric simply had no axis to record it, so a guardrail or state-tracking violation got filed under something like brand voice in 113 of 114 cases. The shipping gate was wired only to hard assertions and hangs, leaving the rubric disconnected, so across 220 rounds that produced 125 raw notes, zero rounds failed the gate.
 
-The judge produced 125 signals. The gate acted on none of them.
+The judge produced 125 signals, and the gate acted on none of them.
 
 I've been making a version of this argument across this [entire series](https://khaledzaky.com/blog/evaluations-guardrails-and-governance-are-different-things/): a signal without a defined action is an alert rather than governance. That study is the empirical version of it. The vocabulary the judge was given, and the gate it was wired to, were the actual weak link, not the judge itself.
 
@@ -147,7 +147,7 @@ In the budget post I argued you climb the substrate ladder because higher rungs 
 
 An LLM judge carries a permanent **calibration liability**. To trust it you need human labels, and to keep trusting it you need human labels again, quarterly, forever, with the gold set refreshed and the agreement statistics recomputed and the drift monitored. A deterministic rule doesn't need any of that. Neither does a formal policy check. Their trustworthiness has nothing to do with someone measuring their agreement with humans. It comes from the fact that they can't vary.
 
-Climbing the ladder doesn't just buy you assurance. It retires a recurring human cost. For any check that's specifiable, that changes the payback maths considerably.
+Climbing the ladder buys you assurance and retires a recurring human cost. For any check that's specifiable, that changes the payback maths considerably.
 
 ## What To Do
 
@@ -158,4 +158,4 @@ Climbing the ladder doesn't just buy you assurance. It retires a recurring human
 5. **Put calibration in the budget as a recurring human line item**, with a named sourcing model per risk tier. If it is not budgeted it will not happen, and an uncalibrated judge is worse than no judge because it produces evidence.
 6. **Wire the rubric to the gate.** If your judge can record a concern that cannot fail a release, you have built an alerting system and called it governance.
 
-The models in that study weren't broken. They did precisely what their architecture asked of them. That's the point this whole post has been building toward: independence is an architectural property, not a prompting outcome.
+The models in that study weren't broken. They did precisely what their architecture asked of them. Independence is an architectural property, and prompting won't get you there.

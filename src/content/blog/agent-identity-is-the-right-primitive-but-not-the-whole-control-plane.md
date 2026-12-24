@@ -33,7 +33,7 @@ Agent identity is roughly at the per-application-password stage of that arc. Cla
 
 The [OpenID Foundation's whitepaper on Identity Management for Agentic AI](https://openid.net/wp-content/uploads/2025/10/Identity-Management-for-Agentic-AI.pdf) makes this explicit, warning that "agent identity fragmentation" across proprietary systems will "reduce developer velocity" and "compromise security by creating multiple security models."
 
-This is also why I keep coming back to the same claim: that agent identity isn't IAM plumbing, it's the substrate that makes governance enforceable. I've [written before](https://khaledzaky.com/blog/agents-are-not-software/) that agents aren't software, they're system actors, and that without a known runtime actor your policies, risk tiers, evaluations, dashboards, and approvals stay advisory. The runtime can't enforce something it can't attribute.
+This is also why I keep coming back to the same claim: that agent identity is the substrate that makes governance enforceable. I've [written before](https://khaledzaky.com/blog/agents-are-not-software/) that agents aren't software, they're system actors, and that without a known runtime actor your policies, risk tiers, evaluations, dashboards, and approvals stay advisory. The runtime can't enforce something it can't attribute.
 
 The single question every agentic system needs to answer for any meaningful action is: **who acted, for whom, under what authority, for what task, through which tools, under which policy decision, and with what evidence left behind.**
 
@@ -60,7 +60,7 @@ Which is why the future overlay Anthropic describes, where the agent's scope **a
 
 Enterprise agent access should sit at the *intersection* of agent identity, requesting-user authority, task scope, data and tool policy, runtime risk, and session constraints. That's delegated authority management: the OAuth lesson, arriving for agents.
 
-The clean way to say it: agent identity is the badge. Delegated authority is the rule about which doors that badge opens, for whom, in which room, and for how long. Anthropic shipped the badge. The enterprise still needs the rules engine around it.
+I think of agent identity as the badge. Delegated authority is the rule about which doors that badge opens, for whom, in which room, and for how long. Anthropic shipped the badge. The enterprise still needs the rules engine around it.
 
 ![People ignore 96% of their access and an AI agent will not. Faced with 25 doors, a person opens one and an agent tries them all. A badge says who it is, but it should not open every door. The 96% figure is from Oso and the 25 doors are an illustration.](/postimages/charts/agent-identity-is-the-right-primitive-but-not-the-whole-control-plane-scene-1.svg)
 
