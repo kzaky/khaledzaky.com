@@ -1658,7 +1658,11 @@ def _record_edit(why, before, after):
 _REWORD_RULES = """- Say the same thing: same claim, same strength, same direction, in his plain spoken voice.
 - Fix the shape, not the punctuation. Swapping a full stop for a comma, "while" or "whereas" everywhere is not a
   fix. Fold the smaller point into the bigger one, or cut the sentence that only repeats it.
-- For a "not X, it's Y" contrast, say Y directly and fold X in only if a reader really believes X.
+- For any "not X, it's Y" or "Y, not X" contrast, say Y and drop X. "Y, not X", "Y rather than X" and "Y instead of X"
+  are the same tell, so never trade one for another. "Human oversight is not a checkbox. It is a routing problem."
+  becomes "Human oversight is a routing problem." If X is a view readers really hold, leave that id out.
+- For a line that announces importance ("that distinction matters more than it sounds"), cut it or give the reason.
+- For a bold punchline, make it a plain sentence, or fold it into the one before.
   "The question isn't what the check does. It's what happens after it fires." becomes
   "What matters is what happens after the check fires."
 - Never longer than the original by more than a few words. If you can't make it better, leave that id out.
@@ -1680,7 +1684,9 @@ def _review_rewordings(edits):
     items = "\n\n".join(f"[{i}] WAS: {edits[k][0]}\nNOW: {edits[k][1]}" for i, k in enumerate(keys))
     prompt = f"""An editor reworded paragraphs from one author's blog to make them sound less AI-written. Be the hard reviewer.
 Keep a rewording only if BOTH are true:
-1. It means exactly the same: nothing added, dropped, softened, or newly linked as cause, condition or contrast.
+1. It means the same: nothing added, softened, or newly linked as cause, condition or contrast, and no fact dropped.
+   Dropping the rejected half of a contrast ("not X"), bold type, or a line that only announces importance is fine,
+   unless that half told the reader something they would now get wrong.
 2. It reads as plain, natural prose. Turn it down if it is clumsy, a run-on, harder to follow, or loses an idiom
    or detail that sounds like a real person talking.
 Readers complained about the punchy style, so losing a beat, a punchline, a parallel, terseness, drama or emphasis
@@ -1753,8 +1759,9 @@ Reply with JSON only: {{"edits": [{{"id": 0, "text": "the reworded paragraph"}}]
             if not isinstance(i, int) or isinstance(i, bool) or not 0 <= i < len(todo) or not isinstance(text, str):
                 continue
             t = todo[i]
-            reversal = any("reversal" in x or "not X" in x for x in t["issues"]) or bool(_gate.contrasts(t["text"]))
-            problem = _gate.reword_problem(t["text"], text, dropping_reversal=reversal)
+            reversal = any("reversal" in x or "not X" in x for x in t["issues"]) or bool(_gate.contrast_family(t["text"]))
+            contrast = any("not X" in x or "X, not Y" in x for x in t["issues"])
+            problem = _gate.reword_problem(t["text"], text, dropping_reversal=reversal, fixing_contrast=contrast)
             if problem:
                 refused[t["text"]] = problem
                 continue
