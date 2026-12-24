@@ -6,13 +6,13 @@ categories: ["ai", "leadership"]
 description: "The response to my platform mindset post surprised me. The conversation went straight to identity, authorization, and delegation. Here is what I learned and where I think the field is heading."
 ---
 
-**TL;DR:** The response to my last post surprised me, not because of agreement or disagreement, but because of *where* the conversation immediately went. Identity. Authorization. Delegation. Trust. The industry is already past "what can agents do" and is asking "how should agents be allowed to act." This post captures what I learned from that conversation and where I think the field is heading.
+**TL;DR:** The response to my last post surprised me, not because of agreement or disagreement, but because of *where* the conversation immediately went, which was identity, authorization, delegation and trust. The industry is already past "what can agents do" and is asking "how should agents be allowed to act." This post captures what I learned from that conversation and where I think the field is heading.
 
 ---
 
 When I wrote [*Why Agentic AI Needs a Platform Mindset*](https://khaledzaky.com/blog/why-agentic-ai-needs-a-platform-mindset), I expected discussion. What I did not expect was how quickly that discussion moved deeper.
 
-The reaction was not really about the platform framing itself. It was about the layer underneath it. Almost immediately, practitioners started raising identity, authorization, delegation, and trust as the real open problems. Not as adjacent concerns. As the core of the challenge.
+The reaction was not really about the platform framing itself. It was about the layer underneath it. Almost immediately, practitioners started raising identity, authorization, delegation, and trust as the real open problems. They saw these as the core of the challenge.
 
 That tells me something.
 
@@ -22,7 +22,7 @@ The industry is already moving past what agents can do and toward how agents sho
 
 Over the past week I have been genuinely grateful to see leaders like [Pamela Dingle](https://www.linkedin.com/posts/pameladingle_why-agentic-ai-needs-a-platform-mindset-activity-7431399561849565184--HLG?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAPLMcsB7-ticCIP9S0tUybqwwYueCqJoh0) and [Sarah Cecchetti](https://www.linkedin.com/feed/update/urn:li:activity:7432495876998111232/) engage with the post and push the conversation forward.
 
-Pamela made a point that resonated strongly: we largely understand the conceptual problems now. The harder work is identifying the concrete protocols and primitives that make agent systems safe, operable, and governable from an identity perspective. Not more frameworks. Actual primitives.
+Pamela made a point that resonated strongly: we largely understand the conceptual problems now. The harder work is identifying the concrete protocols and primitives that make agent systems safe, operable, and governable from an identity perspective. What we need now is actual primitives.
 
 Sarah extended that into implementation reality, sharing work modeling an agent's world using Cedar policies and explicit authorization boundaries. That is someone working through what policy-as-code actually looks like when the actor is an agent.
 
@@ -40,11 +40,11 @@ Here is the part that trips people up when they first approach this.
 
 Agents do not behave like traditional applications. They operate on behalf of users. They move across systems. They invoke tools. They make chained decisions under changing context, often without a human in the loop for each step.
 
-Traditional authentication and authorization models assumed relatively stable actors. A human signs in. A service calls an API. Permissions remain predictable.
+Traditional authentication and authorization models assumed relatively stable actors, where a human signs in, a service calls an API and permissions remain predictable.
 
 Agents introduce something different: **delegated autonomy**.
 
-We are no longer only granting access. We are granting authority to act.
+We used to grant access, and now we are also granting authority to act.
 
 That is a meaningful distinction. What we are building starts to look less like application security and more like a delegation system for autonomous actors. The mental model shift required here is significant, and most enterprise security and identity frameworks have not caught up yet.
 
@@ -52,7 +52,7 @@ That is a meaningful distinction. What we are building starts to look less like 
 
 One of the strongest signals right now is that similar building blocks are emerging independently across standards communities, open source ecosystems, and enterprise platform teams.
 
-Not as a coordinated effort. More like parallel evolution toward the same structural needs.
+It's not happening as a coordinated effort and looks more like parallel evolution toward the same structural needs.
 
 Some recurring patterns:
 
@@ -64,7 +64,7 @@ Some recurring patterns:
 - **Evaluation systems:** continuous evals becoming core infrastructure for validating behavior, safety, and reliability over time
 - **Platform abstractions:** SDK and control-plane layers encapsulating identity, authorization, evaluation, and execution safety so every team does not rebuild the same safeguards from scratch
 
-None of these pieces alone defines an agent platform. Together, they start to resemble one.
+None of these pieces alone defines an agent platform, but together they start to resemble one.
 
 ![The agent platform stack is converging: seven building blocks emerging independently](/postimages/charts/conversation-after-converging-stack.svg)
 
@@ -121,9 +121,9 @@ Agent ecosystems are unlikely to standardize around products.
 
 They will standardize around protocols and primitives.
 
-Vendors will build experiences. Frameworks will continue to evolve rapidly. But durable systems tend to form around shared foundations: identity, authorization, observability, evaluation, and governance. The history of the internet makes this case pretty well. HTTP, OAuth, and TLS are not products. They are primitives that made an entire ecosystem possible.
+Vendors will build experiences. Frameworks will continue to evolve rapidly. But durable systems tend to form around shared foundations: identity, authorization, observability, evaluation, and governance. The history of the internet makes this case pretty well, with HTTP, OAuth, and TLS as primitives that made an entire ecosystem possible.
 
-The agentic layer is going to need its equivalents. We are early, but the convergence is visible.
+We are early, but the convergence is visible, and the agentic layer is going to need its equivalents.
 
 ## Next Steps
 

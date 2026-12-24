@@ -15,9 +15,9 @@ My 7-pass AI blog pipeline had been silently skipping two audit passes for month
 
 ## The Bug That Looked Like Success
 
-The citation audit had been running on every post for weeks. It never flagged anything. Turns out, it had never actually finished.
+The citation audit had been running on every post for weeks without flagging anything, and it turns out it had never actually finished.
 
-The pipeline was healthy by every observable metric. CloudWatch showed Lambda successes. No exceptions. No retries. Posts were publishing on schedule.
+The pipeline was healthy by every observable metric. CloudWatch showed Lambda successes with no exceptions and no retries, and posts were publishing on schedule.
 
 But the audits were doing nothing. And the pipeline had no way to tell the difference.
 
@@ -41,7 +41,7 @@ The citation and voice audits sat at passes 5 and 6. The insight audit at pass 7
 
 Three passes on Haiku. The decision made sense when I built it. Haiku is fast, cheap, and more than capable of reading a draft and applying targeted corrections.
 
-The problem wasn't the model. It was the token budget, on two of those three passes.
+The problem on two of those three passes was the token budget.
 
 ![7-Pass Blog Pipeline](/postimages/charts/the-silent-failure-mode-in-multi-pass-llm-pipelines-when-your-model-runs-out-of-tokens-and-says-nothing-diagram-1.svg)
 
@@ -58,7 +58,7 @@ The contract for both audit passes was simple:
 
 The summary marker served two purposes. It gave me a human-readable audit trail, and it acted as a completion signal. My fallback logic read: if the marker isn't present in the output, return the original draft unchanged.
 
-The intent was sound. If the model produced garbage or returned an empty response, I wanted the pipeline to degrade gracefully rather than corrupt the document.
+The intent was sound. If the model produced garbage or returned an empty response, I wanted the pipeline to degrade gracefully and keep the document intact.
 
 What I didn't account for was the case where the model produces a perfectly valid, partial output and then runs out of tokens before reaching the marker.
 
@@ -68,11 +68,11 @@ What I didn't account for was the case where the model produces a perfectly vali
 
 Here's the mechanism. A finished post runs somewhere between 1,500 and 2,500 words. The audit pass needs to read all of that, apply corrections inline, and then output the full corrected draft plus the summary marker. On any post of realistic length, that output easily exceeds `4096` tokens.
 
-So the model would start writing the corrected draft, get most of the way through, and then stop. Mid-sentence, sometimes. No error. No warning. Just a clean, truncated response.
+So the model would start writing the corrected draft, get most of the way through, and then stop, sometimes mid-sentence. There was no error and no warning, just a clean, truncated response.
 
 My fallback logic would then check for the summary marker, find nothing, and return the original draft unchanged.
 
-From the pipeline's perspective, everything worked. Lambda returned `200`. The document passed through. No alarms fired.
+From the pipeline's perspective, everything worked. Lambda returned `200`, and the document passed through with no alarms fired.
 
 From a correctness perspective, the audit had never run.
 
@@ -80,7 +80,7 @@ From a correctness perspective, the audit had never run.
 
 This is a **silent correctness failure**, where the output is structurally valid but semantically incomplete, and the surrounding logic has no way to distinguish it from a deliberate no-op.
 
-The failure mode is worth naming clearly because it doesn't show up in the usual taxonomy of LLM failure modes. Most discussions focus on what the model says. This one is about what the model never got to say.
+The failure mode is worth naming clearly because it doesn't show up in the usual taxonomy of LLM failure modes. Most discussions focus on what the model says, and this one is about output that never arrived.
 
 ---
 
@@ -102,7 +102,7 @@ if SUMMARY_MARKER not in model_output:
     return {"status": "incomplete", "draft": original_draft}
 ```
 
-That single change means a truncation event is now observable. It shows up in CloudWatch as a warning. It doesn't silently degrade into a pass.
+That single change means a truncation event is now observable as a warning in CloudWatch and doesn't silently degrade into a pass.
 
 ---
 
@@ -126,9 +126,9 @@ The underlying pattern: fixing one Haiku-on-wrong-task problem immediately surfa
 
 ## How I Found It
 
-I found this during a dry run, which is something I do periodically on the pipeline: trigger it with a test topic and watch CloudWatch Logs in real time rather than waiting for a finished post.
+I found this during a dry run, which is something I do periodically on the pipeline: trigger it with a test topic and watch CloudWatch Logs in real time.
 
-The dry run is underrated for LLM pipelines. You can't unit test prompt quality. You can't write an assertion that checks whether the voice audit actually caught a style violation. But you can verify the plumbing. You can watch each pass execute, check that the output length is non-trivial, and confirm that the markers you're depending on are actually present in the output.
+The dry run is underrated for LLM pipelines. You can't unit test prompt quality or write an assertion that checks whether the voice audit actually caught a style violation, but you can verify the plumbing. You can watch each pass execute, check that the output length is non-trivial, and confirm that the markers you're depending on are actually present in the output.
 
 In this case, watching the logs in real time made the pattern obvious immediately. The audit Lambda was completing in under a second (a signal that something was off), and the output length was consistently short relative to the input.
 
@@ -139,7 +139,7 @@ If I had been relying on post-hoc log analysis, I might have missed it for longe
 
 ## The Broader Lesson
 
-Every pass in a multi-pass pipeline has a **contract**: a set of conditions that define whether the pass actually did its job. Lambda returning `200` isn't that contract. It's a liveness check, not a correctness check.
+Every pass in a multi-pass pipeline has a **contract**: a set of conditions that define whether the pass actually did its job. Lambda returning `200` isn't that contract, because it only tells you the function finished.
 
 For passes that transform a document, the contract includes things like:
 
@@ -168,4 +168,4 @@ If you're building a multi-pass LLM pipeline, here's what I'd check:
 - **Run dry runs on real-length content.** Test with posts at the upper end of your expected length range, not just short examples that fit comfortably within any budget.
 - **Treat missing completion markers as errors, not no-ops.** A marker-not-found condition should produce a warning log and a flagged document, not a silent pass-through.
 
-*The pipeline had been running cleanly for months. The audits had never actually run. Sometimes the most expensive bugs are the ones that never crash.*
+*The pipeline had been running cleanly for months. The audits had never actually run.*

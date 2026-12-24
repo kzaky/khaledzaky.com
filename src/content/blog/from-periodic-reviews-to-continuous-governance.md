@@ -23,9 +23,9 @@ Most enterprises still approach AI governance with a structure that looks roughl
 
 That model worked reasonably well for earlier machine learning systems. Traditional models were relatively static. They were trained, validated, deployed, and then monitored periodically.
 
-Modern AI systems are different. Behavior changes with prompts, context, retrieved data, tool outputs, and system interactions. **Agent systems add more complexity because they can plan actions, call tools, and modify system state.**
+Modern AI systems are different. Behavior changes with prompts, context, retrieved data, tool outputs, and system interactions, and agent systems add more complexity because they can plan actions, call tools, and modify system state.
 
-Exhaustive pre-deployment testing is not possible. Governance cannot rely on static checkpoints anymore. **It has to operate continuously.**
+Exhaustive pre-deployment testing is not possible. Governance cannot rely on static checkpoints anymore and has to operate continuously.
 
 ## The Shift from Review Cycles to Continuous Governance
 
@@ -48,7 +48,7 @@ Not because governance frameworks require it, but because operating AI systems a
 
 ## Evaluation Becomes Part of the Software Lifecycle
 
-Evaluation used to be thought of primarily as model testing. **Increasingly it is becoming a governance discipline.**
+Evaluation used to be thought of primarily as model testing, and it is increasingly becoming a governance discipline.
 
 Evaluation pipelines now run continuously during development and deployment. They test things like:
 
@@ -115,4 +115,4 @@ For years, governance in technology was largely procedural. AI is pushing it tow
 
 Policies still matter. Risk frameworks still matter. But the organizations that will scale AI safely are the ones that embed controls directly into their platforms. If agents are actors inside our systems, governance becomes the control plane that supervises them.
 
-*And like most control planes, it has to run continuously. The teams building it that way now will not notice it is there. Everyone else will.*
+And like most control planes, it has to run continuously.

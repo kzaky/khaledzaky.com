@@ -27,22 +27,22 @@ The useful mental model is this: your team has a finite verification budget. It'
 
 In my experience, the cost of verification follows a saturation curve. The first hour of review on a high-risk AI output catches real problems. By the fifth hour you are flagging formatting nits, and every hour after that catches nothing while quietly eroding reviewer trust in the process.
 
-The software QA world treats this as a major line item rather than an afterthought. [One software-testing cost model](http://www.iceaaonline.com/wp-content/uploads/2014/03/Software-Test-Cost-and-ROI-Galorath-Feb-14-Hunt.pdf) assumes internal testing represents roughly 30 percent of total software development cost. The precise number varies significantly by project, but the broader point holds: verification is a major engineering investment, and it deserves the same allocation discipline as any other budget.
+The software QA world treats this as a major line item. [One software-testing cost model](http://www.iceaaonline.com/wp-content/uploads/2014/03/Software-Test-Cost-and-ROI-Galorath-Feb-14-Hunt.pdf) assumes internal testing represents roughly 30 percent of total software development cost. The precise number varies significantly by project, but the broader point holds: verification is a major engineering investment, and it deserves the same allocation discipline as any other budget.
 
 QA lore has a widely cited rule of thumb: a defect gets roughly an order of magnitude more expensive to fix at each stage it survives, often quoted as 1x at requirements, 10x in testing, and 100x in production. The precise figures and their exact origin are debated, so treat this as a directional heuristic, not a settled measurement. One version of the framing appears in [Galorath's ROI research](http://www.iceaaonline.com/wp-content/uploads/2014/03/Software-Test-Cost-and-ROI-Galorath-Feb-14-Hunt.pdf). The shape still maps onto AI governance. Catching a hallucination or a governance failure early, before it is embedded in a downstream decision, is far cheaper than catching it after deployment.
 
 ![Bar chart showing relative cost to fix a defect by lifecycle stage: Requirements/design ($1), Testing phase ($10), Production ($100). Source: Galorath / Robbins Gioia](/postimages/charts/verification-is-a-budget-not-a-default-chart-2.svg)
 *Widely cited rule of thumb, exact provenance debated. One version: Galorath / Robbins Gioia, Software Test Costs and Return on Investment (ROI) Issues*
 
-The implication: your verification budget should be front-loaded, not evenly distributed.
+The implication: your verification budget should be front-loaded.
 
 ## What Determines the Allocation
 
 When I'm advising teams on where to spend their verification budget, I use three variables:
 
-**Stakes:** What's the blast radius if this output is wrong? A customer-facing financial recommendation has different stakes than an internal summary document. The verification depth should reflect the consequence, not the content type.
+**Stakes:** What's the blast radius if this output is wrong? A customer-facing financial recommendation has different stakes than an internal summary document. Whatever the content type, the verification depth should reflect the consequence.
 
-**Reversibility:** Can you undo the decision if verification catches an error later? A draft blog post is reversible. A model deployed to production scoring credit applications is not (or at least, not cheaply). Irreversible decisions get more verification budget upfront.
+**Reversibility:** Can you undo the decision if verification catches an error later? A draft blog post is reversible. A model deployed to production scoring credit applications can't be reversed, at least not cheaply. Irreversible decisions get more verification budget upfront.
 
 **Epistemic uncertainty:** How confident are you in the system producing this output? A well-tested, constrained model with guardrails on a narrow domain needs less per-output verification than a general-purpose LLM operating in an open-ended context. I've written about this dynamic in [the context of guardrails and governance](https://khaledzaky.com/blog/evaluations-guardrails-and-governance-are-different-things/): knowing where your system's confidence drops is itself a verification input.
 
@@ -56,7 +56,7 @@ Treat these as a triage heuristic rather than a formula. In practice, you can cl
 
 I've written more about what it takes to build this kind of pipeline in [building an automated model evaluation pipeline](https://khaledzaky.com/blog/building-an-automated-model-evaluation-pipeline-what-worked-what-didnt/). The design bar there was simple: allocate compute and reviewer time to the outputs that justify it, and automate the rest.
 
-**Identity systems.** A step-up authentication flow is verification budgeting in action. Low-risk session activity (browsing, reading) gets minimal re-verification. High-risk actions (fund transfer, permission change) trigger additional factors. During low-risk moments the system isn't "trusting less"; it's spending its verification budget where the expected loss is highest.
+**Identity systems.** A step-up authentication flow is verification budgeting in action. Low-risk session activity (browsing, reading) gets minimal re-verification. High-risk actions (fund transfer, permission change) trigger additional factors. The system is spending its verification budget where the expected loss is highest.
 
 I've talked about [why platform engineers should care about identity systems](https://khaledzaky.com/blog/why-platform-engineers-should-care-about-identity-systems/) before, and this is the core reason: identity is the substrate that makes risk-proportionate verification possible.
 
@@ -70,7 +70,7 @@ Once you accept that verification is a budget, the next question is what you spe
 
 It is also the slowest and most expensive option, and it is probabilistic. A judge is a second inference stacked on the first: you pay for its tokens whether or not it catches anything, and every response it inspects waits on it before it reaches the user. That can materially increase both token cost and tail latency. How much depends on judge size, prompt length, retrieved context, and caching. The direction does not change: an extra inference is never free. And there is a deeper problem: an LLM judge shares correlated failure modes with the output it judges, because it is the same class of system. Using an LLM to certify an LLM is asking a probabilistic system to vouch for a probabilistic system.
 
-That may be sufficient when the stakes are low. It becomes insufficient as the sole control when the stakes rise, and the answer is a different substrate, not a bigger judge. Think of it as a ladder you climb only as far as the risk tier demands.
+That may be sufficient when the stakes are low. It becomes insufficient as the sole control when the stakes rise, and the answer is a different substrate. Think of it as a ladder you climb only as far as the risk tier demands.
 
 | Rung | Substrate | Nature | Cost and latency | Best for |
 |------|-----------|--------|------------------|----------|
@@ -96,7 +96,7 @@ The top rung comes with real limits. Automated reasoning works only where you ca
 
 There is a reason evaluation feels like a data-science problem. The people who can specify what a correct answer looks like are usually not the people who can build an evaluator. A compliance officer knows the disclosure rule cold. A relationship manager knows what a suitable recommendation is. Neither of them writes prompts or SMT formulas, so "what good looks like" gets translated, lossily, by an engineer who does not own the risk.
 
-The most important thing about the Zelkova model was never the solver; it was the interface. AWS did not ask customers to write logic. Its services [ask the questions on the customer's behalf](https://www.amazon.science/blog/a-billion-smt-queries-a-day), so a customer gets a mathematical guarantee without knowing what an SMT solver is. Byron Cook makes the same point about the generative-AI version. In [a conversation with Werner Vogels](https://www.allthingsdistributed.com/2026/02/a-chat-with-byron-cook-on-automated-reasoning-and-trust-in-ai-systems.html) he frames the goal as putting automated reasoning in the hands of non-scientists.
+The most important thing about the Zelkova model was its interface. AWS did not ask customers to write logic. Its services [ask the questions on the customer's behalf](https://www.amazon.science/blog/a-billion-smt-queries-a-day), so a customer gets a mathematical guarantee without knowing what an SMT solver is. Byron Cook makes the same point about the generative-AI version. In [a conversation with Werner Vogels](https://www.allthingsdistributed.com/2026/02/a-chat-with-byron-cook-on-automated-reasoning-and-trust-in-ai-systems.html) he frames the goal as putting automated reasoning in the hands of non-scientists.
 
 That is the design principle an enterprise evaluation platform needs. The business owner authors the policy in language they own. The platform compiles it down to the right substrate for the risk tier: a prompt for the judge, a rule for the deterministic check, a formal policy for the solver. The owner never sees the substrate. They see whether the answer met the bar they set. AI is a business transformation, and evaluation only earns that word when the business can state its own definition of good and trust that the machinery underneath enforces it.
 

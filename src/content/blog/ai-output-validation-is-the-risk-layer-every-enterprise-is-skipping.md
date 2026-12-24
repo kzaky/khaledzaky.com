@@ -49,11 +49,11 @@ Hallucination as a catch-all obscures the specific failure modes you need to des
 
 ## Why Input Guardrails Are Not Enough
 
-There's an entire industry around input-side AI safety: prompt injection detection, content filtering, PII redaction, topic classifiers. All of it is necessary. None of it is sufficient.
+There's an entire industry around input-side AI safety: prompt injection detection, content filtering, PII redaction, topic classifiers. It's all necessary, and it still isn't enough.
 
 Input guardrails tell you what went into the model and nothing about what came out.
 
-Output validation is the mirror pass: does this output accurately reflect the sources? Is it complete? Does it comply with the policy? The output depends on model version, temperature, context window state, prompt ordering. Those variables interact in ways that aren't fully predictable. You need a validation layer robust to that unpredictability, not a prompt you trust. And prompt injection itself can't be fully solved at the input layer: as [IBM explains](https://www.ibm.com/think/topics/prompt-injection), LLMs can't reliably distinguish between developer instructions and user inputs because, to the model, they are the same data type.
+Output validation is the mirror pass: does this output accurately reflect the sources? Is it complete? Does it comply with the policy? The output depends on model version, temperature, context window state, prompt ordering. Those variables interact in ways that aren't fully predictable. You need a validation layer robust to that unpredictability. And prompt injection itself can't be fully solved at the input layer: as [IBM explains](https://www.ibm.com/think/topics/prompt-injection), LLMs can't reliably distinguish between developer instructions and user inputs because, to the model, they are the same data type.
 
 This architecture isn't novel. [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf), issued April 17, 2026 by the Federal Reserve, OCC, and FDIC, supersedes SR 11-7 and carries forward more than a decade of model risk management discipline: independent validation, ongoing monitoring, documented assumptions. Notably, SR 26-2 explicitly excludes generative and agentic AI from its scope as "novel and rapidly evolving," with the agencies signaling a forthcoming RFI on bank use of AI. [FINRA's model risk guidance for securities firms](https://www.finra.org/rules-guidance/key-topics/fintech/report/artificial-intelligence-in-the-securities-industry/key-challenges) pushes in the same direction. The irony writes itself: enterprises that would never deploy a credit scoring model without a validation function are deploying LLM-backed client workflows with a single system prompt and a quarterly review, and the regulators have now formally acknowledged that the existing playbook doesn't fully cover what's being shipped. Having the framework on paper isn't the same as applying it. Not having the framework at all is worse.
 
@@ -104,17 +104,17 @@ The right fix isn't better error handling. It's an eval: a programmatic expectat
 
 The diagnosis is the easy part. The harder question is what a defensible architecture looks like, and the published research is more concrete than most enterprise teams realize.
 
-A layered control stack, not a single guardrail. [EY's framework for managing hallucination risk in LLM deployments](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/documents/ey-gl-managing-hallucination-risk-in-llm-deployments-01-26.pdf) specifies four layers stacked together: retrieval-augmented generation with provenance enforcement (every claim links to an authoritative source or the system abstains), atomic claim extraction with entailment checking against retrieved evidence, confidence-based abstention where outputs below a measured threshold escalate to human review, and immutable audit trails of every prompt, retrieval, output, and reviewer action. The principle they put it on is direct: if it isn't sourced, it isn't shipped.
+[EY's framework for managing hallucination risk in LLM deployments](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/documents/ey-gl-managing-hallucination-risk-in-llm-deployments-01-26.pdf) specifies a layered control stack with four layers: retrieval-augmented generation with provenance enforcement (every claim links to an authoritative source or the system abstains), atomic claim extraction with entailment checking against retrieved evidence, confidence-based abstention where outputs below a measured threshold escalate to human review, and immutable audit trails of every prompt, retrieval, output, and reviewer action. The principle they put it on is direct: if it isn't sourced, it isn't shipped.
 
-Acceptance thresholds with real numbers. EY's hypothetical thresholds for audit-grade work: fewer than 1 unsupported claim per 1,000 outputs, 98% provenance coverage, 24-hour correction SLA. Tax and consulting workflows tolerate progressively higher rates, and only tax gets a calibration target: an error margin under 2%. The point isn't the specific numbers: the point is that "acceptable" has to be a number, not a vibe.
+Acceptance thresholds with real numbers. EY's hypothetical thresholds for audit-grade work: fewer than 1 unsupported claim per 1,000 outputs, 98% provenance coverage, 24-hour correction SLA. Tax and consulting workflows tolerate progressively higher rates, and only tax gets a calibration target: an error margin under 2%. What matters is that "acceptable" has to be a number.
 
 A counterintuitive model-selection finding. Recent [cross-provider work on LLM output drift in regulated financial workflows](https://arxiv.org/html/2511.07585v1) quantified what most teams assume is impossible to measure. At temperature 0.0, well-engineered 7-8B models hit 100% output consistency across 480 runs. A 120B model hit 12.5% consistency, regardless of configuration. For regulated workloads where reproducibility is the compliance bar, smaller is more compliant. That inverts the default instinct to reach for the largest available model.
 
 Task-specific sensitivity. The same study found SQL and structured outputs stay deterministic even at modest temperature increases, while RAG tasks drift the most under load. This translates directly into routing logic: structured outputs can tolerate scale, retrieval-heavy outputs need stricter controls.
 
-A phased path, not a year-long roadmap. EY's recommended phasing: 30 days to source-tag every factual answer and stand up a basic factuality dashboard. 90 days to ground all high-stakes use cases in version-controlled corpora, run red-team testing, and publish model and dataset documentation. 12 months to establish ongoing evaluation, change management for data sources, incident reporting, and independent review. Most enterprises skip the 30-day step and never recover.
+EY's recommended phased path: 30 days to source-tag every factual answer and stand up a basic factuality dashboard. 90 days to ground all high-stakes use cases in version-controlled corpora, run red-team testing, and publish model and dataset documentation. 12 months to establish ongoing evaluation, change management for data sources, incident reporting, and independent review. Most enterprises skip the 30-day step and never recover.
 
-None of this is theoretical. It's published, specific, and actionable. The gap isn't knowledge: it's prioritization.
+None of this is theoretical. It's published, specific, and actionable. The gap is prioritization.
 
 ## Next Steps
 
@@ -124,6 +124,6 @@ None of this is theoretical. It's published, specific, and actionable. The gap i
 - Treat your policy document as infrastructure. Version it. Store it externally. Load it fresh on every invocation.
 - Run claim-level verification, not just URL verification. Checking that a link resolves isn't the same as checking that the linked content supports the specific claim made.
 
-The enterprises that get this right will treat AI outputs the same way they treat financial models: not as a black box you trust because it sounds confident, but as a system with documented assumptions, bounded failure modes, versioned policy, and continuous validation. The infrastructure investment is real. So is the cost of skipping it, and that cost arrives quietly.
+The enterprises that get this right will treat AI outputs the same way they treat financial models: not as a black box you trust because it sounds confident, but as a system with documented assumptions, bounded failure modes, versioned policy, and continuous validation. The infrastructure investment is real. So is the cost of skipping it, and you usually don't see that cost right away.
 
-*The layer you skip isn't the one that slows you down. It's the one that stops you later.*
+The layer you skip is the one that stops you later.

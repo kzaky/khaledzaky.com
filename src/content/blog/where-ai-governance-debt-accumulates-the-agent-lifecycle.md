@@ -9,7 +9,7 @@ description: "Governance debt doesn't start with the first agent. It starts with
 
 ## The First Agent Is Over-Governed. The Tenth Is Where the Debt Starts.
 
-The first agent is usually over-governed. Everyone is watching. Platform, risk, security, engineering, and the business all know what it does. Reviews are thorough. Approval paths are crisp. Documentation gets written. The launch announcement names the team.
+The first agent is usually over-governed. Everyone is watching, and platform, risk, security, engineering, and the business all know what it does. Reviews are thorough, approval paths are crisp and documentation gets written. The launch announcement names the team.
 
 The problem starts later.
 
@@ -43,9 +43,9 @@ flowchart LR
 
 **Register.** The agent enters inventory with an identity, an accountable owner, a business sponsor, an explicit purpose, an authorized scope, a data class, a tool authority, an autonomy level, and a risk rating. Everything that follows depends on this record being correct and current. Inventory is the foundation of the control plane and the foundation of lifecycle. You can't govern what you can't find.
 
-**Certify.** Before the agent moves to production, it has to clear a defined gate: required evaluations against curated and adversarial datasets, deterministic checks for the controls that can't be left to model judges, human review at risk-tier-appropriate depth, and an explicit policy mapping that says which controls apply for this use case, model class, data class, and jurisdiction. The output isn't a checkmark. It's an evidence pack.
+**Certify.** Before the agent moves to production, it has to clear a defined gate: required evaluations against curated and adversarial datasets, deterministic checks for the controls that can't be left to model judges, human review at risk-tier-appropriate depth, and an explicit policy mapping that says which controls apply for this use case, model class, data class, and jurisdiction. The output is an evidence pack.
 
-**Deploy.** This is the stage most architecture diagrams understate. Deployment isn't pushing an agent into production. It's binding a certified system state to a runtime environment. What gets bound:
+**Deploy.** This is the stage most architecture diagrams understate. Deployment binds a certified system state to a runtime environment. What gets bound:
 
 - Agent version
 - Model version (specific, not "latest")
@@ -90,7 +90,7 @@ The honest list of triggers I'd build against:
 - **Incident:** a guardrail activation, quarantine, or material customer impact event
 - **Regulatory change:** new guidance, supervisory expectation, or enforcement signal that materially changes the bar
 
-The MCP server trigger deserves its own note, because the threat surface has expanded materially in the last six months. [Saviynt](https://saviynt.com/blog/ai-agent-lifecycle-management) documents the growing MCP vulnerability landscape, including tool poisoning, schema corruption, command injection, and shadow MCP server risks. An MCP server bump isn't an integration update: it's a change in your agent's threat model. If your inventory binds tool authorities but not the specific MCP server version that grants them, you have a recertification trigger you can't fire.
+The MCP server trigger deserves its own note, because the threat surface has expanded materially in the last six months. [Saviynt](https://saviynt.com/blog/ai-agent-lifecycle-management) documents the growing MCP vulnerability landscape, including tool poisoning, schema corruption, command injection, and shadow MCP server risks. An MCP server bump is a change in your agent's threat model. If your inventory binds tool authorities but not the specific MCP server version that grants them, you have a recertification trigger you can't fire.
 
 
 Each trigger doesn't necessarily mean a full recertification. It means a routing decision. Some triggers route to a lightweight delta assessment. Some require a full rerun against the certified gate. The routing logic is itself a governance object that has to be defined, versioned, and approved, not improvised case-by-case by whichever engineer happens to notice.
@@ -101,7 +101,7 @@ This is the layer that most platform tooling doesn't provide. MLflow's model reg
 
 ### Decommissioning is an engineering problem, not an administrative one
 
-The mental model that leads to ghost agents is treating retirement as a config flag. The reality is that an agent in production has accumulated dependencies in places the original team probably didn't document. [Identity vendors keep flagging the same residue](https://saviynt.com/blog/ai-agent-lifecycle-management): API keys, cached tokens, memory stores, vector embeddings, model endpoints, system integrations, downstream systems that depend on the agent's outputs.
+Treating retirement as a config flag is the mental model that leads to ghost agents. An agent in production has accumulated dependencies in places the original team probably didn't document. [Identity vendors keep flagging the same residue](https://saviynt.com/blog/ai-agent-lifecycle-management): API keys, cached tokens, memory stores, vector embeddings, model endpoints, system integrations, downstream systems that depend on the agent's outputs.
 
 Honest decommissioning is a propagation problem. Six things have to happen in a defined sequence and be evidenced:
 
@@ -137,7 +137,7 @@ The architectural answer is that ownership is a versioned, dated, signed record 
 
 I want to be precise about what existing tooling provides, because the gap between marketing and reality is wide here.
 
-Eval platforms (LangSmith, Braintrust, and others in that space) handle trace collection, evaluation scoring, and dataset management well. They don't handle trigger routing, risk-tier-aware gate selection, or ownership records. They're instrumentation layers, not governance layers.
+Eval platforms (LangSmith, Braintrust, and others in that space) handle trace collection, evaluation scoring, and dataset management well. They don't handle trigger routing, risk-tier-aware gate selection, or ownership records. They're instrumentation layers.
 
 Model registries like MLflow track version history and can surface when a model artifact has changed. They don't know what risk tier the consuming agent is in, which policy version it was certified against, or whether the version change constitutes a trigger that requires re-entry into the certification gate. That context has to come from somewhere else.
 
@@ -155,4 +155,4 @@ If you're building or inheriting an agent governance program, the five-stage loo
 - **Run a decommissioning drill on one retired agent.** Pick an agent that was taken out of service in the last 12 months and trace all six decommissioning steps. Credential revocation, tool disconnection, downstream notification, evidence retention, inventory update. Find out where the gaps are before an auditor does.
 - **Locate where trigger routing logic currently lives.** If the answer is "it doesn't" or "in someone's head," that's the first thing to fix. The control plane should own it. If you don't have a control plane yet, a versioned policy document with named owners is a better starting point than nothing.
 
-*The agents that cause the most damage in regulated environments usually aren't the ones that were never governed. They're the ones that were governed once, at launch, and then quietly drifted for eighteen months while everyone assumed someone else was watching.*
+*The agents that cause the most damage in regulated environments are usually the ones that were governed once, at launch, and then quietly drifted for eighteen months while everyone assumed someone else was watching.*

@@ -55,9 +55,9 @@ I find it useful to think about the control plane as six capabilities, each of w
 
 **Inventory.** What agents exist, who owns them, which models they're bound to, what tools they can access, what data they can see, what version is deployed where. This is the fleet register, and it's the foundation of every other capability. You can't govern agents you can't find. This connects directly to identity and delegation: every agent in the inventory has a principal, a scope, and a chain of authority.
 
-**Policy.** What models, tools, data, and other agents a given agent is allowed to use, under what conditions, with what approvals. Policy is the layer where governance decisions become machine-enforceable. Without it, the control plane is a dashboard. With it, the control plane is an enforcement surface. This is where frameworks like the [FINOS AI Governance Framework](https://air-governance-framework.finos.org) and emerging common controls work plug in: codified controls that the control plane can apply across the fleet, rather than each agent team reimplementing them from scratch.
+**Policy.** What models, tools, data, and other agents a given agent is allowed to use, under what conditions, with what approvals. Policy is the layer where governance decisions become machine-enforceable. Without it, all you have for a control plane is a dashboard. This is where frameworks like the [FINOS AI Governance Framework](https://air-governance-framework.finos.org) and emerging common controls work plug in: codified controls that the control plane can apply across the fleet, rather than each agent team reimplementing them from scratch.
 
-**Supervision.** Live state of every agent and every chain. Stuck runs, abnormal behavior, evaluation drift, guardrail activations, escalating context length, repeated tool failures. This is where observability and evaluations stop being separate dashboards and start being a shared operational picture. The supervisor, human or otherwise, is looking at the fleet, not at one trace.
+**Supervision.** Live state of every agent and every chain. Stuck runs, abnormal behavior, evaluation drift, guardrail activations, escalating context length, repeated tool failures. This is where observability and evaluations stop being separate dashboards and start being a shared operational picture. The supervisor, human or otherwise, is looking at the whole fleet.
 
 **Intervention.** Pause, resume, approve, deny, reroute, revoke. The verbs of running production. An agent that's drifting can be narrowed in scope without being killed. A chain heading toward a sensitive action can be paused for human review. A revoked credential can be propagated across every agent that depended on it. This is the layer that regulators care about, because it's what makes "human oversight" something you can actually do at scale instead of something you can only describe in a policy document.
 
@@ -67,7 +67,7 @@ I find it useful to think about the control plane as six capabilities, each of w
 
 ![Agent Control Plane Capabilities](/postimages/charts/from-guardrails-to-operating-model-the-agent-control-plane-diagram-3.svg)
 
-The reason policy deserves to be its own pillar, not folded into supervision, is that it's the layer where governance and engineering meet. Without an explicit policy capability, the control plane risks being marketed as a monitoring tool with extra screens. With policy as a first-class concern, it becomes infrastructure that the risk function can actually operate. That distinction matters more than it sounds.
+The reason policy deserves to be its own pillar, not folded into supervision, is that it's the layer where governance and engineering meet. Without an explicit policy capability, the control plane risks being marketed as a monitoring tool with extra screens. With policy as a first-class concern, it becomes infrastructure that the risk function can actually operate.
 
 ## Quarantine Is Where the Operating Model Gets Real
 
@@ -98,7 +98,7 @@ I want to be careful here. A supervisor agent can help triage, summarize, route,
 
 The principal/actor distinction from the [delegation post](https://khaledzaky.com/blog/delegation-is-the-real-identity-problem-in-agentic-ai/) matters. A supervisor agent has its own identity, its own delegated authority, and its own potential for context rot. It acts on behalf of someone: a platform team, a risk function, a developer group, a business process owner. That authority needs to be explicit, scoped, and auditable. The same governance discipline that applies to worker agents applies to supervisors, including the same evaluations, guardrails and delegation tracking. A supervisor that isn't held to that standard becomes a single point of governance failure.
 
-The cleanest framing I've found: human oversight is the floor, not the ceiling. Supervisor agents extend reach without replacing ownership of risk.
+The cleanest framing I've found is that human oversight is the floor. Supervisor agents extend reach without replacing ownership of risk.
 
 ## Why Regulated Enterprises Should Care
 
@@ -124,9 +124,9 @@ The control plane shape is converging from several directions, and the naming ha
 
 [Microsoft's Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/) and Foundry materials increasingly use control-plane vocabulary: runtime, orchestration, deployment, evaluation, and observability as first-class concerns. [LangGraph](https://www.langchain.com/langgraph) and [LangSmith](https://smith.langchain.com) provide durable execution, human-in-the-loop primitives, and tracing for stateful agent workflows. The open-source [AgentOps](https://github.com/agentops-ai/agentops) project, the IBM AgentOps research line, and platforms like UiPath Maestro all describe themselves with control-plane framing. FINOS has launched both an AI Governance Framework and a Common Controls for AI Services working group, aimed at codifying the policy layer that most platform tooling currently leaves to each team.
 
-Here's the honest read on where this convergence stands: most of these tools address supervision and observability well. Some handle evaluation. Very few treat policy enforcement as a first-class primitive. That gap is the one the earlier sections of this post identified. Inventory, supervision, and accountability are getting tooling. The policy layer, the part that makes the control plane an enforcement surface rather than a monitoring dashboard, is still largely left to platform teams to build themselves.
+Most of these tools address supervision and observability well, some handle evaluation, and very few treat policy enforcement as a first-class primitive. That gap is the one the earlier sections of this post identified. Inventory, supervision, and accountability are getting tooling. The policy layer, the part that makes the control plane an enforcement surface, is still largely left to platform teams to build themselves.
 
-That's not a criticism of any specific tool. It's a signal about where the hard work is. The observability problem is largely a solved engineering problem. The policy problem is a governance and engineering problem at the same time, and that's what makes it harder.
+I'm not criticizing any specific tool here. The gap shows where the hard work is. The observability problem is largely a solved engineering problem. The policy problem is a governance and engineering problem at the same time, and that's what makes it harder.
 
 ## Next Steps
 
@@ -140,4 +140,4 @@ If you're building or evaluating an agent platform, here's where I'd focus:
 
 *Lifecycle is the natural next layer. The control plane is the space dimension of running agents. Lifecycle is the time dimension: how do you version, retire, and decommission agents in a way that respects the control plane? How do you handle ownership transfer when the team that built an agent moves on? How do you prevent governance debt from accumulating across the fleet? That's the next post.*
 
-*The fleet is arriving before the tower is built. The teams that close that gap first won't just have better operations. They'll have the only credible answer when risk asks how the portfolio is under control.*
+*The fleet is arriving before the tower is built. The teams that close that gap first will have better operations and the only credible answer when risk asks how the portfolio is under control.*

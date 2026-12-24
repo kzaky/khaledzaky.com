@@ -45,7 +45,7 @@ But that changes the moment agents start doing real work.
 
 ## Where Static Breaks Down
 
-The problem with static guardrails isn't that they're wrong. It's that they're context-blind. And agent systems, especially multi-agent systems, are fundamentally context-dependent.
+The problem with static guardrails is that they're context-blind. And agent systems, especially multi-agent systems, are fundamentally context-dependent.
 
 Here's what I keep running into.
 
@@ -71,7 +71,7 @@ In a multi-agent system, authority propagates across hops. Agent A delegates to 
 
 Static guardrails have no way to account for this. They're set per-agent or per-workflow at configuration time. They don't know where in the delegation chain they're being evaluated. They don't know whether the scope has narrowed or widened since the original request. They don't know whether the action being taken is still aligned with the original user intent.
 
-This isn't a theoretical concern. The [confused deputy problem](https://sosafe-awareness.com/blog/agentic-ai-security-delegation-risk/) is a structural consequence of how delegation works in multi-agent systems: a lower-privileged agent can request a higher-privileged agent to perform actions on its behalf, effectively bypassing access controls. Static guardrails operate at the wrong layer to catch this, because the problem isn't a policy violation at a single hop. It's a trust inheritance pattern that spans the whole chain.
+This isn't a theoretical concern. The [confused deputy problem](https://sosafe-awareness.com/blog/agentic-ai-security-delegation-risk/) is a structural consequence of how delegation works in multi-agent systems: a lower-privileged agent can request a higher-privileged agent to perform actions on its behalf, effectively bypassing access controls. Static guardrails operate at the wrong layer to catch this, because the problem is a trust inheritance pattern that spans the whole chain.
 
 It's the exact gap where context rot and intent drift become dangerous. And it's why guardrails, done properly, need to be aware of the delegation context I described in the previous post: who's the principal, who's the acting agent, what scope was delegated, and how deep in the chain are we?
 
@@ -103,13 +103,13 @@ The practical architecture is closer to a policy engine than a filter. Think of 
 
 ## Guardrails as a Platform Responsibility
 
-One of the mistakes I see teams make is treating guardrails as an application concern. Each agent development team builds their own safety checks, applies their own filters, sets their own limits. This works in prototype. It collapses in production.
+One of the mistakes I see teams make is treating guardrails as an application concern. Each agent development team builds their own safety checks, applies their own filters, and sets their own limits, which works in prototype and then collapses in production.
 
-The same argument I made in the [platform mindset post](https://khaledzaky.com/blog/why-agentic-ai-needs-a-platform-mindset/) applies here. Guardrails should be a platform primitive, not an application feature. The platform should own the policy engine, the enforcement points, and the integration with the identity, observability, and evaluation layers.
+The same argument I made in the [platform mindset post](https://khaledzaky.com/blog/why-agentic-ai-needs-a-platform-mindset/) applies here. Guardrails should be a platform primitive. The platform should own the policy engine, the enforcement points, and the integration with the identity, observability, and evaluation layers.
 
 The industry is moving in this direction. [Galileo's Agent Control](https://galileo.ai/blog/agent-guardrails-for-autonomous-agents) is an open-source control plane for writing behavioral policies once and enforcing them across all agent deployments. Meta's LlamaFirewall takes a layered approach: PromptGuard for input filtering, AlignmentCheck for auditing the agent's chain-of-thought reasoning in real time, and CodeShield for static analysis of generated code.
 
-The key insight in that architecture is that guardrails operate at multiple layers simultaneously, not just on input and output but on the reasoning process itself. These approaches are converging on the same conclusion. The guardrail isn't a feature of the agent. It's a feature of the platform the agent runs on. And the platform needs to enforce it in a way the agent can't circumvent.
+The key insight in that architecture is that guardrails operate at multiple layers simultaneously, not just on input and output but on the reasoning process itself. These approaches are converging on the same conclusion. The guardrail is a feature of the platform the agent runs on. And the platform needs to enforce it in a way the agent can't circumvent.
 
 ---
 
@@ -145,7 +145,7 @@ It also gives you something valuable for regulated environments: a continuous, a
 
 ## Where I Think This Is Heading
 
-The guardrails space is moving fast. A few directional signals stand out.
+The guardrails space is moving fast, and a few directional signals stand out.
 
 Guardrails are moving from content filtering to behavioral enforcement. The early guardrails focused on what the agent said. The next generation focuses on what the agent does, and whether what it does is consistent with what it was asked to do.
 
@@ -169,10 +169,10 @@ If you're building or operating an agent platform and want to start thinking abo
 
 **Design for quarantine, not just block.** A guardrail that kills a workflow is better than no guardrail. But a guardrail that pauses a workflow, preserves context, and enables an informed human decision is much better. That requires investment in the integration between the guardrail system, the delegation layer, and the observability layer.
 
-**Don't wait for perfect products.** The tooling is maturing quickly, but most organizations will need to compose their own guardrail architecture from available primitives. The platform team's job is to assemble those primitives into a coherent enforcement layer, not to wait for a single vendor to solve the whole problem.
+**Don't wait for perfect products.** The tooling is maturing quickly, but most organizations will need to compose their own guardrail architecture from available primitives. The platform team's job is to assemble those primitives into a coherent enforcement layer.
 
 ---
 
-*This series has been building from agents as actors, through identity, observability, evaluations, and delegation, to the enforcement layer that makes the rest of it operational. Static guardrails were the first attempt. Dynamic guardrails are the real thing.*
+*This series has been building from agents as actors, through identity, observability, evaluations, and delegation, to the enforcement layer that makes the rest of it operational. Static guardrails were the first attempt, and dynamic guardrails are the next step.*
 
-*Next, I want to look at the agent control plane and operating model: what happens when you need to supervise, quarantine, escalate, and remediate across a fleet of agents at scale. That's where guardrails, evaluations, and delegation converge into an operating model.*
+*Next, I want to look at the agent control plane and operating model, where guardrails, evaluations, and delegation converge. That means looking at what happens when you need to supervise, quarantine, escalate, and remediate across a fleet of agents at scale.*

@@ -16,13 +16,13 @@ Over the past few months building agent systems, one realization kept resurfacin
 
 The challenges we were running into didn't look like normal software problems.
 
-At first, everything felt familiar. You build an agent in Python with FastAPI, try out LangChain, connect it to tools, give it access to data and MCPs, add some guardrails, run a few workflows. It works. Then something subtle happens.
+At first, everything felt familiar. You build an agent in Python with FastAPI, try out LangChain, connect it to tools, give it access to data and MCPs, add some guardrails, run a few workflows. It works. Then the behavior starts to shift.
 
 The questions change.
 
 Not *what can the agent do?* But *what is the agent allowed to do?* Not *how do we deploy it?* But *how do we control it?*
 
-That was the moment it became clear. Agents are not software. They are system actors.
+That was the moment it became clear that agents are system actors.
 
 ---
 
@@ -36,7 +36,7 @@ Agents break that mental model.
 
 An agent can decide which tools to call, plan multi-step actions, operate asynchronously, delegate work to other agents, adapt based on context, and continue acting long after the original request ends. That flexibility is the point, and it's also where the operational complexity begins.
 
-The system is no longer executing instructions. It is hosting actors capable of taking actions. That distinction sounds small. Operationally, it changes everything, especially in regulated industries where traceability of every action and change is a hard requirement.
+The system is no longer executing instructions. It is hosting actors capable of taking actions. Operationally that changes a lot, especially in regulated industries where traceability of every action and change is a hard requirement.
 
 ![Software does what you wrote: step 1, step 2, step 3, the same every time. An agent decides what to do and picks its own path as it goes. It picks a tool, asks another agent, or acts again later after you stopped looking. So ask what it is allowed to do, not only what it can do.](/postimages/charts/agents-are-not-software-scene-1.svg)
 
@@ -50,7 +50,7 @@ The friction shows up somewhere else.
 
 Teams begin asking questions like: Which identity is this agent using? Why does it suddenly need broader permissions? Who approved this action? Why did it run again hours later? Which agent actually triggered this downstream change?
 
-None of these are model problems. They are platform problems.
+These are all platform problems.
 
 Many organizations introduce agents using patterns that worked for earlier automation: shared service accounts, inherited user credentials, or long-lived API keys. These shortcuts work initially because agents start small. But as autonomy increases, those assumptions collapse. Permissions accumulate, delegation becomes invisible, audit trails blur and ownership becomes unclear.
 
@@ -69,7 +69,7 @@ One of the most interesting signals from conversations after my earlier posts wa
 
 That felt meaningful.
 
-When something can independently initiate actions inside enterprise systems, it requires identity. Not authentication in the traditional login sense. Identity as a foundational architectural primitive.
+When something can independently initiate actions inside enterprise systems, it requires identity. I mean identity as a foundational architectural primitive, which goes well beyond a traditional login.
 
 An agent needs its own identity, scoped authority, time-bound permissions, explicit delegation chains, revocable access, and auditable intent.
 
@@ -89,7 +89,7 @@ But identity alone is only part of the equation. **Authorization and policy** qu
 
 We also encountered emerging concepts like **[Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/what-is-agent-id)**, which reflect similar thinking appearing across vendors and platforms. The appeal there is real: agent identity tied to your existing IdP, without federating new systems or acquiring new tooling.
 
-What became clear is that the industry is collectively searching for a model rather than converging on one. Everyone recognizes the gap. No single standard has emerged yet. That uncertainty is probably expected. We are still early. That's how it feels from where I stand.
+What became clear is that the industry is collectively searching for a model rather than converging on one. Everyone recognizes the gap, but no single standard has emerged yet. From where I stand, it feels like we are still early, and that uncertainty is probably expected.
 
 ---
 
@@ -99,7 +99,7 @@ Agents rarely operate alone.
 
 One agent invokes another. A human invokes an agent. That agent triggers workflows. Workflows access data or infrastructure, and authority propagates across systems.
 
-We are no longer managing permissions for applications. We are managing flows of delegated authority.
+We used to manage permissions for applications, and now we are managing flows of delegated authority.
 
 Who authorized the action? Was delegation intentional? Is the permission still valid? Should the agent continue operating?
 
@@ -138,7 +138,7 @@ Once you view it this way, familiar platform concerns change meaning:
 
 The platform stops being a place where software runs and becomes a control plane for autonomous actors.
 
-This mirrors early cloud adoption closely. Organizations first experimented with individual workloads before realizing they needed shared foundations to operate safely at scale. Agent systems appear to be following the same trajectory. The hard problem is not creating intelligence. It is operating autonomy.
+This mirrors early cloud adoption closely. Organizations first experimented with individual workloads before realizing they needed shared foundations to operate safely at scale. Agent systems appear to be following the same trajectory, and the hard problem is operating autonomy.
 
 ---
 
@@ -172,4 +172,4 @@ If you are building or evaluating agent systems, here is where I would focus att
 4. **Separate model evaluation from platform evaluation.** If your agent reviews are only asking "does it reason well?", you are missing half the question. Ask "can we audit, revoke, and govern this?" too.
 5. **Expect your mental model to shift.** The teams that adapt fastest are the ones that stop treating agents like fancy automation and start treating them like a new class of system participant.
 
-*These are the patterns we are observing while building. The space is moving too quickly for premature certainty, but the direction is clear enough to act on.*
+These are the patterns we are observing while building. The space is moving too quickly for premature certainty, but the direction is clear enough to act on.

@@ -41,7 +41,7 @@ Inside the factory, they can't post a comment or move a ticket on their own. The
 
 ## What a software factory is (she already runs one)
 
-A **software factory** is a set of AI agents that plan, build and review every change. Think of a production line, not a robot. Requests go in, move through stations, clear gates and leave a written record at each one.
+A **software factory** is a set of AI agents that plan, build and review every change. Think of a production line where requests go in, move through stations, clear gates and leave a written record at each one.
 
 The agents are the workers, and the factory is the set of rules they follow.
 

@@ -10,7 +10,7 @@ I spent this Sunday morning doing something most engineers never do with their p
 
 Not a casual "let me check my S3 bucket policies" review. A proper, structured penetration test across every layer: CloudFormation templates, Lambda functions, frontend code, CI/CD pipeline, IAM roles, and the AI blog agent that helps me write these posts. Two full passes, fresh eyes on the second round.
 
-The results were humbling. Eleven findings. Three critical. On a stack I had already audited a week earlier.
+The results were humbling, with eleven findings, three of them critical, on a stack I had already audited a week earlier.
 
 ## Why Pen Test a Personal Site?
 
@@ -57,7 +57,7 @@ if slug and not _SAFE_SLUG.match(slug):
     return {"published": False, "reason": "Invalid slug"}
 ```
 
-This is a pattern I have seen repeatedly in agentic systems: the LLM generates structured output that flows into downstream systems without validation. The LLM is not the threat, the missing validation layer is.
+This is a pattern I have seen repeatedly in agentic systems: the LLM generates structured output that flows into downstream systems without validation. The real threat is the missing validation layer.
 
 ### Critical: Unbounded Feedback to the LLM
 
@@ -150,7 +150,7 @@ This is the principle of least privilege applied properly. Not "one role with sc
 
 The path traversal finding is the most important lesson. In a traditional web app, you validate user input at the API boundary. In an agentic system, the LLM generates structured data (slugs, filenames, dates) that flows into downstream Lambdas, S3, and GitHub. That LLM output is not trusted input. It needs the same validation you would apply to user input.
 
-This is not hypothetical. Prompt injection research has shown that LLMs can be manipulated into producing adversarial structured output. The fix is not "trust the LLM more," it is "validate everything downstream."
+This is not hypothetical. Prompt injection research has shown that LLMs can be manipulated into producing adversarial structured output. The fix is to validate everything downstream.
 
 ### The Second Pass Always Finds Things
 
@@ -182,4 +182,4 @@ Three things I am planning but have not done yet:
 
 The full diff is two commits, eight files, 222 lines changed. Everything described in this post is live on [the GitHub repo](https://github.com/kzaky/khaledzaky.com).
 
-*All changes described in this post were made on a single Sunday morning. Total findings: eleven. Time to fix: about two hours. Downtime: zero.*
+All changes described in this post were made on a single Sunday morning, with eleven findings in total, about two hours to fix them and zero downtime.
