@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicList from '../../components/TopicList.astro';
 import { getCollection } from 'astro:content';
+import { BLOG_ID, PERSON, WEBSITE_ID } from '../../lib/site-schema.mjs';
 
 const posts = (await getCollection('blog'))
   .filter((post) => !post.data.draft)
@@ -33,7 +35,7 @@ const categoryChips = [
 
 // Group posts by year
 const postsByYear = posts.reduce((acc, post) => {
-  const year = post.data.date.getFullYear();
+  const year = post.data.date.getUTCFullYear();
   if (!acc[year]) acc[year] = [];
   acc[year].push(post);
   return acc;
@@ -46,10 +48,13 @@ const olderYears = years.filter((y) => Number(y) <= 2019);
 const blogLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Blog",
+  "@id": BLOG_ID,
   "name": "Khaled Zaky",
   "description": "Essays and notes on identity, platform design, cloud systems, and agentic AI by Khaled Zaky.",
   "url": "https://khaledzaky.com/blog/",
-  "author": { "@type": "Person", "name": "Khaled Zaky", "url": "https://khaledzaky.com/about/" },
+  "author": PERSON,
+  "publisher": PERSON,
+  "isPartOf": { "@id": WEBSITE_ID },
   "inLanguage": "en-US",
   "blogPost": posts.slice(0, 10).map((p) => ({
     "@type": "BlogPosting",
@@ -104,7 +109,7 @@ const blogLd = JSON.stringify({
               datetime={post.data.date.toISOString()}
               class="text-sm text-gray-500 dark:text-gray-400 tabular-nums shrink-0"
             >
-              {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+              {post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' })}
             </time>
             <h3 class="font-medium text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
               {post.data.title}
@@ -112,6 +117,12 @@ const blogLd = JSON.stringify({
           </a>
         ))}
       </div>
+    </section>
+
+    <!-- Topics -->
+    <section class="mb-14">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Read by topic</h2>
+      <TopicList />
     </section>
 
     <!-- Divider -->
@@ -132,7 +143,7 @@ const blogLd = JSON.stringify({
                 datetime={post.data.date.toISOString()}
                 class="text-sm text-gray-500 dark:text-gray-400 tabular-nums shrink-0"
               >
-                {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                {post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })}
               </time>
               <div>
                 <h3 class="font-medium text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
@@ -169,7 +180,7 @@ const blogLd = JSON.stringify({
                     datetime={post.data.date.toISOString()}
                     class="text-sm text-gray-500 dark:text-gray-400 tabular-nums shrink-0"
                   >
-                    {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                    {post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })}
                   </time>
                   <div>
                     <h3 class="font-medium text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">

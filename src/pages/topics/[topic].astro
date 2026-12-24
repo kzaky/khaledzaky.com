@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { topics } from '../../lib/topics.mjs';
+import { PERSON, SITE_URL, WEBSITE_ID } from '../../lib/site-schema.mjs';
+
+export async function getStaticPaths() {
+  const live = (await getCollection('blog')).filter((post) => !post.data.draft);
+  return topics.map((topic) => ({
+    params: { topic: topic.slug },
+    props: {
+      topic,
+      // A missing post is skipped here and fails scripts/topics.test.mjs in CI: a bad
+      // entry must not stop the whole site deploying.
+      essays: topic.posts.flatMap(({ slug, why }) => {
+        const post = live.find((p) => p.id === slug);
+        return post ? [{ post, why }] : [];
+      }),
+    },
+  }));
+}
+
+const { topic, essays } = Astro.props;
+const url = `${SITE_URL}/topics/${topic.slug}/`;
+const others = topics.filter((t) => t.slug !== topic.slug);
+
+const collectionLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": url,
+  "url": url,
+  "name": topic.title,
+  "description": topic.description,
+  "isPartOf": { "@id": WEBSITE_ID },
+  "author": PERSON,
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": essays.map(({ post }, i) => ({
+      "@type": "ListItem",
+      "position": i + 1,
+      "url": `${SITE_URL}/blog/${post.id}/`,
+      "name": post.data.title,
+    })),
+  },
+});
+const breadcrumbLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Blog", "item": `${SITE_URL}/blog/` },
+    { "@type": "ListItem", "position": 2, "name": topic.title, "item": url },
+  ],
+});
+---
+
+<BaseLayout title={topic.title} description={topic.description}>
+  <script type="application/ld+json" set:html={collectionLd} />
+  <script type="application/ld+json" set:html={breadcrumbLd} />
+  <section class="max-w-3xl mx-auto px-6 py-16">
+    <a href="/blog/" class="text-sm text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors mb-4 inline-block">
+      &larr; All posts
+    </a>
+    <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white font-serif mb-6">
+      {topic.title}
+    </h1>
+    {topic.intro.map((p) => <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{p}</p>)}
+
+    <ol class="mt-10 space-y-2">
+      {essays.map(({ post, why }) => (
+        <li>
+          <a
+            href={`/blog/${post.id}/`}
+            class="group block py-4 -mx-4 px-4 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors"
+          >
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">{post.data.title}</h2>
+            <p class="mt-1 text-gray-600 dark:text-gray-400">{why}</p>
+            <time datetime={post.data.date.toISOString()} class="mt-1 block text-sm text-gray-500 dark:text-gray-400">
+              {post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })}
+            </time>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <nav aria-labelledby="other-topics" class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
+      <h2 id="other-topics" class="text-xl font-bold text-gray-900 dark:text-white font-serif mb-4">Other topics</h2>
+      <ul class="space-y-2">
+        {others.map((t) => (
+          <li><a href={`/topics/${t.slug}/`} class="font-medium text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors">{t.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </section>
+</BaseLayout>

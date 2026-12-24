@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TopicList from '../components/TopicList.astro';
+import { PERSON, SITE_URL, WEBSITE_ID } from '../lib/site-schema.mjs';
 import CredibilityRow from '../components/CredibilityRow.astro';
 import { getCollection } from 'astro:content';
 
@@ -32,19 +34,12 @@ const routes = [
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     "name": "Khaled Zaky",
-    "url": "https://khaledzaky.com",
+    "url": `${SITE_URL}/`,
     "description": "Khaled Zaky's blog on agentic AI, platform engineering, cloud architecture, identity, and building real systems that ship.",
-    "author": {
-      "@type": "Person",
-      "name": "Khaled Zaky",
-      "url": "https://khaledzaky.com/about/",
-      "sameAs": [
-        "https://twitter.com/iamkhaledzaky",
-        "https://github.com/kzaky",
-        "https://linkedin.com/in/khaledzaky"
-      ]
-    },
+    "author": PERSON,
+    "publisher": PERSON,
   })} />
   <!-- Hero -->
   <section class="max-w-4xl mx-auto px-6 pt-20 pb-12">
@@ -80,6 +75,14 @@ const routes = [
     <hr class="border-gray-200 dark:border-gray-800" />
   </div>
 
+  <!-- Topics -->
+  <section class="max-w-4xl mx-auto px-6 pt-16">
+    <h2 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white font-serif mb-8">
+      Read by topic
+    </h2>
+    <TopicList />
+  </section>
+
   <!-- Recent Posts -->
   <section class="max-w-4xl mx-auto px-6 py-16">
     <h2 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white font-serif mb-8">
@@ -96,7 +99,7 @@ const routes = [
             datetime={post.data.date.toISOString()}
             class="text-sm text-gray-500 dark:text-gray-400 tabular-nums shrink-0"
           >
-            {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+            {post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' })}
           </time>
           <span class="font-medium text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
             {post.data.title}
