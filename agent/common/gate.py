@@ -349,7 +349,7 @@ def _facts(text):
     return {
         "links": sorted(_LINK_RE.findall(text)),
         "code": sorted(re.findall(r"`[^`]*`", text)),
-        "bold terms": sorted(re.findall(r"\*\*([^*]+)\*\*", text)),
+        "bold terms": sorted(b.lower() for b in re.findall(r"\*\*([^*]+)\*\*", text)),
         "quotes": sorted(re.findall(r'["\u201c]([^"\u201c\u201d]+)["\u201d]', prose)),
         "numbers": sorted(re.findall(r"\d[\d,.:]*\d%?|\d%?", prose)) + sorted(w.lower() for w in words if w.lower() in _NUMBER_WORDS),
     }
@@ -381,9 +381,9 @@ def reword_problem(before, after, *, dropping_reversal=False):
     for key in fb:
         if fb[key] != fa[key]:
             return f"changes the {key}"
-    known = {w.lower() for w in re.findall(r"[\w'\u2019-]+", before)}
-    lost = {n for n in _names(before) if n.lower() not in {w.lower() for w in re.findall(r"[\w'\u2019-]+", after)}}
-    added = {n for n in _names(after) if n.lower() not in known}
+    had, has = ({re.sub(r"['\u2019]s$", "", w.lower()) for w in re.findall(r"[\w'\u2019-]+", t)} for t in (before, after))
+    lost = {n for n in _names(before) if n.lower() not in has}
+    added = {n for n in _names(after) if n.lower() not in had}
     if lost or added:
         return f"changes a name ({', '.join(sorted(lost | added)[:3])})"
     wb, wa = len(before.split()), len(after.split())

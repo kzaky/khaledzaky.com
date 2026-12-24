@@ -102,6 +102,12 @@ def test_a_faithful_rewording_is_accepted():
     assert gate.reword_problem(OLD, GOOD) is None
 
 
+def test_a_possessive_is_the_same_name():
+    before = "Much of it began as Jude's asks from her tools. It is ready. The habit isn't yet."
+    assert gate.reword_problem(before, "Much of it began as Jude's asks from her tools, and it is ready, but the habit isn't yet.") is None
+    assert "name" in gate.reword_problem(before, "Much of it began as her asks from her tools, and it is ready, but the habit isn't yet.")
+
+
 @pytest.mark.parametrize("bad,why", [
     (GOOD.replace("21", "20"), "numbers"),
     (GOOD.replace("https://stripe.dev/x", "https://evil.example"), "links"),
