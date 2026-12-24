@@ -8,6 +8,7 @@ import importlib.util
 import json
 import re
 import sys
+import time
 from pathlib import Path
 from unittest.mock import MagicMock
 
@@ -121,6 +122,7 @@ def test_a_possessive_is_the_same_name():
     (GOOD.replace("which holds", "which always holds"), "strong"),
     (GOOD.replace("which holds", "which I think holds"), "first-person"),
     (GOOD.replace("which holds but", "which holds because it"), "cause"),
+    (GOOD.replace("which holds but", "as it holds but"), "cause"),
     (GOOD.replace(", which", " \u2014 which"), "dash"),
     (GOOD + " <script>x</script>", "markup"),
     (GOOD + "\n\nAnother paragraph.", "single"),
@@ -244,6 +246,22 @@ def test_chat_assistant_leftovers_are_removed():
     "", "One line."])
 def test_the_authors_own_words_are_not_mistaken_for_leftovers(text):
     assert gate.strip_chat_residue(text) == (text, [])
+
+
+@pytest.mark.parametrize("hostile", [
+    "\ue200cite\ue202turn" + "0000\ue202turn" * 4000, "\ue200cite\ue202turn0" + "000\ue202turn0" * 4000,
+    "cite" + "turn0" * 8000, "Sure, " + "a " * 20000, "[" * 4000, "\u3010" * 8000, '"' * 8000, "A. " * 8000])
+def test_a_crafted_paste_cannot_hang_the_pipeline(hostile):
+    start = time.perf_counter()
+    text = f"{hostile}\n\nMiddle.\n\nEnd."
+    gate.strip_chat_residue(text)
+    gate.tell_paragraphs(text)
+    gate.reword_problem(hostile, hostile + "x")
+    assert time.perf_counter() - start < 3
+
+
+def test_private_use_citation_tokens_are_removed():
+    assert gate.strip_chat_residue("Fact \ue200cite\ue202turn0search1\ue202turn2news3\ue201.")[0] == "Fact."
 
 
 # --- wiring ------------------------------------------------------------------

@@ -338,7 +338,7 @@ _NUMBER_WORDS = frozenset((
 _NEGATION_RE = re.compile(r"\b(?:not|no|never|none|nobody|nothing|neither|nor|without|cannot)\b|n['\u2019]t\b", re.I)
 _STRENGTH_RE = re.compile(r"\b(?:always|must|should|will|guarantees?|every|all|only|proves?|might|may|could|probably|perhaps|"
                           r"likely|usually|often|most|best|worst)\b", re.I)
-_CAUSE_RE = re.compile(r"\b(?:because|therefore|thus|hence|consequently|due to|as a result|since|so)\b", re.I)
+_CAUSE_RE = re.compile(r"\b(?:because|therefore|thus|hence|consequently|due to|as a result|since|so)\b|, as (?!well\b)", re.I)
 _FIRST_PERSON_RE = re.compile(r"\b(?:I|my|me|we|our|us)\b|\bI['\u2019]", re.I)
 
 
@@ -417,7 +417,7 @@ def reword_problem(before, after, *, dropping_reversal=False):
 
 _CITE_TOKEN_RE = re.compile(
     r"[ \t]*(?::contentReference\[oaicite:\d+\](?:\{index=\d+\})?|\[oaicite:\d+\]|\u3010\d+(?::\d+)?\u2020[^\u3011\n]{0,80}\u3011"
-    r"|\ue200cite(?:\ue202turn\d+\w+?\d+)+\ue201|\bcite(?:turn\d+(?:search|view|news|fetch)\d+)+)")
+    r"|\ue200cite(?:\ue202turn\d{1,4}(?:search|view|news|fetch|file|image|forecast|finance|sports|academia|reddit)\d{1,4})+\ue201|\bcite(?:turn\d{1,4}(?:search|view|news|fetch)\d{1,4})+)")
 _CHAT_UTM_RE = re.compile(r"([?&])utm_source=(?:chatgpt\.com|openai|claude\.ai|perplexity(?:\.ai)?)(&|(?=[)\s#>\"']|$))")
 _CHAT_OPENER_RE = re.compile(
     r"^(?:(?:sure|certainly|absolutely|of course|great|got it)[,!.][^\n]{0,160}|here(?:'s| is|\u2019s) (?:the|your|a|an) (?:\w+[ -]){0,4}"
