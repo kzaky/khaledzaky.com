@@ -234,6 +234,16 @@ def slop_findings(body):
     n_contrast = sum(contrasts(p[2]) for p in prose_paragraphs(body))
     if n_contrast >= _CONTRAST_MIN:
         findings.append(f'"not X, it\'s Y" contrasts x{n_contrast}')
+    text = "\n\n".join(_plain(p[2]) for p in prose_paragraphs(body))
+    tails = len(_tails(text))
+    if tails >= _TAIL_MIN:
+        findings.append(f'"X, not Y" / "rather than" tails x{tails}')
+    signposts = [m.group(0) for m in _SIGNPOST_RE.finditer(text)]
+    if signposts:
+        findings.append(f"announces importance x{len(signposts)}: {signposts[0]}")
+    punches = sum(1 for p in prose_paragraphs(body) if _BOLD_PUNCH_RE.search(p[2]))
+    if punches >= _BOLD_PUNCH_MIN:
+        findings.append(f"bold punchline endings x{punches}")
     beats2 = _overused_two_beats(body, prose_paragraphs(body))
     if beats2:
         findings.append(f"paragraphs ending on two short sentences x{len(beats2)}: {two_beat_ending(beats2[0][2])[:70]}")
@@ -276,8 +286,50 @@ _CONTRAST_MIN = 3
 _CONTRAST_LABEL = 'a "not X, it\'s Y" contrast'
 
 
+# The same contrast hung on the end: "a routing problem, not a checkbox", "rather than a
+# checkbox". 7 in the author's 18 pre-agent posts, 144 in the 44 since (2026-12-24). The
+# first scrub fixed split contrasts by turning them into these.
+_TAIL_RE = re.compile(r",\s+not\s+(?!only\b|just\b|to mention\b|least\b)[^.,;:!?\n]{2,70}(?=[.!?;:]|$)|\brather than\b", re.IGNORECASE | re.MULTILINE)
+_TAIL_MIN = 4
+_TAIL_LABEL = 'an "X, not Y" or "X rather than Y" tail'
+
+# Lines that tell the reader a point is important in place of making it. None in the 18.
+_SIGNPOST_RE = re.compile(
+    r"\b(?:worth (?:sitting with|pausing on|dwelling on)|here(?:['\u2019]s| is) the honest (?:read|version|answer|truth)"
+    r"|(?:that|this|the) (?:distinction|difference|shift|gap) (?:matters more than|sounds small|sounds subtle|sounds minor)"
+    r"|(?:sounds|sound like a) (?:subtle|minor)[^.!?\n]{0,40}\bbut\b|gets at the heart of|changes everything|is the whole (?:point|thesis)"
+    r"|this whole post has been building|let that sink in|then something (?:subtle|interesting|strange) happens"
+    r"|most people (?:will )?(?:miss|skim past|overlook))\b", re.IGNORECASE)
+
+# "**You have hope.**": a bold full sentence that ends a paragraph. None in the 18.
+_BOLD_PUNCH_RE = re.compile(r"\*\*[^*\n]{8,110}[.!?]\*\*\s*$")
+_BOLD_PUNCH_MIN = 2
+
+
+# "A target, not a guaranteed launch" tells the reader how far to trust a claim. A limit on
+# the evidence is never a style problem, so it does not count as a tail and may not be cut.
+_CAVEAT_RE = re.compile(
+    r"\b(?:not|never|isn['\u2019]t|aren['\u2019]t|wasn['\u2019]t|weren['\u2019]t|haven['\u2019]t|hasn['\u2019]t)\s+(?:[\w'\u2019-]+\s+){0,4}?"
+    r"(?:guarantee\w*|settled|proven|proof|prove|verified|validated|tested|controlled|significant|statistic\w*|measured|measurements?|"
+    r"published|peer[- ]reviewed|final|finished|reproduced|audited|certified|official|legal|advice|results?|conclusions?|conclusive|causal|"
+    r"representative|production[- ]ready|ground truth|standard|rfc|real company|real airline|compan(?:y|ies)|combined|estimates?)\b", re.IGNORECASE)
+
+
+def caveats(text):
+    return len(_CAVEAT_RE.findall(_plain(text)))
+
+
+def _tails(text):
+    return [m for m in _TAIL_RE.finditer(_plain(text)) if not _CAVEAT_RE.search(m.group(0))]
+
+
 def contrasts(text):
     return len(_CONTRAST_RE.findall(_plain(text)))
+
+
+def contrast_family(text):
+    """Every form of the contrast, so a rewording can't trade one for another."""
+    return contrasts(text) + len(_tails(text))
 
 
 def prose_paragraphs(body):
@@ -330,6 +382,9 @@ def _local_tells(text):
         found.append('a "That\'s not X. That\'s Y." reversal')
     if RULE_OF_THREE_RE.search(text):
         found.append("three very short sentences in a row")
+    m = _SIGNPOST_RE.search(_plain(text))
+    if m:
+        found.append(f'announces that a point matters: "{m.group(0)}"')
     return found
 
 
@@ -344,6 +399,14 @@ def tell_paragraphs(body):
         if sum(len(rx.findall(p[2])) for p in hits) >= floor:
             for p in hits:
                 issues[p[0]].append(label)
+    tails = [p for p in paragraphs if _tails(p[2])]
+    if sum(len(_tails(p[2])) for p in tails) >= _TAIL_MIN:
+        for p in tails:
+            issues[p[0]].append(_TAIL_LABEL)
+    punches = [p for p in paragraphs if _BOLD_PUNCH_RE.search(p[2])]
+    if len(punches) >= _BOLD_PUNCH_MIN:
+        for p in punches:
+            issues[p[0]].append("ends on a bold punchline")
     if sum(contrasts(p[2]) for p in paragraphs) >= _CONTRAST_MIN:
         for p in paragraphs:
             if contrasts(p[2]):
@@ -376,7 +439,7 @@ def _facts(text):
     return {
         "links": sorted(_LINK_RE.findall(text)),
         "code": sorted(re.findall(r"`[^`]*`", text)),
-        "bold terms": sorted(b.lower() for b in re.findall(r"\*\*([^*]+)\*\*", text)),
+        "bold terms": sorted(b.lower() for b in re.findall(r"\*\*([^*]+)\*\*", text) if b[-1] not in ".!?"),
         "quotes": sorted(re.findall(r'["\u201c]([^"\u201c\u201d]+)["\u201d]', prose)),
         "numbers": sorted(re.findall(r"\d[\d,.:]*\d%?|\d%?", prose)) + sorted(w.lower() for w in words if w.lower() in _NUMBER_WORDS),
     }
@@ -393,7 +456,7 @@ def _names(text):
     return names
 
 
-def reword_problem(before, after, *, dropping_reversal=False):
+def reword_problem(before, after, *, dropping_reversal=False, fixing_contrast=False):
     """Why ``after`` may not replace the paragraph ``before``, or None when it may.
 
     A model rewords; this decides. Every link, number, quotation, code span and name has to
@@ -419,6 +482,8 @@ def reword_problem(before, after, *, dropping_reversal=False):
         return f"length {wb} -> {wa} words"
     # Outside quotations, which are already compared word for word: a quoted "not" must not
     # hide a dropped one. A "That's not X. That's Y." fix may lose the one it is built on.
+    if caveats(after) < caveats(before):
+        return "drops a caveat"
     nb, na = (len(_NEGATION_RE.findall(re.sub(r'["\u201c][^"\u201c\u201d]+["\u201d]', " ", t))) for t in (before, after))
     if na != nb and not (dropping_reversal and na == nb - 1):
         return "changes a negation"
@@ -438,8 +503,11 @@ def reword_problem(before, after, *, dropping_reversal=False):
     if after.count(":") > before.count(":"):
         return "adds a colon setup"
     left = _local_tells(after)
-    if contrasts(after) and contrasts(after) >= contrasts(before):
+    fam_b, fam_a = contrast_family(before), contrast_family(after)
+    if fam_a > fam_b or (fam_a and fam_a == fam_b and fixing_contrast):
         left.append(_CONTRAST_LABEL)
+    if _BOLD_PUNCH_RE.search(after):
+        left.append("a bold punchline")
     if two_beat_ending(after):
         left.append("two short closing sentences")
     if left:

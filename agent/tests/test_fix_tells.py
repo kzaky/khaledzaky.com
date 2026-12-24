@@ -122,7 +122,7 @@ def test_a_possessive_is_the_same_name():
     (GOOD.replace("`main`", "`prod`"), "code"),
     (GOOD.replace("**Jude**", "Jude"), "bold"),
     (GOOD.replace("on [Stripe]", "at Google on [Stripe]"), "name"),
-    (GOOD.replace("isn't proven", "is proven"), "negation"),
+    (GOOD.replace("isn't proven", "is proven"), "caveat"),
     (GOOD.replace("which holds", "which doesn't hold"), "negation"),
     (GOOD.replace("which holds", "which always holds"), "strong"),
     (GOOD.replace("which holds", "which I think holds"), "first-person"),
@@ -342,3 +342,60 @@ def test_the_second_reader_is_told_that_losing_the_punch_is_the_point(draft, mon
     monkeypatch.setattr(draft, "_invoke_model", lambda p, **k: seen.append(p) or "{}")
     draft._review_rewordings({(0, 1): ("It works. It holds.", "It works and it holds.", "why")})
     assert "never a reason to turn it down" in seen[0]
+
+
+# --- second round (2026-12-24): what the first scrub traded or never saw ---
+
+@pytest.mark.parametrize("after", [
+    "Human oversight is a routing problem, not a checkbox.",
+    "Human oversight is a routing problem rather than a checkbox."])
+def test_one_contrast_may_not_be_traded_for_another(after):
+    before = "Human oversight is not a checkbox. It is a routing problem."
+    problem = gate.reword_problem(before, after, dropping_reversal=True, fixing_contrast=True)
+    assert problem and "contrast" in problem
+    assert gate.reword_problem(before, "Human oversight is a routing problem.", dropping_reversal=True, fixing_contrast=True) is None
+
+
+def test_a_fix_for_something_else_may_not_add_a_contrast():
+    before = "The work is done. The proof is missing from the report."
+    assert "contrast" in gate.reword_problem(before, "The work is done rather than the proof in the report.")
+
+
+FILL = "\n\nPlain prose about the way the system runs from day to day.\n\n"
+
+
+def test_tails_bold_punchlines_and_signposts_are_found_at_their_thresholds():
+    tail = "Observability is a control for the platform team, not a feature."
+    assert not gate.tell_paragraphs(FILL.join([tail] * 3)) and len(gate.tell_paragraphs(FILL.join([tail] * 4))) == 4
+    punch = "If nobody owns the action, there is no governance here. **You have hope.**"
+    assert not gate.tell_paragraphs(punch) and len(gate.tell_paragraphs(FILL.join([punch] * 2))) == 2
+    for s in ("That distinction matters more than it sounds.", "There's one more result worth sitting with, for a reason.",
+              "It works for a week, and then something subtle happens."):
+        assert gate.tell_paragraphs(s), s
+
+
+def test_a_bold_punchline_may_lose_its_bold_but_a_bold_term_may_not():
+    assert gate.reword_problem("Without an owner there is no governance. **You have hope.**",
+                               "Without an owner there is no governance and you have hope.") is None
+    assert "bold" in gate.reword_problem("The **closure** step is last. It holds.", "The closure step is last and it holds.")
+
+
+def test_the_new_rules_never_fire_on_the_authors_pre_agent_posts():
+    for p in POSTS.glob("*.md"):
+        fm, body = gate.split_frontmatter(p.read_text())
+        if re.search(r"date:\s*\"?(\d{4}-\d\d-\d\d)", fm).group(1) < "2026-02-21":
+            found = [i for t in gate.tell_paragraphs(body) for i in t["issues"]]
+            assert not [i for i in found if "tail" in i or "punchline" in i or "announces" in i], p.name
+
+
+@pytest.mark.parametrize("before,after", [
+    ("The bank plans a March release. That timeline is a target, not a guaranteed launch.", "The bank plans a March release."),
+    ("The figures are debated, so treat this as a heuristic, not a settled measurement.", "The figures are debated, so treat this as a heuristic."),
+    ("Both are directional vendor figures, not controlled studies.", "Both are directional vendor figures."),
+    ("ID-JAG is an active IETF draft, not a published RFC.", "ID-JAG is an active IETF draft."),
+    ("That's my inference, not a legal conclusion.", "That's my inference."),
+    ("I haven't tested these yet, and they need work.", "They need work.")])
+def test_a_caveat_is_never_cut(before, after):
+    assert gate.caveats(after) < gate.caveats(before)
+    assert gate.reword_problem(before, after, dropping_reversal=True, fixing_contrast=True)
+    assert not gate._tails(before)
