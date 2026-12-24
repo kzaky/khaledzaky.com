@@ -9,11 +9,11 @@ description: "A booking fix passed every check and was never switched on. What a
 
 > **TL;DR:** My wife Jude runs [Sansa Interiors](https://www.sansainteriors.com), a Toronto interior design studio. I gave it a software factory: ten AI engineers that plan, build and review every change the business needs. The line they run is the same one a regulated enterprise runs; only the gates scale. Agents handle built and reviewed. The third kind of done, true in production, took a fake meeting on a Monday night.
 
-At 7:25 on a Monday night, Jude asked me why her calendar was filling up with bookings and cancellations. I told her the agents were at work. That was true, and it wasn't the whole story.
+At 7:25 on a Monday night, Jude asked me why her calendar was filling up with bookings and cancellations. I told her the agents were at work, which was only part of the story.
 
 That afternoon, a fix to the way clients book their first call with her studio had gone live. Agents built and tested it, a separate agent reviewed it, and I approved it. Every check passed.
 
-It wasn't on. The fix needed one real booking to finish switching itself on, and nobody had made one. The lock was on the door and nobody had turned the key.
+It wasn't on. The fix needed one real booking to finish switching itself on, and nobody had made one.
 
 So I had a separate assistant, outside the factory, book a fake meeting with Jude through the same page her clients use, then cancel it.
 
@@ -23,7 +23,7 @@ I asked her if she'd have noticed. "Not really."
 
 ## A software company for a design studio
 
-Jude Kamal founded [Sansa Interiors](https://www.sansainteriors.com) in 2020. It's a Toronto interior design studio with a team of designers, working on restaurants, cafes and other hospitality spaces alongside residential projects. Jude runs the business. She isn't a developer.
+Jude Kamal founded [Sansa Interiors](https://www.sansainteriors.com) in 2020. It's a Toronto interior design studio with a team of designers, working on restaurants, cafes and other hospitality spaces alongside residential projects. Jude, who isn't a developer, runs the business.
 
 This year Sansa moved onto a custom system I built: leads, projects, tasks, proposals, invoices and follow-ups. It replaced a stack of off-the-shelf tools stitched together with automations.
 
@@ -43,7 +43,7 @@ Inside the factory, they can't post a comment or move a ticket on their own. The
 
 A **software factory** is a set of AI agents that plan, build and review every change. Think of a production line, not a robot. Requests go in, move through stations, clear gates and leave a written record at each one.
 
-The agents are the workers. The factory is the rules.
+The agents are the workers, and the factory is the set of rules they follow.
 
 PostHog's piece on software factories makes the case that [agents write code faster than humans can review it](https://newsletter.posthog.com/p/software-factories). LaunchDarkly argues that [full autonomy is a trap](https://launchdarkly.com/blog/entering-the-ai-software-factory-era/): a broad mandate doesn't know what you meant.
 
@@ -89,7 +89,7 @@ If you work in a regulated industry, look at where those records come from. They
 
 ## Light, dim and dark factories
 
-Factories differ in how much a human sees. In a **light** factory, a person looks at every change. In a **dark** one, nobody does. **Dim** sits between.
+Factories differ in how much a human sees, from a **light** factory, where a person looks at every change, through **dim** to a **dark** one, where nobody does.
 
 StrongDM is at the dark end. Its charter says [code must not be written or reviewed by humans](https://law.stanford.edu/2026/02/08/built-by-agents-tested-by-agents-trusted-by-whom/), and StrongDM has published [its own account of its software factory](https://discover.strongdm.com/blog/the-strongdm-software-factory-building-software-with-ai).
 
@@ -155,7 +155,7 @@ The 29% line keeps me honest. The reviewer said "ready" 21 times, and 6 of those
 
 ![The reviewer said ready 21 times. 6 held up. The reviewer's "ready" needed no further fix only 6 times in 21, so risky changes still wait for a human. Reviewer said "ready": 6 of 21 needed no further fix. Risky changes still wait for a human. Money, clients, logins or data.](/postimages/charts/ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed-diagram-3.svg)
 
-The last line is the uncomfortable one. Much of the backlog started as Jude's asks, from her tools and the way her studio works, but every one reached the factory through me. An issue tracker is a new interface for her. The app now has a one-click "Request a change" link, and I'm looking at an email-to-request flow next. The factory is ready for her to file directly. The habit isn't yet.
+The last line is the uncomfortable one. Much of the backlog started as Jude's asks, from her tools and the way her studio works, but every one reached the factory through me. An issue tracker is a new interface for her. The app now has a one-click "Request a change" link, and I'm looking at an email-to-request flow next. The factory is ready for her to file directly, and she hasn't got into the habit yet.
 
 ## Moving up the staircase, on evidence
 
@@ -180,9 +180,9 @@ The minimum viable factory has six pieces.
 5. One human who decides what ships, and which kinds of change have earned the right to ship without them.
 6. A check on the live system after every release.
 
-Add gates as the stakes rise, not before. A solo founder with bank-grade gates ships nothing.
+Add gates as the stakes rise. A solo founder with bank-grade gates ships nothing.
 
-Here's the reference architecture, in six vendor-neutral layers. Take it, change the labels, make it yours.
+Here's the reference architecture, in six vendor-neutral layers, for you to take, relabel and make your own.
 
 ![A software factory in six layers, vendor-neutral. 1 Intake: requests in plain words, with what done means. 2 Orchestration: labels on each ticket, a queue of three. 3 Agent roles: written briefs to plan, build and check. 4 Guardrails: allowed-actions script, risk zones, separate reviewer. 5 Release: a person merges risky work, low-risk ships, rollback. 6 Verification and evidence: live check after release, scorecard, written record. The sixth layer is the one that caught my bug.](/postimages/charts/ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed-scene-3.svg)
 

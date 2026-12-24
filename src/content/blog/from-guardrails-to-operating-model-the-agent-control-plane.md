@@ -7,7 +7,7 @@ description: "Observability, evaluations, and guardrails each solve part of the 
 
 ---
 
-**TL;DR:** Observability shows what happened. Evaluations score quality. Delegation governs authority. Guardrails constrain runtime behavior. But none of these, individually or together, creates an operating model. Regulated enterprises need a control plane for agents: a shared surface to inventory the fleet, supervise live activity, enforce policy, intervene when needed, quarantine unsafe behavior, and preserve evidence. This is the layer between agent development and enterprise accountability. It's also the layer many platform teams are only starting to recognize.
+**TL;DR:** Observability shows what happened, evaluations score quality, delegation governs authority and guardrails constrain runtime behavior, but none of these, individually or together, creates an operating model. Regulated enterprises need a control plane for agents: a shared surface to inventory the fleet, supervise live activity, enforce policy, intervene when needed, quarantine unsafe behavior, and preserve evidence. This layer between agent development and enterprise accountability is one many platform teams are only starting to recognize.
 
 ---
 
@@ -21,7 +21,7 @@ Think about an air traffic control tower. The planes have altimeters, airspeed i
 
 That's what regulated enterprises need for their agent fleets. Not better instruments on individual agents. A tower.
 
-The brakes work. But brakes don't drive the fleet.
+The brakes work, but they don't drive the fleet.
 
 ![Every plane has brakes, but the airport still needs a tower. Each agent has its own logs, limits and permissions. The tower sees every agent, can ground one agent, and keeps the recording. Good agents are not the same as a safe fleet: someone has to see all of them and step in.](/postimages/charts/from-guardrails-to-operating-model-the-agent-control-plane-scene-1.svg)
 
@@ -63,7 +63,7 @@ I find it useful to think about the control plane as six capabilities, each of w
 
 **Quarantine and remediation.** Isolate unsafe agents or chains without losing the context needed to investigate. This deserves its own treatment below, because it's where the operating model becomes most visible.
 
-**Accountability.** Evidence, audit trail, ownership, replay, post-incident review. Every action an agent takes, in the context of who delegated it, what scope it had, what guardrails evaluated it, and what humans approved it. This is the system of record. It's also the deliverable in any regulatory examination.
+**Accountability.** Evidence, audit trail, ownership, replay, post-incident review. Every action an agent takes, in the context of who delegated it, what scope it had, what guardrails evaluated it, and what humans approved it. This system of record is also the deliverable in any regulatory examination.
 
 ![Agent Control Plane Capabilities](/postimages/charts/from-guardrails-to-operating-model-the-agent-control-plane-diagram-3.svg)
 
@@ -96,9 +96,9 @@ Increasingly, the control plane itself includes agents. Supervisor patterns are 
 
 I want to be careful here. A supervisor agent can help triage, summarize, route, and recommend action. It shouldn't become an accountability sink.
 
-The principal/actor distinction from the [delegation post](https://khaledzaky.com/blog/delegation-is-the-real-identity-problem-in-agentic-ai/) matters. A supervisor agent has its own identity, its own delegated authority, and its own potential for context rot. It acts on behalf of someone: a platform team, a risk function, a developer group, a business process owner. That authority needs to be explicit, scoped, and auditable. The same governance discipline that applies to worker agents applies to supervisors. Same evaluations. Same guardrails. Same delegation tracking. A supervisor that isn't held to that standard becomes a single point of governance failure.
+The principal/actor distinction from the [delegation post](https://khaledzaky.com/blog/delegation-is-the-real-identity-problem-in-agentic-ai/) matters. A supervisor agent has its own identity, its own delegated authority, and its own potential for context rot. It acts on behalf of someone: a platform team, a risk function, a developer group, a business process owner. That authority needs to be explicit, scoped, and auditable. The same governance discipline that applies to worker agents applies to supervisors, including the same evaluations, guardrails and delegation tracking. A supervisor that isn't held to that standard becomes a single point of governance failure.
 
-The cleanest framing I've found: human oversight is the floor, not the ceiling. Supervisor agents extend reach. They don't replace ownership of risk.
+The cleanest framing I've found: human oversight is the floor, not the ceiling. Supervisor agents extend reach without replacing ownership of risk.
 
 ## Why Regulated Enterprises Should Care
 
