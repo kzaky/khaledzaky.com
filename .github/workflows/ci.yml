@@ -40,6 +40,13 @@ jobs:
       - name: Privacy-leak gate
         run: npm run check:leaks
 
+      - name: Unit tests
+        run: npm run test:unit
+
+      # CI only (not CodeBuild): sitemap, canonicals, JSON-LD URLs and internal links agree.
+      - name: Canonical-URL gate
+        run: npm run check:seo
+
       # CI only (not CodeBuild): figure overflow and 375px sideways-scroll gate.
       # The playwright package is pinned in devDependencies and does not download a
       # browser on npm ci, so this step installs the matching Chromium.

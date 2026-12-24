@@ -2,6 +2,7 @@ import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import sanitizeHtml from 'sanitize-html';
 import MarkdownIt from 'markdown-it';
+import { canonicalHref } from '../lib/canonical-href.mjs';
 
 const parser = new MarkdownIt();
 
@@ -22,6 +23,16 @@ export async function GET(context) {
       categories: post.data.categories,
       content: sanitizeHtml(parser.render(post.body || ''), {
         allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img']),
+        // Feed readers have no base URL, so links between posts must be absolute.
+        transformTags: {
+          a: (tagName, attribs) => {
+            const href = canonicalHref(attribs.href);
+            return {
+              tagName,
+              attribs: href ? { ...attribs, href: href.startsWith('/') && !href.startsWith('//') ? `https://khaledzaky.com${href}` : href } : attribs,
+            };
+          },
+        },
       }),
     })),
     customData: '<language>en-us</language>',
