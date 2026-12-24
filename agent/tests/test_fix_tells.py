@@ -122,7 +122,7 @@ def test_a_possessive_is_the_same_name():
     (GOOD.replace("`main`", "`prod`"), "code"),
     (GOOD.replace("**Jude**", "Jude"), "bold"),
     (GOOD.replace("on [Stripe]", "at Google on [Stripe]"), "name"),
-    (GOOD.replace("isn't proven", "is proven"), "negation"),
+    (GOOD.replace("isn't proven", "is proven"), "caveat"),
     (GOOD.replace("which holds", "which doesn't hold"), "negation"),
     (GOOD.replace("which holds", "which always holds"), "strong"),
     (GOOD.replace("which holds", "which I think holds"), "first-person"),
@@ -396,5 +396,6 @@ def test_the_new_rules_never_fire_on_the_authors_pre_agent_posts():
     ("That's my inference, not a legal conclusion.", "That's my inference."),
     ("I haven't tested these yet, and they need work.", "They need work.")])
 def test_a_caveat_is_never_cut(before, after):
-    assert gate.reword_problem(before, after, dropping_reversal=True, fixing_contrast=True) == "drops a caveat"
+    assert gate.caveats(after) < gate.caveats(before)
+    assert gate.reword_problem(before, after, dropping_reversal=True, fixing_contrast=True)
     assert not gate._tails(before)
