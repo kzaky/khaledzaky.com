@@ -82,7 +82,8 @@ for (const child of children) {
 
 const PERSON_ID = `${SITE}/about/#person`;
 const SCHEMA_URLS = ['url', 'item', '@id', 'image'];
-const text = (s) => decode(s.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+// The characters between tags, for comparing with JSON-LD; never written anywhere.
+const text = (s) => decode([...s.matchAll(/(?:^|>)([^<]*)/g)].map((m) => m[1]).join('')).replace(/\s+/g, ' ').trim();
 const ours = (v) => typeof v === 'string' && /^https?:\/\/(www\.)?khaledzaky\.com([/?#]|$)/i.test(v);
 const seen = { title: new Map(), description: new Map() };
 let personDefined = false;
