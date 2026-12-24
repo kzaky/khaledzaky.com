@@ -13,7 +13,7 @@ I hit it while prototyping a model certification workflow for a regulated enterp
 
 I wanted to know: could I automate the entire model certification pipeline, from evaluation to documentation, and compress weeks into hours?
 
-Here is the honest version of how that went. The architecture took me about a day to design, code, and deploy. A second day to do a light pass against AWS Well-Architected principles with a coding agent. That is it. If you have an AWS background, this is not a hard problem. The hard part is knowing which pieces to connect and where to let humans stay in the loop.
+The architecture took me about a day to design, code, and deploy, and a light pass against AWS Well-Architected principles with a coding agent took a second day. That is it. If you have an AWS background, this is not a hard problem. The hard part is knowing which pieces to connect and where to let humans stay in the loop.
 
 ---
 
@@ -27,9 +27,9 @@ The team runs a small library of prompts against a new model version. Maybe a co
 
 This document follows a rigid regulatory structure: cover page, revision history, table of contents, numbered sections covering everything from model description to uncertainty analysis, appendices, references. The whole cycle takes weeks. And when the next model version drops, you do it all again from scratch.
 
-The pain is the documentation. In my experience, more than half the total certification time was spent filling out templates and packaging evidence, not evaluating models. The testing itself could be done in a day if anyone had structured it properly. Nobody had.
+The pain is the documentation. In my experience, more than half the total certification time was spent filling out templates and packaging evidence. The testing itself could be done in a day if anyone had structured it properly, and nobody had.
 
-Meanwhile, the teams waiting for model access are blocked. Governance becomes a bottleneck. And governance starts to be perceived as a drag on velocity rather than what it should be: infrastructure for safe, fast deployment.
+Meanwhile, the teams waiting for model access are blocked. Governance becomes a bottleneck. And governance starts to be perceived as a drag on velocity. It should be infrastructure for safe, fast deployment.
 
 That is the bottleneck I set out to break. And as I noted in [Evaluations: The Control Plane for AI Governance](https://khaledzaky.com/blog/evaluations-the-control-plane-for-ai-governance/), the evaluation layer is where governance either becomes real or stays theoretical.
 
@@ -47,7 +47,7 @@ The prototype had three stages, each solving a different piece of the problem.
 
 **Stage 3: Auto-Documentation.** Take the scorecard and evaluation evidence and auto-populate the compliance template. The goal was to get roughly 90% of the document generated automatically, with clear visual markers for the sections that still need human judgment: business context, ownership details, governance approvals.
 
-For orchestration, I chose [AWS Step Functions](https://aws.amazon.com/step-functions/). It handles parallel execution natively, which matters when you are running eight evaluation dimensions simultaneously. Evaluation logic ran in Lambda functions on Graviton2 (ARM64) processors for a meaningful cost reduction over x86. Everything stored in S3 with versioning. Monitoring through CloudWatch. Distributed tracing with X-Ray. The whole infrastructure deployed as code through CDK.
+For orchestration, I chose [AWS Step Functions](https://aws.amazon.com/step-functions/). It handles parallel execution natively, which matters when you are running eight evaluation dimensions simultaneously. Evaluation logic ran in Lambda functions on Graviton2 (ARM64) processors for a meaningful cost reduction over x86. Storage was S3 with versioning, monitoring was CloudWatch, distributed tracing was X-Ray, and CDK deployed the whole infrastructure as code.
 
 The target model was Claude on [Amazon Bedrock](https://aws.amazon.com/bedrock/). The architecture is model-agnostic by design, but I needed a concrete starting point to prove the pattern.
 
@@ -190,9 +190,9 @@ A working pipeline is not a production system. The gap between "it runs" and "it
 
 **Observability.** CloudWatch dashboards tracking execution duration, failure rates, and Lambda performance metrics. X-Ray distributed tracing across the full Step Functions workflow, so you can see exactly where time is spent and where failures originate. The first time a scorecard does not generate and you need to figure out why, the traces pay for themselves.
 
-**Reliability.** Dead Letter Queues catching failed Lambda executions. CloudWatch alarms firing on error rates. Retry logic on transient failures. The kind of resilience that means you find out about problems through an alarm, not through someone asking why the certification report is missing.
+**Reliability.** Dead Letter Queues catching failed Lambda executions. CloudWatch alarms firing on error rates. Retry logic on transient failures. The kind of resilience where an alarm tells you about a problem before someone has to ask why the certification report is missing.
 
-**Security.** CloudTrail audit logging on every API call. S3 versioning on all artifacts so nothing is silently overwritten. KMS encryption at rest. IAM roles following least privilege principles. In a governance context, the audit trail is as important as the results themselves. Being able to prove that a specific evaluation was run, by a specific pipeline version, at a specific time, with specific inputs, is a regulatory requirement, not a nice-to-have.
+**Security.** CloudTrail audit logging on every API call. S3 versioning on all artifacts so nothing is silently overwritten. KMS encryption at rest. IAM roles following least privilege principles. In a governance context, the audit trail is as important as the results themselves. Being able to prove that a specific evaluation was run, by a specific pipeline version, at a specific time, with specific inputs, is a regulatory requirement.
 
 **Cost controls.** AWS Budget alerts at 50%, 80%, and 100% thresholds with SNS notifications. Per-service cost breakdowns. "It saves weeks of analyst time and costs single-digit dollars per run" is a sentence that closes conversations about budget.
 
@@ -238,4 +238,4 @@ Three things anchored this build.
 
 ---
 
-*The whole point is the gap between the day this took to build and the weeks it took to feel the governance problem it addresses.*
+The whole point is the gap between the day this took to build and the weeks it took to feel the governance problem it addresses.

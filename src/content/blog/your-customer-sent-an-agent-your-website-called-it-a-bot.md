@@ -17,7 +17,7 @@ I used to work on MFA. For years, one system I know well [allowed one MFA device
 
 MFA, CAPTCHAs, and bot detection were built on a reasonable assumption: automation meant attack. That assumption held for years.
 
-I've [written before](https://khaledzaky.com/blog/challenges-with-mfa-adoption/) about how users see MFA as friction, not protection. The friction built for attackers burdened customers too.
+I've [written before](https://khaledzaky.com/blog/challenges-with-mfa-adoption/) about how users see MFA as friction. The friction built for attackers burdened customers too.
 
 ## The Automation Now Belongs to the Customer
 
@@ -81,7 +81,7 @@ Across the five setups, the grant was the only path where the hijacked agent bot
 
 ![Results for one hijacked agent under five setups. Signed in with no extra check: flight booked, recovery email changed. Passkey check where the agent can add its own passkey: booked, changed. Stricter passkey check with nobody there to approve: not booked, email safe. Stricter check where the customer approves everything: booked, changed. Send my agent permission with a $400 limit, one hour and no account changes: booked, email safe.](/postimages/charts/your-customer-sent-an-agent-your-website-called-it-a-bot-diagram-2.svg)
 
-One fictional site, one task, one scripted agent. The point is to prove what the architecture allows, not to make a claim about any real company.
+One fictional site, one task, one scripted agent. The point is to prove what the architecture allows, and it makes no claim about any real company.
 
 ## Four Questions the Protocols Are Starting to Answer
 

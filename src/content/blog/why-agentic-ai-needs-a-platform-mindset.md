@@ -225,4 +225,4 @@ Agentic AI will keep improving at the model layer. That part is moving fast.
 
 But long-term value will come from how well organizations build the platform around it. The teams that win will not just have better prompts. They will have better operating systems for agents, with clear identity, strong controls, good observability, and a developer experience that makes the right path the easy path.
 
-*That is what turns agentic AI from a demo into infrastructure.*
+That's how agentic AI goes from being a demo to being infrastructure.

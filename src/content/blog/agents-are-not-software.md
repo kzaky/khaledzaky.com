@@ -89,7 +89,7 @@ But identity alone is only part of the equation. **Authorization and policy** qu
 
 We also encountered emerging concepts like **[Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/what-is-agent-id)**, which reflect similar thinking appearing across vendors and platforms. The appeal there is real: agent identity tied to your existing IdP, without federating new systems or acquiring new tooling.
 
-What became clear is that the industry is collectively searching for a model rather than converging on one. Everyone recognizes the gap. No single standard has emerged yet. That uncertainty is probably expected. We are still early. That's how it feels from where I stand.
+What became clear is that the industry is collectively searching for a model rather than converging on one. Everyone recognizes the gap, but no single standard has emerged yet. From where I stand, it feels like we are still early, and that uncertainty is probably expected.
 
 ---
 
@@ -172,4 +172,4 @@ If you are building or evaluating agent systems, here is where I would focus att
 4. **Separate model evaluation from platform evaluation.** If your agent reviews are only asking "does it reason well?", you are missing half the question. Ask "can we audit, revoke, and govern this?" too.
 5. **Expect your mental model to shift.** The teams that adapt fastest are the ones that stop treating agents like fancy automation and start treating them like a new class of system participant.
 
-*These are the patterns we are observing while building. The space is moving too quickly for premature certainty, but the direction is clear enough to act on.*
+These are the patterns we are observing while building. The space is moving too quickly for premature certainty, but the direction is clear enough to act on.

@@ -83,7 +83,7 @@ Notice where vendors are putting the price tags. Microsoft's [Conditional Access
 
 Gateways are where most of the commercial energy is. The clearest public example is Uber. Its [MCP gateway](https://www.uber.com/us/en/blog/designing-mcp-gateway/) fronts more than 800 MCP servers and 5,000 tools. It applies access policies based on caller type, and every newly discovered server and tool starts disabled until its owning team reviews and enables it.
 
-That design choice is the whole thesis in one implementation. Discovery proves a capability exists. An accountable owner decides whether agents may use it.
+Discovery proves a capability exists, and an accountable owner decides whether agents may use it.
 
 The risk is that every vendor's gateway becomes its own policy island. In June I described [per-vendor agent identity integrations](https://khaledzaky.com/blog/agent-identity-is-the-right-primitive-but-not-the-whole-control-plane/) as architecturally identical to the pre-SAML era. Gateways can repeat that mistake one layer up.
 
@@ -97,7 +97,7 @@ Okta made Agent SSO [generally available on August 24](https://okta.com/newsroom
 
 Not everything is waiting on drafts, though. Token exchange (RFC 8693) and structured authorization details (RFC 9396) are published RFCs. HashiCorp's Vault release builds request-specific authority on top of them.
 
-This isn't a criticism. OAuth itself spent years as drafts in production before it settled. But the honest way to assess maturity is mechanism by mechanism, not vendor by vendor. A GA product can depend on a draft protocol and still ship some features as preview. Know which bet you're making, and how you'd unwind it.
+This isn't a criticism. OAuth itself spent years as drafts in production before it settled. But the honest way to assess maturity is mechanism by mechanism. A GA product can depend on a draft protocol and still ship some features as preview. Know which bet you're making, and how you'd unwind it.
 
 ### 4. The strongest counterargument deserves a fair hearing
 

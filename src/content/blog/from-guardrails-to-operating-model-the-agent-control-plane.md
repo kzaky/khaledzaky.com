@@ -57,7 +57,7 @@ I find it useful to think about the control plane as six capabilities, each of w
 
 **Policy.** What models, tools, data, and other agents a given agent is allowed to use, under what conditions, with what approvals. Policy is the layer where governance decisions become machine-enforceable. Without it, the control plane is a dashboard. With it, the control plane is an enforcement surface. This is where frameworks like the [FINOS AI Governance Framework](https://air-governance-framework.finos.org) and emerging common controls work plug in: codified controls that the control plane can apply across the fleet, rather than each agent team reimplementing them from scratch.
 
-**Supervision.** Live state of every agent and every chain. Stuck runs, abnormal behavior, evaluation drift, guardrail activations, escalating context length, repeated tool failures. This is where observability and evaluations stop being separate dashboards and start being a shared operational picture. The supervisor, human or otherwise, is looking at the fleet, not at one trace.
+**Supervision.** Live state of every agent and every chain. Stuck runs, abnormal behavior, evaluation drift, guardrail activations, escalating context length, repeated tool failures. This is where observability and evaluations stop being separate dashboards and start being a shared operational picture. The supervisor, human or otherwise, is looking at the whole fleet.
 
 **Intervention.** Pause, resume, approve, deny, reroute, revoke. The verbs of running production. An agent that's drifting can be narrowed in scope without being killed. A chain heading toward a sensitive action can be paused for human review. A revoked credential can be propagated across every agent that depended on it. This is the layer that regulators care about, because it's what makes "human oversight" something you can actually do at scale instead of something you can only describe in a policy document.
 
@@ -67,7 +67,7 @@ I find it useful to think about the control plane as six capabilities, each of w
 
 ![Agent Control Plane Capabilities](/postimages/charts/from-guardrails-to-operating-model-the-agent-control-plane-diagram-3.svg)
 
-The reason policy deserves to be its own pillar, not folded into supervision, is that it's the layer where governance and engineering meet. Without an explicit policy capability, the control plane risks being marketed as a monitoring tool with extra screens. With policy as a first-class concern, it becomes infrastructure that the risk function can actually operate. That distinction matters more than it sounds.
+The reason policy deserves to be its own pillar, not folded into supervision, is that it's the layer where governance and engineering meet. Without an explicit policy capability, the control plane risks being marketed as a monitoring tool with extra screens. With policy as a first-class concern, it becomes infrastructure that the risk function can actually operate.
 
 ## Quarantine Is Where the Operating Model Gets Real
 

@@ -221,7 +221,7 @@ A false positive here means a legitimate email gets flagged as phishing.
 | Haiku’s answers to the same five questions | 93.2% | 5.4% |
 | Two non-AI heuristic features | 91.8% | 0.2% |
 
-*Source: [Phishing benchmark, Control 2](https://raw.githubusercontent.com/anisselbd/jev-phishing-bench/main/results/report.md). Classifiers fitted on half A and evaluated on half B. The Jev-versus-Haiku paired comparison returned p = 0.0630, not significant at the conventional 0.05 threshold.*
+*Source: [Phishing benchmark, Control 2](https://raw.githubusercontent.com/anisselbd/jev-phishing-bench/main/results/report.md). Classifiers fitted on half A and evaluated on half B. The Jev-versus-Haiku paired comparison returned p = 0.0630, which misses the conventional 0.05 threshold for significance.*
 
 A p-value is roughly the chance of seeing a gap at least this large if the two approaches were really equal. At 0.063, the gap between Jev and Haiku here is not strong enough to call either one better.
 
@@ -239,7 +239,7 @@ What changes my thinking is that the right question may be less “Which judge s
 
 **Selective automation asks:** Which cases can clear this check without another round of verification?
 
-Start with the least expensive approach that demonstrates acceptable performance for the decision. Escalate the cases outside its qualified scope. Qualified scope means the cases you have actually shown it handles well enough, not the cases you hope it handles.
+Start with the least expensive approach that demonstrates acceptable performance for the decision. Escalate the cases outside its qualified scope, meaning anything beyond the cases you have actually shown it handles well enough.
 
 ![Selective automation as an escalating verification ladder: a request passes mandatory deterministic controls, where a violation blocks; then the lowest-cost qualified semantic check, where sufficient evidence applies policy and an unresolved case escalates to an LLM judge, which either applies policy or sends the case to human review](/postimages/charts/your-llm-judge-should-earn-the-first-call-diagram-1.svg)
 
@@ -247,7 +247,7 @@ Start with the least expensive approach that demonstrates acceptable performance
 
 For a check that needs substantial reasoning, the LLM judge may remain the first qualified option. Do not insert a cheaper model merely to say you used one.
 
-But for a bounded check, the large judge should earn its position rather than inherit it.
+But for a bounded check, the large judge should have to earn its position.
 
 This makes July’s verification ladder operational at the level of individual requests. Two cases in the same workflow can need different amounts of additional verification.
 
@@ -257,7 +257,7 @@ Both paths retain eligibility checks and authorization.
 
 A useful confidence ranking can support this selection without every numerical value being a literal probability of correctness. [Selective classification already studies that trade-off](https://papers.nips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html): letting a model answer only the cases it handles well and routing the rest somewhere else. What matters operationally is the measured error among the cases your rule accepts, alongside how much work it accepts.
 
-Calibrating down lowers the cost of meeting the bar, not the bar itself.
+Calibrating down makes the same bar cheaper to meet.
 
 ## This Is Bigger Than Evals
 
@@ -271,7 +271,7 @@ Those are hypotheses to evaluate alongside transaction evidence. Payment authori
 
 The same pattern could support document triage or route a disputed-payment request to the right process. An entitlement pre-check might identify which permission needs checking. The authoritative entitlement lookup must still decide whether access exists.
 
-I have not tested these. They are ideas worth evaluating, not results.
+I have not tested these ideas, but they're worth evaluating.
 
 As I wrote in the [September post](https://khaledzaky.com/blog/your-agent-control-plane-has-a-coverage-problem): **“Don’t turn a known transaction limit into an LLM prompt.”**
 

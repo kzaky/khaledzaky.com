@@ -14,7 +14,7 @@ I've been thinking about this a lot lately.
 
 In earlier posts I argued that agentic AI forces a platform mindset. Then I argued that agents are not software. They behave more like participants inside your system than code you ship.
 
-If that's true, then deployment stops being the main event. **Governance becomes the main event.**
+If that's true, then governance takes over from deployment as the main event.
 
 ## Agents Change the Failure Model
 
@@ -33,13 +33,13 @@ The moment your system can:
 - Run asynchronously
 - Interpret feedback
 
-...it is no longer just producing output. **It is producing impact.**
+...it is no longer just producing output and has started producing impact.
 
 Research on LLM-based autonomous agents [consistently breaks them into memory, planning, and action modules](https://arxiv.org/abs/2308.11432).
 
 That framing resonated with me because it matches what we see in practice.
 
-Once action enters the loop, governance cannot be a release gate. **It has to be continuous supervision.**
+Once action enters the loop, governance cannot be a release gate and has to be continuous supervision.
 
 ![Software does what you wrote: step 1, step 2, step 3, the same every time. An agent decides what to do and picks its own path as it goes. It picks a tool, asks another agent, or acts again later after you stopped looking. So ask what it is allowed to do, not only what it can do.](/postimages/charts/agents-are-not-software-scene-1.svg)
 
@@ -66,7 +66,7 @@ The [AI RMF Playbook](https://airc.nist.gov/docs/AI_RMF_Playbook.pdf) calls for:
 - Integration with enterprise risk controls
 - Formal change management
 
-NIST also [highlights how AI risks differ from traditional software risks](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf): drift, opacity, emergent behavior, and difficulty knowing what to test. That line stuck with me. **If you don't know what to test, you can't rely on static gates. You need living governance.**
+NIST also [highlights how AI risks differ from traditional software risks](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf): drift, opacity, emergent behavior, and difficulty knowing what to test. That line stuck with me. Not knowing what to test means you can't rely on static gates and need living governance.
 
 The [EU AI Act](https://artificialintelligenceact.eu/article/14/) reinforces this with explicit requirements for human oversight and post-market monitoring for high-risk systems. This is supervision over time. **Not a checklist.**
 

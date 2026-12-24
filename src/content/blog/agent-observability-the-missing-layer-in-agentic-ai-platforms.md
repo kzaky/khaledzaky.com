@@ -94,7 +94,7 @@ The combination of those three things is what makes an agent action auditable in
 
 ![Auditable Agent Action](/postimages/charts/agent-observability-the-missing-layer-in-agentic-ai-platforms-diagram-3.svg)
 
-Without observability, identity and policy become claims rather than evidence. You can say the controls were in place without being able to demonstrate what they produced at runtime.
+Without observability, you can say your identity and policy controls were in place without being able to demonstrate what they produced at runtime.
 
 [Lasso Security's LLM compliance framework](https://www.lasso.security/blog/llm-compliance) identifies audit logging and evidence management as non-negotiable components of LLM compliance, noting that the EU AI Act requires high-risk systems to provide verifiable logs and documentation on training and inference data. In financial services and other regulated sectors, this is a legal requirement for systems operating in scope.
 
@@ -155,4 +155,4 @@ The teams that get this right early will be in a much stronger position to exten
 
 At that point, the issue isn't the model. It never really was.
 
-*Observability became infrastructure for distributed systems the moment services started calling each other across boundaries we couldn't see. Agents crossed that boundary the moment they started reasoning across steps we didn't write.*
+Observability became infrastructure for distributed systems the moment services started calling each other across boundaries we couldn't see, and agents crossed that boundary the moment they started reasoning across steps we didn't write.

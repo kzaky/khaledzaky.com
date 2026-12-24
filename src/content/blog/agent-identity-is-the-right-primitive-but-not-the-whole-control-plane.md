@@ -58,7 +58,7 @@ Humans self-limit; agents will use every permission they have, which makes over-
 
 Which is why the future overlay Anthropic describes, where the agent's scope **and** the requesting user's permissions both have to allow an action, is the part I'd push hardest on. I've [argued before](https://khaledzaky.com/blog/delegation-is-the-real-identity-problem-in-agentic-ai/) that delegation, not authentication, is the real boundary problem in agentic AI: authority has to narrow as work moves across hops, and the platform has to preserve intent and produce an audit trail across delegated actions. This is the same problem, surfacing inside a shipped product.
 
-Enterprise agent access should sit at the *intersection* of agent identity, requesting-user authority, task scope, data and tool policy, runtime risk, and session constraints. That isn't access control. It's delegated authority management: the OAuth lesson, arriving for agents.
+Enterprise agent access should sit at the *intersection* of agent identity, requesting-user authority, task scope, data and tool policy, runtime risk, and session constraints. That's delegated authority management: the OAuth lesson, arriving for agents.
 
 The clean way to say it: agent identity is the badge. Delegated authority is the rule about which doors that badge opens, for whom, in which room, and for how long. Anthropic shipped the badge. The enterprise still needs the rules engine around it.
 

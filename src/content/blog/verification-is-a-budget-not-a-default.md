@@ -27,20 +27,20 @@ The useful mental model is this: your team has a finite verification budget. It'
 
 In my experience, the cost of verification follows a saturation curve. The first hour of review on a high-risk AI output catches real problems. By the fifth hour you are flagging formatting nits, and every hour after that catches nothing while quietly eroding reviewer trust in the process.
 
-The software QA world treats this as a major line item rather than an afterthought. [One software-testing cost model](http://www.iceaaonline.com/wp-content/uploads/2014/03/Software-Test-Cost-and-ROI-Galorath-Feb-14-Hunt.pdf) assumes internal testing represents roughly 30 percent of total software development cost. The precise number varies significantly by project, but the broader point holds: verification is a major engineering investment, and it deserves the same allocation discipline as any other budget.
+The software QA world treats this as a major line item. [One software-testing cost model](http://www.iceaaonline.com/wp-content/uploads/2014/03/Software-Test-Cost-and-ROI-Galorath-Feb-14-Hunt.pdf) assumes internal testing represents roughly 30 percent of total software development cost. The precise number varies significantly by project, but the broader point holds: verification is a major engineering investment, and it deserves the same allocation discipline as any other budget.
 
 QA lore has a widely cited rule of thumb: a defect gets roughly an order of magnitude more expensive to fix at each stage it survives, often quoted as 1x at requirements, 10x in testing, and 100x in production. The precise figures and their exact origin are debated, so treat this as a directional heuristic, not a settled measurement. One version of the framing appears in [Galorath's ROI research](http://www.iceaaonline.com/wp-content/uploads/2014/03/Software-Test-Cost-and-ROI-Galorath-Feb-14-Hunt.pdf). The shape still maps onto AI governance. Catching a hallucination or a governance failure early, before it is embedded in a downstream decision, is far cheaper than catching it after deployment.
 
 ![Bar chart showing relative cost to fix a defect by lifecycle stage: Requirements/design ($1), Testing phase ($10), Production ($100). Source: Galorath / Robbins Gioia](/postimages/charts/verification-is-a-budget-not-a-default-chart-2.svg)
 *Widely cited rule of thumb, exact provenance debated. One version: Galorath / Robbins Gioia, Software Test Costs and Return on Investment (ROI) Issues*
 
-The implication: your verification budget should be front-loaded, not evenly distributed.
+The implication: your verification budget should be front-loaded.
 
 ## What Determines the Allocation
 
 When I'm advising teams on where to spend their verification budget, I use three variables:
 
-**Stakes:** What's the blast radius if this output is wrong? A customer-facing financial recommendation has different stakes than an internal summary document. The verification depth should reflect the consequence, not the content type.
+**Stakes:** What's the blast radius if this output is wrong? A customer-facing financial recommendation has different stakes than an internal summary document. Whatever the content type, the verification depth should reflect the consequence.
 
 **Reversibility:** Can you undo the decision if verification catches an error later? A draft blog post is reversible. A model deployed to production scoring credit applications is not (or at least, not cheaply). Irreversible decisions get more verification budget upfront.
 

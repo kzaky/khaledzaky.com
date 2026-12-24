@@ -103,7 +103,7 @@ I understand why. Dashboards are visible. Easy to show. They make governance fee
 
 That's useful, but visibility isn't control.
 
-A dashboard that shows a failing score without triggering a governed response is a monitoring surface, not a governance mechanism. The organization can see the risk, but the system doesn't know what to do with it.
+A dashboard that shows a failing score without triggering a governed response is a monitoring surface. The organization can see the risk, but the system doesn't know what to do with it.
 
 That isn't runtime governance. It's delayed awareness.
 
@@ -114,7 +114,7 @@ That is the operating gap.
 ![AI adoption vs governance maturity gap: organizations regularly using generative AI (71%) vs organizations with mature AI governance model (21%)](/postimages/charts/everyone-is-building-evaluators-almost-nobody-is-building-decision-engines-chart-2.svg)
 *Source: Deloitte, 2026 State of AI in the Enterprise*
 
-Agents are moving into production faster than the governance model around them is becoming executable. The issue isn't that enterprises lack policies. It's that many policies still don't resolve into runtime decisions.
+Agents are moving into production faster than the governance model around them is becoming executable. The issue is that many policies still don't resolve into runtime decisions.
 
 In agentic systems, the cost of that gap compounds quickly. Agents don't just generate text. They call tools, retrieve data, delegate tasks, modify state, and trigger business workflows. A bad output can become a bad action before it surfaces on any dashboard.
 
@@ -144,7 +144,7 @@ A mature decision engine needs a broader vocabulary: allow, allow and log, rewri
 
 The **decision engine** is the layer that turns evidence into governed action.
 
-It consumes signals from the eval stack, guardrails, runtime traces, identity systems, policy engines, ownership records, and risk taxonomies. Then it returns a bounded action. Not a recommendation in a dashboard. Not an alert in a queue. A decision.
+It consumes signals from the eval stack, guardrails, runtime traces, identity systems, policy engines, ownership records, and risk taxonomies. Then it returns a bounded action, a decision that's neither a recommendation in a dashboard nor an alert in a queue.
 
 In the Enterprise AI Control Stack established in [Evaluations, Guardrails, and Governance Are Different Things](https://khaledzaky.com/blog/evaluations-guardrails-and-governance-are-different-things/), the layers from interrogators through evidence to runtime contracts are now covered in most mature governance programs. The governance actions layer (the thing that converts runtime contracts into bounded, accountable decisions) is where most programs stop short.
 
@@ -168,7 +168,7 @@ The platform can route the signal, apply the policy, store the evidence, trigger
 
 But it can't invent the organization's risk appetite. It can't decide who is allowed to override a Tier 1 governance action. It can't decide whether silence from a human reviewer means default allow or default block. It can't decide when a quarantined agent is safe to re-enter production.
 
-Those aren't implementation details. They're governance decisions.
+Those are governance decisions.
 
 And if they aren't made explicitly, the platform will still make them implicitly.
 
@@ -190,7 +190,7 @@ Evaluators are pure engineering work. Define a rubric, write a scorer, run it, m
 
 Decision engines are cross-functional work. The engineering is the straightforward part. The hard part is getting legal, risk, business, and compliance to agree on an authority model before the next model rotation forces the question at the worst possible moment.
 
-In my experience across enterprise AI programs, the differentiator isn't the technology. It's named owners for each accountability zone: who is responsible for what, with what authority, under what conditions. Organizations with explicit accountability for responsible AI achieve measurably higher governance maturity than those with diffuse or unclear ownership.
+In my experience across enterprise AI programs, the differentiator is having named owners for each accountability zone: who is responsible for what, with what authority, under what conditions. Organizations with explicit accountability for responsible AI achieve measurably higher governance maturity than those with diffuse or unclear ownership.
 
 Build the authority model first, before you build the decision engine on top of it.
 
@@ -200,13 +200,13 @@ A decision engine doesn't start with model scores. It starts with context.
 
 At minimum, it needs six categories of information.
 
-**Evidence.** The score, the evaluator, the judge model, the judge prompt, the deterministic rule, the dataset version, the trace, the input, the output, and the confidence behind the finding. A groundedness score from a calibrated evaluator isn't the same as a quick LLM-as-judge opinion from an unversioned prompt. Evidence without provenance isn't evidence. It's a claim.
+**Evidence.** The score, the evaluator, the judge model, the judge prompt, the deterministic rule, the dataset version, the trace, the input, the output, and the confidence behind the finding. A groundedness score from a calibrated evaluator isn't the same as a quick LLM-as-judge opinion from an unversioned prompt. Without provenance, evidence is nothing more than a claim.
 
 **Risk tier.** The same failure means different things in different workflows. A hallucinated citation in an internal research assistant is one kind of problem. A hallucinated citation in a regulatory disclosure workflow is another. Risk is the routing key and can't be an afterthought.
 
 **Policy mapping.** Which policy applies, not just "safe" or "unsafe," but the full control set: data handling rules, model-use restrictions, approval requirements, human oversight obligations, retention rules, geographic constraints, and business-specific risk appetite. This is where governance has to become machine-readable. A policy that only lives in a document can guide humans. It can't govern runtime behavior at scale.
 
-**Authority.** Who can deploy the agent? Who can approve an exception? Who can override a block? Who can restart a quarantined workflow? Who accepts residual risk? This isn't just RBAC. It's governance authority. An engineer with admin access shouldn't automatically have the authority to override a high-risk governance control. Authority has to be explicit, scoped, and recorded, and defined before the decision engine is built, not after the first production block.
+**Authority.** Who can deploy the agent? Who can approve an exception? Who can override a block? Who can restart a quarantined workflow? Who accepts residual risk? This isn't just RBAC. It's governance authority. An engineer with admin access shouldn't automatically have the authority to override a high-risk governance control. Authority has to be explicit, scoped, and recorded, and defined before the decision engine is built.
 
 **Operating state.** A single soft failure may trigger allow-and-log. Ten similar failures in an hour may trigger escalation. A recurring failure after a prompt change may trigger rollback. A drift pattern over a week may trigger recertification. One event is a decision. Many events are intelligence. The decision engine should accumulate evidence across the fleet, not evaluate each request in isolation.
 
@@ -218,13 +218,13 @@ This problem exists for all AI systems, but agents make it sharper.
 
 A model produces an output, and an agent produces a trajectory.
 
-An agent may plan, call tools, retrieve data, delegate work, invoke an MCP server, ask another agent for help, write to a system of record, or trigger a downstream workflow. The risk isn't only in the final answer. It's in the path.
+An agent may plan, call tools, retrieve data, delegate work, invoke an MCP server, ask another agent for help, write to a system of record, or trigger a downstream workflow. The risk isn't only in the final answer but in the path too.
 
 Should this agent be allowed to call this tool? Should it be allowed to pass this context to another agent? Should it be allowed to continue after the plan changes? Should it be allowed to act three hops from the original user request? These are decision-engine questions that evaluate the path, not just the output.
 
 As I covered in [Delegation Is the Real Identity Problem in Agentic AI](https://khaledzaky.com/blog/delegation-is-the-real-identity-problem-in-agentic-ai/), authority has to attenuate as it moves across delegation hops, not silently amplify. The decision engine is the layer where that attenuation is enforced at runtime, not just declared in policy.
 
-Without a decision engine that understands delegation depth, tool scope, and agent identity, governance in multi-agent systems is effectively advisory. The system can observe what happened. It can’t prevent what shouldn’t have.
+Without a decision engine that understands delegation depth, tool scope, and agent identity, governance in multi-agent systems is effectively advisory. The system can observe what happened but can’t prevent what shouldn’t have.
 
 [MCP](https://modelcontextprotocol.io) is standardizing how agents connect to tools and data sources. [A2A](https://google.github.io/A2A) is pushing agents toward collaborating across frameworks and vendors. Identity providers are beginning to treat agents as governable identities with lifecycle and access controls. That direction is good. It is also why the decision layer matters more, not less, as interoperability expands.
 
@@ -242,7 +242,7 @@ That is directionally right and operationally incomplete.
 
 Which human? At what point? With what context? With what authority? For how long? What happens if they do not respond? What evidence do they need? Can they override the system?
 
-Human oversight is not a checkbox. It is a routing problem.
+Human oversight is a routing problem.
 
 A decision engine should know when human review is required, who should receive it, what they are being asked to decide, and what happens after they decide. It should also know when human review is not the right answer.
 

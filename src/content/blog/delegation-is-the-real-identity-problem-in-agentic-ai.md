@@ -67,13 +67,13 @@ What really caught my attention was the IETF work on [**Transaction Tokens**](ht
 
 The base draft has matured significantly, and the idea is surprisingly practical. Instead of passing around broad access tokens through a call chain, workloads exchange them for short-lived, transaction-bound, scope-narrowed JWTs that are tied to a specific trust domain and a specific unit of work.
 
-That sounds subtle, but it changes the model in an important way.
+Subtle as that sounds, it changes the model in an important way.
 
 A **Transaction Token** is much closer to a constrained authorization artifact for one bounded transaction than to a general passport. It carries context about the request, the requester, and the chain of workloads involved. It has a unique transaction identifier. It's supposed to expire quickly. And most importantly, replacement flows aren't allowed to expand scope as the token moves downstream.
 
 That last part is critical.
 
-In a multi-agent system, one of the easiest ways to get into trouble is to let delegated authority become broader as it travels. If Agent A has limited authority and asks Agent B for help, Agent B shouldn't be able to come back with something stronger. The whole point of delegation should be attenuation, not amplification.
+In a multi-agent system, one of the easiest ways to get into trouble is to let delegated authority become broader as it travels. If Agent A has limited authority and asks Agent B for help, Agent B shouldn't be able to come back with something stronger. The whole point of delegation should be attenuation.
 
 That's one of the strongest ideas in the Transaction Token model. The token becomes a cryptographic carrier for bounded authority as work moves through the chain.
 
@@ -125,7 +125,7 @@ That's dangerous.
 
 Another thing that became clear while looking through this space is that the popular agent frameworks aren't really trying to solve this at the cryptographic authorization layer.
 
-They solve orchestration. They solve routing. They solve tool use. They solve handoffs, state machines, agent-as-tool patterns, hierarchical control flows, memory, and observability to varying degrees.
+They solve orchestration, routing and tool use, and to varying degrees they solve handoffs, state machines, agent-as-tool patterns, hierarchical control flows, memory, and observability.
 
 But they generally don't give you native enforcement for delegation lineage, scope attenuation, transaction binding, or immutable actor-principal preservation across hops.
 

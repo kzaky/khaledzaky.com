@@ -45,7 +45,7 @@ Their purpose is to assess quality, risk, correctness, or compliance. Examples: 
 
 Evaluations generate evidence. They produce scores, findings, confidence levels, observations. An evaluation can tell you a response is likely hallucinated. It can tell you a response violates a policy rubric. It can tell you a model's performance has degraded over the past 30 days.
 
-But evaluations don't make decisions. They produce evidence. Evidence by itself changes nothing. An evaluation can identify a problem. It can't determine what happens next. That's the job of a different layer.
+But evaluations don't make decisions. They produce evidence, which by itself changes nothing. An evaluation can identify a problem, but it can't determine what happens next, which is the job of a different layer.
 
 Evaluation is a measurement discipline, explicitly an evidence-generation function. The evidence it generates feeds into governance processes, but evaluation doesn't itself constitute governance or enforcement.
 
@@ -79,14 +79,14 @@ Here's what the difference looks like in practice:
 
 Governance consumes evidence and determines outcomes. This is where **runtime contracts** become important. A runtime contract maps a specific evidence output to a specific action with named accountability. I covered the mechanics of that contract in [The Missing Runtime Contract Between AI Evals and AI Governance](https://khaledzaky.com/blog/the-missing-runtime-contract-between-ai-evals-and-ai-governance/).
 
-Without a runtime contract, you have a score. With a runtime contract, you have governance.
+Without a runtime contract you have a score, and with one you have governance.
 
 ## Why the Line Gets Blurry
 
 The confusion exists because the same validation component can operate in multiple contexts. Consider a groundedness interrogator.
 
 **Scenario 1: Testing.**
-A team evaluates a model before deployment. The groundedness interrogator reports a score of 91%. The result is recorded in a benchmark report. This is an evaluation. The interrogator is producing evidence.
+A team evaluates a model before deployment. The groundedness interrogator reports a score of 91%, and the result is recorded in a benchmark report. This is an evaluation, with the interrogator producing evidence.
 
 **Scenario 2: Runtime enforcement.**
 The same interrogator runs on every production response. A response receives a score of 32%. The response is blocked. This is functioning as a guardrail. The same interrogator is now part of an enforcement mechanism.
@@ -94,7 +94,7 @@ The same interrogator runs on every production response. A response receives a s
 **Scenario 3: Governance monitoring.**
 The same interrogator runs continuously across production traffic. Over seven days, groundedness scores degrade significantly. An escalation is triggered. A risk review begins. A human approval workflow is required before additional deployments proceed. This is functioning as a governance signal.
 
-Nothing about the interrogator changed. The scoring logic remained identical. What changed was how the output was consumed.
+Nothing about the interrogator changed, including its scoring logic, but the way its output was consumed did change.
 
 [Patronus AI](https://www.patronus.ai/ai-reliability/ai-guardrails) observes that "smaller Patronus AI evaluators can also act as guardrails in production," the same model serving both evaluation and enforcement roles depending on deployment context.
 
@@ -112,7 +112,7 @@ The full progression:
 
 Interrogators generate evidence, which is evaluated against policy. Runtime contracts determine what action should occur, and governance ensures those actions are executed with accountability.
 
-This is where most governance programs break down. The organization has measurements. It may even have alerts. But in many organizations, the problem isn't the absence of signals. It's the absence of defined actions when those signals fire.
+This is where most governance programs break down. The organization has measurements. It may even have alerts. But in many organizations, the problem is that there are no defined actions when those signals fire.
 
 A [Deloitte AI Risk Survey found that only 27% of companies report conducting regular control testing](https://verifywise.ai/lexicon/control-testing-for-ai-governance) for their AI systems. That means 73% of organizations have controls in place that aren't regularly validated as functional: the architectural equivalent of smoke detectors nobody tests.
 
