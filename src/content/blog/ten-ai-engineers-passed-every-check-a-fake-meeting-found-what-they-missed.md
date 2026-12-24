@@ -145,7 +145,7 @@ I used to be the bottleneck because I built every change at night. Now I'm the b
 | Merge to "Live and verified", median | 20 minutes |
 | Reviewer said ready on first look and no further fix was needed | 6 of 21 (29%) |
 | Changes reverted so far | 0 of 51 |
-| Requests filed by Jude | 0 |
+| Requests Jude filed herself | 0 (her asks came through me) |
 
 A plan becomes a pull request in 21 minutes. The live check takes 20. The 55 minutes in the middle is mostly my review.
 
@@ -155,7 +155,7 @@ The 29% line keeps me honest. The reviewer said "ready" 21 times, and 6 of those
 
 ![The reviewer said ready 21 times. 6 held up. The reviewer's "ready" needed no further fix only 6 times in 21, so risky changes still wait for a human. Reviewer said "ready": 6 of 21 needed no further fix. Risky changes still wait for a human. Money, clients, logins or data.](/postimages/charts/ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed-diagram-3.svg)
 
-"Requests filed by Jude: 0" is the uncomfortable one. I filed all of them. The factory is ready for her; the habit isn't yet.
+The last line is the uncomfortable one. Much of the backlog started as Jude's asks, from her tools and the way her studio works, but every one reached the factory through me. An issue tracker is a new interface for her. The app now has a one-click "Request a change" link, and I'm looking at an email-to-request flow next. The factory is ready for her to file directly. The habit isn't yet.
 
 ## Moving up the staircase, on evidence
 
