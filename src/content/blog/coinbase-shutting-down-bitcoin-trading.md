@@ -4,7 +4,10 @@ date: 2017-12-22
 author: "Khaled Zaky"
 categories: ["blockchain"]
 description: "What happened when Coinbase halted Bitcoin trading during a peak surge, the legal implications of the outage, and what it means for crypto exchange reliability."
+updated: 2026-12-24
 ---
+
+> **Update, December 2026:** Don't use QuadrigaCX. It collapsed in 2019, and a [review by Ontario Securities Commission staff](https://osc.ca/quadrigacxreport/index.html) concluded that the cause was a fraud by its co-founder. Clients lost at least $169 million. This post recommended it in 2017. I've removed the link and left the rest as it was.
 
 *NOTE: I'm not a financial or legal advisor. I just have a passion for software technologies and believe in Blockchain's future. However, I definitely don't recommend you putting all your life savings in Bitcoin or any other cryptocurrencies.*
 
@@ -20,7 +23,7 @@ Bitcoin is a form of digital currency that was created in 2009 by Satoshi Nakamo
 
 [Coinbase](https://www.coinbase.com/) is an online cryptocurrency exchange. In simple terms, it is an online platform for buying, selling, transferring, and storing digital currency. It is probably the easiest way to swipe your credit card online and convert your dollars to digital currency into and out of their local currency.
 
-*P.S: If you are in Canada you are better off using [Coinsquare](https://coinsquare.io/) or [QuadrigaCX](https://www.quadrigacx.com/) since you won't have the ability to sell your coins on Coinbase if you are located in Canada*
+*P.S: If you are in Canada you are better off using [Coinsquare](https://coinsquare.io/) or QuadrigaCX since you won't have the ability to sell your coins on Coinbase if you are located in Canada*
 
 ## So, What Happened?
 
