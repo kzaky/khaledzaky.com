@@ -143,7 +143,7 @@ The `Notify Lambda` is the right insertion point for both additions. It sits aft
 
 ## The Meta-Lesson
 
-There's a seductive trap in this field where we apply enterprise patterns to personal-scale problems because that's what we know and what gets applause. I've written about [governance as infrastructure](https://khaledzaky.com/blog/from-governance-is-a-platform-problem-to-governance-is-infrastructure/) and [agent observability](https://khaledzaky.com/blog/agent-observability-the-missing-layer-in-agentic-ai-platforms/) in the context of platforms serving hundreds of engineers. Those patterns are right at that scale.
+There's a seductive trap in this field where we apply enterprise patterns to personal-scale problems because that's what we know and what gets applause. I've written about [governance as infrastructure](https://khaledzaky.com/blog/governing-autonomous-agents-is-a-platform-problem/) and [agent observability](https://khaledzaky.com/blog/agent-observability-the-missing-layer-in-agentic-ai-platforms/) in the context of platforms serving hundreds of engineers. Those patterns are right at that scale.
 
 They're not automatically right here.
 
