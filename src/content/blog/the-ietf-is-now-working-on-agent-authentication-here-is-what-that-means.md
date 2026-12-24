@@ -3,8 +3,11 @@ title: "The IETF is now working on agent authentication. Here is what that means
 date: 2026-03-07
 author: "Khaled Zaky"
 categories: ["ai", "identity", "security", "leadership"]
-description: "This is the fourth post in a series on agentic AI platforms. In March 2026, an IETF Internet-Draft landed for AI agent authentication and authorization. Here are my reflections on what it means."
+description: "What the March 2026 IETF draft on AI agent authentication says: agents are workloads, static API keys are an antipattern, and delegation has three forms."
+updated: 2026-12-24
 ---
+
+> **Update, December 2026:** This post covers the March draft, which one group of authors submitted on their own. The IETF's WIMSE (Workload Identity in Multi-System Environments) working group has since adopted it as [AI Identity Management System](https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/), and that document replaces it. Version 01 is dated November 2, 2026. It's still a draft, not a standard. I wrote about what changed in [The Agent Has an Identity. Who Gave It Authority?](https://khaledzaky.com/blog/the-agent-has-an-identity-who-gave-it-authority/) I've left the original text below unchanged.
 
 ## Securing Agents: The IETF New Standard for AI Identity and Authorization
 

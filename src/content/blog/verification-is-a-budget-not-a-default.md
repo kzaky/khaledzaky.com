@@ -3,7 +3,7 @@ title: "Verification Is a Budget, Not a Default"
 date: 2026-07-05
 author: "Khaled Zaky"
 categories: ["identity", "security"]
-description: "Modern verification systems face a fundamental constraint: unlimited scrutiny is impossible at scale. Allocate your finite verification budget strategically, reserving intensive review for high-risk cases."
+description: "Running an LLM judge on every output raises token cost and latency. How to spend a finite verification budget on the cases that carry the risk."
 
 ---
 
