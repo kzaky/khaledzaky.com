@@ -1657,6 +1657,7 @@ def _record_edit(why, before, after):
 
 _REWORD_RULES = """- Say the same thing: same claim, same strength, same direction. Join the sentences or drop the flourish.
 - Keep every link, number, name, quotation, `code` span and **bold** term exactly as written.
+- Never turn two statements into cause and effect: no "because", "so" or "since" he didn't write.
 - Never add a fact, example, opinion, first-person claim, hedge or link.
 - Don't end on two short sentences, a slogan or a maxim. No em or en dashes. Keep his contractions.
 - Plain words, one paragraph, about the same length or shorter."""

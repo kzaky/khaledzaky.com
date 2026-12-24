@@ -83,6 +83,7 @@ def test_two_beat_rule_never_fires_on_the_authors_pre_agent_posts():
 
 def test_speech_is_not_a_slogan():
     assert gate.two_beat_ending('I asked Jude. "For sure." It shipped.') == ""
+    assert gate.two_beat_ending("Did it hold? Was it enough?") == ""
     assert gate.two_beat_ending("The work is done. The proof is missing.")
 
 
@@ -113,6 +114,7 @@ def test_a_faithful_rewording_is_accepted():
     (GOOD.replace("which holds", "which doesn't hold"), "negation"),
     (GOOD.replace("which holds", "which always holds"), "strong"),
     (GOOD.replace("which holds", "which I think holds"), "first-person"),
+    (GOOD.replace("which holds but", "which holds because it"), "cause"),
     (GOOD.replace(", which", " \u2014 which"), "dash"),
     (GOOD + " <script>x</script>", "markup"),
     (GOOD + "\n\nAnother paragraph.", "single"),
@@ -132,7 +134,7 @@ def test_flagged_paragraphs_are_fixed_and_the_rest_is_byte_identical(draft, monk
     _model(draft, monkeypatch, {"edits": [
         {"id": 0, "text": "The gate runs on every merge, and it takes a few minutes. The agents are ready, but the habit isn't there yet."},
         {"id": 1, "text": "We looked at the queue for 12 days, and the work is done while the proof is missing."},
-        {"id": 2, "text": "I read [the report](https://x.example/r) twice before I believed it, because tests passed and users left."}]})
+        {"id": 2, "text": "I read [the report](https://x.example/r) twice before I believed it, and while tests passed, users left."}]})
     out = draft._fix_tells(BEATS)
     assert not gate.tell_paragraphs(out)
     assert "Nothing here should ever change, because it was never flagged as a problem by anything." in out
@@ -196,7 +198,7 @@ Every company climbs the staircase one step at a time as the stakes rise.
 def test_an_extra_analogy_is_reworded_literally(draft, monkeypatch):
     _model(draft, monkeypatch, {"main": "production line", "extras": [
         {"analogy": "padlock and key", "words": ["padlock", "key"], "edits": [
-            {"id": 1, "text": "The fix was live but off, because it still needed one real booking to switch on."}]}]})
+            {"id": 1, "text": "The fix was live but off, and it still needed one real booking to switch on."}]}]})
     out = draft._trim_analogies(ANALOGY)
     assert "padlock" not in out and "one real booking" in out and "production line" in out
 

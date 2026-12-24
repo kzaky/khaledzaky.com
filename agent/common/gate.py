@@ -290,7 +290,7 @@ def two_beat_ending(paragraph):
     if len(pair) < 2 or any(len(x.split()) > _BEAT_MAX_WORDS for x in pair):
         return ""
     joined = " ".join(pair)
-    if any(q in joined for q in _QUOTE_MARKS) or not re.search(r"[.!?]$", joined):
+    if any(q in joined for q in _QUOTE_MARKS) or not all(re.search(r"[.!][*_]*$", x) for x in pair):
         return ""
     return joined
 
@@ -338,6 +338,7 @@ _NUMBER_WORDS = frozenset((
 _NEGATION_RE = re.compile(r"\b(?:not|no|never|none|nobody|nothing|neither|nor|without|cannot)\b|n['\u2019]t\b", re.I)
 _STRENGTH_RE = re.compile(r"\b(?:always|must|should|will|guarantees?|every|all|only|proves?|might|may|could|probably|perhaps|"
                           r"likely|usually|often|most|best|worst)\b", re.I)
+_CAUSE_RE = re.compile(r"\b(?:because|therefore|thus|hence|consequently|due to|as a result|since|so)\b", re.I)
 _FIRST_PERSON_RE = re.compile(r"\b(?:I|my|me|we|our|us)\b|\bI['\u2019]", re.I)
 
 
@@ -397,6 +398,9 @@ def reword_problem(before, after, *, dropping_reversal=False):
     sa = {w.lower() for w in _STRENGTH_RE.findall(after)}
     if sb != sa:
         return f"changes how strong the claim is ({', '.join(sorted(sb ^ sa)[:3])})"
+    # Joining "X. Y." as "X because Y" invents a cause he never claimed (first live run, 2026-12-24).
+    if len(_CAUSE_RE.findall(after)) > len(_CAUSE_RE.findall(before)):
+        return "adds a cause"
     if _FIRST_PERSON_RE.search(after) and not _FIRST_PERSON_RE.search(before):
         return "adds a first-person claim"
     left = _local_tells(after)

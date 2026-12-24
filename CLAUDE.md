@@ -63,6 +63,10 @@ import time beyond what the handlers already stub.
 - First person and contractions are the author's current voice. The 18 pre-agent posts
   (dated before 2026-02-21) are the calibration set for voice rules; a new rule must not
   fire on them (see `agent/tests/test_gate_rules.py`).
+- The Draft Lambda rewords AI-sounding paragraphs itself (`_fix_tells`, `_trim_analogies`), in
+  finished articles too, and lists each change in the review email. `gate.reword_problem` decides
+  what it may change: a rewording that touches a link, number, name, quote, negation, cause or
+  claim strength is refused. Loosen it only with a test. `preserve_source: true` turns the fix off.
 - End on plain prose, not an italic aphorism or a restated summary.
 - `.devin/workflows/post-review.md` is the author's own pre-publish checklist.
 
