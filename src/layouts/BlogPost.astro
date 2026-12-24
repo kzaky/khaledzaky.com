@@ -27,7 +27,7 @@ const breadcrumbLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Blog", "item": "https://khaledzaky.com/blog" },
+    { "@type": "ListItem", "position": 1, "name": "Blog", "item": "https://khaledzaky.com/blog/" },
     { "@type": "ListItem", "position": 2, "name": title, "item": `https://khaledzaky.com${Astro.url.pathname}` },
   ],
 });
@@ -38,7 +38,7 @@ const jsonLd = JSON.stringify({
   "headline": title,
   "description": description,
   "inLanguage": "en-US",
-  "author": { "@type": "Person", "name": author, "url": "https://khaledzaky.com/about" },
+  "author": { "@type": "Person", "name": author, "url": "https://khaledzaky.com/about/" },
   "datePublished": date.toISOString(),
   "dateModified": (updated ?? date).toISOString(),
   "publisher": { "@type": "Person", "name": "Khaled Zaky", "url": "https://khaledzaky.com" },
@@ -68,7 +68,7 @@ const jsonLd = JSON.stringify({
       <div class="flex flex-wrap gap-2 mb-4">
         {categories.map((cat) => (
           <a
-            href={`/blog/category/${cat}`}
+            href={`/blog/category/${cat}/`}
             class="text-xs font-medium uppercase tracking-wider text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors"
           >
             {cat}
@@ -102,7 +102,7 @@ const jsonLd = JSON.stringify({
     <footer class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
       <div class="flex items-center justify-between">
         <a
-          href="/blog"
+          href="/blog/"
           class="text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors"
         >
           &larr; Back to all posts

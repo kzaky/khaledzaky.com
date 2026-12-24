@@ -24,6 +24,7 @@ cfn-lint agent/template.yaml
 python3 agent/evals/run_gate.py              # oracle: 0 gate errors on every published post
 npx astro check && npm run build
 npm run check:render                         # built-HTML gate (also runs in CodeBuild)
+npm run test:unit && npm run check:seo       # canonical URLs: sitemap, metadata, internal links (CI only)
 npm run check:svg                            # figure overflow; at 375px: sideways scroll, words split mid-word (CI only)
 ```
 
