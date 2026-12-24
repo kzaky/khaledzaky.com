@@ -99,7 +99,7 @@ Collapsing all three into "fail → block" is how governance systems end up eith
 
 A lot of enterprise AI programs will build dashboards before they build decision engines.
 
-I understand why. Dashboards are visible. Easy to show. They make governance feel tangible. You can point to a chart and say: we're monitoring groundedness, safety, latency, hallucination risk, and policy compliance.
+I understand why. Dashboards are visible and easy to show, and they make governance feel tangible. You can point to a chart and say: we're monitoring groundedness, safety, latency, hallucination risk, and policy compliance.
 
 That's useful, but visibility isn't control.
 
@@ -286,7 +286,7 @@ Those are governance decisions, which the platform makes executable and should n
 
 Organizations that shortcut this sequence (engineering builds the decision engine, governance approves it retrospectively) produce platforms that governance teams do not trust, do not use, and eventually route around.
 
-The right sequence: governance defines the authority model. Engineering encodes it. The platform enforces it. Evidence accumulates. Governance reviews and refines. That loop (define, encode, enforce, review) is what makes governance operational rather than aspirational.
+The right sequence: governance defines the authority model, engineering encodes it and the platform enforces it. Evidence accumulates, and governance reviews and refines. That loop (define, encode, enforce, review) is what makes governance operational rather than aspirational.
 
 Without that loop, you have a dashboard.
 

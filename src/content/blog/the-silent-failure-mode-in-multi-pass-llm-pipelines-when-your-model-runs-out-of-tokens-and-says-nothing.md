@@ -139,7 +139,7 @@ If I had been relying on post-hoc log analysis, I might have missed it for longe
 
 ## The Broader Lesson
 
-Every pass in a multi-pass pipeline has a **contract**: a set of conditions that define whether the pass actually did its job. Lambda returning `200` isn't that contract. It's a liveness check, not a correctness check.
+Every pass in a multi-pass pipeline has a **contract**: a set of conditions that define whether the pass actually did its job. Lambda returning `200` isn't that contract, because it only tells you the function finished.
 
 For passes that transform a document, the contract includes things like:
 

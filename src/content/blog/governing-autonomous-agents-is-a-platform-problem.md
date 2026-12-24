@@ -107,7 +107,7 @@ Autonomy needs both.
 
 Detective controls define what happens when autonomy drifts. [NIST's Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) recommends continuous monitoring of outcomes, anomaly detection, and post-deployment evaluation. The [EU AI Act](https://artificialintelligenceact.eu/article/26/) requires deployers to monitor operation and intervene when risk emerges.
 
-The hard part is knowing when autonomy crosses the boundaries you set. Can you reconstruct the action chain? Can you attribute authority? Can you quarantine safely? If you can't, you don't have governance. **You have hope.**
+The hard part is knowing when autonomy crosses the boundaries you set. Can you reconstruct the action chain? Can you attribute authority? Can you quarantine safely? If you can't, what you have is hope rather than governance.
 
 ![A pool needs a fence and it also needs a lifeguard. The fence is rules set in advance: which tools an agent may use, how much it may spend, when its access ends. The lifeguard is someone watching it work, who sees when it drifts, can trace what it did and can pull it out. A fence with nobody watching is hope.](/postimages/charts/governing-autonomous-agents-is-a-platform-problem-scene-1.svg)
 

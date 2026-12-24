@@ -116,7 +116,7 @@ Stated plainly, so the boundary is clear. This isn't a product criticism. Most o
 - **Runtime intervention authority.** The decision logic that turns a runtime score breach into a graded action (allow, monitor, recertify, quarantine, retire) and the authority binding that says which role can execute which action.
 - **Decommissioning workflow.** Credential revocation, downstream notification, evidence retention, residual exposure assessment. The eval tools don't model the end of an agent's life.
 
-This list is a category map, not a complaint about the tools. Eval tools are eval tools. Governance platforms are governance platforms.
+This list is a category map, not a complaint about the tools. Eval tools and governance platforms do different jobs.
 
 ![Enterprises with AI in production vs. mature governance architecture (72% vs. 9%): quantifies the governance gap this section describes](/postimages/charts/the-evaluation-stack-is-not-the-governance-platform-chart-2.svg)
 *Source: GRC Pros 2026 AI Assurance Gap Analysis*
@@ -172,7 +172,7 @@ This is the practical version of the argument, and the part I'd expect platform 
 - The runtime intervention engine that converts scores into graded actions with named authority
 - The decommissioning workflow, including the six-step propagation from the [last post](https://khaledzaky.com/blog/where-ai-governance-debt-accumulates-the-agent-lifecycle/)
 
-The build/buy line is clean once the boundary is named. Buy the substrate. Build the governance.
+The build/buy line is clean once the boundary is named. Buy the substrate and build the governance.
 
 ![Organizations using AI (78%) vs. those with AI compliance specialists (13%) or ethics specialists (6%): illustrates the governance staffing gap behind the build/buy argument](/postimages/charts/the-evaluation-stack-is-not-the-governance-platform-chart-3.svg)
 *Source: [McKinsey, The state of AI, March 2025](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value)*
@@ -181,7 +181,7 @@ The build/buy line is clean once the boundary is named. Buy the substrate. Build
 
 The market is converging on a useful set of eval primitives. That convergence is a positive development. It's also creating a new failure mode: enterprises adopting an eval platform and assuming they have governance, when what they have is signal. In my experience, that gap doesn't surface until someone from risk or compliance asks for the evidence pack, and the team realizes they have scores scattered across tools and no coherent record.
 
-I want to be careful not to overstate this as a criticism of any particular vendor. The tools I've explored are genuinely trying to solve the problems they're built for, and they're doing it well. The gap isn't theirs to close. It's ours to build.
+I want to be careful not to overstate this as a criticism of any particular vendor. The tools I've explored are genuinely trying to solve the problems they're built for, and they're doing it well. The gap is ours to close.
 
 ## Next Steps
 

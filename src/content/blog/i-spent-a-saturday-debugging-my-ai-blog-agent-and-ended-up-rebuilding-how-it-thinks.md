@@ -88,4 +88,4 @@ Reliability is boring. That's not a criticism. Boring is what you want. Boring m
 
 You can read every API doc Tavily publishes and every architecture pattern writeup that exists, and you still won't learn what I learned on Saturday. You get that by building your own things.
 
-*The draft enrichment quality improved. I noticed it immediately. I can't prove it to you, and I don't need to.*
+*The draft enrichment quality improved and I noticed it immediately, though I can't prove it to you.*

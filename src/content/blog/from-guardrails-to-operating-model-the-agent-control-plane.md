@@ -140,4 +140,4 @@ If you're building or evaluating an agent platform, here's where I'd focus:
 
 *Lifecycle is the natural next layer. The control plane is the space dimension of running agents. Lifecycle is the time dimension: how do you version, retire, and decommission agents in a way that respects the control plane? How do you handle ownership transfer when the team that built an agent moves on? How do you prevent governance debt from accumulating across the fleet? That's the next post.*
 
-*The fleet is arriving before the tower is built. The teams that close that gap first won't just have better operations. They'll have the only credible answer when risk asks how the portfolio is under control.*
+*The fleet is arriving before the tower is built. The teams that close that gap first will have better operations and the only credible answer when risk asks how the portfolio is under control.*
