@@ -335,3 +335,10 @@ def test_the_review_email_shows_every_change():
     block = n._fidelity_block(report, src, "It works and it holds. See [a](https://a.example/).")
     assert "was: It works. It holds." in block and "now: It works and it holds." in block
     assert "preserved intact" not in block and "DO NOT APPROVE" not in block
+
+
+def test_the_second_reader_is_told_that_losing_the_punch_is_the_point(draft, monkeypatch):
+    seen = []
+    monkeypatch.setattr(draft, "_invoke_model", lambda p, **k: seen.append(p) or "{}")
+    draft._review_rewordings({(0, 1): ("It works. It holds.", "It works and it holds.", "why")})
+    assert "never a reason to turn it down" in seen[0]
