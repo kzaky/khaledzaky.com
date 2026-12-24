@@ -11,6 +11,7 @@ import urllib.parse
 
 import artifacts
 import boto3
+import discover as _discover
 import gate as _gate
 import intent as _intent
 from llm import invoke_model
@@ -576,6 +577,18 @@ def handler(event, context):
             "---\n"
         )
 
+    # Discoverability: advice only. It runs after every validation above, so it cannot
+    # add an error, and review_block returns text whatever happens inside it.
+    _constraints = _intent.author_constraints(author_content=author_content, feedback=revision_feedback)
+    remaining = getattr(context, "get_remaining_time_in_millis", None)
+    discover_block = _discover.review_block(
+        markdown,
+        slug=slug,
+        preserve_source=bool(validation_report.get("preserve_source")),
+        ruled_out=[area for area, flag in (("tldr", "no_tldr"), ("links", "no_internal_links")) if _constraints.get(flag)],
+        seconds_left=remaining() / 1000 if callable(remaining) else None,
+    )
+
     # Emit CloudWatch quality metrics (always — word count regardless of citation data)
     _emit_pipeline_metrics(
         quality_pct, _count_words(markdown),
@@ -600,7 +613,7 @@ def handler(event, context):
 Title: {title}
 Date: {date}
 Draft sha256: {draft_sha256}
-{fidelity_block}{warnings_block}{verification_block}{scorecard_block}{intent_block}
+{fidelity_block}{warnings_block}{verification_block}{scorecard_block}{intent_block}{discover_block}
 {draft_body}
 
 Download as .md file:
