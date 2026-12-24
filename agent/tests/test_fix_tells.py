@@ -34,11 +34,16 @@ def draft():
     return mod
 
 
-def _model(draft, monkeypatch, *replies):
+def _model(draft, monkeypatch, *replies, review=None):
     prompts = []
     queue = list(replies)
 
     def fake(prompt, **kw):
+        if kw.get("label") == "review_rewordings":
+            assert kw["model_id"] == draft.DRAFT_MODEL_ID != draft.MODEL_ID
+            if review is not None:
+                return review
+            return json.dumps({"verdicts": [{"id": i, "keep": True} for i in range(prompt.count("] WAS: "))]})
         prompts.append(prompt)
         reply = queue.pop(0) if queue else {"edits": []}
         return reply if isinstance(reply, str) else json.dumps(reply)
@@ -140,7 +145,7 @@ def test_an_unfaithful_rewording_is_refused(bad, why):
 
 def test_flagged_paragraphs_are_fixed_and_the_rest_is_byte_identical(draft, monkeypatch):
     _model(draft, monkeypatch, {"edits": [
-        {"id": 0, "text": "The gate runs on every merge, and it takes a few minutes. The agents are ready, but the habit isn't there yet."},
+        {"id": 0, "text": "The gate runs on every merge, and it takes a few minutes. The agents are ready, but the habit isn't."},
         {"id": 1, "text": "We looked at the queue for 12 days, and the work is done while the proof is missing."},
         {"id": 2, "text": "I read [the report](https://x.example/r) twice before I believed it, and while tests passed, users left."}]})
     out = draft._fix_tells(BEATS)
@@ -183,6 +188,52 @@ def test_wording_the_author_asked_for_in_his_notes_is_kept(draft, monkeypatch):
     assert any("as you wrote it" in f for f in draft._REVIEW_FINDINGS)
 
 
+@pytest.mark.parametrize("review", ["not json", "{}", '{"verdicts": [{"id": 1, "keep": false, "why": "run-on"}]}',
+                                    '{"verdicts": [{"id": 0, "keep": "yes"}, {"id": 1, "keep": true}, {"id": 1, "keep": false}]}'])
+def test_a_rewording_needs_a_clear_yes_from_the_second_reader(draft, monkeypatch, review):
+    edit = {"edits": [{"id": 1, "text": "We looked at the queue for 12 days, and the work is done while the proof is missing."}]}
+    _model(draft, monkeypatch, edit, edit, review=review)
+    assert draft._fix_tells(BEATS) == BEATS and draft._STYLE_EDITS == []
+
+
+CONTRAST = "The question isn't what the check does. It's what happens after it fires."
+
+
+def test_the_contrast_is_a_tell_from_the_third_in_a_post():
+    para = CONTRAST + " We log every one of them for later review by the team."
+    filler = "\n\nPlain prose about the way the system runs from day to day.\n\n"
+    assert not gate.tell_paragraphs(filler.join([para] * 2))
+    assert len(gate.tell_paragraphs(filler.join([para] * 3))) == 3
+
+
+@pytest.mark.parametrize("text", [
+    "It isn't in the numbers. We checked.", "The rule does not only apply to agents, it applies to people.",
+    "I haven't tested these yet, but they are worth a look.", "The deploy is not live, but it will be tomorrow."])
+def test_ordinary_negatives_are_not_contrasts(text):
+    assert gate.contrasts(text) == 0
+
+
+# Real rewordings from the first run over 26 published posts, each one worse than the original.
+@pytest.mark.parametrize("before,after,why", [
+    ("That isn't risk-based governance. It's a blunt instrument.", "That isn't risk-based governance, it's a blunt instrument.", "comma"),
+    ("The question isn't what the check does. The question is what happens after it fires.",
+     "The question isn't what the check does but what happens after it fires.", "contrast"),
+    ("The layer you skip isn't the one that slows you down. It's the one that stops you later.",
+     "The layer you skip isn't the one that slows you down, although it is the one that stops you later.", "condition"),
+    ("Risk can't be an afterthought. It's the routing key.", "Risk can't be an afterthought when it's the routing key.", "condition"),
+    ("If you can't, you don't have governance. **You have hope.**",
+     "If you can't, you don't have governance and what you have instead is this: **You have hope.**", "length"),
+    ("This is supervision over time. **Not a checklist.**", "This is supervision over time: **Not a checklist.**", "colon"),
+])
+def test_the_misses_from_the_first_run_are_refused(before, after, why):
+    problem = gate.reword_problem(before, after, dropping_reversal=True)
+    assert problem and why in problem, problem
+
+
+def test_saying_the_point_directly_is_accepted():
+    assert gate.reword_problem(CONTRAST, "What matters is what happens after the check fires.", dropping_reversal=True) is None
+
+
 # --- analogies ---------------------------------------------------------------
 
 ANALOGY = """## How the factory works
@@ -213,13 +264,15 @@ def test_an_extra_analogy_is_reworded_literally(draft, monkeypatch):
 
 @pytest.mark.parametrize("extra,kwargs", [
     # a figure draws it
-    ({"analogy": "staircase", "words": ["staircase"], "edits": [{"id": 5, "text": "Every company adds gates one at a time as the stakes rise."}]}, {}),
+    ({"analogy": "staircase", "words": ["staircase", "climbs"], "edits": [{"id": 5, "text": "Every company adds gates one at a time as the stakes rise."}]}, {}),
     # the author asked for it
-    ({"analogy": "switchboard", "words": ["switchboard"], "edits": [{"id": 3, "text": "Labels show where each ticket is."}]}, {"author_analogies": "a switchboard"}),
+    ({"analogy": "switchboard", "words": ["switchboard", "ticket"], "edits": [{"id": 3, "text": "Labels show where each one is."}]}, {"author_analogies": "a switchboard"}),
     # another paragraph still uses it
-    ({"analogy": "stations", "words": ["station"], "edits": [{"id": 0, "text": "A software factory is a production line where requests move in order."}]}, {}),
+    ({"analogy": "stations", "words": ["station", "production"], "edits": [{"id": 0, "text": "A software factory is a production line where requests move in order."}]}, {}),
     # the rewording kept it
-    ({"analogy": "switchboard", "words": ["switchboard"], "edits": [{"id": 3, "text": "Labels are a switchboard showing where each ticket is."}]}, {}),
+    ({"analogy": "switchboard", "words": ["switchboard", "ticket"], "edits": [{"id": 3, "text": "Labels are a switchboard showing where each ticket is."}]}, {}),
+    # one borrowed word is an idiom, and idioms are his voice
+    ({"analogy": "switchboard", "words": ["switchboard"], "edits": [{"id": 3, "text": "Labels show where each ticket is."}]}, {}),
     # nothing to check it by
     ({"analogy": "switchboard", "words": [], "edits": [{"id": 3, "text": "Labels show where each ticket is."}]}, {}),
     ("junk", {}),
@@ -282,3 +335,10 @@ def test_the_review_email_shows_every_change():
     block = n._fidelity_block(report, src, "It works and it holds. See [a](https://a.example/).")
     assert "was: It works. It holds." in block and "now: It works and it holds." in block
     assert "preserved intact" not in block and "DO NOT APPROVE" not in block
+
+
+def test_the_second_reader_is_told_that_losing_the_punch_is_the_point(draft, monkeypatch):
+    seen = []
+    monkeypatch.setattr(draft, "_invoke_model", lambda p, **k: seen.append(p) or "{}")
+    draft._review_rewordings({(0, 1): ("It works. It holds.", "It works and it holds.", "why")})
+    assert "never a reason to turn it down" in seen[0]

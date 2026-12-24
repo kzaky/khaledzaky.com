@@ -231,6 +231,9 @@ def slop_findings(body):
         else:
             findings.append(f"italic one-line closer (author's pre-agent posts end in plain prose): {inner[:80]}")
 
+    n_contrast = sum(contrasts(p[2]) for p in prose_paragraphs(body))
+    if n_contrast >= _CONTRAST_MIN:
+        findings.append(f'"not X, it\'s Y" contrasts x{n_contrast}')
     beats2 = _overused_two_beats(body, prose_paragraphs(body))
     if beats2:
         findings.append(f"paragraphs ending on two short sentences x{len(beats2)}: {two_beat_ending(beats2[0][2])[:70]}")
@@ -259,6 +262,22 @@ _SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
 _LINK_RE = re.compile(r"!?\[([^\]]*)\]\(([^)]*)\)")
 _NOT_PROSE_RE = re.compile(r"\s*(?:#|>|\||!\[|<|```|~~~|(?:[-*+]|\d+[.)])\s|(?:---|\*\*\*|___)\s*$)")
 _QUOTE_MARKS = ('"', "\u201c", "\u201d")
+
+
+# "The question isn't what the check does. It's what happens after it fires." The most
+# common tell left in 26 published posts (2026-12-24), as two sentences or joined by a
+# comma, semicolon or "but". One is ordinary English and the author uses it, so it counts
+# only from the third in a post.
+_CONTRAST_RE = re.compile(
+    r"\b(?:is|are|was|were|does|do|did)(?:n['\u2019]t| not)\s(?!only\b|just\b)[^.!?;:\n]{2,110}"
+    r"(?:[.;:,]\s+(?:it|that|they|this|those|these)(?:['\u2019](?:s|re)| is| are| was| were)\b|,?\s+but\s+(?!(?:it|they|that|you|we|I|he|she|there)\b))",
+    re.IGNORECASE)
+_CONTRAST_MIN = 3
+_CONTRAST_LABEL = 'a "not X, it\'s Y" contrast'
+
+
+def contrasts(text):
+    return len(_CONTRAST_RE.findall(_plain(text)))
 
 
 def prose_paragraphs(body):
@@ -325,6 +344,10 @@ def tell_paragraphs(body):
         if sum(len(rx.findall(p[2])) for p in hits) >= floor:
             for p in hits:
                 issues[p[0]].append(label)
+    if sum(contrasts(p[2]) for p in paragraphs) >= _CONTRAST_MIN:
+        for p in paragraphs:
+            if contrasts(p[2]):
+                issues[p[0]].append(_CONTRAST_LABEL)
     last = next((ln.strip() for ln in reversed(body.splitlines()) if ln.strip()), "")
     if paragraphs and _ITALIC_LINE_RE.match(last) and paragraphs[-1][2].strip() == last:
         issues[paragraphs[-1][0]].append("closes the post on an italic one-liner")
@@ -339,6 +362,10 @@ _NEGATION_RE = re.compile(r"\b(?:not|no|never|none|nobody|nothing|neither|nor|wi
 _STRENGTH_RE = re.compile(r"\b(?:always|must|should|will|guarantees?|every|all|only|proves?|might|may|could|probably|perhaps|"
                           r"likely|usually|often|most|best|worst)\b", re.I)
 _CAUSE_RE = re.compile(r"\b(?:because|therefore|thus|hence|consequently|due to|as a result|since|so)\b|, as (?!well\b)", re.I)
+# Joining words that add a condition or a concession the author did not make.
+_LOGIC_RE = re.compile(r"\b(?:although|though|unless|until|if|when|whenever|yet|despite|instead|even)\b", re.I)
+# "That isn't governance, it's awareness": two sentences run together with a comma.
+_SPLICE_RE = re.compile(r",\s+(?:it|that|they|this|these|those)(?:['\u2019](?:s|re)| is| are| was| were)\b", re.I)
 _FIRST_PERSON_RE = re.compile(r"\b(?:I|my|me|we|our|us)\b|\bI['\u2019]", re.I)
 
 
@@ -387,7 +414,8 @@ def reword_problem(before, after, *, dropping_reversal=False):
     if lost or added:
         return f"changes a name ({', '.join(sorted(lost | added)[:3])})"
     wb, wa = len(before.split()), len(after.split())
-    if not (0.55 * wb - 3 <= wa <= 1.25 * wb + 5):
+    # A fix is a trim or a join. Every rewording that grew by more than a few words read worse.
+    if not (0.5 * wb - 3 <= wa <= wb + 4):
         return f"length {wb} -> {wa} words"
     # Outside quotations, which are already compared word for word: a quoted "not" must not
     # hide a dropped one. A "That's not X. That's Y." fix may lose the one it is built on.
@@ -403,7 +431,15 @@ def reword_problem(before, after, *, dropping_reversal=False):
         return "adds a cause"
     if _FIRST_PERSON_RE.search(after) and not _FIRST_PERSON_RE.search(before):
         return "adds a first-person claim"
+    if {w.lower() for w in _LOGIC_RE.findall(after)} - {w.lower() for w in _LOGIC_RE.findall(before)}:
+        return "adds a condition or concession"
+    if len(_SPLICE_RE.findall(after)) > len(_SPLICE_RE.findall(before)):
+        return "joins two sentences with only a comma"
+    if after.count(":") > before.count(":"):
+        return "adds a colon setup"
     left = _local_tells(after)
+    if contrasts(after) and contrasts(after) >= contrasts(before):
+        left.append(_CONTRAST_LABEL)
     if two_beat_ending(after):
         left.append("two short closing sentences")
     if left:
