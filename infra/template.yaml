@@ -29,9 +29,7 @@ Resources:
   # because the bucket is in us-east-2 and this stack is in us-east-1.
 
 
-  # ============================================================
   # CloudFront — Origin Access Control
-  # ============================================================
   OriginAccessControl:
     DeletionPolicy: Retain
     Type: AWS::CloudFront::OriginAccessControl
@@ -43,9 +41,7 @@ Resources:
         SigningBehavior: always
         OriginAccessControlOriginType: s3
 
-  # ============================================================
   # CloudFront — Response Headers Policy (Security Headers)
-  # ============================================================
   SecurityHeadersPolicy:
     DeletionPolicy: Retain
     Type: AWS::CloudFront::ResponseHeadersPolicy
@@ -103,13 +99,11 @@ Resources:
               Value: "camera=(), microphone=(), geolocation=(), interest-cohort=()"
               Override: true
 
-  # ============================================================
   # CloudFront — Functions
   # The live, unattached "khaledzaky-index-rewrite" is the predecessor of these two.
   # It is no longer in the template: Name is create-only and its imported one was invalid.
   # viewer-request can return a redirect but cannot add response headers, so
   # the /drop X-Robots-Tag is set by a separate viewer-response function.
-  # ============================================================
   ViewerRequestFunction:
     DeletionPolicy: Retain
     UpdateReplacePolicy: Retain
@@ -145,15 +139,28 @@ Resources:
           'coinbase-shutting-down-bitcoin-trading-is-it-even-legal': 'coinbase-shutting-down-bitcoin-trading',
           'you-can-assign-multiple-mfa-devices-in-aws-iam': 'multiple-mfa-devices-in-aws-iam'
         };
+        // Categories merged on 2026-12-24, listed by the page that took each one over.
+        var CATEGORIES = {
+          'ai': ['agent%20reliability', 'agentic%20engineering', 'agentic-ai', 'ai%20evals', 'ai%20governance', 'software%20factories', 'tech'],
+          'identity': ['agent%20identity', 'customer%20experience', 'delegation'],
+          'platform-engineering': ['platform%20engineering'],
+          'career': ['product']
+        };
         function canonicalPath(uri) {
           if (uri === '/feed.xml') return '/rss.xml';
+          var cat = uri.match(/^\/blog\/category\/([^\/]+)\/?$/);
+          if (cat) {
+            for (var to in CATEGORIES) {
+              if (CATEGORIES[to].includes(cat[1].replace(/ |\+/g, '%20'))) return '/blog/category/' + to + '/';
+            }
+          }
           var old = uri.match(/^(?:\/[a-z-]+)+\/\d{4}\/\d\d\/\d\d\/([^\/]+)\/?$/i);
           if (old) {
             var title = old[1].toLowerCase().replace(/(!|%21)$/, '');
             var slug = SAME.test(title) ? title : Object.keys(MOVED).includes(title) && MOVED[title];
             if (slug) return '/blog/' + slug + '/';
           }
-          return /^\/(about|blog|trust|work)(\/[^.]*)?$/.test(uri) && !uri.endsWith('/') ? uri + '/' : uri;
+          return /^\/(about|blog|topics|trust|work)(\/[^.]*)?$/.test(uri) && !uri.endsWith('/') ? uri + '/' : uri;
         }
         function handler(event) {
           var request = event.request;
@@ -192,9 +199,7 @@ Resources:
           return response;
         }
 
-  # ============================================================
   # CloudFront — Distribution
-  # ============================================================
   Distribution:
     DeletionPolicy: Retain
     Type: AWS::CloudFront::Distribution
@@ -246,9 +251,7 @@ Resources:
             ResponseCode: 404
             ErrorCachingMinTTL: 300
 
-  # ============================================================
   # CodeBuild — IAM Role
-  # ============================================================
   CodeBuildRole:
     DeletionPolicy: Retain
     Type: AWS::IAM::Role
@@ -323,9 +326,7 @@ Resources:
   # (AWS::CodeBuild::Project does not support import). The commented-out
   # resource for a future CFN-managed project is in git history (5916272).
 
-  # ============================================================
   # Route 53 — Health Check + CloudWatch Alarm
-  # ============================================================
   UptimeHealthCheck:
     DeletionPolicy: Retain
     Type: AWS::Route53::HealthCheck
@@ -358,9 +359,7 @@ Resources:
       AlarmActions:
         - !Sub "arn:aws:sns:${AWS::Region}:${AWS::AccountId}:blog-agent-review"
 
-  # ============================================================
   # CloudWatch — Dashboard
-  # ============================================================
   InfraDashboard:
     DeletionPolicy: Retain
     Type: AWS::CloudWatch::Dashboard
@@ -889,9 +888,7 @@ Resources:
           ]
         }
 
-  # ============================================================
   # CloudTrail — Management Events
-  # ============================================================
   # The trail used to write to blog-agent-drafts, which has no CloudTrail bucket
   # policy (its policy only admits SES) and expires objects, so delivery has failed
   # with AccessDenied since 2026-03-01. It gets its own bucket here. The policy pins
@@ -982,9 +979,7 @@ Resources:
   # Budget Monthly-25-USD is managed outside this stack (AWS::Budgets::Budget
   # does not support import). The commented-out resource is in git history (5916272).
 
-# ============================================================
 # Outputs
-# ============================================================
 Outputs:
   DistributionId:
     Value: !Ref Distribution
