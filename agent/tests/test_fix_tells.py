@@ -386,3 +386,15 @@ def test_the_new_rules_never_fire_on_the_authors_pre_agent_posts():
         if re.search(r"date:\s*\"?(\d{4}-\d\d-\d\d)", fm).group(1) < "2026-02-21":
             found = [i for t in gate.tell_paragraphs(body) for i in t["issues"]]
             assert not [i for i in found if "tail" in i or "punchline" in i or "announces" in i], p.name
+
+
+@pytest.mark.parametrize("before,after", [
+    ("The bank plans a March release. That timeline is a target, not a guaranteed launch.", "The bank plans a March release."),
+    ("The figures are debated, so treat this as a heuristic, not a settled measurement.", "The figures are debated, so treat this as a heuristic."),
+    ("Both are directional vendor figures, not controlled studies.", "Both are directional vendor figures."),
+    ("ID-JAG is an active IETF draft, not a published RFC.", "ID-JAG is an active IETF draft."),
+    ("That's my inference, not a legal conclusion.", "That's my inference."),
+    ("I haven't tested these yet, and they need work.", "They need work.")])
+def test_a_caveat_is_never_cut(before, after):
+    assert gate.reword_problem(before, after, dropping_reversal=True, fixing_contrast=True) == "drops a caveat"
+    assert not gate._tails(before)

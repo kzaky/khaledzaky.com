@@ -1660,7 +1660,8 @@ _REWORD_RULES = """- Say the same thing: same claim, same strength, same directi
   fix. Fold the smaller point into the bigger one, or cut the sentence that only repeats it.
 - For any "not X, it's Y" or "Y, not X" contrast, say Y and drop X. "Y, not X", "Y rather than X" and "Y instead of X"
   are the same tell, so never trade one for another. "Human oversight is not a checkbox. It is a routing problem."
-  becomes "Human oversight is a routing problem." If X is a view readers really hold, leave that id out.
+  becomes "Human oversight is a routing problem." A limit on the evidence ("a target, not a guaranteed launch",
+  "a survey, not a controlled study") is a caveat: never cut it. If X is a view readers really hold, leave that id out.
 - For a line that announces importance ("that distinction matters more than it sounds"), cut it or give the reason.
 - For a bold punchline, make it a plain sentence, or fold it into the one before.
   "The question isn't what the check does. It's what happens after it fires." becomes
@@ -1686,7 +1687,8 @@ def _review_rewordings(edits):
 Keep a rewording only if BOTH are true:
 1. It means the same: nothing added, softened, or newly linked as cause, condition or contrast, and no fact dropped.
    Dropping the rejected half of a contrast ("not X"), bold type, or a line that only announces importance is fine,
-   unless that half told the reader something they would now get wrong.
+   unless that half told the reader something they would now get wrong. Always turn down an edit that loses a
+   caveat, a limit on the evidence, or a detail about who or what (such as "their own, not some other model's").
 2. It reads as plain, natural prose. Turn it down if it is clumsy, a run-on, harder to follow, or loses an idiom
    or detail that sounds like a real person talking.
 Readers complained about the punchy style, so losing a beat, a punchline, a parallel, terseness, drama or emphasis

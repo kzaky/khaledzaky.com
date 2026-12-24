@@ -235,7 +235,7 @@ def slop_findings(body):
     if n_contrast >= _CONTRAST_MIN:
         findings.append(f'"not X, it\'s Y" contrasts x{n_contrast}')
     text = "\n\n".join(_plain(p[2]) for p in prose_paragraphs(body))
-    tails = len(_TAIL_RE.findall(text))
+    tails = len(_tails(text))
     if tails >= _TAIL_MIN:
         findings.append(f'"X, not Y" / "rather than" tails x{tails}')
     signposts = [m.group(0) for m in _SIGNPOST_RE.finditer(text)]
@@ -306,13 +306,30 @@ _BOLD_PUNCH_RE = re.compile(r"\*\*[^*\n]{8,110}[.!?]\*\*\s*$")
 _BOLD_PUNCH_MIN = 2
 
 
+# "A target, not a guaranteed launch" tells the reader how far to trust a claim. A limit on
+# the evidence is never a style problem, so it does not count as a tail and may not be cut.
+_CAVEAT_RE = re.compile(
+    r"\b(?:not|never|isn['\u2019]t|aren['\u2019]t|wasn['\u2019]t|weren['\u2019]t|haven['\u2019]t|hasn['\u2019]t)\s+(?:[\w'\u2019-]+\s+){0,4}?"
+    r"(?:guarantee\w*|settled|proven|proof|prove|verified|validated|tested|controlled|significant|statistic\w*|measured|measurements?|"
+    r"published|peer[- ]reviewed|final|finished|reproduced|audited|certified|official|legal|advice|results?|conclusions?|conclusive|causal|"
+    r"representative|production[- ]ready|ground truth|standard|rfc|real company|real airline|compan(?:y|ies)|combined|estimates?)\b", re.IGNORECASE)
+
+
+def caveats(text):
+    return len(_CAVEAT_RE.findall(_plain(text)))
+
+
+def _tails(text):
+    return [m for m in _TAIL_RE.finditer(_plain(text)) if not _CAVEAT_RE.search(m.group(0))]
+
+
 def contrasts(text):
     return len(_CONTRAST_RE.findall(_plain(text)))
 
 
 def contrast_family(text):
     """Every form of the contrast, so a rewording can't trade one for another."""
-    return contrasts(text) + len(_TAIL_RE.findall(_plain(text)))
+    return contrasts(text) + len(_tails(text))
 
 
 def prose_paragraphs(body):
@@ -382,8 +399,8 @@ def tell_paragraphs(body):
         if sum(len(rx.findall(p[2])) for p in hits) >= floor:
             for p in hits:
                 issues[p[0]].append(label)
-    tails = [p for p in paragraphs if _TAIL_RE.search(_plain(p[2]))]
-    if sum(len(_TAIL_RE.findall(_plain(p[2]))) for p in tails) >= _TAIL_MIN:
+    tails = [p for p in paragraphs if _tails(p[2])]
+    if sum(len(_tails(p[2])) for p in tails) >= _TAIL_MIN:
         for p in tails:
             issues[p[0]].append(_TAIL_LABEL)
     punches = [p for p in paragraphs if _BOLD_PUNCH_RE.search(p[2])]
@@ -465,6 +482,8 @@ def reword_problem(before, after, *, dropping_reversal=False, fixing_contrast=Fa
         return f"length {wb} -> {wa} words"
     # Outside quotations, which are already compared word for word: a quoted "not" must not
     # hide a dropped one. A "That's not X. That's Y." fix may lose the one it is built on.
+    if caveats(after) < caveats(before):
+        return "drops a caveat"
     nb, na = (len(_NEGATION_RE.findall(re.sub(r'["\u201c][^"\u201c\u201d]+["\u201d]', " ", t))) for t in (before, after))
     if na != nb and not (dropping_reversal and na == nb - 1):
         return "changes a negation"
