@@ -9,12 +9,16 @@ import json
 import re
 import sys
 from pathlib import Path
+from unittest.mock import MagicMock
 
 import pytest
 
+for _name in ("boto3", "botocore", "botocore.config", "botocore.exceptions"):
+    sys.modules.setdefault(_name, MagicMock())
+
 AGENT = Path(__file__).resolve().parent.parent
 POSTS = AGENT.parent / "src" / "content" / "blog"
-sys.path.insert(0, str(AGENT / "common"))
+sys.path[:0] = [str(AGENT), str(AGENT / "common")]
 
 import gate  # noqa: E402
 

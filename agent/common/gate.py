@@ -331,9 +331,10 @@ def tell_paragraphs(body):
     return [{"start": a, "end": b, "text": t, "issues": issues[a]} for a, b, t in paragraphs if issues[a]]
 
 
-_NUMBER_WORDS = frozenset(
-    "two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen twenty thirty forty "
-    "fifty hundred thousand million billion half twice".split())  # noqa: SIM905
+_NUMBER_WORDS = frozenset((
+    "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+    "fourteen", "fifteen", "twenty", "thirty", "forty", "fifty", "hundred", "thousand", "million", "billion",
+    "half", "twice"))
 _NEGATION_RE = re.compile(r"\b(?:not|no|never|none|nobody|nothing|neither|nor|without|cannot)\b|n['\u2019]t\b", re.I)
 _STRENGTH_RE = re.compile(r"\b(?:always|must|should|will|guarantees?|every|all|only|proves?|might|may|could|probably|perhaps|"
                           r"likely|usually|often|most|best|worst)\b", re.I)
