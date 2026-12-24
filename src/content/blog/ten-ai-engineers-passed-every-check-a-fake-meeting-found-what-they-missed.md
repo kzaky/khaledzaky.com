@@ -2,7 +2,7 @@
 title: "Ten AI Engineers Passed Every Check. A Fake Meeting Found What They Missed."
 date: 2026-12-23
 author: "Khaled Zaky"
-categories: ["agentic engineering", "ai governance", "software factories"]
+categories: ["ai"]
 description: "A booking fix passed every check and was never switched on. What a software factory is, why the line is the same at every company size, and the check most factories skip."
 
 ---

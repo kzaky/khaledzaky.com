@@ -113,6 +113,13 @@ import time beyond what the handlers already stub.
 - Name Khaled in JSON-LD through `src/lib/site-schema.mjs` (`PERSON`), never a new object:
   check:seo fails a second author `@id`.
 
+## Categories
+
+Nine categories have pages: ai, blockchain, career, cloud, devops, identity, leadership,
+platform-engineering, security. A new one creates a page with one post on it, so reuse these.
+Twelve were merged on 2026-12-24 and redirect at the edge (`CATEGORIES` in
+`infra/template.yaml`); merging another needs its redirect live before the page goes.
+
 ## Discoverability review
 
 `agent/common/discover.py` writes the DISCOVERABILITY block of the review email (Notify). It

@@ -24,7 +24,7 @@ BLOG_DIR = run_gate.ROOT / "src" / "content" / "blog"
 
 
 def test_corpus_and_manifest_agree():
-    assert len(CASES) == 173
+    assert len(CASES) == 177
     assert all(c["before"] != c["after"] for c in CASES), "a case with identical before/after carries no signal"
 
 

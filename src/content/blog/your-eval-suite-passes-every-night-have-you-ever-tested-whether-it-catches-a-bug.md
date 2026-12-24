@@ -2,7 +2,7 @@
 title: "Your Eval Suite Passes Every Night. Have You Ever Tested Whether It Catches a Bug?"
 date: 2026-12-21
 author: "Khaled Zaky"
-categories: ["ai evals", "agent reliability", "platform engineering"]
+categories: ["ai", "platform-engineering"]
 description: "I planted six known faults in a published post and ran my blogging agent's rules and LLM judges against them. They caught three for the right reason, and blocked the clean post too."
 
 ---

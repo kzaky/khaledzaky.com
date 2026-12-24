@@ -2,7 +2,7 @@
 title: "Your Customer Sent an Agent. Your Website Called It a Bot."
 date: 2026-12-19
 author: "Khaled Zaky"
-categories: ["agent identity", "delegation", "customer experience", "security"]
+categories: ["identity", "security"]
 description: "Stop asking whether it's a bot. Ask who sent it, what it may do, and whether the customer can take that permission back."
 
 ---
