@@ -10,9 +10,10 @@ interface Props {
   readingTime?: number;
   wordCount?: number;
   updated?: Date;
+  related?: { slug: string; title: string; description?: string }[];
 }
 
-const { title, date, author, categories, description, readingTime, wordCount, updated } = Astro.props;
+const { title, date, author, categories, description, readingTime, wordCount, updated, related = [] } = Astro.props;
 
 const slug = Astro.url.pathname.replace(/^\/blog\//, '').replace(/\/$/, '');
 const ogImage = `/og/${slug}.jpg`;
@@ -97,6 +98,26 @@ const jsonLd = JSON.stringify({
     <div class="prose prose-lg dark:prose-invert prose-headings:font-serif prose-headings:tracking-tight prose-a:text-primary-600 dark:prose-a:text-primary-400 max-w-none">
       <slot />
     </div>
+
+    {related.length > 0 && (
+      <nav aria-labelledby="read-next" class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
+        <h2 id="read-next" class="text-xl font-bold text-gray-900 dark:text-white font-serif mb-4">Read next</h2>
+        <ul class="space-y-1">
+          {related.map((post) => (
+            <li>
+              <a
+                href={`/blog/${post.slug}/`}
+                data-related-slug={post.slug}
+                class="group block py-3 -mx-4 px-4 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors"
+              >
+                <span class="block font-medium text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">{post.title}</span>
+                {post.description && <span class="mt-1 text-sm text-gray-600 dark:text-gray-400 line-clamp-2">{post.description}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
 
     <!-- Footer -->
     <footer class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
