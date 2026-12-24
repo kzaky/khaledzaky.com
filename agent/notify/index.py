@@ -122,6 +122,8 @@ def _end_to_end_url_diff(author_content, markdown, revision_feedback=""):
     '''
     if not author_content or not markdown:
         return [], []
+    # Draft removes AI tracking tags from the author's links; that is not a changed link.
+    author_content, _ = _gate.strip_chat_residue(author_content)
     src = {u.rstrip('.,;:') for u in _URL_RE.findall(author_content)}
     src |= {u.rstrip(".,;:)") for u in _intent.extract_urls(revision_feedback)}
     out = {u.rstrip('.,;:') for u in _URL_RE.findall(markdown)}
@@ -166,7 +168,11 @@ def _fidelity_block(report, author_content="", markdown="", revision_feedback=""
     findings = report.get("review_findings") or []
     preserved = report.get("preserve_source")
 
-    if preserved and not diffs:
+    # The repair pass runs after Draft; show only the rewordings still in the final post.
+    edits = [e for e in report.get("style_edits") or [] if not markdown or e.get("after", "") in markdown]
+    if preserved and not diffs and edits:
+        headline = f"\u2705 submitted article kept; {len(edits)} paragraph(s) reworded to remove AI writing patterns (below)"
+    elif preserved and not diffs:
         headline = "\u2705 submitted article preserved intact"
     elif preserved:
         headline = f"\U0001f6a8 SOURCE ALTERED \u2014 {len(diffs)} difference(s) from the submitted article; DO NOT APPROVE as-is"
@@ -201,6 +207,12 @@ def _fidelity_block(report, author_content="", markdown="", revision_feedback=""
             lines.append(f"    \u2022 {f}")
         if len(unresolved) > 10:
             lines.append(f"    \u2026 and {len(unresolved) - 10} more")
+    if edits:
+        lines.append(f"  {len(edits)} style fix(es), before and after:")
+        for e in edits[:15]:
+            lines += [f"    \u2022 {e.get('why', '')}", f"      was: {e.get('before', '')}", f"      now: {e.get('after', '')}"]
+        if len(edits) > 15:
+            lines.append(f"    \u2026 and {len(edits) - 15} more")
     lines.append("---\n")
     return "\n".join(lines)
 
