@@ -8,7 +8,8 @@
     "voice": "not how the author writes: employer as authority, lost credibility hook, spelling convention",
     "content_loss": "sections or claims dropped by a rewrite pass",
     "spelling": "British -ise where the author writes -ize",
-    "visual": "missing, broken or off-brand figures: ASCII art left in code blocks, a chart that misstates its data, a long post with no figures"
+    "visual": "missing, broken or off-brand figures: ASCII art left in code blocks, a chart that misstates its data, a long post with no figures",
+    "metadata": "frontmatter a reader or crawler sees: categories that mint a page for a single post, or near-duplicates of an existing one"
   },
   "cases": [
     {
@@ -2027,6 +2028,46 @@
         "ai_pattern"
       ],
       "note": "Description was an abstract claim about \"modern verification systems\"; replaced with the concrete case the post opens on",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "e5ac605",
+      "slug": "ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed",
+      "classes": [
+        "metadata"
+      ],
+      "note": "Three new categories, each a page with one post; replaced with ai",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "e5ac605",
+      "slug": "your-customer-sent-an-agent-your-website-called-it-a-bot",
+      "classes": [
+        "metadata"
+      ],
+      "note": "Three new categories, each a page with one post; replaced with identity, security kept",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "e5ac605",
+      "slug": "your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug",
+      "classes": [
+        "metadata"
+      ],
+      "note": "\"platform engineering\" duplicated platform-engineering, and two more categories held one post each",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "e5ac605",
+      "slug": "practicing-what-i-preach-what-i-added-and-skipped-when-auditing-my-own-blogging-agent",
+      "classes": [
+        "metadata"
+      ],
+      "note": "\"tech\" is not a category here and \"agentic-ai\" duplicated ai",
       "expect": null,
       "gate_detectable": false
     }
