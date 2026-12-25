@@ -7,7 +7,7 @@ description: "A booking fix passed every check and was never switched on. What a
 
 ---
 
-> **TL;DR:** My wife Jude runs [Sansa Interiors](https://www.sansainteriors.com), a Toronto interior design studio. I gave it a software factory: ten AI engineers that plan, build and review every change the business needs. The line they run is the same one a regulated enterprise runs; only the gates scale. Agents handle built and reviewed. The third kind of done, true in production, took a fake meeting on a Monday night.
+> **TL;DR:** My wife Jude runs [Sansa Interiors](https://www.sansainteriors.com), a Toronto interior design studio. I test what I learn about AI agents on its workflows, and I built it a software factory: ten AI engineers that plan, build and review every change the business needs. The line they run is the same one a regulated enterprise runs; only the gates scale. Agents handle built and reviewed. The third kind of done, true in production, took a fake meeting on a Monday night.
 
 At 7:25 on a Monday night, Jude asked me why her calendar was filling up with bookings and cancellations. I told her the agents were at work, which was only part of the story.
 
@@ -27,9 +27,9 @@ Jude Kamal founded [Sansa Interiors](https://www.sansainteriors.com) in 2020. It
 
 This year Sansa moved onto a custom system I built: leads, projects, tasks, proposals, invoices and follow-ups. It replaced a stack of off-the-shelf tools stitched together with automations.
 
-Every change Jude wanted went through me at night, after my day job. I became the studio's one-person IT department, and the bottleneck.
+I learn by building, and Jude's studio is where I get to test what I learn on real workflows. Every change she wanted went through me at night, and I became the bottleneck.
 
-So I hired my wife's design studio a software company: ten AI engineers, each with a written job description, who plan, build and review every change the business needs.
+So I built a software factory for the studio: ten AI engineers, each with a written job description, who plan, build and review every change the business needs.
 
 The ten roles are product manager, UX designer, UI designer, architect, backend engineer, frontend engineer, integrations engineer, QA engineer, security engineer and reliability engineer. They're written briefs that one agent works through in turn, not ten machines. The builder and the reviewer always run separately.
 
@@ -97,7 +97,7 @@ Stripe is at the light end. Its agents write [over a thousand changes a week, an
 
 Augment sits between them. It [lets an agent approve low-risk changes and keeps people on the final merge for the rest](https://augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory).
 
-Sansa started at the light end on purpose. The system holds client names, fees and invoices, and the engineering department is one person. It has since moved one notch toward dim.
+Sansa started at the light end on purpose. The system holds client names, fees and invoices, and one person reviews the risky changes. It has since moved one notch toward dim.
 
 ## The catch: three kinds of done
 
