@@ -2056,6 +2056,47 @@
       "note": "\"tech\" is not a category here and \"agentic-ai\" duplicated ai",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "2fee431",
+      "slug": "your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug",
+      "classes": [
+        "overclaim"
+      ],
+      "note": "Catch rates were spread across the post with the sample size and limits in other sections; added one linkable section that puts setup, sample, result and limits together",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "2f16ad0",
+      "slug": "evaluations-guardrails-and-governance-are-different-things",
+      "classes": [
+        "metadata",
+        "citation"
+      ],
+      "note": "TL;DR and description said the layers differ without saying how; now they name the three questions, with a dated note on testing guardrails linking the planted-bug experiment, and links to two earlier posts",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "d2d9294",
+      "slug": "the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means",
+      "classes": [
+        "citation"
+      ],
+      "note": "Dated note gave the working group by acronym only and no document state; now names WIMSE in full and gives the Datatracker status as of 2026-12-25, and links the agent identity hub",
+      "expect": null,
+      "gate_detectable": false
+    },
+    {
+      "commit": "0ae1c81",
+      "slug": "ai-governance-needs-an-interrogator-network-not-one-more-judge",
+      "classes": [
+        "citation"
+      ],
+      "note": "Pre-release testing paragraph did not link the author's own prototype of that path; added the internal link",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."
