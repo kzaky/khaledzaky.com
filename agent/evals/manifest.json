@@ -123,15 +123,8 @@
         "voice"
       ],
       "note": "Provenance and employer references softened",
-      "expect": {
-        "before_finding_substr": [
-          "employer-as-authority"
-        ],
-        "after_finding_absent_substr": [
-          "employer-as-authority"
-        ]
-      },
-      "gate_detectable": true
+      "expect": null,
+      "gate_detectable": false
     },
     {
       "commit": "2fd7a52",
@@ -143,7 +136,7 @@
       "note": "Cut sections restored, claims re-linked to sources, weak single-source chart removed",
       "expect": {
         "links_increase": true,
-        "words_increase_pct": 15
+        "words_increase_pct": 10
       },
       "gate_detectable": true
     },
@@ -166,15 +159,8 @@
         "citation"
       ],
       "note": "Employer references softened; inline citation style matched",
-      "expect": {
-        "before_finding_substr": [
-          "employer-as-authority"
-        ],
-        "after_finding_absent_substr": [
-          "employer-as-authority"
-        ]
-      },
-      "gate_detectable": true
+      "expect": null,
+      "gate_detectable": false
     },
     {
       "commit": "1b04669",

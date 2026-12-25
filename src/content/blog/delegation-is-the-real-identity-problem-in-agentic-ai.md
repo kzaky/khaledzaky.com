@@ -17,7 +17,7 @@ Now authority is moving across hops. Scope has to narrow as work gets delegated.
 
 That's what sent me down this research path.
 
-I'm working on an agentic platform for developers inside a bank. If we want agents to do real work, not just chat, summarize, and answer questions, then sooner or later they need to invoke tools, interact with systems, call other agents, and operate with some bounded form of authority. That sounds powerful, but it also raises uncomfortable questions.
+Think about an agentic platform for developers in a regulated industry. If we want agents to do real work, not just chat, summarize, and answer questions, then sooner or later they need to invoke tools, interact with systems, call other agents, and operate with some bounded form of authority. That sounds powerful, but it also raises uncomfortable questions.
 
 Who exactly is acting?
 
@@ -135,9 +135,9 @@ If you're building serious enterprise agent systems, especially in environments 
 
 ## The regulatory angle makes this much more urgent
 
-If I were just building a hobbyist agent stack, this would still be an interesting technical topic.
+For a hobbyist agent stack, this would still be an interesting technical topic.
 
-But I'm not. And many of us working in banks, insurance, and other regulated industries aren't.
+In banks, insurance, and other regulated industries, the stakes are higher.
 
 That changes the conversation.
 
@@ -187,7 +187,7 @@ Because most enterprise failures in agentic systems probably aren't going to com
 
 That's why I went down this rabbit hole.
 
-I'm trying to build a platform where developers can safely build and run agents at scale inside a bank. That means I can't just think about prompts, tools, and runtimes. I have to think about how authority moves.
+If developers are going to build and run agents safely at scale in a regulated industry, prompts, tools, and runtimes aren't enough to think about. The platform also has to account for how authority moves.
 
 And the more I looked, the more it became clear that the standards world is starting to converge around the same conclusion.
 
@@ -201,7 +201,7 @@ And observability isn't separate from governance here. It's part of the control 
 
 I don't think the ecosystem is fully there yet. But I do think the shape of the problem is becoming clearer.
 
-And for those of us building agent platforms in enterprise environments, that clarity matters. Because multi-agent systems aren't just introducing new orchestration patterns. They're forcing us to revisit some of the deepest assumptions in identity and access control.
+And for anyone building agent platforms in enterprise environments, that clarity matters. Because multi-agent systems aren't just introducing new orchestration patterns. They're forcing us to revisit some of the deepest assumptions in identity and access control.
 
 Delegation, not just authentication, is becoming the real boundary problem.
 

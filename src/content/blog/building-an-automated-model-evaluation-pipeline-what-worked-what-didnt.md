@@ -3,13 +3,13 @@ title: "Building an Automated Model Evaluation Pipeline: What Worked, What Didn'
 date: 2026-03-28
 author: "Khaled Zaky"
 categories: ["ai", "cloud", "platform-engineering"]
-description: "Manual model certification takes weeks because of documentation overhead, not the evaluation itself. I built an automated pipeline to compress that to hours, and here is the honest account of what worked and what didn't."
+description: "Manual model certification can take weeks because of documentation overhead, not the evaluation itself. I built a personal prototype to compress that to hours. Here is what worked and what didn't."
 
 ---
 
 Every enterprise deploying foundation models hits the same wall eventually: the **governance wall**.
 
-I hit it while prototyping a model certification workflow for a regulated enterprise. Certifying a single foundation model for production use was taking weeks. Not because the testing was hard, but because the process was manual, fragmented, and slow. Spot-check tests run by hand. Results copied into compliance templates. Evidence scattered across spreadsheets and emails. Documentation that took longer to write than the evaluation itself.
+I explored it with a personal prototype, built on my own time and my own AWS account. In a large enterprise, certifying a single foundation model for production use can take weeks. The testing isn't the hard part. The process is often manual, fragmented, and slow: spot-check tests run by hand, results copied into compliance templates, evidence scattered across spreadsheets and emails, and documentation that takes longer to write than the evaluation itself.
 
 I wanted to know: could I automate the entire model certification pipeline, from evaluation to documentation, and compress weeks into hours?
 
@@ -21,19 +21,19 @@ The architecture took me about a day to design, code, and deploy, and a light pa
 
 There is a gap in how enterprises think about foundation model deployment. Everyone focuses on the model itself: is it good enough, is it safe enough, is it accurate enough. But the operational machinery around certification is where things actually stall.
 
-Here is what the manual process typically looks like in a large enterprise:
+Here is what a manual process can look like in a large enterprise:
 
 The team runs a small library of prompts against a new model version. Maybe a couple dozen test cases across a few risk categories. Someone reviews the outputs, scores them informally, and writes up the results. Then a separate person takes those results and populates a compliance document, a model risk documentation template, section by section.
 
-This document follows a rigid regulatory structure: cover page, revision history, table of contents, numbered sections covering everything from model description to uncertainty analysis, appendices, references. The whole cycle takes weeks. And when the next model version drops, you do it all again from scratch.
+This document follows a rigid regulatory structure: cover page, revision history, table of contents, numbered sections covering everything from model description to uncertainty analysis, appendices, references. The whole cycle can take weeks. And when the next model version drops, you do it all again from scratch.
 
-The pain is the documentation. In my experience, more than half the total certification time was spent filling out templates and packaging evidence. The testing itself could be done in a day if anyone had structured it properly, and nobody had.
+The pain is the documentation. Filling out templates and packaging evidence can take longer than the testing, which could be done in a day if someone structured it properly.
 
 Meanwhile, the teams waiting for model access are blocked. Governance becomes a bottleneck. And governance starts to be perceived as a drag on velocity. It should be infrastructure for safe, fast deployment.
 
-That is the bottleneck I set out to break. And as I noted in [Evaluations: The Control Plane for AI Governance](https://khaledzaky.com/blog/evaluations-the-control-plane-for-ai-governance/), the evaluation layer is where governance either becomes real or stays theoretical.
+That is the bottleneck my prototype goes after. And as I noted in [Evaluations: The Control Plane for AI Governance](https://khaledzaky.com/blog/evaluations-the-control-plane-for-ai-governance/), the evaluation layer is where governance either becomes real or stays theoretical.
 
-![Approving one AI model took weeks, and most of it was paperwork. By hand, testing is the small part and then come the forms. With a pipeline, the machine fills in about 90% of the form (scores, evidence, tables) and a person fills in 10% (judgment and sign-off). Automate the evidence and keep the decision with a person. From a prototype.](/postimages/charts/building-an-automated-model-evaluation-pipeline-what-worked-what-didnt-scene-1.svg)
+![Approving one AI model can take weeks, and most of it is paperwork. By hand, testing is the small part and then come the forms. With a pipeline, the machine fills in about 90% of the form (scores, evidence, tables) and a person fills in 10% (judgment and sign-off). Automate the evidence and keep the decision with a person. From a prototype.](/postimages/charts/building-an-automated-model-evaluation-pipeline-what-worked-what-didnt-scene-1.svg)
 
 ---
 
@@ -158,9 +158,9 @@ In environments with formal model risk governance, the documentation template is
 
 My first pass at the document generator produced a reasonable-looking Word document. It looked professional, had the right general sections and contained all the evaluation data, but it was not right.
 
-The section numbering did not match the official template. Subsections were missing or misordered. The table of contents structure was wrong. Appendices were incomplete. It was 80% of the way there, which in a regulatory context is the same as 0%.
+The section numbering did not match the structure I was targeting. Subsections were missing or misordered. The table of contents structure was wrong. Appendices were incomplete. It was 80% of the way there, which in a regulatory context is the same as 0%.
 
-For the document generation approach, I borrowed from the [Anthropic skills repo](https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md), which has a clean pattern for structured docx generation. That gave me a solid foundation to work from, and I rebuilt the generator on top of it, matching the official template structure exactly: cover page with the correct metadata fields, revision history table, table of contents with all numbered sections and appendices, list of abbreviations, every numbered section and subsection in the precise order specified, references section with the right regulatory guidance citations.
+For the document generation approach, I borrowed from the [Anthropic skills repo](https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md), which has a clean pattern for structured docx generation. That gave me a solid foundation to work from, and I rebuilt the generator on top of it, matching that structure exactly: cover page with the correct metadata fields, revision history table, table of contents with all numbered sections and appendices, list of abbreviations, every numbered section and subsection in the precise order specified, references section with the right regulatory guidance citations.
 
 I added a visual highlighting system for the sections requiring human input: yellow background with bold red text marking fields like business ownership, model business owner, project identifiers, and governance approval signatures. These are the sections where automation should stop and human judgment should start.
 
@@ -178,7 +178,7 @@ When you trigger a run, four things come out the other end:
 
 **A certification scorecard** summarizing the benchmark profile: which dimensions passed, which failed, where the model sits relative to thresholds, and an executive summary. Formatted for both programmatic consumption (JSON) and human review (Markdown).
 
-**A compliance document** matching the model risk documentation template exactly. Auto-populated with evaluation evidence, test coverage statistics, scoring summaries, and methodology descriptions. Highlighted sections for the fields requiring manual completion.
+**A compliance document** that follows a model risk documentation structure. Auto-populated with evaluation evidence, test coverage statistics, scoring summaries, and methodology descriptions. Highlighted sections for the fields requiring manual completion.
 
 **An evidence package** containing the raw evaluation artifacts, scorecard, compliance document, and execution metadata, all bundled and stored as a versioned, audit-ready certification record.
 
@@ -202,7 +202,7 @@ A working pipeline is not a production system. The gap between "it runs" and "it
 
 **The evaluation data is synthetic.** Hundreds of test scenarios, but they are generic LLM evaluation prompts. They prove the architecture handles volume and variety. They do not prove anything about a specific business use case. For any production deployment, the dataset needs to be replaced with scenarios drawn from real use cases. Statistical validity is fine. Business validity is unknown.
 
-**Enterprise authentication is messy.** MFA requirements in the enterprise environment meant I could not just deploy and run. I wrote a wrapper script that generates temporary session tokens using `aws sts get-session-token` before every deployment:
+**MFA and scripted deployments don't mix easily.** My AWS account requires MFA, so I could not just deploy and run. I wrote a wrapper script that generates temporary session tokens using `aws sts get-session-token` before every deployment:
 
 ```bash
 #!/bin/bash
@@ -238,4 +238,4 @@ Three things anchored this build.
 
 ---
 
-The whole point is the gap between the day this took to build and the weeks it took to feel the governance problem it addresses.
+The whole point is the gap between the day this took to build and the weeks a manual process can take.

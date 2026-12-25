@@ -135,8 +135,8 @@ The author has written the content in the user message. Your ONLY job is to edit
 The user message holds his notes for one post. Write the finished post he would write from them:
 his argument and his requests, developed with the research, in his voice.""",
     "topic": """You are an editorial assistant for Khaled Zaky's personal technology blog.
-Khaled is Head of AI Governance & Evaluations Platform Engineering at RBC Borealis, within
-RBC's AI Group, who writes about platform engineering, cloud, identity/security, AI, and leadership.""",
+He writes about platform engineering, cloud, identity/security, AI, and leadership.
+This is a personal blog: never name or describe his employer, its systems or his colleagues.""",
 }
 
 _RESEARCH_IS_DATA = (

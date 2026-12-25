@@ -6,7 +6,7 @@ categories: ["ai", "cloud", "leadership"]
 description: "Most teams start their agentic AI journey with demos and prompts. But the real challenge is building the platform layer (identity, access control, observability, and governance) that makes agents safe, repeatable, and scalable."
 ---
 
-**TL;DR:** The hard part of agentic AI is the platform layer: identity, access control, observability, governance, and developer experience. I am building this at RBC Borealis with the Lumina agentic platform, and the patterns I see teams struggle with are consistent. This post covers the platform primitives that matter most, the common failure modes, and a practical maturity model for getting from demo to production.
+**TL;DR:** The hard part of agentic AI is the platform layer: identity, access control, observability, governance, and developer experience. The patterns teams struggle with are consistent. This post covers the platform primitives that matter most, the common failure modes, and a practical maturity model for getting from demo to production.
 
 Most teams start their agentic AI journey the same way.
 

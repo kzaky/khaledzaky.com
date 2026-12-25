@@ -51,7 +51,7 @@ Agentic systems fail differently.
 
 They can fail while still producing a fluent response. They can fail while completing the task. They can fail because the answer wasn't grounded, because retrieved evidence was incomplete, because the agent used the wrong tool, because the user's intent drifted across multiple steps, because one agent delegated work to another without preserving the right authority boundary, or because the output is acceptable in one context and unacceptable in another.
 
-A [large-scale study analyzing 13,602 closed issues across 40 open-source agentic AI repositories](https://arxiv.org/html/2603.06847v1) identified five architectural fault dimensions, 13 symptom classes, and 12 root-cause categories. Critically, faults in agentic systems frequently traverse architectural boundaries, propagating from token management logic to authentication failures, from state management defects to memory-related symptoms. This validates what I've seen building production agents: the final answer isn't enough.
+A [large-scale study analyzing 13,602 closed issues across 40 open-source agentic AI repositories](https://arxiv.org/html/2603.06847v1) identified five architectural fault dimensions, 13 symptom classes, and 12 root-cause categories. Critically, faults in agentic systems frequently traverse architectural boundaries, propagating from token management logic to authentication failures, from state management defects to memory-related symptoms. It matches what I see in my own agent projects: the final answer isn't enough.
 
 For agentic systems, the thing we need to evaluate isn't only the response. It's the **behaviour**. That includes:
 
@@ -110,7 +110,7 @@ The **governance platform** decides how those primitives are assembled into an o
 
 It answers questions like: What must be tested before release? What must be checked at runtime? Which failures require a rewrite? Which failures require escalation? Which failures block the output? Which evidence must be retained? Which risks require recertification before the system can continue operating?
 
-The [California Management Review's "Agentic Operating Model"](https://cmr.berkeley.edu/2026/03/governing-the-agentic-enterprise-a-new-operating-model-for-autonomous-ai-at-scale) proposes four interdependent layers (cognitive specialization, coordination architecture, real-time control, and organizational governance), arguing that failures in agentic systems typically arise from misalignment across these layers rather than from deficiencies in model performance. That aligns with what I've seen: the platform must orchestrate specialized checks, not just score outputs.
+The [California Management Review's "Agentic Operating Model"](https://cmr.berkeley.edu/2026/03/governing-the-agentic-enterprise-a-new-operating-model-for-autonomous-ai-at-scale) proposes four interdependent layers (cognitive specialization, coordination architecture, real-time control, and organizational governance), arguing that failures in agentic systems typically arise from misalignment across these layers rather than from deficiencies in model performance. I land in the same place: the platform must orchestrate specialized checks, not just score outputs.
 
 Without that decision layer, evaluations remain signals. They're useful, but the platform has to turn them into action.
 

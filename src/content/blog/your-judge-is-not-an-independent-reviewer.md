@@ -95,9 +95,9 @@ None of that is advanced statistics. It is thirty-year-old methodology literatur
 
 ## Ground Truth Is a Staffing Problem
 
-This section exists because [Richard Song](https://www.linkedin.com/in/richardmcsong) asked me a question I could not answer cleanly. Not how to measure agreement, which is a solvable problem. How you would actually staff the humans behind it, at volume, without the whole thing quietly degrading.
+This section exists because of a question I could not answer cleanly. Not how to measure agreement, which is a solvable problem. How you would actually staff the humans behind it, at volume, without the whole thing quietly degrading.
 
-That turned into a longer back and forth with [Navpreet Kaur](https://www.linkedin.com/in/navpreet-kaur-99848564) and [Karsten Economou](https://www.linkedin.com/in/karsteneconomou) about the three ways an organization could source human judgment at scale, and the fact that all three are unsatisfying in different ways. I have not landed anywhere I am confident about. That debate matters more here than the answer does, because anyone thinking seriously about evaluation eventually arrives at the same fork.
+I went looking and found three broad ways an organization could source human judgment at scale. All three are unsatisfying in different ways, and I have not landed anywhere I am confident about. The trade-offs matter more here than the answer does, because anyone thinking seriously about evaluation eventually arrives at the same fork.
 
 This next part belongs in a budget conversation.
 
@@ -115,7 +115,7 @@ One finding in that paper deserves attention. On corrected labels, ResNet-18 out
 
 This market has a side nobody puts on a slide. Annotation vendors in 2026 have had to build controls against [annotators quietly outsourcing their labeling work to ChatGPT](https://www.lxt.ai/blog/data-annotation-outsourcing/). Think about what that does to the whole edifice. You hired humans to be the independent ground truth against which you calibrate a model, and some of them are running a model.
 
-The operating model ends up mattering more than the metric. There are three sourcing patterns, and each fails differently.
+The operating model ends up mattering more than the metric. There are three sourcing patterns, and each fails differently. This is my own breakdown, from public reading and personal projects.
 
 | Option | Why it is tempting | How it fails |
 | --- | --- | --- |

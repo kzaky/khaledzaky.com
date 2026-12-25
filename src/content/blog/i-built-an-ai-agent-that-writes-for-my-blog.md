@@ -233,7 +233,7 @@ The deploy script packages each Lambda as a zip, deploys the CloudFormation stac
 
 ## Security Posture
 
-I built this the way I would build anything at work, assuming it will be audited.
+I built this the way I would build any production system, assuming it will be audited.
 
 | Control | Implementation |
 |---------|---------------|
@@ -280,7 +280,7 @@ The website hosting itself (S3 + CloudFront) costs more than the agent: roughly 
 
 ## Why This Matters Beyond My Blog
 
-I built this as a personal project, but the patterns are the same ones I think about at work every day.
+I built this as a personal project, but the patterns apply to any enterprise agent.
 
 Agentic AI in the enterprise requires building the **platform layer** that makes agents safe, observable, and controllable. That means:
 

@@ -82,7 +82,7 @@ The model is the least interesting part of making these systems reliable.
 
 That sounds counterintuitive when you're working on an AI pipeline, but it's the honest answer after a day like Saturday. The interesting work is what sources you feed the model, how you verify those sources are real, how you handle partial failures without collapsing the whole run, and how you reduce noise so the signal actually stands out.
 
-I build agentic AI platforms professionally, at a bank, at scale, with compliance constraints that make every architectural decision more consequential. The patterns are the same. The vocabulary around [governance](https://khaledzaky.com/blog/governing-autonomous-agents-is-a-platform-problem/) and [observability](https://khaledzaky.com/blog/agent-observability-the-missing-layer-in-agentic-ai-platforms/) is different. The underlying work is not.
+In regulated industries, agentic AI platforms carry compliance constraints that make every architectural decision more consequential. The patterns are the same. The vocabulary around [governance](https://khaledzaky.com/blog/governing-autonomous-agents-is-a-platform-problem/) and [observability](https://khaledzaky.com/blog/agent-observability-the-missing-layer-in-agentic-ai-platforms/) is different. The underlying work is not.
 
 Reliability is boring. That's not a criticism. Boring is what you want. Boring means the system is doing its job without demanding your attention.
 

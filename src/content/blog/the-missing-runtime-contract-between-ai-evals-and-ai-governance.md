@@ -11,7 +11,7 @@ description: "A score is not a control. An alert is not accountability. When an 
 
 Picture the failure: your agentic system generates a response, a validation layer scores it below threshold, and the platform needs to act. Right now, before the next quarterly review or audit cycle.
 
-I've seen what actually happens in most setups. The checker fires, logs a metric, and the output ships anyway because nobody wired the scorer to a blocking decision. Or the system drops the response silently, the user sees nothing, and no record exists of what was suppressed or why. Or you have a hard kill switch that treats a borderline confidence score the same as a clear policy violation, blocking legitimate traffic with no nuance.
+Here's how it can play out. The checker fires, logs a metric, and the output ships anyway because nobody wired the scorer to a blocking decision. Or the system drops the response silently, the user sees nothing, and no record exists of what was suppressed or why. Or you have a hard kill switch that treats a borderline confidence score the same as a clear policy violation, blocking legitimate traffic with no nuance.
 
 That's observability with better labels.
 
@@ -51,7 +51,7 @@ Governance becomes real in the decision attached to the score. The action ladder
 
 ## What the Contract Should Contain
 
-I've been working on [agentic AI platforms](https://khaledzaky.com/blog/why-agentic-ai-needs-a-platform-mindset/) long enough to have opinions about what belongs in this artifact. Here's the minimum viable structure:
+I've written about [agentic AI platforms](https://khaledzaky.com/blog/why-agentic-ai-needs-a-platform-mindset/) long enough to have opinions about what belongs in this artifact. Here's the minimum viable structure:
 
 **What was validated:** Which model version, which prompt template, which tool-access configuration, which eval suite. Not "passed safety benchmarks" but "evaluated against [specific suite] under [specific conditions] on [specific date]."
 
@@ -73,7 +73,7 @@ This is a decision-execution schema. The eval tells you what was tested. The con
 
 Most organizations respond to the eval-governance gap by building dashboards, which show you scores and trends but don't make decisions.
 
-I've seen teams invest months in beautiful observability layers that surface every validation score in real time, then route exactly zero of those signals to an automated action. The dashboard becomes a comfort object: governance teams can point to it during audits, but no output was ever blocked, escalated, or rewritten because of what it showed.
+A team can invest months in a beautiful observability layer that surfaces every validation score in real time, then route exactly zero of those signals to an automated action. The dashboard becomes a comfort object: people can point to it, but no output is ever blocked, escalated, or rewritten because of what it shows.
 
 Visibility isn't control. A dashboard that shows you a failing score without triggering a graded response is a monitoring system, not a governance system. The runtime contract is what sits between the score and the action.
 

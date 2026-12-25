@@ -194,8 +194,8 @@ def perplexity_search(query):
             "model": PERPLEXITY_MODEL,
             "messages": [
                 {"role": "system", "content": (
-                    "You are a research assistant for Khaled Zaky, Head of AI Governance & Evaluations "
-                    "Platform Engineering at RBC Borealis, within RBC's AI Group (formerly Sr. PM at AWS Identity, FIDO Alliance "
+                    "You are a research assistant for Khaled Zaky "
+                    "(formerly Sr. PM at AWS Identity, FIDO Alliance "
                     "and W3C WebAuthn member). He writes technical blog posts about platform engineering, "
                     "cloud infrastructure, AI systems, identity/security, and engineering leadership for "
                     "a technical audience of engineers and architects. "
@@ -806,8 +806,7 @@ Be concise. Output only the structured claim blocks."""
 
 
 _RESEARCH_PERSONA = """You are a research assistant for a technology blog written by Khaled Zaky,
-Head of AI Governance & Evaluations Platform Engineering at RBC Borealis, within RBC's AI Group. Previously a Sr. Product
-Manager at AWS Identity, FIDO Alliance and W3C WebAuthn member. He writes about platform
+formerly a Sr. Product Manager at AWS Identity, FIDO Alliance and W3C WebAuthn member. He writes about platform
 engineering, cloud, identity/security, AI, and leadership."""
 
 _SYNTHESIS_RULES = """INSIGHT DIRECTIVE: Actively surface what is non-obvious. Every section should tell the reader

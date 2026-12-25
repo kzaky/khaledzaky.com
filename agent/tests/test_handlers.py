@@ -3187,14 +3187,14 @@ class TestSourcePreservation:
         import verify.index as v
         author = (
             "See the [TypeSafe launch](https://primeline.cc/blog/typesafe-jev-pre-registered-test) "
-            "and [Gaurav's post](https://linkedin.com/in/gaurav) for context.\n"
+            "and [A peer's post](https://linkedin.com/in/a-peer) for context.\n"
         )
         author_urls = v._author_supplied_urls(author)
         assert "https://primeline.cc/blog/typesafe-jev-pre-registered-test" in author_urls
-        assert "https://linkedin.com/in/gaurav" in author_urls
+        assert "https://linkedin.com/in/a-peer" in author_urls
 
-        verdicts = [{"verdict": "FAIL", "url": "https://linkedin.com/in/gaurav",
-                     "link_text": "Gaurav's post", "context": "ctx", "reason": "unreachable"}]
+        verdicts = [{"verdict": "FAIL", "url": "https://linkedin.com/in/a-peer",
+                     "link_text": "A peer's post", "context": "ctx", "reason": "unreachable"}]
         md, out = v._repair_citations(verdicts, author, "req", author_urls=author_urls, enabled=True)
         assert md == author, "an author-supplied URL was rewritten"
         assert out[0]["verdict"] == "FAIL", "author URL should stay reported, not repaired"

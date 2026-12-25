@@ -21,7 +21,7 @@ The first is **personal productivity AI**. Rewrite my email. Summarize this meet
 
 The second is **enterprise AI**. Advise this client on their retirement options. Approve this insurance claim. Flag this transaction as potentially fraudulent. Generate this regulatory disclosure. In these cases you can't personally review every output at scale. The AI is embedded in the workflow. The failure mode is a regulatory breach, a client harmed, a fraud undetected, or a liability you find out about only when someone else finds it first.
 
-The problem is that most enterprise teams I talk to are building the second category with the same architectural instincts as the first. They inject a system prompt, call the API, check if the response is non-empty and ship it, which is wishful thinking with a cloud bill.
+The problem is that it's easy to build the second category with the same architectural instincts as the first. Inject a system prompt, call the API, check that the response is non-empty and ship it. That is wishful thinking with a cloud bill.
 
 ![You check the AI's email, so who checks its decisions at work? With your own AI, you read the answer before you hit send, and the worst case is an awkward email. With company AI there are too many answers for anyone to read, and the worst case is a harmed customer. A wrong answer looks just like a right one, so the check has to be built in.](/postimages/charts/ai-output-validation-is-the-risk-layer-every-enterprise-is-skipping-scene-1.svg)
 

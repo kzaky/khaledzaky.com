@@ -104,7 +104,7 @@ The models in that pipeline stayed the same. A repair step caused the damage, an
 
 ## What Changed Should Decide What Gets Retested
 
-This connects directly to my day job. Much of my time goes into deciding what evidence should exist before an AI system is allowed to act. This paper, and my own pipeline, sharpened my answer. Evidence should attach to the whole decision path that ships, from the raw input to the action. Then each change can be checked against the part of the path it touches.
+This connects to a question I keep coming back to: what evidence should exist before an AI system is allowed to act? This paper, and my own pipeline, sharpened my answer. Evidence should attach to the whole decision path that ships, from the raw input to the action. Then each change can be checked against the part of the path it touches.
 
 ![Evidence Scope by Change Type](/postimages/charts/the-model-didnt-change-the-decision-did-diagram-3.svg)
 

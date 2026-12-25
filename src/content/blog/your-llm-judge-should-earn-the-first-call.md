@@ -17,7 +17,7 @@ I am writing about a new model, and the baseline is already giving me homework.
 
 I rarely find these things first. Most of what I write starts when someone pokes me: a link, a question I cannot answer, a “have you seen this?” Then I go read until I can hold my own in the conversation. It is one of the best parts of working with smart people.
 
-[Karsten Economou](https://www.linkedin.com/in/karsteneconomou) starts this one. He sends me a link to Jev and says we should look at it.
+This one starts with a link. Someone sends me Jev and says we should look at it.
 
 [TypeSafe has just come out of stealth](https://typesafe.ai/blog/introducing-system-one-models-and-jev). Jev launched on September 15. I fill out the waitlist form.
 
@@ -53,7 +53,7 @@ This time, I have encouraging results of my own and public results pointing the 
 
 ## The Week Moved Faster Than My Draft
 
-Later in the week, [Gaurav](https://www.linkedin.com/in/gauravh-j/) pokes me too. He sends [jevals](https://github.com/openlayer-ai/jevals), an evaluation library built around the same typed-decision interface. Gaurav and I have a habit of arriving at similar questions from different directions. Someone had already written code for part of the answer.
+Later in the week, I get another poke: [jevals](https://github.com/openlayer-ai/jevals), an evaluation library built around the same typed-decision interface. Someone had already written code for part of the answer.
 
 **September 15:** [TypeSafe exits stealth and launches Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev).
 

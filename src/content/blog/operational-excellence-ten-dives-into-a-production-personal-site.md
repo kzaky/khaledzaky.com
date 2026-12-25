@@ -18,11 +18,11 @@ I ended up running ten separate audits. Each one was scoped, structured, and tur
 
 ## It Started With a Simple Question
 
-I build agentic AI platforms at RBC Borealis. My day job involves thinking about how distributed systems fail, how observability surfaces problems before users notice them, and how operational discipline separates systems that run from systems that run well.
+I spend a lot of time thinking about how distributed systems fail, how observability surfaces problems before users notice them, and how operational discipline separates systems that run from systems that run well.
 
-My personal site runs on the same kind of infrastructure: S3, CloudFront, seven Lambda functions orchestrated by Step Functions, a CI pipeline, and an AI agent that helps me write and publish blog posts. It is a miniature version of the patterns I work with every day.
+My personal site runs on the same kind of infrastructure: S3, CloudFront, seven Lambda functions orchestrated by Step Functions, a CI pipeline, and an AI agent that helps me write and publish blog posts. It is a miniature version of a much larger production system.
 
-So I pointed the same rigor at it. Not because I expected to find critical issues (the security passes already covered those), but because I was curious. How close is this to the bar I would set at work?
+So I pointed the same rigor at it. Not because I expected to find critical issues (the security passes already covered those), but because I was curious. How close is this to the bar I would set for any production system?
 
 The answer: not close enough.
 
@@ -174,7 +174,7 @@ The honest takeaway is that operational excellence is not one thing. Security is
 
 The pattern that kept appearing across almost every dive was the same: **things that work are not the same as things that are correct.** The pipeline ran. The site rendered. But the Notify Lambda silently dropped emails. The color contrast excluded low-vision readers. The Lambda memory was double what it needed to be. None of these caused visible failures. They were all invisible gaps between "working" and "production-grade."
 
-I run this kind of audit professionally. Doing it on my own stack, with full context and no time pressure, was a reminder of how many things you find when you actually look.
+Auditing my own stack, with full context and no time pressure, was a reminder of how many things you find when you actually look.
 
 ---
 

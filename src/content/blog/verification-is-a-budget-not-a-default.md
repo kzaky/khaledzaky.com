@@ -102,13 +102,13 @@ That is the design principle an enterprise evaluation platform needs. The busine
 
 ## Where Teams Get This Wrong
 
-**Verifying cheap things expensively.** I've seen governance teams spend hours reviewing AI outputs that, if wrong, would cost nothing to fix and affect no one outside the team. The verification cost exceeded the error cost by orders of magnitude. When I ask "what happens if this is wrong?", the answer is often "well, nothing really." Then why are we spending reviewer hours on it?
+**Verifying cheap things expensively.** It's easy to spend hours reviewing AI outputs that, if wrong, would cost nothing to fix and affect no one outside the team. The verification then costs more than the error would. Ask "what happens if this is wrong?" If the answer is "well, nothing really," why spend reviewer hours on it?
 
 **Under-verifying expensive things because the process is uniform.** When everything gets the same review, reviewers develop a constant pace. They can't shift into deep-scrutiny mode for the high-stakes item because they've been trained by the process to treat all items equally. The result is flat checking: the same shallow pass everywhere, so the high-stakes item never gets the depth it needed.
 
 **Confusing verification with validation.** Verification asks "is this output correct?" Validation asks "is this the right output to produce?" Most teams over-invest in verification (tactical, per-item checking) and under-invest in validation (strategic, system-level questioning).
 
-I've seen teams meticulously verify every field in a model's output while never asking whether the model should be producing that output category at all. That's spending the budget on the wrong ledger entirely. I explored this distinction further in [the evaluation stack is not the governance platform](https://khaledzaky.com/blog/the-evaluation-stack-is-not-the-governance-platform/).
+A team can meticulously verify every field in a model's output while never asking whether the model should be producing that output category at all. That's spending the budget on the wrong ledger entirely. I explored this distinction further in [the evaluation stack is not the governance platform](https://khaledzaky.com/blog/the-evaluation-stack-is-not-the-governance-platform/).
 
 **Treating automation as a verification replacement rather than a budget multiplier.** Automation doesn't eliminate the need for verification budgeting. It changes the cost curve. Automated checks are cheap per-unit, so you can afford to run them broadly. Human review is expensive per-unit, so it should be reserved for the cases automation can't resolve.
 
@@ -126,6 +126,6 @@ If you're running an AI governance program or any system where output quality ma
 
 **Audit quarterly.** Verification budgets drift. The model that was high-uncertainty six months ago might now have enough production data to move to a lower tier. The process that was low-stakes might have been promoted to customer-facing. Revisit your allocation on a regular cadence, not just when something fails.
 
-A note on where this one came from. A colleague, Richard Song, asked me recently how I decide what to write and how I get from a blank page to a draft. The honest answer is unglamorous. I record voice notes when I am driving, I keep scratch notes that are half formal and half nonsense, and I collate the fragments until an argument shows up. This post started as one of those fragments, after I watched Byron Cook talk about automated reasoning and realized the thing that wowed me in identity years ago had quietly become the answer to a question my evaluation work kept hitting. Kudos to Richard for the nudge. The best posts usually start as a question someone else asked you.
+A note on where this one came from. Someone asked me recently how I decide what to write and how I get from a blank page to a draft. The honest answer is unglamorous. I record voice notes when I am driving, I keep scratch notes that are half formal and half nonsense, and I collate the fragments until an argument shows up. This post started as one of those fragments, after I watched Byron Cook talk about automated reasoning and realized the thing that wowed me in identity years ago had quietly become the answer to a question my evaluation work kept hitting. It was a good nudge. The best posts usually start as a question someone else asked you.
 
 Verification is a budget. Spend it where the risk is, on the cheapest substrate that clears the bar. The trusted path should be the fastest and cheapest path when the risk does not justify the spend, and a proven one when it does.

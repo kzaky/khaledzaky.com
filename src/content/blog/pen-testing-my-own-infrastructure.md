@@ -16,9 +16,9 @@ The results were humbling, with eleven findings, three of them critical, on a st
 
 The honest answer: because I build agentic AI platforms for a living, and if I can't secure my own setup, I have no business advising anyone else on theirs.
 
-I spend my working days thinking about security across every layer of agentic platforms. LLM prompt injection, IAM boundaries, data exfiltration, supply chain risk. These are not abstract threats. They are the design constraints anyone building these platforms works within.
+I spend a lot of time thinking about security across every layer of agentic platforms. LLM prompt injection, IAM boundaries, data exfiltration, supply chain risk. These are not abstract threats. They are the design constraints anyone building these platforms works within.
 
-My personal site runs a seven-function Lambda pipeline that takes my draft notes, enriches them with web research, generates SVG charts, and publishes polished posts. That pipeline touches Bedrock, S3, SNS, SES, API Gateway, Step Functions, and GitHub. It is a miniature version of the same attack surface I deal with at work.
+My personal site runs a seven-function Lambda pipeline that takes my draft notes, enriches them with web research, generates SVG charts, and publishes polished posts. That pipeline touches Bedrock, S3, SNS, SES, API Gateway, Step Functions, and GitHub. It is a miniature version of the attack surface of any agentic platform.
 
 So I blocked off the morning, opened the codebase, and started looking for ways to break it.
 
@@ -57,7 +57,7 @@ if slug and not _SAFE_SLUG.match(slug):
     return {"published": False, "reason": "Invalid slug"}
 ```
 
-This is a pattern I have seen repeatedly in agentic systems: the LLM generates structured output that flows into downstream systems without validation. The real threat is the missing validation layer.
+This is a common pattern in agentic systems: the LLM generates structured output that flows into downstream systems without validation. The real threat is the missing validation layer.
 
 ### Critical: Unbounded Feedback to the LLM
 

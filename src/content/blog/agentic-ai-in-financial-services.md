@@ -3,14 +3,14 @@ title: "Agentic AI in Financial Services"
 date: 2025-11-22
 author: "Khaled Zaky"
 categories: ["ai", "security", "leadership"]
-description: "Agentic AI is not chatbots with extra steps. It is autonomous systems making decisions in regulated environments. Here is what I have learned building these systems at RBC Borealis, and what engineering leaders need to get right."
+description: "Agentic AI is not chatbots with extra steps. It is autonomous systems making decisions in regulated environments. Here is what I have learned about building these systems, and what engineering leaders need to get right."
 ---
 
-**TL;DR:** Agentic AI in financial services means building autonomous systems that can reason, act, and operate within strict regulatory boundaries. The hard part is the platform layer: identity, access control, observability, and governance. Here is what I have seen work, what fails, and where to focus.
+**TL;DR:** Agentic AI in financial services means building autonomous systems that can reason, act, and operate within strict regulatory boundaries. The hard part is the platform layer: identity, access control, observability, and governance. Here is what works, what fails, and where to focus.
 
 ## What makes AI "agentic" (and why it matters for banking)
 
-I lead Agentic AI Platform Engineering at RBC Borealis, where we are building the Lumina agentic platform. The question I get most often from engineering leaders is: "How is this different from what we already have?"
+The question I hear most often from engineering leaders is: "How is this different from what we already have?"
 
 The honest answer: it is fundamentally different.
 
@@ -35,7 +35,7 @@ These are platform problems, and exactly the kind platform engineers need to own
 
 ## What the platform layer needs to look like
 
-Based on what I have seen building these systems, here are the primitives that matter most.
+Here are the primitives that I think matter most.
 
 ### Identity and access boundaries
 
@@ -99,7 +99,7 @@ Not every organization needs a full enterprise agent platform on day one. Here i
 | **3. Reusable platform** | Shared infrastructure | Standard onboarding, shared controls, policy enforcement, self-service |
 | **4. Operationalized** | Enterprise scale | Strong governance, lifecycle management, cross-team standards, platform metrics |
 
-Most financial institutions I work with are between Stage 1 and Stage 2. The ones moving fastest are the ones investing in the platform layer early, not just the model layer.
+My read is that most organizations are still between Stage 1 and Stage 2. I expect the ones that invest in the platform layer early, not just the model layer, to move fastest.
 
 ## Next Steps
 

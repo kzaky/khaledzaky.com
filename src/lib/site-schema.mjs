@@ -8,6 +8,9 @@ export const PERSON_ID = `${SITE_URL}/about/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const BLOG_ID = `${SITE_URL}/blog/#blog`;
 
+/** Shown under every post's byline, in the footer and in the feed. */
+export const DISCLAIMER = "Personal blog. Views are my own, not my employer's.";
+
 export const PERSON = {
   '@type': 'Person',
   '@id': PERSON_ID,

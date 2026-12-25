@@ -1,7 +1,7 @@
 # khaledzaky.com — Project Rules
 
 ## Project Overview
-Personal website and blog for Khaled Zaky (Head of AI Governance & Evaluations Platform Engineering at RBC Borealis, within RBC's AI Group).
+Personal website and blog for Khaled Zaky.
 Built with Astro v7 + Tailwind CSS v4 (Node >=22.12). Deployed on AWS via CodeBuild → S3 → CloudFront.
 Repo: https://github.com/kzaky/khaledzaky.com (branch: master)
 

@@ -83,11 +83,11 @@ If we force agents into human identity systems, agility suffers. If we treat the
 
 ![Agent Identity: a new category between human and machine identity](/postimages/charts/agents-are-not-software-identity.svg)
 
-Because much of our platform runs on Kubernetes, we naturally looked toward patterns emerging in the CNCF ecosystem. **[SPIFFE](https://spiffe.io/)** (Secure Production Identity Framework for Everyone) stood out as an interesting starting point. Workload identity tied to runtime context begins to approximate what agents need: cryptographic identity, dynamic trust, and short-lived credentials instead of static ownership.
+Many platforms run on Kubernetes, so the patterns emerging in the CNCF ecosystem are a natural place to look. **[SPIFFE](https://spiffe.io/)** (Secure Production Identity Framework for Everyone) is an interesting starting point. Workload identity tied to runtime context begins to approximate what agents need: cryptographic identity, dynamic trust, and short-lived credentials instead of static ownership.
 
-But identity alone is only part of the equation. **Authorization and policy** quickly become equally important. Agents need tools, data, and access to systems to deliver value, but how you govern that access properly is the hard part. Policy languages like **[Cedar](https://www.cedarpolicy.com/)** introduce expressive authorization models that can capture intent rather than just permissions. Starting with coarse-grained policies and drilling deeper over time felt like a reasonable starting point.
+But identity alone is only part of the equation. **Authorization and policy** quickly become equally important. Agents need tools, data, and access to systems to deliver value, but how you govern that access properly is the hard part. Policy languages like **[Cedar](https://www.cedarpolicy.com/)** introduce expressive authorization models that can capture intent rather than just permissions. Starting with coarse-grained policies and drilling deeper over time is a reasonable way to start.
 
-We also encountered emerging concepts like **[Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/what-is-agent-id)**, which reflect similar thinking appearing across vendors and platforms. The appeal there is real: agent identity tied to your existing IdP, without federating new systems or acquiring new tooling.
+There are also emerging concepts like **[Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/what-is-agent-id)**, which reflect similar thinking appearing across vendors and platforms. The appeal there is real: agent identity tied to your existing IdP, without federating new systems or acquiring new tooling.
 
 What became clear is that the industry is collectively searching for a model rather than converging on one. Everyone recognizes the gap, but no single standard has emerged yet. From where I stand, it feels like we are still early, and that uncertainty is probably expected.
 
@@ -109,13 +109,13 @@ The platform becomes responsible for mediating autonomy itself. That is a fundam
 
 ---
 
-## How We Started Thinking About This
+## Where This Thinking Came From
 
-This realization didn't emerge from theory. It evolved through ongoing conversations and whiteboarding with peers. [Gaurav](https://www.linkedin.com/in/gauravh-j/) and I found ourselves independently arriving at very similar conclusions while working through real platform design questions.
+This realization didn't emerge from theory. It evolved through ongoing conversations and whiteboarding with peers. Some of them had independently arrived at very similar conclusions.
 
-That convergence felt meaningful. When different teams solving different problems land in the same place, it usually signals a broader architectural shift.
+That convergence felt meaningful. When people solving different problems land in the same place, it usually signals a broader architectural shift.
 
-A thought from [Bob Blainey](https://www.linkedin.com/in/bblainey/), a leader I deeply respect, resonated particularly well here. Reflecting on earlier API transformation initiatives, he described how many teams relied heavily on **shims** layered on top of legacy systems. Those approaches enabled short-term progress and met the immediate data requirements, but often postponed deeper modernization and introduced long-term complexity.
+A leader I deeply respect drew a useful parallel with earlier API transformations, where many teams relied heavily on **shims** layered on top of legacy systems. Those approaches enabled short-term progress and met the immediate data requirements, but often postponed deeper modernization and introduced long-term complexity.
 
 There is a similar risk with agents.
 
@@ -125,7 +125,7 @@ We can adapt existing identity and authorization systems just enough to make age
 
 ## From Applications to Actors
 
-I remember the early days of cloud adoption at banks and how cloud computing forced organizations to rethink infrastructure entirely. Zero trust forced a rethink of network boundaries. Agentic AI appears to be forcing a rethink of system participation.
+I remember the early days of cloud adoption in regulated industries and how cloud computing forced organizations to rethink infrastructure entirely. Zero trust forced a rethink of network boundaries. Agentic AI appears to be forcing a rethink of system participation.
 
 Instead of applications running inside infrastructure, we now have actors operating within it, actors that reason, plan and act.
 

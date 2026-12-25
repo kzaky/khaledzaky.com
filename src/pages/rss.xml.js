@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import sanitizeHtml from 'sanitize-html';
 import MarkdownIt from 'markdown-it';
 import { canonicalHref } from '../lib/canonical-href.mjs';
+import { DISCLAIMER } from '../lib/site-schema.mjs';
 
 const parser = new MarkdownIt();
 
@@ -21,7 +22,7 @@ export async function GET(context) {
       description: post.data.description || '',
       link: `/blog/${post.id}/`,
       categories: post.data.categories,
-      content: sanitizeHtml(parser.render(post.body || ''), {
+      content: `<p><em>${DISCLAIMER}</em></p>\n` + sanitizeHtml(parser.render(post.body || ''), {
         allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img']),
         // Feed readers have no base URL, so links between posts must be absolute.
         transformTags: {

@@ -9,7 +9,7 @@ description: "This is the part where I want to start with a concession, because 
 
 ## The Eval Stack Is Real Now
 
-I want to start with a concession, because the easy move is to dunk on the tooling and the easy move is wrong. The eval stack is no longer hand-wavy. I've spent time reading through docs, exploring how different tools approach the same problems, and mapping what's actually there versus what I expected to find. The primitives are genuinely real:
+I want to start with a concession, because the easy move is to dunk on the tooling and the easy move is wrong. The eval stack is no longer hand-wavy. I've spent time reading public docs, experimenting in my home lab, and mapping what's actually there versus what I expected to find. The primitives are genuinely real:
 
 - **Traces:** full multi-step workflows captured with inputs, outputs, intermediate steps, tool calls, latency, tokens, cost
 - **Datasets:** versioned collections of test cases built from curation, synthetic generation, production traces, or user feedback
@@ -89,7 +89,7 @@ The question isn't whether Claude can judge Claude. The question is whether that
 
 ## A Map of the Landscape
 
-I want to be clear about what I'm doing in this section. I'm not ranking tools or issuing verdicts. What I find genuinely interesting about this space is how differently tools have approached similar problems, and how those architectural choices reflect different assumptions about who the primary user is.
+I want to be clear about what I'm doing in this section. I'm not ranking tools or issuing verdicts. This comes from public documentation and my own experiments at home. What I find genuinely interesting about this space is how differently tools have approached similar problems, and how those architectural choices reflect different assumptions about who the primary user is.
 
 The tools I've spent the most time exploring each have a different center of gravity.
 

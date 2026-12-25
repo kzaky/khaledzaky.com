@@ -812,6 +812,12 @@ def structure_findings(markdown, *, min_headings=2, min_words=600, max_words=450
     if prose_words >= 2000 and not figures:
         warn("no_figures", f"{prose_words}-word post with no figure; add a diagram for the core argument")
 
+    # This is a personal blog, so a post never names the author's current employer or its
+    # platform, in the body or the frontmatter. An error in both modes.
+    named = _EMPLOYER_NAME_RE.findall(markdown)
+    if named:
+        err("employer_named", f"names the author's employer or its platform ({', '.join(sorted(set(named)))})")
+
     # The employer as an unnamed authority ("the platform I'm building", "a colleague on
     # my team"). c91f4fa and 81636df softened both; the author's own posts never use them.
     employer = _EMPLOYER_RE.findall(body_prose)
@@ -824,7 +830,10 @@ def structure_findings(markdown, *, min_headings=2, min_words=600, max_words=450
 _CODE_BLOCK_RE = re.compile(r"^```([^\n]*)\n(.*?)^```", re.MULTILINE | re.DOTALL)
 _DRAWING_RE = re.compile(r"[\u2500-\u259f\u25b2-\u25c4\u2190-\u21ff]|\+-{2,}|-{3,}>|#{3,}\s+[$\d]")
 _PATH_RE = re.compile(r"[\w-]+\.(?:md|mdx|py|js|mjs|ts|astro|json|ya?ml|html|css|svg|sh)\b|/\s*$")
-_EMPLOYER_RE = re.compile(r"\b(?:on my team|my team|the platform I'?m building)\b", re.IGNORECASE)
+_EMPLOYER_RE = re.compile(
+    r"\b(?:on my team|my team|our platform|the platform I'?m building|(?:inside|at) a bank|my day job involves)\b",
+    re.IGNORECASE)
+_EMPLOYER_NAME_RE = re.compile(r"\b(?:RBC|Borealis|Lumina|Royal Bank of Canada)\b")
 
 
 def _is_ascii_figure(lang, block):

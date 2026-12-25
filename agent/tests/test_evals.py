@@ -36,9 +36,9 @@ def test_gate_catches_what_the_author_fixed(case):
 
 
 def test_detectability_partition_is_documented():
-    """Forty-one of sixty cases carry a deterministic signal today. If a gate change
+    """Thirty-nine cases carry a deterministic signal today. If a gate change
     moves this number, update manifest.json deliberately rather than letting it drift."""
-    assert len(DETECTABLE) == 41, [c["commit"] for c in DETECTABLE]
+    assert len(DETECTABLE) == 39, [c["commit"] for c in DETECTABLE]
 
 
 @pytest.mark.skipif(not BLOG_DIR.is_dir(), reason="site content not checked out")

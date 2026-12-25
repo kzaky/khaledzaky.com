@@ -49,6 +49,9 @@ import time beyond what the handlers already stub.
   rebuild. Add it to `agent/evals/manifest.json`, run `python3 agent/evals/build_cases.py`,
   set `gate_detectable`/`expect` from what the gate actually reports, and update the
   pinned counts in `agent/tests/test_evals.py`.
+- Exception: a fix that takes private or work-related detail out of a post is not recorded as
+  an eval case, because the case file would publish the old text again. Clean any existing
+  case for that post the same way.
 - Never leave review notes in a post: no "Change Log", "Citation Audit", "Remaining
   Blockers" sections, no `<!-- CITATION ... -->` comments, no "pending verification"
   prose. The pipeline gate blocks all of these. check:render (the deploy gate) fails on

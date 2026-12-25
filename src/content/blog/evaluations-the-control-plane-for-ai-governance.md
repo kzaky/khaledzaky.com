@@ -7,7 +7,7 @@ description: "Observability tells you what your agents did. Evaluations tell you
 
 ---
 
-**TL;DR:** Observability tells you what your agents did. Evaluations tell you whether what they did was acceptable, and whether it will remain acceptable tomorrow. For those of us building agentic platforms in regulated environments, that distinction matters a lot: it's the difference between a system that earns institutional trust and one that doesn't.
+**TL;DR:** Observability tells you what your agents did. Evaluations tell you whether what they did was acceptable, and whether it will remain acceptable tomorrow. For anyone building agentic platforms in regulated environments, that distinction matters a lot: it's the difference between a system that earns institutional trust and one that doesn't.
 
 ---
 
