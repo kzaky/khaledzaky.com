@@ -2097,6 +2097,16 @@
       "note": "Pre-release testing paragraph did not link the author's own prototype of that path; added the internal link",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "d493416",
+      "slug": "the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means",
+      "classes": [
+        "overclaim"
+      ],
+      "note": "First heading called an individual Internet-Draft 'The IETF New Standard'; now 'An IETF Draft', and the dated note names the heading as the one change",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."
