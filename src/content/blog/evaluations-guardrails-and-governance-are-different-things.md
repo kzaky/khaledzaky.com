@@ -3,13 +3,16 @@ title: "Evaluations, Guardrails, and Governance Are Different Things"
 date: 2026-06-09
 author: "Khaled Zaky"
 categories: ["ai", "security", "platform-engineering"]
-description: "Evaluations measure quality. Guardrails constrain behavior. Governance creates accountability. The AI industry conflates all three, and the gaps that result don't appear in dashboards. They appear when something fails in production."
+description: "Evaluations measure, guardrails enforce, and governance decides what happens next. Why one check can play all three roles, and how to test that a guardrail catches what it should."
+updated: 2026-12-25
 
 ---
 
 ## TL;DR
 
-The AI industry uses evaluations, guardrails, and governance interchangeably. They're not the same thing. The same validation component can function as an evaluation, a guardrail, or a governance signal depending on where it operates and how its output is consumed. Understanding that distinction determines whether your AI program has measurements or controls, and whether it has controls or accountability.
+Evaluations measure (*is this good?*), guardrails enforce (*is this allowed?*), and governance decides (*what should happen next?*). The industry uses the three words interchangeably, but the same validation component can play any of the three roles. What decides the role is what consumes its output: a score that changes nothing is an evaluation, a rule that blocks is a guardrail, and a defined action with a named owner is governance. That distinction determines whether your AI program has measurements or controls, and whether it has controls or accountability.
+
+> **Update, December 2026:** A guardrail that runs green hasn't shown it would catch anything. To test one, plant a fault it should block in output that passes today, keep the clean output as a control, and count what gets blocked, what only warns and what slips through. I ran that test on my own blogging agent: its rules and LLM judges caught 3 of 6 planted faults for the right reason. The [setup, sample size and limits](https://khaledzaky.com/blog/your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug/#setup-sample-size-result-and-limits) are in that post.
 
 ## The Failure Nobody Designed For
 
@@ -47,7 +50,7 @@ Evaluations generate evidence. They produce scores, findings, confidence levels,
 
 But evaluations don't make decisions. They produce evidence, which by itself changes nothing. An evaluation can identify a problem, but it can't determine what happens next, which is the job of a different layer.
 
-Evaluation is a measurement discipline, explicitly an evidence-generation function. The evidence it generates feeds into governance processes, but evaluation doesn't itself constitute governance or enforcement.
+Evaluation is a measurement discipline, explicitly an evidence-generation function. The evidence it generates feeds into governance processes, but evaluation doesn't itself constitute governance or enforcement. I traced how that evidence flows from traces to audit in [Evaluations: The Control Plane for AI Governance](https://khaledzaky.com/blog/evaluations-the-control-plane-for-ai-governance/).
 
 ## Guardrails Enforce
 
@@ -59,7 +62,7 @@ Unlike evaluations, guardrails act. They block, rewrite and restrict, and they p
 
 Guardrails act on rules. Evaluations produce evidence. These are different operations, even when implemented using the same underlying technology.
 
-[Galileo's guardrails framework](https://galileo.ai/blog/ai-agent-guardrails-framework) cites Forrester research documenting that AI agents fail 70 to 90% of the time on real-world corporate tasks requiring multi-step reasoning and tool use. Consider a guardrail that correctly blocks direct `DROP TABLE` commands in SQL output, but has no defined scope boundary on what the agent is permitted to touch through tool calls in the first place. The guardrail enforced a pattern match. Nobody defined the acceptable action scope. The gap is in the layer above enforcement.
+[Galileo's guardrails framework](https://galileo.ai/blog/ai-agent-guardrails-framework) cites Forrester research documenting that AI agents fail 70 to 90% of the time on real-world corporate tasks requiring multi-step reasoning and tool use. Consider a guardrail that correctly blocks direct `DROP TABLE` commands in SQL output, but has no defined scope boundary on what the agent is permitted to touch through tool calls in the first place. The guardrail enforced a pattern match. Nobody defined the acceptable action scope. The gap is in the layer above enforcement. In [Dynamic Guardrails for Agentic AI](https://khaledzaky.com/blog/dynamic-guardrails-for-agentic-ai-why-static-rules-break-down-when-agents-can-delegate/) I argued that a guardrail should read the delegated scope at runtime: if the scope says read-only, it blocks writes whatever the agent's instructions say.
 
 ![AI agent failure rates on real-world corporate tasks (70 to 90% failure range, Forrester via Galileo)](/postimages/charts/evaluations-guardrails-and-governance-are-different-things-chart-1.svg)
 *Source: Galileo AI (citing Forrester research)*

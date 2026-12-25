@@ -67,11 +67,12 @@ export const topics = [
     description: 'Field notes on running AI agents in production: silent failures, real costs, observability, and where to spend a verification budget.',
     intro: [
       'I run agents for this blog and for my wife\'s design studio, and they fail in ways the design documents didn\'t predict. These posts are the field notes, with the logs and bills where I have them.',
-      'The first three are about specific systems. The last two are the general lessons about seeing what agents do and deciding what is worth checking.',
+      'The first four are about specific systems. The last two are the general lessons about seeing what agents do and deciding what is worth checking.',
     ],
     posts: [
       { slug: 'ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed', why: 'A booking fix passed every check and was never switched on. The third kind of done is true in production.' },
       { slug: 'my-blogging-agent-rejects-its-own-drafts', why: 'Ten months of logs and billing, used to correct what I had published about cost and quality.' },
+      { slug: 'practicing-what-i-preach-what-i-added-and-skipped-when-auditing-my-own-blogging-agent', why: 'I audited my blogging agent against the eval and guardrail practices I write about. I added two light checks and skipped golden datasets, A/B prompt tests and outside eval platforms on purpose.' },
       { slug: 'the-silent-failure-mode-in-multi-pass-llm-pipelines-when-your-model-runs-out-of-tokens-and-says-nothing', why: 'Two audit passes were skipped for months, and the fallback logic made it look like success.' },
       { slug: 'agent-observability-the-missing-layer-in-agentic-ai-platforms', why: 'Why debugging and auditing agents needs a record of the whole trajectory, not just the output.' },
       { slug: 'verification-is-a-budget-not-a-default', why: 'Checking everything with an LLM costs tokens and time. How to spend that effort where the risk is.' },

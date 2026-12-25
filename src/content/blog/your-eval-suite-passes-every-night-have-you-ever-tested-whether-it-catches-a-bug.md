@@ -65,6 +65,15 @@ One run per seat per draft. The panel ran without the original research notes (c
 
 The numbers that flatter the panel more: counting any block, the panel blocked 3 of 6 (F2, F5, F6) and the combined rate rises to 4 of 6. But F6's block was for the "nearly two-thirds" sentence, which F6 never touched. And the panel blocked the clean published post. So those numbers include false positives.
 
+## Setup, Sample Size, Result and Limits
+
+The short version, for anyone who wants to cite or repeat the test:
+
+- **Setup:** A published post that passed every check (December 19, 2026) served as the clean control, plus six copies with one planted fault each. Every draft went through the real release gate and the real five-seat review panel on December 20, 2026, on the models the deployed Evaluate function uses.
+- **Sample size:** Seven drafts: six faults and one control. The deterministic gate ran once per draft. The panel ran once per seat per draft, then five more times per draft, for six runs in all.
+- **Result:** Counting only blocks caused by the planted fault, the gate caught 1 of 6, the panel 2 of 6, and the two together 3 of 6. Both layers missed F1 and F3. The panel blocked the clean control in 1 of its 6 runs.
+- **Limits:** One baseline post from one agent, so treat each rate as one observation of this suite. The panel ran without the original research notes and read figure alt text, not rendered figures. One clean control can't give a false-positive rate. The three new checks below were written after I saw the misses and are tuned to this post.
+
 ## What the Deterministic Checks Slipped Through, and Why
 
 **F1:** The gate never reads the brief, so it can't know a TL;DR was forbidden.
