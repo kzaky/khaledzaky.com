@@ -7,11 +7,11 @@ description: "A booking fix passed every check and was never switched on. What a
 
 ---
 
-> **TL;DR:** My wife Jude runs [Sansa Interiors](https://www.sansainteriors.com), a Toronto interior design studio. I test what I learn about AI agents on its workflows, and I built it a software factory: ten AI engineers that plan, build and review every change the business needs. The line they run is the same one a regulated enterprise runs; only the gates scale. Agents handle built and reviewed. The third kind of done, true in production, took a fake meeting on a Monday night.
+> **TL;DR:** My wife Jude runs [Sansa Interiors](https://www.sansainteriors.com), a Toronto interior design studio. I test what I learn about AI agents on its workflows, and I built it a software factory: ten AI engineers that plan, build and review every change to its internal software. The line they run is the same one a regulated enterprise runs; only the gates scale. Agents handle built and reviewed. The third kind of done, true in production, took a fake meeting on a Monday night.
 
 At 7:25 on a Monday night, Jude asked me why her calendar was filling up with bookings and cancellations. I told her the agents were at work, which was only part of the story.
 
-That afternoon, a fix to the way clients book their first call with her studio had gone live. Agents built and tested it, a separate agent reviewed it, and I approved it. Every check passed.
+Earlier that day, a fix to the way clients book their first call with her studio had gone live. Agents built and tested it, a separate agent reviewed it, and I approved it. Every check passed.
 
 It wasn't on. The fix needed one real booking to finish switching itself on, and nobody had made one.
 
@@ -21,19 +21,19 @@ The booking switched the protection on. The cancellation found a bug no reviewer
 
 I asked her if she'd have noticed. "Not really."
 
-## A software company for a design studio
+## A software factory for a design studio
 
 Jude Kamal founded [Sansa Interiors](https://www.sansainteriors.com) in 2020. It's a Toronto interior design studio with a team of designers, working on restaurants, cafes and other hospitality spaces alongside residential projects. Jude, who isn't a developer, runs the business.
 
-This year Sansa moved onto a custom system I built: leads, projects, tasks, proposals, invoices and follow-ups. It replaced a stack of off-the-shelf tools stitched together with automations.
+I learn by building, and Jude's studio is where I get to test what I learn on real workflows. This year that led me to build the system the studio now runs on: leads, projects, tasks, proposals, invoices and follow-ups in one place. It replaced a stack of off-the-shelf tools stitched together with automations.
 
-I learn by building, and Jude's studio is where I get to test what I learn on real workflows. Every change she wanted went through me at night, and I became the bottleneck.
+Every change Jude wanted went through me, and I became the bottleneck.
 
-So I built a software factory for the studio: ten AI engineers, each with a written job description, who plan, build and review every change the business needs.
+So I built a software factory for the studio: ten AI engineers, each with a written brief, who plan, build and review every change to that system.
 
 The ten roles are product manager, UX designer, UI designer, architect, backend engineer, frontend engineer, integrations engineer, QA engineer, security engineer and reliability engineer. They're written briefs that one agent works through in turn, not ten machines. The builder and the reviewer always run separately.
 
-![A design studio now has a software company behind it. Jude asks for a change in plain words. Three stations of agents plan, build and check it, each holding a request in flight: Plan (product, UX, UI, architect), Build (backend, frontend, integrations on a copy with fake data), Check (QA, security, reliability). Khaled sits at the merge: anything touching money, clients, logins or data waits for a person to say yes. Then a check on the live site about 20 minutes later. Agents propose; a plain script with no AI does the writing.](/postimages/charts/ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed-scene-1.svg)
+![A design studio now has a software factory behind it. Jude asks for a change in plain words. Three stations of agents plan, build and check it, each holding a request in flight: Plan (product, UX, UI, architect), Build (backend, frontend, integrations on a copy with fake data), Check (QA, security, reliability). Khaled sits at the merge: anything touching money, clients, logins or data waits for a person to say yes. Then a check on the live site about 20 minutes later. Agents propose; a plain script with no AI does the writing.](/postimages/charts/ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed-scene-1.svg)
 
 One rule comes before anything else: the factory's agents never touch the real business. They build and test on fake data, never see a client name, fee or invoice, and have no access to the live system.
 
@@ -135,7 +135,7 @@ At a studio this size, a check after release and a careful look are the cheaper 
 
 ## The new bottleneck is me
 
-I used to be the bottleneck because I built every change at night. Now I'm the bottleneck because I review them. These numbers come from the factory's own scorecard, week ending Dec 22, 2026.
+I used to be the bottleneck because I built every change myself. Now I'm the bottleneck because I review them. These numbers come from the factory's own scorecard, week ending Dec 22, 2026.
 
 | Measure | Result |
 |---|---|
@@ -155,7 +155,7 @@ The 29% line keeps me honest. The reviewer said "ready" 21 times, and 6 of those
 
 ![The reviewer said ready 21 times. 6 held up. The reviewer's "ready" needed no further fix only 6 times in 21, so risky changes still wait for a human. Reviewer said "ready": 6 of 21 needed no further fix. Risky changes still wait for a human. Money, clients, logins or data.](/postimages/charts/ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed-diagram-3.svg)
 
-The last line is the uncomfortable one. Much of the backlog started as Jude's asks, from her tools and the way her studio works, but every one reached the factory through me. An issue tracker is a new interface for her. The app now has a one-click "Request a change" link, and I'm looking at an email-to-request flow next. The factory is ready for her to file directly, and she hasn't got into the habit yet.
+The last line is the uncomfortable one. Much of the backlog started as Jude's asks, from her tools and the way her studio works, but every one reached the factory through me. An issue tracker is a new interface for her. The app now has a one-click "Request a change" link, and an email-to-request flow is the next thing I want to test. The factory is ready for her to file directly, and she hasn't got into the habit yet.
 
 ## Moving up the staircase, on evidence
 
