@@ -3,15 +3,16 @@
 Work that is done in the repo but cannot be finished from a cloud session, or needs a
 device or decision only the author has. Keep each item until it is done, then delete it.
 
-## 1. Ask GitHub to purge the old voice-profile commits
+## 1. Wait for GitHub to purge the old voice-profile commits
 
 History was rewritten on 2026-10-28 to remove `agent/voice-profile.md`, but GitHub keeps
-the old commits reachable by SHA (for example via `refs/pull/*` and cached views) until
-support runs a garbage collection. Open a request at https://support.github.com/request
-(category: "Removing sensitive data") for `kzaky/khaledzaky.com`: say history was rewritten
-with git-filter-repo to remove `agent/voice-profile.md`, and ask them to remove cached views
-and dereference the orphaned commits, including old commit 1c1a15c. Then confirm
-`https://raw.githubusercontent.com/kzaky/khaledzaky.com/1c1a15c/agent/voice-profile.md` 404s.
+the old commits reachable by SHA (through `refs/pull/*` and cached views) until Support
+removes them. Ticket #5208027 was filed on 2026-12-25
+(https://support.github.com/tickets): first changed commit
+03c7a2f0c70051a00d5b517ab54de82546d06a13, 41 affected pull requests (#51 to #95), no
+forks. Answer Support's follow-up questions there. Once they confirm, check that
+`https://raw.githubusercontent.com/kzaky/khaledzaky.com/1c1a15c/agent/voice-profile.md`
+returns 404, then delete this item.
 
 ## 2. Run one post through the pipeline on the new models
 
