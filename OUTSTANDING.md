@@ -3,15 +3,7 @@
 Work that is done in the repo but cannot be finished from a cloud session, or needs a
 device or decision only the author has. Keep each item until it is done, then delete it.
 
-## 1. Check stacked tables with VoiceOver on an iPhone
-
-On phones, tables of three or more columns stack into labelled rows, and the HTML
-carries explicit ARIA table roles so Safari keeps announcing them as tables. Chromium's
-accessibility tree confirms the roles; Safari itself cannot be run in the cloud session.
-Open a post with a table (e.g. /blog/the-agent-has-an-identity-who-gave-it-authority/)
-on an iPhone with VoiceOver and confirm it reads "table, N rows, N columns".
-
-## 2. Ask GitHub to purge the old voice-profile commits
+## 1. Ask GitHub to purge the old voice-profile commits
 
 History was rewritten on 2026-10-28 to remove `agent/voice-profile.md`, but GitHub keeps
 the old commits reachable by SHA (for example via `refs/pull/*` and cached views) until
@@ -21,7 +13,7 @@ with git-filter-repo to remove `agent/voice-profile.md`, and ask them to remove 
 and dereference the orphaned commits, including old commit 1c1a15c. Then confirm
 `https://raw.githubusercontent.com/kzaky/khaledzaky.com/1c1a15c/agent/voice-profile.md` 404s.
 
-## 3. Run one post through the pipeline on the new models
+## 2. Run one post through the pipeline on the new models
 
 Bedrock access is open. A request for all models including frontier ones, made through
 AWS Startup Advisor on 2026-12-21, was approved on 2026-12-22, and the applied quotas for
