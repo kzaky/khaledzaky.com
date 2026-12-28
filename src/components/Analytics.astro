@@ -6,7 +6,11 @@
  *
  * Events beyond GA4's own (each at most once per page view, except clicks):
  *   article_read_qualified  30 s with the tab visible AND 60% of the article body reached
- *   related_article_click   a[data-related-slug] clicked
+ *   related_article_click   a[data-related-slug] clicked (the "Read next" block only)
+ *   internal_post_click     a link to another post clicked, from inside an article body
+ *                           (link_location: article_body) or on a /topics/ page
+ *                           (link_location: topic_page, topic_slug). Read next stays
+ *                           related_article_click, so the two never count the same click
  *   share_click             a share link clicked. Intent: says nothing about an actual share
  *   contact_intent          a mailto link clicked. Intent: says nothing about a sent email
  *
@@ -31,6 +35,12 @@ const GA_ID = 'G-M61R9XFPK6';
 
     var post = location.pathname.match(/^\/blog\/([^/]+)\/?$/);
     var slug = post ? post[1] : undefined;
+    var topic = location.pathname.match(/^\/topics\/([^/]+)\/?$/);
+    function postSlug(link) {
+      if (link.hostname !== location.hostname) return undefined;
+      var m = link.pathname.match(/^\/blog\/([^/]+)\/?$/);
+      return m ? m[1] : undefined;
+    }
     function send(name, params) {
       if (slug) params.article_slug = slug;
       window.gtag('event', name, params);
@@ -41,6 +51,10 @@ const GA_ID = 'G-M61R9XFPK6';
       if (!link) return;
       if (link.dataset.relatedSlug) {
         send('related_article_click', { target_slug: link.dataset.relatedSlug });
+      } else if (postSlug(link) && postSlug(link) !== slug && (topic || (slug && link.closest('article .prose')))) {
+        send('internal_post_click', topic
+          ? { target_slug: postSlug(link), link_location: 'topic_page', topic_slug: topic[1] }
+          : { target_slug: postSlug(link), link_location: 'article_body' });
       } else if (/^https:\/\/www\.linkedin\.com\/sharing\//.test(link.href)) {
         send('share_click', { network: 'linkedin' });
       } else if (/^https:\/\/(twitter|x)\.com\/intent\//.test(link.href)) {
