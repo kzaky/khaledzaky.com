@@ -3,7 +3,7 @@ title: "AI Output Validation Is the Risk Layer Every Enterprise Is Skipping"
 date: 2026-04-26
 author: "Khaled Zaky"
 categories: ["ai", "leadership", "platform-engineering"]
-description: "Enterprise AI pipelines fail not with loud crashes but with silent degradations: disabled guardrails, hallucinated citations, and policy drift that look identical to compliant outputs."
+description: "AI output validation checks what a model produced, not just what went into it. Why enterprise systems need it, and the silent failure I found in my own pipeline."
 
 ---
 
