@@ -1,0 +1,59 @@
+<svg class="kzc-08acfaf3b8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-08acfaf3b8 {
+    --s2m: #e0f2fe; display: block; width: min(100%, 520px); margin: 0 auto;
+    --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb;
+    --text: #111827; --subtext: #4b5563; --muted: #9ca3af;
+    --c0: #0369a1; --c1: #075985; --c2: #334155; --c3: #475569;
+    --c4: #0c4a6e; --c5: #64748b; --c6: #0ea5e9; --c7: #0284c7;
+    --on-primary: white; --on-accent: white; --detail: #e0f2fe; --item-bg: #f0f9ff;
+    --s1: #f0f9ff; --s2: #e0f2fe; --s3: #bae6fd; --s4: #0369a1;
+    --p0: #0369a1; --p1: #7dd3fc; --p2: #334155; --p3: #bae6fd; --p4: #0c4a6e; --p5: #cbd5e1; --p6: #475569; --p7: #38bdf8;
+  }
+  .dark svg.kzc-08acfaf3b8 {
+    --s2m: #082f49;
+    --bg: #030712; --card: #111827; --border: #1f2937;
+    --text: #f9fafb; --subtext: #cbd5e1; --muted: #6b7280;
+    --c0: #38bdf8; --c1: #7dd3fc; --c2: #0ea5e9; --c3: #94a3b8;
+    --c4: #bae6fd; --c5: #cbd5e1; --c6: #0284c7; --c7: #64748b;
+    --on-primary: white; --on-accent: #082f49; --detail: #e0f2fe; --item-bg: #082f49;
+    --s1: #082f49; --s2: #0c4a6e; --s3: #075985; --s4: #0369a1;
+    --p0: #38bdf8; --p1: #075985; --p2: #cbd5e1; --p3: #0c4a6e; --p4: #bae6fd; --p5: #475569; --p6: #7dd3fc; --p7: #334155;
+  }
+</style>
+<rect width="480" height="360" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The reviewer said ready 21 times.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">6 held up.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="160" fill="var(--s2m)"/>
+<rect x="24" y="94" width="4" height="160" fill="var(--c0)"/>
+<g transform="translate(80 174.0) scale(1.0)"><circle cx="5" cy="-6" r="17" fill="var(--bg)" stroke="var(--c0)" stroke-width="5"/><path d="M-8 8 L-24 25" fill="none" stroke="var(--c0)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="138" y="124" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">Reviewer said &quot;ready&quot;</text>
+<rect x="138" y="138" width="22" height="22" fill="var(--c0)" rx="5"/>
+<rect x="168" y="138" width="22" height="22" fill="var(--c0)" rx="5"/>
+<rect x="198" y="138" width="22" height="22" fill="var(--c0)" rx="5"/>
+<rect x="228" y="138" width="22" height="22" fill="var(--c0)" rx="5"/>
+<rect x="258" y="138" width="22" height="22" fill="var(--c0)" rx="5"/>
+<rect x="288" y="138" width="22" height="22" fill="var(--c0)" rx="5"/>
+<rect x="319" y="139" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="349" y="139" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="379" y="139" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="139" y="167" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="169" y="167" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="199" y="167" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="229" y="167" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="259" y="167" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="289" y="167" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="319" y="167" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="349" y="167" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="379" y="167" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="139" y="195" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="169" y="195" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="199" y="195" width="20" height="20" rx="4" fill="none" stroke="var(--subtext)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="238" text-anchor="start" fill="var(--c0)" font-size="16" font-weight="700">6 of 21</text>
+<text x="197" y="238" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">needed no further fix</text>
+<text x="24" y="286" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700">Risky changes still wait for a human.</text>
+<text x="24" y="307" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Money, clients, logins or data.</text>
+<text x="24" y="330" text-anchor="start" fill="var(--subtext)" font-size="12" font-weight="400">The factory&apos;s own scorecard, week ending Dec 22, 2026</text>
+<text x="456" y="346" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>

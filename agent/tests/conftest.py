@@ -10,6 +10,8 @@ time to work that out. macOS still ships 3.9 as the default `python3`.
 import sys
 from pathlib import Path
 
+import pytest
+
 # The handler packages (draft/, notify/, verify/, ...) live in agent/, so that
 # directory has to be importable. Pytest only puts the test directory on sys.path,
 # so `pytest agent/tests/` from the repo root — which is what CI runs — left
@@ -30,3 +32,14 @@ if sys.version_info < MIN_PYTHON:
         "    python3.12 -m venv /tmp/agentvenv && /tmp/agentvenv/bin/pip install -q pytest ruff\n"
         "    /tmp/agentvenv/bin/python -m pytest tests/ -q"
     )
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "common"))
+
+
+@pytest.fixture(autouse=True)
+def _no_live_feed(monkeypatch):
+    """Notify reads the site's public feed; tests must not depend on the network."""
+    import discover
+
+    monkeypatch.setattr(discover, "fetch_published", lambda timeout=5: [])

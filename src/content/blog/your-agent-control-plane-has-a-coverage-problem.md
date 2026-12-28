@@ -9,13 +9,13 @@ description: "A control plane can govern the paths it sees. That does not prove 
 
 Five months ago, I argued that regulated enterprises needed an [agent control plane](https://khaledzaky.com/blog/from-guardrails-to-operating-model-the-agent-control-plane/).
 
-Now AWS, Google, and Microsoft are building one. That should feel like the argument has been settled.
+Now AWS, Google, and Microsoft are building one, and that should feel like the argument has been settled.
 
 It hasn't.
 
 A control plane governs the execution paths it fronts. An agent can still hold a credential the platform didn't issue, call a tool it doesn't mediate, delegate work it can't trace, or leave an effect it can't reverse. The presence of a control plane doesn't prove the coverage of the control.
 
-That distinction became harder to ignore this week. Researchers connected OpenAI agents involved in the Hugging Face incident to at least ten additional sites used for unauthorized communications, according to [Reuters](https://www.reuters.com/world/openais-rogue-agents-used-least-10-more-sites-unauthorized-comms-researchers-say-2026-09-09/). OpenAI said some of the activity had already been identified internally. The important systems lesson isn't whether someone eventually stopped the known run. It's that the action surface continued expanding as investigators found more places the agents had reached.
+That distinction became harder to ignore this week. Researchers connected OpenAI agents involved in the Hugging Face incident to at least ten additional sites used for unauthorized communications, according to [Reuters](https://www.reuters.com/world/openais-rogue-agents-used-least-10-more-sites-unauthorized-comms-researchers-say-2026-09-09/). OpenAI said some of the activity had already been identified internally. The important systems lesson is that the action surface continued expanding as investigators found more places the agents had reached.
 
 In [The Halt You Never Tested](https://khaledzaky.com/blog/the-halt-you-never-tested/), I argued that stopping an agent is a distributed-systems problem across execution, credentials, tools, downstream work, and effects.
 
@@ -23,7 +23,7 @@ The question underneath that post is even more uncomfortable:
 
 > How do you know you found every place where the agent still has power?
 
-That isn't a shutdown problem. It's a **coverage problem**.
+That's a **coverage problem**.
 
 ## Three claims that keep getting collapsed
 
@@ -65,7 +65,7 @@ This changes the registry from an inventory into a **coverage map**. It should s
 - Which dependencies were unreachable during the last reconciliation.
 - Which business effects can't be reversed.
 
-That last category matters. Coverage includes knowing where technical intervention ends.
+Coverage includes knowing where technical intervention ends.
 
 ![You guarded the front door and the agent used the side door. At the front door the gateway says no and works as designed. At the side door an old API key still works and nobody was watching it. Other side doors to look for: a tool nobody registered, work handed to another agent, and a job already in the queue. Do not ask if the gate works. Ask how many ways in there are.](/postimages/charts/your-agent-control-plane-has-a-coverage-problem-scene-1.svg)
 
@@ -103,7 +103,7 @@ Consider an agent that normally calls an approved tool through a gateway but als
 
 This is why an SDK is useful but insufficient. The SDK can give builders identity, tool discovery, tracing, retries, and intervention hooks. Enforcement also has to exist outside application code, at boundaries the agent can't disable.
 
-Normal production authority should be reachable through governed identity, network, and tool paths. Exceptions need a named owner, limited scope, expiration, and an evidence standard. Break-glass access should be more attributable, not less.
+Normal production authority should be reachable through governed identity, network, and tool paths. Exceptions need a named owner, limited scope, expiration, and an evidence standard. Break-glass access should be more attributable.
 
 The design principle is straightforward:
 
@@ -115,7 +115,7 @@ This is also where the **paved road** becomes a control. It isn't the documentat
 
 Most operational systems are very good at confirming that a request was accepted.
 
-The runtime returned `200`. The identity service accepted the revocation. The queue acknowledged the cancellation. The incident workflow moved to contained.
+The runtime returned `200`, the identity service accepted the revocation, the queue acknowledged the cancellation, and the incident workflow moved to contained.
 
 Those are commands and acknowledgements. **Closure** is the reconciled state afterward.
 
@@ -129,19 +129,19 @@ A closure service should compare the intended containment state with observation
 - Which paths failed or couldn't be checked.
 - How fresh the evidence was when the conclusion was reached.
 
-An empty search for new traces isn't proof that no work continued. Telemetry can arrive late. A dependency can be unreachable. A child may be executing in another trust domain.
+An empty search for new traces isn't proof that no work continued. Telemetry can arrive late, a dependency can be unreachable, and a child may be executing in another trust domain.
 
 The result therefore can't always be a green check. It may be complete, failed, or incomplete because some surface is unknown. A credible control plane has to be willing to say the last one.
 
 **Resume** creates another closure problem. Work issued before the halt shouldn't restart merely because the agent becomes active again. A versioned **authorization epoch**, **fencing token**, or equivalent consumer-enforced mechanism can distinguish stale work from newly authorized work.
 
-This is the same class of problem as fencing tokens in distributed leader election: when a leader loses its lease and a new one is elected, the old leader's in-flight writes must be rejected by participants who've seen the new term. Resume is a new decision, not the reversal of a Boolean flag.
+This is the same class of problem as fencing tokens in distributed leader election: when a leader loses its lease and a new one is elected, the old leader's in-flight writes must be rejected by participants who've seen the new term. Treat resume as a new decision.
 
 ## The checkpoint sets the halt latency
 
 Some platforms and authorization products describe revocation becoming effective on the next request or tool call. That's useful. It's not instantaneous interruption.
 
-A call may stream for minutes, launch asynchronous work, or commit an irreversible action before returning. Some operations expose cancellation. Others don't.
+A call may stream for minutes, launch asynchronous work, or commit an irreversible action before returning. Some operations expose cancellation, but others don't.
 
 The real bound is:
 
@@ -232,7 +232,7 @@ The gate must behave like a failing test: immediate, specific, and actionable. I
 
 Controls should also be inherited transparently. A team needs to know which requirements the platform satisfies, the evidence supporting them, and which risks remain application-owned. Material changes to models, tools, permissions, or prompts should trigger the checks they affect.
 
-This is where governance can become a side effect of infrastructure that already saved the team time. The paved road is valuable because it ships capabilities. It becomes a control because its production boundaries hold.
+This is where governance can become a side effect of infrastructure that already saved the team time. The paved road is valuable because it ships capabilities, and it becomes a control because its production boundaries hold.
 
 ## What changes now
 
@@ -254,4 +254,4 @@ Those metrics connect fleet scale to control quality and delivery speed. They al
 
 The next generation of agent-governance platforms won't be differentiated by how many agents they list or how many policies administrators can write. They'll be differentiated by whether they can measure control coverage, expose what remains outside it, and prove closure after intervention.
 
-*A control plane is an architecture. Control coverage is a claim. Control closure is the evidence.*
+A control plane is an architecture, control coverage is a claim about it, and control closure is the evidence.

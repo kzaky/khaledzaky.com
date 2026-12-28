@@ -1,0 +1,30 @@
+<svg class="kzc-668165d561" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 672" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif" role="img">
+<style>
+  svg.kzc-668165d561 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-668165d561 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-668165d561 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="672" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">A software factory</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">in six layers.</text>
+<text x="24" y="86" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">Vendor-neutral. Swap any tool, keep the layers.</text>
+<line x1="24" y1="100" x2="456" y2="100" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<path d="M36 138 L48 132 H456 L444 138 Z" fill="var(--border)"/><rect x="36" y="138" width="408" height="66" rx="6" fill="var(--card)" stroke="var(--border)"/><path d="M444 138 L456 132 V198 L444 204 Z" fill="var(--border)"/><g transform="translate(72 171) scale(0.9)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<text x="104" y="166" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">1. Intake</text>
+<text x="104" y="186" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400">Requests in plain words, with “done means”</text>
+<rect x="36" y="216" width="408" height="66" rx="6" fill="var(--card)" stroke="var(--border)"/><path d="M444 216 L456 210 V276 L444 282 Z" fill="var(--border)"/><rect x="56" y="235" width="14" height="12" rx="3" fill="var(--off)"/><rect x="74" y="243" width="14" height="12" rx="3" fill="var(--c0)"/><rect x="56" y="253" width="14" height="12" rx="3" fill="var(--off)"/><text x="104" y="244" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">2. Orchestration</text>
+<text x="104" y="264" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400">Labels on each ticket, a queue of three</text>
+<rect x="36" y="294" width="408" height="66" rx="6" fill="var(--card)" stroke="var(--border)"/><path d="M444 294 L456 288 V354 L444 360 Z" fill="var(--border)"/><g transform="translate(72 333) scale(0.8)"><path d="M0 -30 V-22" stroke="var(--off)" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-15" y="-23" width="30" height="21" fill="var(--off)" rx="7"/><rect x="-17" y="1" width="34" height="22" fill="var(--off)" rx="7"/><circle cx="-6" cy="-13" r="3.2" fill="var(--bg)"/><circle cx="6" cy="-13" r="3.2" fill="var(--bg)"/></g>
+<text x="104" y="322" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">3. Agent roles</text>
+<text x="104" y="342" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400">Written briefs to plan, build and check</text>
+<rect x="36" y="372" width="408" height="66" rx="6" fill="var(--card)" stroke="var(--border)"/><path d="M444 372 L456 366 V432 L444 438 Z" fill="var(--border)"/><path d="M72 388 L87 394 V406 C87 415 80 420 72 423 C64 420 57 415 57 406 V394 Z" fill="var(--off)"/><text x="104" y="400" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">4. Guardrails</text>
+<text x="104" y="420" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400">Allowed-actions script, risk zones, separate reviewer</text>
+<rect x="36" y="450" width="408" height="66" rx="6" fill="var(--card)" stroke="var(--border)"/><path d="M444 450 L456 444 V510 L444 516 Z" fill="var(--border)"/><g transform="translate(72 483) scale(0.9)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<text x="104" y="478" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">5. Release</text>
+<text x="104" y="498" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400">A person merges risky work, low-risk ships, rollback</text>
+<rect x="36" y="528" width="408" height="66" rx="6" fill="var(--tint)" stroke="var(--border)"/><path d="M444 528 L456 522 V588 L444 594 Z" fill="var(--border)"/><rect x="36" y="528" width="4" height="66" fill="var(--c0)"/><circle cx="72" cy="561" r="16" fill="var(--c0)"/><path d="M65 561 l5 5 l9 -10" fill="none" stroke="var(--on)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="104" y="556" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">6. Verification and evidence</text>
+<text x="104" y="576" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400">Live check after release, scorecard, written record</text>
+<text x="24" y="614" text-anchor="start" fill="var(--text)" font-size="13" font-weight="600">The sixth layer is the one that caught my bug:</text>
+<text x="24" y="632" text-anchor="start" fill="var(--text)" font-size="13" font-weight="600">a check on the live system after every release.</text>
+<text x="456" y="658" text-anchor="end" fill="var(--sub)" font-size="11.5" font-weight="400">khaledzaky.com</text>
+</svg>

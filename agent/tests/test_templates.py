@@ -204,8 +204,9 @@ class TestInfraTemplate:
         assert "IndexRewriteFunction" not in resources
         req = resources["ViewerRequestFunction"]["Properties"]["FunctionCode"]
         assert "www.khaledzaky.com" in req and "'https://khaledzaky.com'" in req
-        assert "'/feed.xml'" in req and "redirect('/rss.xml')" in req
-        assert "redirect('/trust/')" in req
+        # infra/tests/viewer-request.test.mjs runs the function and checks every redirect.
+        assert "'/feed.xml'" in req and "'/rss.xml'" in req
+        assert "|trust|" in req and "/drop" not in req
         assert "statusCode: 301" in req
         resp = resources["ViewerResponseFunction"]["Properties"]["FunctionCode"]
         assert "'x-robots-tag'" in resp and "noindex, nofollow" in resp

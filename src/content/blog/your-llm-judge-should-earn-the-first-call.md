@@ -9,7 +9,7 @@ description: "Jev changed how I think about the first evaluation call. Qualify e
 
 > **TL;DR:** I thought Jev was hype, then my own untuned safety testing returned ROC AUC between 0.96 and 0.99. The [public phishing data](https://raw.githubusercontent.com/anisselbd/jev-phishing-bench/main/results/report.md) tells a different story, with Jev losing to Haiku on another task. The lesson is to qualify each decision, then start with the least expensive evaluator that clears the bar and escalate from there. That makes the [verification budget](https://khaledzaky.com/blog/verification-is-a-budget-not-a-default) something you allocate within a workflow, not just when you design it.
 
-A hosting-list rule scores **91.6% accuracy** on a synthetic-email phishing benchmark. Jev’s broad verdict scores **62.6%**. Claude Haiku 4.5 scores **81.3%**. [Both models lose to the simpler check](https://raw.githubusercontent.com/anisselbd/jev-phishing-bench/main/results/report.md).
+On a synthetic-email phishing benchmark, Jev’s broad verdict scores **62.6%** and Claude Haiku 4.5 scores **81.3%**. [Both models lose to the simpler check](https://raw.githubusercontent.com/anisselbd/jev-phishing-bench/main/results/report.md), a hosting-list rule that scores **91.6% accuracy**.
 
 I am writing about a new model, and the baseline is already giving me homework.
 
@@ -17,7 +17,7 @@ I am writing about a new model, and the baseline is already giving me homework.
 
 I rarely find these things first. Most of what I write starts when someone pokes me: a link, a question I cannot answer, a “have you seen this?” Then I go read until I can hold my own in the conversation. It is one of the best parts of working with smart people.
 
-[Karsten Economou](https://www.linkedin.com/in/karsteneconomou) starts this one. He sends me a link to Jev and says we should look at it.
+This one starts with a link. Someone sends me Jev and says we should look at it.
 
 [TypeSafe has just come out of stealth](https://typesafe.ai/blog/introducing-system-one-models-and-jev). Jev launched on September 15. I fill out the waitlist form.
 
@@ -53,7 +53,7 @@ This time, I have encouraging results of my own and public results pointing the 
 
 ## The Week Moved Faster Than My Draft
 
-Later in the week, [Gaurav](https://www.linkedin.com/in/gauravh-j/) pokes me too. He sends [jevals](https://github.com/openlayer-ai/jevals), an evaluation library built around the same typed-decision interface. Gaurav and I have a habit of arriving at similar questions from different directions. Someone had already written code for part of the answer.
+Later in the week, I get another poke: [jevals](https://github.com/openlayer-ai/jevals), an evaluation library built around the same typed-decision interface. Someone had already written code for part of the answer.
 
 **September 15:** [TypeSafe exits stealth and launches Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev).
 
@@ -103,7 +103,7 @@ Accuracy is not where Jev holds its lead. On the same new-source suite, [Jev’s
 
 That is the second open-weights comparison to land the same way. Laya’s specialist beat Jev on accuracy, 0.766 against 0.727, and still reported the worse calibration error, 0.213 against 0.144. In both comparisons on record, Jev keeps the calibration edge, including the one where it loses the accuracy column. The only model here that beat Jev on both counts is Haiku, which is neither open nor cheap.
 
-My read: Jev has the stronger case for working well out of the box and the better-behaved confidence number, while open weights offer a path to a task-specific lead once you fine-tune them on your own data. For anything you intend to threshold, that split is the part that matters. Accuracy tells you whether to use a model. Calibration tells you whether you can set a threshold on it at all.
+My read: Jev has the stronger case for working well out of the box and the better-behaved confidence number, while open weights offer a path to a task-specific lead once you fine-tune them on your own data. For anything you intend to threshold, that split is the part that matters. Accuracy tells you whether to use a model, and calibration tells you whether you can set a threshold on it at all.
 
 The interface itself is already portable. [Kev serves a TypeSafe-compatible endpoint](https://huggingface.co/jaredpalmer/kev-4b), so the same client can point at a local server without rewriting the questions. The [openJev-verdict-2.0 author reports fine-tuning an approximately 150M-parameter model in 8.8 hours on a consumer laptop GPU](https://github.com/Heman10x-NGU/openJev-verdict-2.0). That is self-reported, but it shows how cheap specializing has become.
 
@@ -175,7 +175,7 @@ Two honest caveats before I turn those wins into an architecture.
 
 First, these are narrow comparisons: synthetic emails and a vendor’s own 20-row RAG sample measured on one day. RAG means the system retrieves documents before answering, so that sample tests a different job than phishing. The jevals comparison changes the evaluation implementation, and its [README records a completion-count mismatch in Ragas’ answer-relevancy call](https://github.com/openlayer-ai/jevals#numbers). Treat it as a comparison of the tested implementations, rather than an isolated measure of model superiority.
 
-Second, the budget belongs to the complete path. Deferred cases still need processing. Errors still need correcting. Measure those costs alongside the first-call wins.
+Second, the budget belongs to the complete path. Measure the costs of processing deferred cases and correcting errors alongside the first-call wins.
 
 ## Then I Read the Accuracy Results
 
@@ -221,7 +221,7 @@ A false positive here means a legitimate email gets flagged as phishing.
 | Haiku’s answers to the same five questions | 93.2% | 5.4% |
 | Two non-AI heuristic features | 91.8% | 0.2% |
 
-*Source: [Phishing benchmark, Control 2](https://raw.githubusercontent.com/anisselbd/jev-phishing-bench/main/results/report.md). Classifiers fitted on half A and evaluated on half B. The Jev-versus-Haiku paired comparison returned p = 0.0630, not significant at the conventional 0.05 threshold.*
+*Source: [Phishing benchmark, Control 2](https://raw.githubusercontent.com/anisselbd/jev-phishing-bench/main/results/report.md). Classifiers fitted on half A and evaluated on half B. The Jev-versus-Haiku paired comparison returned p = 0.0630, which misses the conventional 0.05 threshold for significance.*
 
 A p-value is roughly the chance of seeing a gap at least this large if the two approaches were really equal. At 0.063, the gap between Jev and Haiku here is not strong enough to call either one better.
 
@@ -239,7 +239,7 @@ What changes my thinking is that the right question may be less “Which judge s
 
 **Selective automation asks:** Which cases can clear this check without another round of verification?
 
-Start with the least expensive approach that demonstrates acceptable performance for the decision. Escalate the cases outside its qualified scope. Qualified scope means the cases you have actually shown it handles well enough, not the cases you hope it handles.
+Start with the least expensive approach that demonstrates acceptable performance for the decision. Escalate the cases outside its qualified scope, meaning anything beyond the cases you have actually shown it handles well enough.
 
 ![Selective automation as an escalating verification ladder: a request passes mandatory deterministic controls, where a violation blocks; then the lowest-cost qualified semantic check, where sufficient evidence applies policy and an unresolved case escalates to an LLM judge, which either applies policy or sends the case to human review](/postimages/charts/your-llm-judge-should-earn-the-first-call-diagram-1.svg)
 
@@ -247,7 +247,7 @@ Start with the least expensive approach that demonstrates acceptable performance
 
 For a check that needs substantial reasoning, the LLM judge may remain the first qualified option. Do not insert a cheaper model merely to say you used one.
 
-But for a bounded check, the large judge should earn its position rather than inherit it.
+But for a bounded check, the large judge should have to earn its position.
 
 This makes July’s verification ladder operational at the level of individual requests. Two cases in the same workflow can need different amounts of additional verification.
 
@@ -257,7 +257,7 @@ Both paths retain eligibility checks and authorization.
 
 A useful confidence ranking can support this selection without every numerical value being a literal probability of correctness. [Selective classification already studies that trade-off](https://papers.nips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html): letting a model answer only the cases it handles well and routing the rest somewhere else. What matters operationally is the measured error among the cases your rule accepts, alongside how much work it accepts.
 
-Calibrating down lowers the cost of meeting the bar, not the bar itself.
+Calibrating down makes the same bar cheaper to meet.
 
 ## This Is Bigger Than Evals
 
@@ -271,7 +271,7 @@ Those are hypotheses to evaluate alongside transaction evidence. Payment authori
 
 The same pattern could support document triage or route a disputed-payment request to the right process. An entitlement pre-check might identify which permission needs checking. The authoritative entitlement lookup must still decide whether access exists.
 
-I have not tested these. They are ideas worth evaluating, not results.
+I have not tested these ideas, but they're worth evaluating.
 
 As I wrote in the [September post](https://khaledzaky.com/blog/your-agent-control-plane-has-a-coverage-problem): **“Don’t turn a known transaction limit into an LLM prompt.”**
 
@@ -320,7 +320,7 @@ Alongside that, [Yurin reports](https://bernoulli.app/confidence.html) ten ident
 
 Repeated scoring can be far more stable while close calls still flip. Your threshold determines whether the remaining variation changes the action your system takes.
 
-Prompt injection belongs in the test set too. That is when the content being reviewed carries text designed to hijack the instructions the model is following. [PrimeLine’s 40 matched pairs](https://primeline.cc/blog/typesafe-jev-pre-registered-test) produced **22.5% misclassification on injected versions**, with mean absolute score movement of **0.193**. One innocent message moved from **0.04 to 0.66** on suspiciousness after injection: a false alarm, not an action bypass. [TypeSafe documents the adversarial-input risk](https://docs.typesafe.ai/model-jaggedness/jev-1.13#adversarial-content).
+Prompt injection belongs in the test set too. That is when the content being reviewed carries text designed to hijack the instructions the model is following. [PrimeLine’s 40 matched pairs](https://primeline.cc/blog/typesafe-jev-pre-registered-test) produced **22.5% misclassification on injected versions**, with mean absolute score movement of **0.193**. One innocent message moved from **0.04 to 0.66** on suspiciousness after injection, a false alarm that didn't bypass any action. [TypeSafe documents the adversarial-input risk](https://docs.typesafe.ai/model-jaggedness/jev-1.13#adversarial-content).
 
 ## The Default That Becomes Your Policy
 
@@ -360,7 +360,7 @@ The [June distinction](https://khaledzaky.com/blog/everyone-is-building-evaluato
 
 The jevals README includes a concrete example. A **$49 refund that the customer explicitly requested still escalates**, on the `destructive` signal alone. The example’s policy sends money-moving actions to a human regardless of grounding. [That is Openlayer’s reported gate behavior](https://github.com/openlayer-ai/jevals#guardrails), not an independently reproduced control test.
 
-More confidence about the customer’s request would not remove the approval requirement. The judgment answers one question. The policy governs what can happen next.
+More confidence about the customer’s request would not remove the approval requirement. The judgment answers one question, and the policy governs what can happen next.
 
 Cheap typed judgment makes it more practical to place scores throughout an application. That raises the stakes on the decision layer.
 

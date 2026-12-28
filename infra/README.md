@@ -33,6 +33,17 @@ aws cloudformation deploy \
   --region us-east-2
 ```
 
+## Public URL contract
+
+One URL per page: `https://khaledzaky.com/<path>/`, with the trailing slash. The viewer-request
+function sends every other form there in one 301 and keeps the query string (UTM tags included):
+`www`, page paths without the slash, `/feed.xml`, and the 14 old Jekyll post URLs. `/drop`, files
+and unknown paths are never redirected, so a bad URL stays a real 404. Test before deploying:
+
+```bash
+node --test infra/tests/viewer-request.test.mjs
+```
+
 ## Resources Not in CloudFormation
 
 These resources don't support CFN import and are managed outside the stacks:

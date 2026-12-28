@@ -1,0 +1,52 @@
+<svg class="kzc-fee58fc22a" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 424" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-fee58fc22a {
+    --s2m: #e0f2fe; display: block; width: min(100%, 520px); margin: 0 auto;
+    --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb;
+    --text: #111827; --subtext: #4b5563; --muted: #9ca3af;
+    --c0: #0369a1; --c1: #075985; --c2: #334155; --c3: #475569;
+    --c4: #0c4a6e; --c5: #64748b; --c6: #0ea5e9; --c7: #0284c7;
+    --on-primary: white; --on-accent: white; --detail: #e0f2fe; --item-bg: #f0f9ff;
+    --s1: #f0f9ff; --s2: #e0f2fe; --s3: #bae6fd; --s4: #0369a1;
+    --p0: #0369a1; --p1: #7dd3fc; --p2: #334155; --p3: #bae6fd; --p4: #0c4a6e; --p5: #cbd5e1; --p6: #475569; --p7: #38bdf8;
+  }
+  .dark svg.kzc-fee58fc22a {
+    --s2m: #082f49;
+    --bg: #030712; --card: #111827; --border: #1f2937;
+    --text: #f9fafb; --subtext: #cbd5e1; --muted: #6b7280;
+    --c0: #38bdf8; --c1: #7dd3fc; --c2: #0ea5e9; --c3: #94a3b8;
+    --c4: #bae6fd; --c5: #cbd5e1; --c6: #0284c7; --c7: #64748b;
+    --on-primary: white; --on-accent: #082f49; --detail: #e0f2fe; --item-bg: #082f49;
+    --s1: #082f49; --s2: #0c4a6e; --s3: #075985; --s4: #0369a1;
+    --p0: #38bdf8; --p1: #075985; --p2: #cbd5e1; --p3: #0c4a6e; --p4: #bae6fd; --p5: #475569; --p6: #7dd3fc; --p7: #334155;
+  }
+</style>
+<rect width="480" height="424" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The agents take 21 minutes.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The human takes 55.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="64" fill="var(--card)" rx="6"/>
+<circle cx="54" cy="126" r="15" fill="var(--subtext)"/>
+<text x="54" y="131" text-anchor="middle" fill="var(--bg)" font-size="14.5" font-weight="700">1</text>
+<text x="82" y="123" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">Plan to pull request</text>
+<text x="82" y="143" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">21 minutes, median.</text>
+<path d="M54 161 v10 m-4.5 -4.5 l4.5 5 l4.5 -5" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="178" width="432" height="64" fill="var(--s2m)"/>
+<rect x="24" y="178" width="4" height="64" fill="var(--c0)"/>
+<circle cx="54" cy="210" r="15" fill="var(--c0)"/>
+<text x="54" y="215" text-anchor="middle" fill="var(--on-accent)" font-size="14.5" font-weight="700">2</text>
+<text x="444" y="207" text-anchor="end" fill="var(--c0)" font-size="13" font-weight="700">The slowest step</text>
+<text x="82" y="207" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">Pull request to merge</text>
+<text x="82" y="227" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">55 minutes, median. Mostly my review.</text>
+<path d="M54 245 v10 m-4.5 -4.5 l4.5 5 l4.5 -5" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="262" width="432" height="64" fill="var(--card)" rx="6"/>
+<circle cx="54" cy="294" r="15" fill="var(--subtext)"/>
+<text x="54" y="299" text-anchor="middle" fill="var(--bg)" font-size="14.5" font-weight="700">3</text>
+<text x="82" y="291" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">Merge to &quot;Live and verified&quot;</text>
+<text x="82" y="311" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">20 minutes, median.</text>
+<text x="24" y="352" text-anchor="start" fill="var(--c0)" font-size="13.5" font-weight="700">Fix</text>
+<text x="90" y="352" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Low-risk changes ship on their own once every gate</text>
+<text x="90" y="370" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">passes.</text>
+<text x="24" y="394" text-anchor="start" fill="var(--subtext)" font-size="12" font-weight="400">From the factory&apos;s own scorecard, week ending Dec 22, 2026.</text>
+<text x="456" y="410" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>

@@ -231,11 +231,345 @@ def slop_findings(body):
         else:
             findings.append(f"italic one-line closer (author's pre-agent posts end in plain prose): {inner[:80]}")
 
+    n_contrast = sum(contrasts(p[2]) for p in prose_paragraphs(body))
+    if n_contrast >= _CONTRAST_MIN:
+        findings.append(f'"not X, it\'s Y" contrasts x{n_contrast}')
+    text = "\n\n".join(_plain(p[2]) for p in prose_paragraphs(body))
+    tails = len(_tails(text))
+    if tails >= _TAIL_MIN:
+        findings.append(f'"X, not Y" / "rather than" tails x{tails}')
+    signposts = [m.group(0) for m in _SIGNPOST_RE.finditer(text)]
+    if signposts:
+        findings.append(f"announces importance x{len(signposts)}: {signposts[0]}")
+    punches = sum(1 for p in prose_paragraphs(body) if _BOLD_PUNCH_RE.search(p[2]))
+    if punches >= _BOLD_PUNCH_MIN:
+        findings.append(f"bold punchline endings x{punches}")
+    beats2 = _overused_two_beats(body, prose_paragraphs(body))
+    if beats2:
+        findings.append(f"paragraphs ending on two short sentences x{len(beats2)}: {two_beat_ending(beats2[0][2])[:70]}")
+
     ise = sorted({w.lower() for w in _ISE_RE.findall(body)})
     if ise:
         findings.append(f"British -ise spelling (author uses Canadian -ize): {', '.join(ise[:6])}")
 
     return findings
+
+
+# ---------------------------------------------------------------------------
+# Tells tied to the paragraph that carries them, so Draft can fix them
+# ---------------------------------------------------------------------------
+
+# "The factory is ready for her to file directly. The habit isn't yet." A paragraph
+# that lands on two short sentences. The author does this now and then, so it is a tell
+# only by count: none of his pre-agent posts has three tight pairs, and the software
+# factory post (2026-12-23) had four. A reader called it agent-written the next morning
+# while every rule above found nothing. Once a post is over, the looser pairs go too.
+_BEAT_MAX_WORDS = 9
+_BEAT_TIGHT_WORDS = 13
+_BEAT_MIN_COUNT = 3
+_BEAT_MIN_PER_1000 = 1.3
+_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
+_LINK_RE = re.compile(r"!?\[([^\]]*)\]\(([^)]*)\)")
+_NOT_PROSE_RE = re.compile(r"\s*(?:#|>|\||!\[|<|```|~~~|(?:[-*+]|\d+[.)])\s|(?:---|\*\*\*|___)\s*$)")
+_QUOTE_MARKS = ('"', "\u201c", "\u201d")
+
+
+# "The question isn't what the check does. It's what happens after it fires." The most
+# common tell left in 26 published posts (2026-12-24), as two sentences or joined by a
+# comma, semicolon or "but". One is ordinary English and the author uses it, so it counts
+# only from the third in a post.
+_CONTRAST_RE = re.compile(
+    r"\b(?:is|are|was|were|does|do|did)(?:n['\u2019]t| not)\s(?!only\b|just\b)[^.!?;:\n]{2,110}"
+    r"(?:[.;:,]\s+(?:it|that|they|this|those|these)(?:['\u2019](?:s|re)| is| are| was| were)\b|,?\s+but\s+(?!(?:it|they|that|you|we|I|he|she|there)\b))",
+    re.IGNORECASE)
+_CONTRAST_MIN = 3
+_CONTRAST_LABEL = 'a "not X, it\'s Y" contrast'
+
+
+# The same contrast hung on the end: "a routing problem, not a checkbox", "rather than a
+# checkbox". 7 in the author's 18 pre-agent posts, 144 in the 44 since (2026-12-24). The
+# first scrub fixed split contrasts by turning them into these.
+_TAIL_RE = re.compile(r",\s+not\s+(?!only\b|just\b|to mention\b|least\b)[^.,;:!?\n]{2,70}(?=[.!?;:]|$)|\brather than\b", re.IGNORECASE | re.MULTILINE)
+_TAIL_MIN = 4
+_TAIL_LABEL = 'an "X, not Y" or "X rather than Y" tail'
+
+# Lines that tell the reader a point is important in place of making it. None in the 18.
+_SIGNPOST_RE = re.compile(
+    r"\b(?:worth (?:sitting with|pausing on|dwelling on)|here(?:['\u2019]s| is) the honest (?:read|version|answer|truth)"
+    r"|(?:that|this|the) (?:distinction|difference|shift|gap) (?:matters more than|sounds small|sounds subtle|sounds minor)"
+    r"|(?:sounds|sound like a) (?:subtle|minor)[^.!?\n]{0,40}\bbut\b|gets at the heart of|changes everything|is the whole (?:point|thesis)"
+    r"|this whole post has been building|let that sink in|then something (?:subtle|interesting|strange) happens"
+    r"|most people (?:will )?(?:miss|skim past|overlook))\b", re.IGNORECASE)
+
+# "**You have hope.**": a bold full sentence that ends a paragraph. None in the 18.
+_BOLD_PUNCH_RE = re.compile(r"\*\*[^*\n]{8,110}[.!?]\*\*\s*$")
+_BOLD_PUNCH_MIN = 2
+
+
+# "A target, not a guaranteed launch" tells the reader how far to trust a claim. A limit on
+# the evidence is never a style problem, so it does not count as a tail and may not be cut.
+_CAVEAT_RE = re.compile(
+    r"\b(?:not|never|isn['\u2019]t|aren['\u2019]t|wasn['\u2019]t|weren['\u2019]t|haven['\u2019]t|hasn['\u2019]t)\s+(?:[\w'\u2019-]+\s+){0,4}?"
+    r"(?:guarantee\w*|settled|proven|proof|prove|verified|validated|tested|controlled|significant|statistic\w*|measured|measurements?|"
+    r"published|peer[- ]reviewed|final|finished|reproduced|audited|certified|official|legal|advice|results?|conclusions?|conclusive|causal|"
+    r"representative|production[- ]ready|ground truth|standard|rfc|real company|real airline|compan(?:y|ies)|combined|estimates?)\b", re.IGNORECASE)
+
+
+def caveats(text):
+    return len(_CAVEAT_RE.findall(_plain(text)))
+
+
+def _tails(text):
+    return [m for m in _TAIL_RE.finditer(_plain(text)) if not _CAVEAT_RE.search(m.group(0))]
+
+
+def contrasts(text):
+    return len(_CONTRAST_RE.findall(_plain(text)))
+
+
+def contrast_family(text):
+    """Every form of the contrast, so a rewording can't trade one for another."""
+    return contrasts(text) + len(_tails(text))
+
+
+def prose_paragraphs(body):
+    """[(start_line, end_line, text)] for plain paragraphs: no headings, lists, tables,
+    quotes, images, HTML or fenced code. Line numbers slice ``body.split("\\n")``."""
+    out, start, fence = [], None, False
+    lines = body.split("\n")
+    for i, ln in enumerate([*lines, ""]):
+        is_fence = bool(_FENCE_RE.match(ln))
+        if is_fence or fence or not ln.strip():
+            if start is not None:
+                out.append((start, i, "\n".join(lines[start:i])))
+                start = None
+            if is_fence:
+                fence = not fence
+        elif start is None:
+            start = i
+    return [b for b in out if not any(_NOT_PROSE_RE.match(ln) for ln in b[2].split("\n"))]
+
+
+def _plain(text):
+    return _LINK_RE.sub(r"\1", text)
+
+
+def two_beat_ending(paragraph):
+    """The closing pair when a paragraph ends on two short sentences, else "". Speech is
+    left alone: 'I asked Jude. "For sure."' is a scene, not a slogan."""
+    pair = [x for x in _SENTENCE_RE.split(_plain(paragraph).strip()) if x][-2:]
+    if len(pair) < 2 or any(len(x.split()) > _BEAT_MAX_WORDS for x in pair):
+        return ""
+    joined = " ".join(pair)
+    if any(q in joined for q in _QUOTE_MARKS) or not all(re.search(r"[.!][*_]*$", x) for x in pair):
+        return ""
+    return joined
+
+
+def _overused_two_beats(body, paragraphs):
+    hits = [p for p in paragraphs if two_beat_ending(p[2])]
+    tight = sum(1 for p in hits if len(two_beat_ending(p[2]).split()) <= _BEAT_TIGHT_WORDS)
+    words = max(1, len(body.split()))
+    return hits if tight >= _BEAT_MIN_COUNT and 1000 * tight / words >= _BEAT_MIN_PER_1000 else []
+
+
+def _local_tells(text):
+    """Shapes that are a tell wherever they appear, in one paragraph."""
+    found = []
+    low = text.lower().replace("\u2019", "'")
+    found += [f'the phrase "{p}"' for p in FORBIDDEN_PHRASES if p != "to summarize" and p in low]
+    if ANTITHESIS_RE.search(text):
+        found.append('a "That\'s not X. That\'s Y." reversal')
+    if RULE_OF_THREE_RE.search(text):
+        found.append("three very short sentences in a row")
+    m = _SIGNPOST_RE.search(_plain(text))
+    if m:
+        found.append(f'announces that a point matters: "{m.group(0)}"')
+    return found
+
+
+def tell_paragraphs(body):
+    """[{"start", "end", "text", "issues"}] for each paragraph Draft should reword."""
+    paragraphs = prose_paragraphs(body)
+    issues = {p[0]: _local_tells(p[2]) for p in paragraphs}
+    for p in _overused_two_beats(body, paragraphs):
+        issues[p[0]].append(f'ends on two short, punchy sentences: "{two_beat_ending(p[2])}"')
+    for rx, floor, label in ((NOT_BUT_RE, 2, 'a "not X, but Y" contrast'), (DID_BEAT_RE, 2, 'an "X didn\'t change. Y did." beat')):
+        hits = [p for p in paragraphs if rx.search(p[2])]
+        if sum(len(rx.findall(p[2])) for p in hits) >= floor:
+            for p in hits:
+                issues[p[0]].append(label)
+    tails = [p for p in paragraphs if _tails(p[2])]
+    if sum(len(_tails(p[2])) for p in tails) >= _TAIL_MIN:
+        for p in tails:
+            issues[p[0]].append(_TAIL_LABEL)
+    punches = [p for p in paragraphs if _BOLD_PUNCH_RE.search(p[2])]
+    if len(punches) >= _BOLD_PUNCH_MIN:
+        for p in punches:
+            issues[p[0]].append("ends on a bold punchline")
+    if sum(contrasts(p[2]) for p in paragraphs) >= _CONTRAST_MIN:
+        for p in paragraphs:
+            if contrasts(p[2]):
+                issues[p[0]].append(_CONTRAST_LABEL)
+    last = next((ln.strip() for ln in reversed(body.splitlines()) if ln.strip()), "")
+    if paragraphs and _ITALIC_LINE_RE.match(last) and paragraphs[-1][2].strip() == last:
+        issues[paragraphs[-1][0]].append("closes the post on an italic one-liner")
+    return [{"start": a, "end": b, "text": t, "issues": issues[a]} for a, b, t in paragraphs if issues[a]]
+
+
+_NUMBER_WORDS = frozenset((
+    "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+    "fourteen", "fifteen", "twenty", "thirty", "forty", "fifty", "hundred", "thousand", "million", "billion",
+    "half", "twice"))
+_NEGATION_RE = re.compile(r"\b(?:not|no|never|none|nobody|nothing|neither|nor|without|cannot)\b|n['\u2019]t\b", re.I)
+_STRENGTH_RE = re.compile(r"\b(?:always|must|should|will|guarantees?|every|all|only|proves?|might|may|could|probably|perhaps|"
+                          r"likely|usually|often|most|best|worst)\b", re.I)
+_CAUSE_RE = re.compile(r"\b(?:because|therefore|thus|hence|consequently|due to|as a result|since|so)\b|, as (?!well\b)", re.I)
+# Joining words that add a condition or a concession the author did not make.
+_LOGIC_RE = re.compile(r"\b(?:although|though|unless|until|if|when|whenever|yet|despite|instead|even)\b", re.I)
+# "That isn't governance, it's awareness": two sentences run together with a comma.
+_SPLICE_RE = re.compile(r",\s+(?:it|that|they|this|these|those)(?:['\u2019](?:s|re)| is| are| was| were)\b", re.I)
+_FIRST_PERSON_RE = re.compile(r"\b(?:I|my|me|we|our|us)\b|\bI['\u2019]", re.I)
+
+
+def _facts(text):
+    """What a reworded paragraph must carry over unchanged."""
+    prose = _plain(re.sub(r"`[^`]*`", " ", text))
+    words = re.findall(r"[A-Za-z][\w'\u2019-]*", prose)
+    return {
+        "links": sorted(_LINK_RE.findall(text)),
+        "code": sorted(re.findall(r"`[^`]*`", text)),
+        "bold terms": sorted(b.lower() for b in re.findall(r"\*\*([^*]+)\*\*", text) if b[-1] not in ".!?"),
+        "quotes": sorted(re.findall(r'["\u201c]([^"\u201c\u201d]+)["\u201d]', prose)),
+        "numbers": sorted(re.findall(r"\d[\d,.:]*\d%?|\d%?", prose)) + sorted(w.lower() for w in words if w.lower() in _NUMBER_WORDS),
+    }
+
+
+def _names(text):
+    """Capitalized words that do not open a sentence: people, products, places."""
+    names = set()
+    for sentence in _SENTENCE_RE.split(_plain(text)):
+        for w in sentence.replace("*", "").split()[1:]:
+            w = re.sub(r"['\u2019]s$", "", w.strip(".,;:!?()\"'\u201c\u201d\u2019"))
+            if w[:1].isupper() and w != "I" and not re.match(r"I['\u2019]", w):
+                names.add(w)
+    return names
+
+
+def reword_problem(before, after, *, dropping_reversal=False, fixing_contrast=False):
+    """Why ``after`` may not replace the paragraph ``before``, or None when it may.
+
+    A model rewords; this decides. Every link, number, quotation, code span and name has to
+    survive, and the claim may not change direction or strength. Anything uncertain is a
+    refusal, because the original paragraph is always an acceptable answer."""
+    after = after.strip()
+    if not after or "\n\n" in after or any(_NOT_PROSE_RE.match(ln) for ln in after.split("\n")):
+        return "not a single plain paragraph"
+    if re.search(r"[\u2014\u2013]", after) or after.count("<") != before.count("<"):
+        return "adds a dash or markup"
+    fb, fa = _facts(before), _facts(after)
+    for key in fb:
+        if fb[key] != fa[key]:
+            return f"changes the {key}"
+    had, has = ({re.sub(r"['\u2019]s$", "", w.lower()) for w in re.findall(r"[\w'\u2019-]+", t)} for t in (before, after))
+    lost = {n for n in _names(before) if n.lower() not in has}
+    added = {n for n in _names(after) if n.lower() not in had}
+    if lost or added:
+        return f"changes a name ({', '.join(sorted(lost | added)[:3])})"
+    wb, wa = len(before.split()), len(after.split())
+    # A fix is a trim or a join. Every rewording that grew by more than a few words read worse.
+    if not (0.5 * wb - 3 <= wa <= wb + 4):
+        return f"length {wb} -> {wa} words"
+    # Outside quotations, which are already compared word for word: a quoted "not" must not
+    # hide a dropped one. A "That's not X. That's Y." fix may lose the one it is built on.
+    if caveats(after) < caveats(before):
+        return "drops a caveat"
+    nb, na = (len(_NEGATION_RE.findall(re.sub(r'["\u201c][^"\u201c\u201d]+["\u201d]', " ", t))) for t in (before, after))
+    if na != nb and not (dropping_reversal and na == nb - 1):
+        return "changes a negation"
+    sb = {w.lower() for w in _STRENGTH_RE.findall(before)}
+    sa = {w.lower() for w in _STRENGTH_RE.findall(after)}
+    if sb != sa:
+        return f"changes how strong the claim is ({', '.join(sorted(sb ^ sa)[:3])})"
+    # Joining "X. Y." as "X because Y" invents a cause he never claimed (first live run, 2026-12-24).
+    if len(_CAUSE_RE.findall(after)) > len(_CAUSE_RE.findall(before)):
+        return "adds a cause"
+    if _FIRST_PERSON_RE.search(after) and not _FIRST_PERSON_RE.search(before):
+        return "adds a first-person claim"
+    if {w.lower() for w in _LOGIC_RE.findall(after)} - {w.lower() for w in _LOGIC_RE.findall(before)}:
+        return "adds a condition or concession"
+    if len(_SPLICE_RE.findall(after)) > len(_SPLICE_RE.findall(before)):
+        return "joins two sentences with only a comma"
+    if after.count(":") > before.count(":"):
+        return "adds a colon setup"
+    left = _local_tells(after)
+    fam_b, fam_a = contrast_family(before), contrast_family(after)
+    if fam_a > fam_b or (fam_a and fam_a == fam_b and fixing_contrast):
+        left.append(_CONTRAST_LABEL)
+    if _BOLD_PUNCH_RE.search(after):
+        left.append("a bold punchline")
+    if two_beat_ending(after):
+        left.append("two short closing sentences")
+    if left:
+        return f"still has {left[0]}"
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Residue a chat assistant leaves in text pasted from it
+# ---------------------------------------------------------------------------
+
+_CITE_TOKEN_RE = re.compile(
+    r"[ \t]*(?::contentReference\[oaicite:\d+\](?:\{index=\d+\})?|\[oaicite:\d+\]|\u3010\d+(?::\d+)?\u2020[^\u3011\n]{0,80}\u3011"
+    r"|\ue200cite(?:\ue202turn\d{1,4}(?:search|view|news|fetch|file|image|forecast|finance|sports|academia|reddit)\d{1,4})+\ue201|\bcite(?:turn\d{1,4}(?:search|view|news|fetch)\d{1,4})+)")
+_CHAT_UTM_RE = re.compile(r"([?&])utm_source=(?:chatgpt\.com|openai|claude\.ai|perplexity(?:\.ai)?)(&|(?=[)\s#>\"']|$))")
+_CHAT_OPENER_RE = re.compile(
+    r"^(?:(?:sure|certainly|absolutely|of course|great|got it)[,!.][^\n]{0,160}|here(?:'s| is|\u2019s) (?:the|your|a|an) (?:\w+[ -]){0,4}"
+    r"(?:draft|version|post|article|rewrite|edit)\b[^\n]{0,120}):\s*$", re.I)
+_CHAT_CLOSER_RE = re.compile(
+    r"^(?:(?:let me know if you(?:'d|\u2019d| would) like|want me to|would you like me to|do you want me to|if you(?:'d|\u2019d| would) like, i can|"
+    r"if you want, i can|i can also) [^\n]{0,240}|(?:i )?hope this helps[^\n]{0,80})$", re.I)
+
+
+def strip_chat_residue(text):
+    """(clean_text, notes). Citation tokens, tracking tags, and the assistant's own opening
+    and closing lines, outside fenced and inline code. Only the first and last paragraphs
+    are tested for chat lines, so the same words inside the post are never touched."""
+    notes = []
+    if not text:
+        return text, notes
+    counts = {"cite": 0, "utm": 0}
+
+    def clean(segment):
+        segment, n = _CITE_TOKEN_RE.subn("", segment)
+        counts["cite"] += n
+        segment, n = _CHAT_UTM_RE.subn(lambda m: m.group(1) if m.group(2) else "", segment)
+        counts["utm"] += n
+        return segment
+
+    lines, fence = text.split("\n"), False
+    for i, ln in enumerate(lines):
+        if _FENCE_RE.match(ln):
+            fence = not fence
+        elif not fence:
+            parts = re.split(r"(`[^`]*`)", ln)
+            lines[i] = "".join(x if k % 2 else clean(x) for k, x in enumerate(parts))
+    if counts["cite"]:
+        notes.append(f"{counts['cite']} chat citation token(s)")
+    if counts["utm"]:
+        notes.append(f"{counts['utm']} AI tracking tag(s) in links")
+
+    filled = [i for i, ln in enumerate(lines) if ln.strip()]
+    if len(filled) >= 3:
+        first, last = filled[0], filled[-1]
+        if _CHAT_OPENER_RE.match(lines[first].strip()):
+            notes.append(f'the line "{lines[first].strip()[:80]}"')
+            lines[first] = ""
+        if not lines[last - 1].strip() and _CHAT_CLOSER_RE.match(lines[last].strip()):
+            notes.append(f'the line "{lines[last].strip()[:80]}"')
+            lines[last] = ""
+    out = "\n".join(lines)
+    return (out.strip("\n") + ("\n" if text.endswith("\n") else "") if notes else text), notes
 
 
 # ---------------------------------------------------------------------------
@@ -478,6 +812,12 @@ def structure_findings(markdown, *, min_headings=2, min_words=600, max_words=450
     if prose_words >= 2000 and not figures:
         warn("no_figures", f"{prose_words}-word post with no figure; add a diagram for the core argument")
 
+    # This is a personal blog, so a post never names the author's current employer or its
+    # platform, in the body or the frontmatter. An error in both modes.
+    named = _EMPLOYER_NAME_RE.findall(markdown)
+    if named:
+        err("employer_named", f"names the author's employer or its platform ({', '.join(sorted(set(named)))})")
+
     # The employer as an unnamed authority ("the platform I'm building", "a colleague on
     # my team"). c91f4fa and 81636df softened both; the author's own posts never use them.
     employer = _EMPLOYER_RE.findall(body_prose)
@@ -490,7 +830,10 @@ def structure_findings(markdown, *, min_headings=2, min_words=600, max_words=450
 _CODE_BLOCK_RE = re.compile(r"^```([^\n]*)\n(.*?)^```", re.MULTILINE | re.DOTALL)
 _DRAWING_RE = re.compile(r"[\u2500-\u259f\u25b2-\u25c4\u2190-\u21ff]|\+-{2,}|-{3,}>|#{3,}\s+[$\d]")
 _PATH_RE = re.compile(r"[\w-]+\.(?:md|mdx|py|js|mjs|ts|astro|json|ya?ml|html|css|svg|sh)\b|/\s*$")
-_EMPLOYER_RE = re.compile(r"\b(?:on my team|my team|the platform I'?m building)\b", re.IGNORECASE)
+_EMPLOYER_RE = re.compile(
+    r"\b(?:on my team|my team|our platform|the platform I'?m building|(?:inside|at) a bank|my day job involves)\b",
+    re.IGNORECASE)
+_EMPLOYER_NAME_RE = re.compile(r"\b(?:RBC|Borealis|Lumina|Royal Bank of Canada)\b")
 
 
 def _is_ascii_figure(lang, block):

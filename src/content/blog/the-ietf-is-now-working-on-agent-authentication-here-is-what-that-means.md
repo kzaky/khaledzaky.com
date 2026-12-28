@@ -3,14 +3,17 @@ title: "The IETF is now working on agent authentication. Here is what that means
 date: 2026-03-07
 author: "Khaled Zaky"
 categories: ["ai", "identity", "security", "leadership"]
-description: "This is the fourth post in a series on agentic AI platforms. In March 2026, an IETF Internet-Draft landed for AI agent authentication and authorization. Here are my reflections on what it means."
+description: "What the March 2026 IETF draft on AI agent authentication says: agents are workloads, static API keys are an antipattern, and delegation has three forms."
+updated: 2026-12-25
 ---
 
-## Securing Agents: The IETF New Standard for AI Identity and Authorization
+> **Update, December 2026:** This post covers the March draft, which one group of authors submitted on their own. The IETF's Workload Identity in Multi System Environments (WIMSE) working group took it up in September 2026 as [draft-ietf-wimse-aims](https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/), titled "AI Identity Management System", and the IETF Datatracker now marks the original draft as replaced by it. As of December 25, 2026, the Datatracker lists version 01 (November 2, 2026) as an active working group document. It hasn't gone to the IESG for review, and it's still an Internet-Draft, not a standard. I wrote about what changed in [The Agent Has an Identity. Who Gave It Authority?](https://khaledzaky.com/blog/the-agent-has-an-identity-who-gave-it-authority/), and the rest of my writing on the subject is collected in [Agent identity and delegated authority](https://khaledzaky.com/topics/agent-identity/). I've left the original text below unchanged, except the first heading, which called the draft a new standard.
+
+## Securing Agents: An IETF Draft on AI Identity and Authorization
 
 This is the fourth post in a series that started with why [agentic AI needs a platform mindset](https://khaledzaky.com/blog/agents-are-not-software), then explored how the conversation immediately went to identity and delegation, and then landed on the core claim: agents are not software, they are system actors.
 
-In March 2026, an IETF Internet-Draft landed that I think is a meaningful signal: [draft-klrc-aiagent-auth-00](https://datatracker.ietf.org/doc/html/draft-klrc-aiagent-auth-00), authored by [Pieter Kasselman](https://www.linkedin.com/in/pieter-kasselman-0259862/), [Jean-François Lombardo](https://www.linkedin.com/in/jflombardo/), [Yaroslav Rosomakho](https://www.linkedin.com/in/yaroslavrosomakho/), and [Brian Campbell](https://www.linkedin.com/in/bcampbell/). The document is titled 'AI Agent Authentication and Authorization.' It is an early draft, expires September 2026, and carries no IETF consensus yet. But the fact that it exists matters.
+In March 2026, an IETF Internet-Draft landed that I think is a meaningful signal: [draft-klrc-aiagent-auth-00](https://datatracker.ietf.org/doc/html/draft-klrc-aiagent-auth-00), authored by [Pieter Kasselman](https://www.linkedin.com/in/pieter-kasselman-0259862/), [Jean-François Lombardo](https://www.linkedin.com/in/jflombardo/), [Yaroslav Rosomakho](https://www.linkedin.com/in/yaroslavrosomakho/), and [Brian Campbell](https://www.linkedin.com/in/bcampbell/). The document is titled 'AI Agent Authentication and Authorization.' It is an early draft, expires September 2026, and carries no IETF consensus yet. It still helps that it exists.
 
 Here are my reflections.
 
@@ -20,7 +23,7 @@ The draft core position: agents are workloads. Not users. Not services in the tr
 
 It builds on existing standards rather than inventing new ones: **WIMSE (Workload Identity in Multi-System Environments)**, **SPIFFE**, **OAuth 2.0**, **Transaction Tokens**, **OpenID CIBA**, **HTTP Message Signatures**, **Shared Signals Framework**. The argument is that the primitives mostly already exist. The gap is in how they are composed and applied specifically to the agent case.
 
-The authors define an **Agent Identity Management System (AIMS)**: not a product, but a conceptual stack of components: identifier, credentials, attestation, provisioning, authentication, authorization, observability, policy, compliance. In that order. Each layer depends on the one below it.
+The authors define an **Agent Identity Management System (AIMS)**: not a product, but a conceptual stack of components where each layer depends on the one below it, in this order: identifier, credentials, attestation, provisioning, authentication, authorization, observability, policy, compliance.
 
 ![Agent Identity Management System (AIMS)](/postimages/charts/the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means-diagram-1.svg)
 
@@ -56,9 +59,9 @@ Organizations still wiring agents through shared API keys are already behind whe
 
 **AIMS as a conceptual stack.** The layered model (identifier → credentials → attestation → provisioning → authentication → authorization → observability → policy → compliance) is a useful frame. I have been thinking toward something like this, but without a clean vocabulary for it.
 
-The AIMS model gives a shared language. Not because the draft will become an RFC unchanged. Because having a name for the thing helps teams have the right conversations.
+The AIMS model gives a shared language. I don't expect the draft to become an RFC unchanged, but having a name for the thing helps teams have the right conversations.
 
-**Transaction tokens for agent chains.** This one deserves more attention than it usually gets. In a multi-agent system, you have authority propagating across hops. Agent A gets an access token from the user. Agent A calls Agent B. Agent B calls a service. 
+**Transaction tokens for agent chains.** This one deserves more attention than it usually gets. In a multi-agent system, you have authority propagating across hops. Agent A gets an access token from the user, then calls Agent B, which in turn calls a service.
 
 If A's original token flows all the way through, you have a token with broad scope sitting in logs, crash dumps, and trace outputs across every hop. Transaction tokens scope each hop to its specific operation. The blast radius of a compromise shrinks dramatically. This is the delegation-chain security model I was trying to describe in ['Agents Are Not Software'](https://khaledzaky.com/blog/agents-are-not-software), now with a concrete mechanism. [^5]
 
@@ -76,7 +79,7 @@ This draft is evidence of that happening. WIMSE, SPIFFE, OAuth Token Exchange, T
 
 ![Agent Identity &amp; Authorization Framework](/postimages/charts/the-ietf-is-now-working-on-agent-authentication-here-is-what-that-means-diagram-3.svg)
 
-That is how internet standards usually work. HTTP existed before REST. OAuth existed before it became the default for API authorization. The primitive arrives first. The integration pattern gets specified second. Adoption follows.
+That is how internet standards usually work. HTTP existed before REST. OAuth existed before it became the default for API authorization. The primitive arrives first, the integration pattern gets specified second, and adoption follows.
 
 For agent identity and authorization, the primitives are here. The integration patterns are being written now. The draft-klrc-aiagent-auth is an early version of that specification work.
 

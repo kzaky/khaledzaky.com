@@ -354,3 +354,76 @@ class TestDraftRevisionFrontmatter:
 def test_feedback_that_refuses_a_figure_is_not_read_as_asking_for_one(feedback, charts_off, diagrams_off):
     flags = intent.author_constraints("charts and diagrams", "", feedback)
     assert (flags["no_charts"], flags["no_diagrams"]) == (charts_off, diagrams_off)
+
+
+class TestRevisionKeepsChartPaths:
+    """A revision may move or drop a figure, never rename its file (2026-12-23 run)."""
+
+    OLD = "ten-ai-engineers-joined-judes-design-studio"
+    NEW = "ten-ai-engineers-passed-every-check"
+
+    def _prev(self):
+        return (
+            "Intro.\n\n"
+            f"![Three kinds of done](/postimages/charts/{self.OLD}-diagram-1.svg)\n\n"
+            "## Numbers\n\n"
+            f"![Where the time goes](/postimages/charts/{self.OLD}-chart-1.svg)\n"
+        )
+
+    def test_renamed_paths_map_back_to_rendered_files(self):
+        draft = _load("draft")
+        new = (
+            "## The catch\n\n"
+            f"![Three kinds of done](/postimages/charts/{self.NEW}-diagram-1.svg)\n\n"
+            f"![Where the time goes](/postimages/charts/{self.NEW}-chart-1.svg)\n"
+        )
+        out = draft._pin_chart_images(new, self._prev())
+        assert f"{self.OLD}-diagram-1.svg" in out
+        assert f"{self.OLD}-chart-1.svg" in out
+        assert self.NEW not in out
+
+    def test_moved_and_dropped_figures_are_left_alone(self):
+        draft = _load("draft")
+        new = f"## Moved\n\n![Where the time goes](/postimages/charts/{self.OLD}-chart-1.svg)\n"
+        assert draft._pin_chart_images(new, self._prev()) == new
+
+    def test_unknown_figure_is_not_invented(self):
+        draft = _load("draft")
+        new = f"![New](/postimages/charts/{self.NEW}-diagram-7.svg)\n"
+        assert draft._pin_chart_images(new, self._prev()) == new
+
+    def test_no_previous_figures_is_a_no_op(self):
+        draft = _load("draft")
+        new = f"![A](/postimages/charts/{self.NEW}-diagram-1.svg)\n"
+        assert draft._pin_chart_images(new, "Just text.") == new
+
+    def test_handler_pins_paths_in_revision_mode(self):
+        import inspect
+        draft = _load("draft")
+        src = inspect.getsource(draft.handler)
+        assert "_pin_chart_images(post_body, draft_body_for_revision)" in src
+        assert src.index("_pin_chart_images(") < src.index("_strip_review_comments(post_body)")
+
+
+class TestChartSelfHealAfterTitleChange:
+    def test_reconstructs_figures_under_their_old_names_when_stored(self, monkeypatch):
+        monkeypatch.syspath_prepend(str(AGENT_DIR / "chart"))
+        chart = _load("chart")
+        monkeypatch.setattr(chart, "DRAFTS_BUCKET", "bucket")
+        stored = {"charts/2026-12-23-old-title-diagram-1.svg"}
+
+        def head_object(Bucket, Key):
+            if Key not in stored:
+                raise Exception("404")
+            return {}
+        monkeypatch.setattr(chart.s3, "head_object", head_object)
+        md = (
+            "---\ntitle: x\n---\n\nText.\n\n"
+            "![D](/postimages/charts/old-title-diagram-1.svg)\n\n"
+            "![Ghost](/postimages/charts/old-title-diagram-9.svg)\n"
+        )
+        out = chart.handler({"markdown": md, "slug": "new-title", "date": "2026-12-23",
+                             "title": "New title"}, MagicMock())
+        names = {c["filename"] for c in out["charts"]}
+        assert "old-title-diagram-1.svg" in names
+        assert "old-title-diagram-9.svg" not in names

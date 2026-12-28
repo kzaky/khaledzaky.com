@@ -51,4 +51,4 @@ If you're running any kind of AI-powered blog, newsletter, or content pipeline, 
 
 And if you're running any AI pipeline, the model sizing principle is simple: use the best model only where judgment and creativity actually matter. Everything else should be the fastest, cheapest model that can do the job reliably.
 
-*All changes described in this post were made on a single Sunday morning. Total downtime: zero.*
+All changes described in this post were made on a single Sunday morning with zero total downtime.

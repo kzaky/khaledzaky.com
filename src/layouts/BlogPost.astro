@@ -1,5 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { BLOG_ID, DISCLAIMER, PERSON, authorFor } from '../lib/site-schema.mjs';
+import { topicsFor } from '../lib/topics.mjs';
 
 interface Props {
   title: string;
@@ -10,14 +12,17 @@ interface Props {
   readingTime?: number;
   wordCount?: number;
   updated?: Date;
+  related?: { slug: string; title: string; description?: string }[];
 }
 
-const { title, date, author, categories, description, readingTime, wordCount, updated } = Astro.props;
+const { title, date, author, categories, description, readingTime, wordCount, updated, related = [] } = Astro.props;
 
 const slug = Astro.url.pathname.replace(/^\/blog\//, '').replace(/\/$/, '');
 const ogImage = `/og/${slug}.jpg`;
+const topics = topicsFor(slug);
 
 const formattedDate = date.toLocaleDateString('en-US', {
+  timeZone: 'UTC',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -27,7 +32,7 @@ const breadcrumbLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Blog", "item": "https://khaledzaky.com/blog" },
+    { "@type": "ListItem", "position": 1, "name": "Blog", "item": "https://khaledzaky.com/blog/" },
     { "@type": "ListItem", "position": 2, "name": title, "item": `https://khaledzaky.com${Astro.url.pathname}` },
   ],
 });
@@ -38,10 +43,11 @@ const jsonLd = JSON.stringify({
   "headline": title,
   "description": description,
   "inLanguage": "en-US",
-  "author": { "@type": "Person", "name": author, "url": "https://khaledzaky.com/about" },
+  "author": authorFor(author),
   "datePublished": date.toISOString(),
   "dateModified": (updated ?? date).toISOString(),
-  "publisher": { "@type": "Person", "name": "Khaled Zaky", "url": "https://khaledzaky.com" },
+  "publisher": PERSON,
+  "isPartOf": { "@id": BLOG_ID },
   "url": `https://khaledzaky.com${Astro.url.pathname}`,
   "image": `https://khaledzaky.com${ogImage}`,
   "mainEntityOfPage": { "@type": "WebPage", "@id": `https://khaledzaky.com${Astro.url.pathname}` },
@@ -68,7 +74,7 @@ const jsonLd = JSON.stringify({
       <div class="flex flex-wrap gap-2 mb-4">
         {categories.map((cat) => (
           <a
-            href={`/blog/category/${cat}`}
+            href={`/blog/category/${cat}/`}
             class="text-xs font-medium uppercase tracking-wider text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors"
           >
             {cat}
@@ -81,7 +87,9 @@ const jsonLd = JSON.stringify({
       </h1>
 
       <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-        <span>{author}</span>
+        {author === PERSON.name
+          ? <a href="/about/" rel="author" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{author}</a>
+          : <span>{author}</span>}
         <span>&middot;</span>
         <time datetime={date.toISOString()}>{formattedDate}</time>
         {readingTime && (
@@ -91,6 +99,7 @@ const jsonLd = JSON.stringify({
           </>
         )}
       </div>
+      <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">{DISCLAIMER}</p>
     </header>
 
     <!-- Content -->
@@ -98,11 +107,40 @@ const jsonLd = JSON.stringify({
       <slot />
     </div>
 
+    {topics.length > 0 && (
+      <p class="mt-16 text-gray-600 dark:text-gray-400">
+        Part of a reading path:{' '}
+        {topics.map((topic, i) => (
+          <Fragment>{i > 0 && ', '}<a href={`/topics/${topic.slug}/`} class="font-medium text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors">{topic.title}</a></Fragment>
+        ))}
+      </p>
+    )}
+
+    {related.length > 0 && (
+      <nav aria-labelledby="read-next" class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
+        <h2 id="read-next" class="text-xl font-bold text-gray-900 dark:text-white font-serif mb-4">Read next</h2>
+        <ul class="space-y-1">
+          {related.map((post) => (
+            <li>
+              <a
+                href={`/blog/${post.slug}/`}
+                data-related-slug={post.slug}
+                class="group block py-3 -mx-4 px-4 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors"
+              >
+                <span class="block font-medium text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">{post.title}</span>
+                {post.description && <span class="mt-1 text-sm text-gray-600 dark:text-gray-400 line-clamp-2">{post.description}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
     <!-- Footer -->
     <footer class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
       <div class="flex items-center justify-between">
         <a
-          href="/blog"
+          href="/blog/"
           class="text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors"
         >
           &larr; Back to all posts

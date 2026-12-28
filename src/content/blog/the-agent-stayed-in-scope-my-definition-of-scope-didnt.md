@@ -55,7 +55,7 @@ In an agent system that clerk is the **shaper**: the component that turns your s
 - The Mission draft also puts converting natural language into a structured intent out of scope, and leaves it to a separate shaping draft.
 - McGuinness's own [shaping essay](https://mcguinness-blog.pages.dev/notes/the-mission-shaping-problem/) names the hard parts: ambiguous intent, approvers who can't check what they're approving, and a non-deterministic model that can be steered by its inputs. In [a later post](https://mcguinness-blog.pages.dev/notes/authorization-is-the-other-half-of-executable-intent/) he says shaping quality "remains a separate evaluation problem." Neither proposes a metric, a test set, or a threshold, and neither reports data. His [November 14 Mission extension](https://mcguinness-blog.pages.dev/notes/the-mission-extension-for-pap/) ships 23 conformance tests, and all of them test the protocol, not the shaping.
 
-That last gap is one I can work on. My day job is evaluation. So I stopped reading about the shaper and tested one.
+That last gap is one I can work on. Evaluation is my field. So I stopped reading about the shaper and tested one.
 
 ## I Ran 20 Requests Through a Shaper
 

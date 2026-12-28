@@ -2,7 +2,7 @@
 title: "Your Eval Suite Passes Every Night. Have You Ever Tested Whether It Catches a Bug?"
 date: 2026-12-21
 author: "Khaled Zaky"
-categories: ["ai evals", "agent reliability", "platform engineering"]
+categories: ["ai", "platform-engineering"]
 description: "I planted six known faults in a published post and ran my blogging agent's rules and LLM judges against them. They caught three for the right reason, and blocked the clean post too."
 
 ---
@@ -21,7 +21,7 @@ In a vendor survey, which I treat as directional, [LangChain's 2027 State of Age
 
 ## Borrow Mutation Testing from Software
 
-**Mutation testing** is decades old in software engineering. The idea: inject small, known faults into a correct program and count how many the test suite kills. The same logic transfers to an eval suite for an AI agent's output. Plant a known fault in a known-good output. Run the eval suite. Count what it catches.
+**Mutation testing** is decades old in software engineering. The idea: inject small, known faults into a correct program and count how many the test suite kills. The same logic transfers to an eval suite for an AI agent's output, where you plant a known fault in a known-good output, run the eval suite and count what it catches.
 
 ![A four-step loop, each step done by a robot. Do your checks work? Break something on purpose. Step 1: take good work, an output that passes every check today. Step 2: plant one bug, something your agent has got wrong before, in a copy. Step 3: run the checks on the broken copy and on the clean one. Step 4: count the misses, which are bugs that got past and false alarms on the clean one. Then fix the checks, not only the bug: if you can state the miss as a rule, write the rule.](/postimages/charts/your-eval-suite-passes-every-night-have-you-ever-tested-whether-it-catches-a-bug-diagram-2.svg)
 
@@ -65,6 +65,15 @@ One run per seat per draft. The panel ran without the original research notes (c
 
 The numbers that flatter the panel more: counting any block, the panel blocked 3 of 6 (F2, F5, F6) and the combined rate rises to 4 of 6. But F6's block was for the "nearly two-thirds" sentence, which F6 never touched. And the panel blocked the clean published post. So those numbers include false positives.
 
+## Setup, Sample Size, Result and Limits
+
+The short version, for anyone who wants to cite or repeat the test:
+
+- **Setup:** A published post that passed every check (December 19, 2026) served as the clean control, plus six copies with one planted fault each. Every draft went through the real release gate and the real five-seat review panel on December 20, 2026, on the models the deployed Evaluate function uses.
+- **Sample size:** Seven drafts: six faults and one control. The deterministic gate ran once per draft. The panel ran once per seat per draft, then five more times per draft, for six runs in all.
+- **Result:** Counting only blocks caused by the planted fault, the gate caught 1 of 6, the panel 2 of 6, and the two together 3 of 6. Both layers missed F1 and F3. The panel blocked the clean control in 1 of its 6 runs.
+- **Limits:** One baseline post from one agent, so treat each rate as one observation of this suite. The panel ran without the original research notes and read figure alt text, not rendered figures. One clean control can't give a false-positive rate. The three new checks below were written after I saw the misses and are tuned to this post.
+
 ## What the Deterministic Checks Slipped Through, and Why
 
 **F1:** The gate never reads the brief, so it can't know a TL;DR was forbidden.
@@ -101,7 +110,7 @@ F3: no seat noticed "three policies" next to the five-setup scorecard. The seed 
 
 **Update, December 20, 2026:** I reran the panel five more times on every draft. It blocked F2 and F5 every time. It never blocked the clean post again, so that false positive showed up once in six runs. The catch counts above did not change.
 
-Two outside studies give useful context. [Ghafouri](https://arxiv.org/abs/2611.33012), in a study of 416 faulty clinical agent trajectories across six open-weight judges, found that judges shown only the final answer couldn't distinguish errors that left the answer unchanged and flagged 56% of correct trajectories. The benchmark's original grader accepted all 38 trajectories with an intentionally skipped lab check. When LLM judges were combined with a rule-based checker that could see the full health record, detection reached 97%. Different domain (clinical agents, not writing agents), but there too, what the checker could see mattered. [Ren and Ahn](https://arxiv.org/abs/2611.07051), studying 4,393 sessions of a production agent, found that execution monitoring saw 19% of flagged sessions, and rule-derived outcomes agreed across models better than direct judge labels (kappa 0.84 vs 0.52).
+Two outside studies give useful context. [Ghafouri](https://arxiv.org/abs/2611.33012), in a study of 416 faulty clinical agent trajectories across six open-weight judges, found that judges shown only the final answer couldn't distinguish errors that left the answer unchanged and flagged 56% of correct trajectories. The benchmark's original grader accepted all 38 trajectories with an intentionally skipped lab check. When LLM judges were combined with a rule-based checker that could see the full health record, detection reached 97%. Those were clinical agents, a different domain from writing agents, but what the checker could see mattered there too. [Ren and Ahn](https://arxiv.org/abs/2611.07051), studying 4,393 sessions of a production agent, found that execution monitoring saw 19% of flagged sessions, and rule-derived outcomes agreed across models better than direct judge labels (kappa 0.84 vs 0.52).
 
 ## Will Better Models Make Evals Obsolete?
 

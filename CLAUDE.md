@@ -24,7 +24,9 @@ cfn-lint agent/template.yaml
 python3 agent/evals/run_gate.py              # oracle: 0 gate errors on every published post
 npx astro check && npm run build
 npm run check:render                         # built-HTML gate (also runs in CodeBuild)
+npm run test:unit && npm run check:seo       # canonical URLs: sitemap, metadata, internal links (CI only)
 npm run check:svg                            # figure overflow; at 375px: sideways scroll, words split mid-word (CI only)
+npm run check:analytics                      # GA4 loads on the live host only; events fire as documented (CI only)
 ```
 
 The Python checks need Python 3.11+ (the Lambdas run 3.12 and use `datetime.UTC`); macOS's
@@ -47,6 +49,9 @@ import time beyond what the handlers already stub.
   rebuild. Add it to `agent/evals/manifest.json`, run `python3 agent/evals/build_cases.py`,
   set `gate_detectable`/`expect` from what the gate actually reports, and update the
   pinned counts in `agent/tests/test_evals.py`.
+- Exception: a fix that takes private or work-related detail out of a post is not recorded as
+  an eval case, because the case file would publish the old text again. Clean any existing
+  case for that post the same way.
 - Never leave review notes in a post: no "Change Log", "Citation Audit", "Remaining
   Blockers" sections, no `<!-- CITATION ... -->` comments, no "pending verification"
   prose. The pipeline gate blocks all of these. check:render (the deploy gate) fails on
@@ -63,6 +68,10 @@ import time beyond what the handlers already stub.
 - First person and contractions are the author's current voice. The 18 pre-agent posts
   (dated before 2026-02-21) are the calibration set for voice rules; a new rule must not
   fire on them (see `agent/tests/test_gate_rules.py`).
+- The Draft Lambda rewords AI-sounding paragraphs itself (`_fix_tells`, `_trim_analogies`), in
+  finished articles too, and lists each change in the review email. `gate.reword_problem` decides
+  what it may change: a rewording that touches a link, number, name, quote, negation, cause or
+  claim strength is refused. Loosen it only with a test. `preserve_source: true` turns the fix off.
 - End on plain prose, not an italic aphorism or a restated summary.
 - `.devin/workflows/post-review.md` is the author's own pre-publish checklist.
 
@@ -98,6 +107,28 @@ import time beyond what the handlers already stub.
 - To fix a published agent chart, recover its data from the SVG and re-render it with the
   current renderer in `agent/chart/renderers/`; check that every label and value
   survives, and never draw numbers the post or its source does not support.
+
+## Topic pages and author identity
+
+- `/topics/<slug>/` pages come from `src/lib/topics.mjs`: 3 to 6 posts each, in reading
+  order, each with a reason checked against the post. Add a new post there by hand when it
+  belongs among the best six; nothing adds it for you.
+- Name Khaled in JSON-LD through `src/lib/site-schema.mjs` (`PERSON`), never a new object:
+  check:seo fails a second author `@id`.
+
+## Categories
+
+Nine categories have pages: ai, blockchain, career, cloud, devops, identity, leadership,
+platform-engineering, security. A new one creates a page with one post on it, so reuse these.
+Twelve were merged on 2026-12-24 and redirect at the edge (`CATEGORIES` in
+`infra/template.yaml`); merging another needs its redirect live before the page goes.
+
+## Discoverability review
+
+`agent/common/discover.py` writes the DISCOVERABILITY block of the review email (Notify). It
+is advice: it never raises, never edits a draft and never feeds `gate.py`. Keep it that way.
+Title and description length are display facts, not targets. A new check needs a fixture that
+trips it in `test_discover.py` and no false alarm on the published posts.
 
 ## Gate rules live in two places
 

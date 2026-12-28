@@ -1721,6 +1721,18 @@ class TestNotifyReleaseGate:
         assert "1 chart finding(s)" in message
         assert "t-chart-1.svg: chart title names Jev and Laya" in message
 
+    def test_discoverability_advice_is_in_the_email_and_the_draft_is_untouched(self):
+        self.mod.handler(self._event(_GOOD_POST), _LambdaContext())
+        message = self.mod.sns.publish.call_args.kwargs["Message"]
+        assert "DISCOVERABILITY (suggestions only; nothing was changed)" in message
+        assert self.mod.s3.put_object.call_args.kwargs["Body"] == _GOOD_POST.encode("utf-8")
+
+    def test_a_broken_discoverability_review_still_sends_the_email(self, monkeypatch):
+        monkeypatch.setattr(self.mod._discover, "review", MagicMock(side_effect=RuntimeError("boom")))
+        self.mod.handler(self._event(_GOOD_POST), _LambdaContext())
+        message = self.mod.sns.publish.call_args.kwargs["Message"]
+        assert "DISCOVERABILITY (not run; nothing else is affected)" in message
+
     def test_lint_findings_appear_on_the_email(self):
         md = _GOOD_POST.rstrip("\n") + "\n\n*Coverage is a claim. Closure is the evidence. Proof is the control.*\n"
         self.mod.handler(self._event(md), _LambdaContext())
@@ -3175,14 +3187,14 @@ class TestSourcePreservation:
         import verify.index as v
         author = (
             "See the [TypeSafe launch](https://primeline.cc/blog/typesafe-jev-pre-registered-test) "
-            "and [Gaurav's post](https://linkedin.com/in/gaurav) for context.\n"
+            "and [A peer's post](https://linkedin.com/in/a-peer) for context.\n"
         )
         author_urls = v._author_supplied_urls(author)
         assert "https://primeline.cc/blog/typesafe-jev-pre-registered-test" in author_urls
-        assert "https://linkedin.com/in/gaurav" in author_urls
+        assert "https://linkedin.com/in/a-peer" in author_urls
 
-        verdicts = [{"verdict": "FAIL", "url": "https://linkedin.com/in/gaurav",
-                     "link_text": "Gaurav's post", "context": "ctx", "reason": "unreachable"}]
+        verdicts = [{"verdict": "FAIL", "url": "https://linkedin.com/in/a-peer",
+                     "link_text": "A peer's post", "context": "ctx", "reason": "unreachable"}]
         md, out = v._repair_citations(verdicts, author, "req", author_urls=author_urls, enabled=True)
         assert md == author, "an author-supplied URL was rewritten"
         assert out[0]["verdict"] == "FAIL", "author URL should stay reported, not repaired"

@@ -69,7 +69,7 @@ This is not just for security. It is how you find friction. If a service has a 1
 
 ## The cost of getting it wrong
 
-I have seen organizations lose months of productivity because identity was an afterthought. The symptoms are always the same:
+Organizations can lose months of productivity when identity is an afterthought. The symptoms are always the same:
 
 - Developers spending hours debugging token expiration issues
 - Shared service accounts with broad permissions because "it was easier"

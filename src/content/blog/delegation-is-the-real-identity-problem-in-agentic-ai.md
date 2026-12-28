@@ -3,7 +3,7 @@ title: "Delegation Is the Real Identity Problem in Agentic AI"
 date: 2026-03-29
 author: "Khaled Zaky"
 categories: ["ai", "identity", "security"]
-description: "I have been spending a lot of time thinking about a problem that starts simple and then gets complicated very quickly."
+description: "When one agent calls another, authority moves across hops and user intent can get lost. Why delegation is an identity, authorization and audit problem."
 
 ---
 
@@ -17,7 +17,7 @@ Now authority is moving across hops. Scope has to narrow as work gets delegated.
 
 That's what sent me down this research path.
 
-I'm working on an agentic platform for developers inside a bank. If we want agents to do real work, not just chat, summarize, and answer questions, then sooner or later they need to invoke tools, interact with systems, call other agents, and operate with some bounded form of authority. That sounds powerful, but it also raises uncomfortable questions.
+Think about an agentic platform for developers in a regulated industry. If we want agents to do real work, not just chat, summarize, and answer questions, then sooner or later they need to invoke tools, interact with systems, call other agents, and operate with some bounded form of authority. That sounds powerful, but it also raises uncomfortable questions.
 
 Who exactly is acting?
 
@@ -57,7 +57,7 @@ It doesn't solve for trust domain boundaries.
 
 And while it can record chain information, those nested claims aren't really meant to become the authorization model itself.
 
-That gap matters a lot more in multi-agent systems than it does in traditional service-to-service architectures. Because in agent systems, delegation isn't a side case. It's the workload.
+That gap matters a lot more in multi-agent systems than it does in traditional service-to-service architectures, because in agent systems delegation is the workload itself.
 
 ![OAuth 2.0 Token Exchange (RFC 8693)](/postimages/charts/delegation-is-the-real-identity-problem-in-agentic-ai-diagram-2.svg)
 
@@ -67,13 +67,13 @@ What really caught my attention was the IETF work on [**Transaction Tokens**](ht
 
 The base draft has matured significantly, and the idea is surprisingly practical. Instead of passing around broad access tokens through a call chain, workloads exchange them for short-lived, transaction-bound, scope-narrowed JWTs that are tied to a specific trust domain and a specific unit of work.
 
-That sounds subtle, but it changes the model in an important way.
+Subtle as that sounds, it changes the model in an important way.
 
-A **Transaction Token** isn't trying to be a general passport. It's much closer to a constrained authorization artifact for one bounded transaction. It carries context about the request, the requester, and the chain of workloads involved. It has a unique transaction identifier. It's supposed to expire quickly. And most importantly, replacement flows aren't allowed to expand scope as the token moves downstream.
+A **Transaction Token** is much closer to a constrained authorization artifact for one bounded transaction than to a general passport. It carries context about the request, the requester, and the chain of workloads involved. It has a unique transaction identifier. It's supposed to expire quickly. And most importantly, replacement flows aren't allowed to expand scope as the token moves downstream.
 
 That last part is critical.
 
-In a multi-agent system, one of the easiest ways to get into trouble is to let delegated authority become broader as it travels. If Agent A has limited authority and asks Agent B for help, Agent B shouldn't be able to come back with something stronger. The whole point of delegation should be attenuation, not amplification.
+In a multi-agent system, one of the easiest ways to get into trouble is to let delegated authority become broader as it travels. If Agent A has limited authority and asks Agent B for help, Agent B shouldn't be able to come back with something stronger. The whole point of delegation should be attenuation.
 
 That's one of the strongest ideas in the Transaction Token model. The token becomes a cryptographic carrier for bounded authority as work moves through the chain.
 
@@ -87,7 +87,7 @@ That's where the draft for Transaction Tokens for agents gets interesting.
 
 It introduces explicit claims for the **actor**, the **principal**, and what it calls **agentic context**.
 
-That may sound like a minor extension, but I think it gets at the heart of the problem.
+I think the core of the problem is in that extension, small as it may sound.
 
 The actor is the agent doing the work. The principal is the human or system on whose behalf the work began. And the agentic context starts to describe the operational intent and constraints around that action.
 
@@ -109,7 +109,7 @@ One of the reasons I find this space so interesting is that the authorization pr
 
 Or context rot. Or intent drift. Different people use different terms, but the underlying issue is similar.
 
-Agents accumulate context. They explore. They call tools. They retry. They reason across intermediate outputs. They hand off to other agents. Over time, the original user request can become increasingly distant from the current execution path.
+Agents accumulate context. They explore, call tools and retry. They also reason across intermediate outputs and hand off to other agents. Over time, the original user request can become increasingly distant from the current execution path.
 
 Even if the relevant information is technically still in context, it may no longer be salient.
 
@@ -125,7 +125,7 @@ That's dangerous.
 
 Another thing that became clear while looking through this space is that the popular agent frameworks aren't really trying to solve this at the cryptographic authorization layer.
 
-They solve orchestration. They solve routing. They solve tool use. They solve handoffs, state machines, agent-as-tool patterns, hierarchical control flows, memory, and observability to varying degrees.
+They solve orchestration, routing and tool use, and to varying degrees they solve handoffs, state machines, agent-as-tool patterns, hierarchical control flows, memory, and observability.
 
 But they generally don't give you native enforcement for delegation lineage, scope attenuation, transaction binding, or immutable actor-principal preservation across hops.
 
@@ -135,9 +135,9 @@ If you're building serious enterprise agent systems, especially in environments 
 
 ## The regulatory angle makes this much more urgent
 
-If I were just building a hobbyist agent stack, this would still be an interesting technical topic.
+For a hobbyist agent stack, this would still be an interesting technical topic.
 
-But I'm not. And many of us working in banks, insurance, and other regulated industries aren't.
+In banks, insurance, and other regulated industries, the stakes are higher.
 
 That changes the conversation.
 
@@ -145,7 +145,7 @@ When I looked across frameworks like [SR 11-7](https://www.federalreserve.gov/su
 
 You need traceability. You need explainability. You need human oversight in meaningful places. You need to know what systems are in play, how decisions are made, and how to audit them later. You need post-deployment monitoring, not just one-time approval.
 
-And once agents start taking actions across systems, those expectations don't become less relevant. They become more relevant.
+And once agents start taking actions across systems, those expectations become more relevant.
 
 That's why I don't see delegation as just a standards curiosity. I see it as one of the infrastructure questions underneath enterprise agentic AI. If the platform can't preserve intent, constrain authority, and produce a reliable audit trail across delegated actions, then the governance story is going to collapse under real usage. I explored some of this in [governing agents in financial services](https://khaledzaky.com/blog/agentic-ai-in-financial-services/), but the identity thread deserves its own treatment.
 
@@ -187,7 +187,7 @@ Because most enterprise failures in agentic systems probably aren't going to com
 
 That's why I went down this rabbit hole.
 
-I'm trying to build a platform where developers can safely build and run agents at scale inside a bank. That means I can't just think about prompts, tools, and runtimes. I have to think about how authority moves.
+If developers are going to build and run agents safely at scale in a regulated industry, prompts, tools, and runtimes aren't enough to think about. The platform also has to account for how authority moves.
 
 And the more I looked, the more it became clear that the standards world is starting to converge around the same conclusion.
 
@@ -201,7 +201,7 @@ And observability isn't separate from governance here. It's part of the control 
 
 I don't think the ecosystem is fully there yet. But I do think the shape of the problem is becoming clearer.
 
-And for those of us building agent platforms in enterprise environments, that clarity matters. Because multi-agent systems aren't just introducing new orchestration patterns. They're forcing us to revisit some of the deepest assumptions in identity and access control.
+And for anyone building agent platforms in enterprise environments, that clarity matters. Because multi-agent systems aren't just introducing new orchestration patterns. They're forcing us to revisit some of the deepest assumptions in identity and access control.
 
 Delegation, not just authentication, is becoming the real boundary problem.
 
@@ -217,4 +217,4 @@ If you are building or evaluating agent platforms and want to pressure-test the 
 - **Read the Transaction Token drafts.** The [IETF work here](https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/) is practical and grounded. It's worth understanding even if you're not implementing it today, because it will shape how enterprise agent platforms handle authorization over the next few years.
 - **Do not wait for the frameworks to solve this for you.** Orchestration frameworks solve routing and tool use. The authorization architecture is still your responsibility.
 
-*The hardest part of building agentic platforms is making them accountable. Delegation is where that work actually lives.*
+Making agentic platforms accountable is the hardest part of building them, and most of that work is in delegation.
