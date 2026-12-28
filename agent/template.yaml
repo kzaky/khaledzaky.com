@@ -387,6 +387,14 @@ Resources:
                   - s3:GetObject
                   - s3:PutObject
                 Resource: !Sub "${DraftsBucket.Arn}/runs/*"
+              # intent.py lists runs/<id>/revision-feedback.json before reading it: without
+              # list access S3 reports a missing sidecar (every first draft) as AccessDenied.
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt DraftsBucket.Arn
+                Condition:
+                  StringLike:
+                    s3:prefix: "runs/*"
         - PolicyName: BedrockAccess
           PolicyDocument:
             Version: '2012-10-17'
@@ -518,6 +526,14 @@ Resources:
                   - s3:GetObject
                   - s3:PutObject
                 Resource: !Sub "${DraftsBucket.Arn}/runs/*"
+              # intent.py lists runs/<id>/revision-feedback.json before reading it: without
+              # list access S3 reports a missing sidecar (every first draft) as AccessDenied.
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt DraftsBucket.Arn
+                Condition:
+                  StringLike:
+                    s3:prefix: "runs/*"
         - PolicyName: S3DraftsAccess
           PolicyDocument:
             Version: '2012-10-17'
@@ -655,6 +671,14 @@ Resources:
                   - s3:GetObject
                   - s3:PutObject
                 Resource: !Sub "${DraftsBucket.Arn}/runs/*"
+              # intent.py lists runs/<id>/revision-feedback.json before reading it: without
+              # list access S3 reports a missing sidecar (every first draft) as AccessDenied.
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt DraftsBucket.Arn
+                Condition:
+                  StringLike:
+                    s3:prefix: "runs/*"
         - PolicyName: BedrockAccess
           PolicyDocument:
             Version: '2012-10-17'
@@ -1024,6 +1048,14 @@ Resources:
                   - s3:GetObject
                   - s3:PutObject
                 Resource: !Sub "${DraftsBucket.Arn}/runs/*"
+              # intent.py lists runs/<id>/revision-feedback.json before reading it: without
+              # list access S3 reports a missing sidecar (every first draft) as AccessDenied.
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt DraftsBucket.Arn
+                Condition:
+                  StringLike:
+                    s3:prefix: "runs/*"
         - PolicyName: BedrockAccess
           PolicyDocument:
             Version: '2012-10-17'

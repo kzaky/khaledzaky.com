@@ -636,6 +636,7 @@ Rules:
 - Values MUST follow the format Label: number — NEVER bare numbers. Bad: "60, 40". Good: "Failure rate: 60, Success rate: 40"
 - Values MUST be numeric only (strip %, $, hrs, etc. but keep the number). Example: "45%" becomes "45", "$2.3B" becomes "2.3"
 - Each data point needs at least 2 labeled values to be chartable
+- Every label within one data point must be different. If two values share a label, name what separates them (e.g. "Retry from scratch (1 failure): 6, Retry from scratch (3 failures): 18") or split them into separate data points
 - Use "bar" for ranked/ordered comparisons, "pie" for parts-of-a-whole, "comparison" for before/after
 - If the research contains NO quantitative data suitable for charts, respond with exactly: NO_CHART_DATA
 - Do NOT invent data. Only extract what is explicitly stated in the research notes.

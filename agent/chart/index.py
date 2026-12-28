@@ -396,7 +396,19 @@ def _extract_data_points(research):
     if current and current.get("description"):
         data_points.append(current)
 
-    return data_points
+    # Two bars with one label cannot be told apart, so a chart of them misstates the data
+    # (a Dec 25 run extracted "retry from scratch: 6, checkpointed: 4, retry from
+    # scratch: 18"). Drop such a point; a placeholder that would have used it becomes a
+    # reviewer note like any other unmatched chart.
+    kept = []
+    for dp in data_points:
+        labels = [re.sub(r"\s+", " ", str(label)).strip().lower() for label, _ in dp.get("values") or []]
+        if len(labels) != len(set(labels)):
+            logger.warning(json.dumps({"event": "chart_data_point_dropped", "reason": "repeated_labels",
+                                       "description": str(dp.get("description", ""))[:120]}))
+            continue
+        kept.append(dp)
+    return kept
 
 
 def _parse_values(values_str):

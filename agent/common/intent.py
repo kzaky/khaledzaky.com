@@ -438,7 +438,16 @@ def _read_feedback_history(run_id):
         return []
     try:
         import boto3
-        obj = boto3.client("s3").get_object(Bucket=bucket, Key=feedback_s3_key(run_id))
+        s3 = boto3.client("s3")
+        key = feedback_s3_key(run_id)
+        # A first draft has no sidecar yet. Without s3:ListBucket, S3 answers a missing
+        # key with AccessDenied rather than NoSuchKey, which logged a false failure on
+        # every run. List the exact key first (the roles may list runs/*), so a missing
+        # sidecar is an ordinary empty history and a real denial still warns.
+        listed = s3.list_objects_v2(Bucket=bucket, Prefix=key, MaxKeys=1)
+        if not any(o.get("Key") == key for o in listed.get("Contents") or []):
+            return []
+        obj = s3.get_object(Bucket=bucket, Key=key)
         data = json.loads(obj["Body"].read().decode("utf-8"))
         items = data.get("feedback") if isinstance(data, dict) else data
         return [str(x) for x in (items or []) if str(x).strip()]
