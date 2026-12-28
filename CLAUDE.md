@@ -116,6 +116,14 @@ import time beyond what the handlers already stub.
 - Name Khaled in JSON-LD through `src/lib/site-schema.mjs` (`PERSON`), never a new object:
   check:seo fails a second author `@id`.
 
+## /llms.txt
+
+An experimental pilot (`src/lib/llms.mjs`, served by `src/pages/llms.txt.js`), built from the
+published posts and `topics.mjs`, so it needs no upkeep. It is not a ranking or AI-inclusion
+requirement: the HTML pages, sitemap and robots.txt stay the source of record. check:seo fails
+when it misses a published post, lists one the sitemap does not, or links a non-canonical,
+draft or /drop URL. Never hand-edit it or add full post text to it.
+
 ## Categories
 
 Nine categories have pages: ai, blockchain, career, cloud, devops, identity, leadership,
