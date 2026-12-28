@@ -84,3 +84,14 @@ def test_drop_link_pattern_catches_links():
     assert DROP_LINK.search("https://khaledzaky.com/drop/")
     assert not DROP_LINK.search('<a href="/dropbox-notes">x</a>')
     assert not DROP_LINK.search("drop the ball")
+
+
+def test_draft_agent_only_knows_published_posts():
+    """A slug with no post behind it makes the Draft Lambda recommend a dead link, which
+    is how one reached two published posts. New posts may lag here; SSM keeps them current."""
+    source = (REPO / "agent/draft/index.py").read_text(encoding="utf-8")
+    block = re.search(r"_HARDCODED_SLUGS = \[(.*?)\]", source, re.DOTALL).group(1)
+    known = re.findall(r'"([a-z0-9-]+)"', block)
+    published = {p.stem for p in (REPO / "src/content/blog").glob("*.md*")}
+    assert known and len(known) == len(set(known))
+    assert not set(known) - published, f"no such post: {sorted(set(known) - published)}"

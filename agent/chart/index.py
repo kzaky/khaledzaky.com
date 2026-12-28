@@ -249,7 +249,14 @@ def handler(event, context):
         _img_re = re.compile(
             r'!\[[^\]]*\]\(/postimages/charts/(' + re.escape(slug) + r'-(?:chart|diagram)-\d+\.svg)\)'
         )
-        for existing_filename in _img_re.findall(updated_markdown):
+        found = _img_re.findall(updated_markdown)
+        # A revision that changed the title changes the slug, but the figures keep the
+        # names they were rendered under. Take those too when their SVG is in S3.
+        for other in re.findall(r'!\[[^\]]*\]\(/postimages/charts/([a-z0-9][a-z0-9-]*-(?:chart|diagram)-\d+\.svg)\)',
+                                updated_markdown):
+            if other not in found and _rendered_svg_exists(f"charts/{date}-{other}"):
+                found.append(other)
+        for existing_filename in found:
             charts_generated.append({
                 "filename": existing_filename,
                 "s3_key": f"charts/{date}-{existing_filename}",
@@ -280,6 +287,17 @@ def handler(event, context):
     result["chart_warnings"] = [f"{u['name']}: {u['warning']}" for u in unrendered]
 
     return result
+
+
+def _rendered_svg_exists(key):
+    """True when a figure rendered by an earlier run is stored under this key."""
+    if not DRAFTS_BUCKET:
+        return False
+    try:
+        s3.head_object(Bucket=DRAFTS_BUCKET, Key=key)
+        return True
+    except Exception:
+        return False
 
 
 def _drop_placeholder(markdown, placeholder):
@@ -378,7 +396,19 @@ def _extract_data_points(research):
     if current and current.get("description"):
         data_points.append(current)
 
-    return data_points
+    # Two bars with one label cannot be told apart, so a chart of them misstates the data
+    # (a Dec 25 run extracted "retry from scratch: 6, checkpointed: 4, retry from
+    # scratch: 18"). Drop such a point; a placeholder that would have used it becomes a
+    # reviewer note like any other unmatched chart.
+    kept = []
+    for dp in data_points:
+        labels = [re.sub(r"\s+", " ", str(label)).strip().lower() for label, _ in dp.get("values") or []]
+        if len(labels) != len(set(labels)):
+            logger.warning(json.dumps({"event": "chart_data_point_dropped", "reason": "repeated_labels",
+                                       "description": str(dp.get("description", ""))[:120]}))
+            continue
+        kept.append(dp)
+    return kept
 
 
 def _parse_values(values_str):

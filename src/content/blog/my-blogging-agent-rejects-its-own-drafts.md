@@ -129,7 +129,7 @@ Five items remain open.
 
 ## What I'd Tell a Team Building the Same Thing
 
-I spend my working hours on how organizations evaluate and govern AI agents. This small system repeated mistakes I warn about.
+I write a lot about how organizations evaluate and govern AI agents, and this small system still repeated mistakes I warn about.
 
 1. **Check published numbers against the bill.** My cost claim came from a design estimate and stayed wrong for 10 months.
 2. **Read the deployed configuration, not the template.** Twice the model in production was not the model I believed was running.

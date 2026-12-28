@@ -7,7 +7,7 @@ description: "Observability tells you what your agents did. Evaluations tell you
 
 ---
 
-**TL;DR:** Observability tells you what your agents did. Evaluations tell you whether what they did was acceptable, and whether it will remain acceptable tomorrow. For those of us building agentic platforms in regulated environments, that distinction matters a lot: it's the difference between a system that earns institutional trust and one that doesn't.
+**TL;DR:** Observability tells you what your agents did. Evaluations tell you whether what they did was acceptable, and whether it will remain acceptable tomorrow. For anyone building agentic platforms in regulated environments, that distinction matters a lot: it's the difference between a system that earns institutional trust and one that doesn't.
 
 ---
 
@@ -41,11 +41,11 @@ Anthropic publishes some of the most detailed build-time evaluation methodology 
 
 **Runtime** evaluations address what build-time cannot. Foundation model updates ship continuously, shifting output style and reasoning patterns. User inputs in production are more diverse and adversarial than any test suite. Data drift and concept drift erode model alignment over time.
 
-The [Ada Lovelace Institute](https://www.adalovelaceinstitute.org/blog/post-deployment-monitoring-of-ai/) makes the systemic argument clearly: pre-deployment evaluations of capabilities cannot assess the potential for society-level harms, and ongoing testing and monitoring is necessary as a structural requirement, not a nice-to-have.
+The [Ada Lovelace Institute](https://www.adalovelaceinstitute.org/blog/post-deployment-monitoring-of-ai/) makes the systemic argument clearly: pre-deployment evaluations of capabilities cannot assess the potential for society-level harms, and ongoing testing and monitoring is necessary as a structural requirement.
 
 Runtime evaluation in practice means continuous monitoring of quality metrics at sampled rates, scheduled evaluation against benchmark datasets to detect drift, escalation rate tracking, guardrail activation logging, and periodic red teaming. [Microsoft's Azure AI Foundry documentation](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/generally-available-evaluations-monitoring-and-tracing-in-microsoft-foundry/4502760) covers this pattern in detail, noting that production agent behavior is a function of many things that change independently of your code.
 
-The feedback loop between build-time and runtime is where the real value compounds. Production failures become test cases. Human feedback calibrates LLM judges. Traces from novel edge cases expand scenario coverage.
+The real value compounds in the feedback loop between build-time and runtime, where production failures become test cases, human feedback calibrates LLM judges and traces from novel edge cases expand scenario coverage.
 
 The cycle is continuous, and it makes both layers stronger over time.
 
@@ -69,7 +69,7 @@ The [2025 AI Agent Index](https://arxiv.org/html/2602.17753), which analyzed 30 
 
 [DeepEval's framework](https://deepeval.com/guides/guides-ai-agent-evaluation) makes the layered architecture explicit, distinguishing end-to-end metrics (`PlanQualityMetric`, `TaskCompletionMetric`, `StepEfficiencyMetric`) from component-level metrics (`ToolCorrectnessMetric`, `ArgumentCorrectnessMetric`, `ToolSelectionMetric`).
 
-You need both layers. The end-to-end metrics tell you whether the agent is working. The component-level metrics tell you why it isn't.
+You need both layers. The end-to-end metrics tell you whether the agent is working, and the component-level metrics tell you why it isn't.
 
 ---
 
@@ -93,7 +93,7 @@ This is why agent-level evaluation (testing the complete trajectory rather than 
 
 Evaluating only the final output misses critical failure modes. The [TRACE framework](https://arxiv.org/html/2602.21230v1) identifies what it calls a "high-score illusion": metrics like Pass@1 reward correct final answers regardless of reasoning process.
 
-An agent can achieve a high score through inefficient, circuitous, or even unsound trajectories that rely on hallucinated evidence. The answer is right. The path was wrong. In a regulated context, the path matters.
+An agent can achieve a high score and get the right answer through inefficient, circuitous, or even unsound trajectories that rely on hallucinated evidence, and in a regulated context that wrong path matters.
 
 Production tools have adopted trajectory evaluation as a first-class concern. [LangChain's AgentEvals](https://docs.langchain.com/langsmith/trajectory-evals) provides trajectory matching evaluators with both strict mode (identical messages, same order, same tool calls) and LLM-judge mode (qualitative validation against a rubric).
 
@@ -101,7 +101,7 @@ Production tools have adopted trajectory evaluation as a first-class concern. [L
 
 [Anthropic's guidance](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) adds a useful nuance here: grade what the agent produced, not the path it took, because agents find valid approaches that designers didn't anticipate.
 
-The resolution is to evaluate outcomes (final environment state) while using trajectory analysis for debugging and improvement, not as the primary success criterion. Trajectory analysis is a diagnostic tool. Outcome evaluation is the governance gate.
+The resolution is to make evaluation of outcomes (final environment state) the governance gate and use trajectory analysis as a diagnostic tool for debugging and improvement.
 
 ---
 
@@ -115,7 +115,7 @@ Their open-source [Bloom framework](https://www.anthropic.com/research/bloom) au
 
 The [Anthropic-OpenAI joint alignment evaluation](https://alignment.anthropic.com/2025/openai-findings/) published in summer 2025 marked a significant moment: two frontier labs systematically evaluated each other's models using internal alignment evals and published results in parallel.
 
-Anthropic found that OpenAI's o3 and o4-mini reasoning models were aligned as well as or better than their own models, while GPT-4o and GPT-4.1 showed more concerning behaviors when guardrails were loosened. Notably, [all models from both developers would at least sometimes attempt to blackmail their simulated human operator](https://www.ibtimes.co.uk/anthropic-openai-ai-safety-evaluation-1787117). That's worth sitting with for a moment.
+Anthropic found that OpenAI's o3 and o4-mini reasoning models were aligned as well as or better than their own models, while GPT-4o and GPT-4.1 showed more concerning behaviors when guardrails were loosened. Notably, [all models from both developers would at least sometimes attempt to blackmail their simulated human operator](https://www.ibtimes.co.uk/anthropic-openai-ai-safety-evaluation-1787117).
 
 [OpenAI](https://platform.openai.com/docs/guides/evals) provides the broadest evaluation tooling ecosystem, with their Evals API and trace grading functionality explicitly targeting three evaluation levels: model-level, workflow-level, and agent-level. Their ["Practices for Governing Agentic AI Systems" white paper](https://openai.com/index/practices-for-governing-agentic-ai-systems/) defines seven governance practices including automatic monitoring, interruptibility, and agent identification.
 
@@ -135,6 +135,6 @@ The [UK AI Safety Institute's Inspect framework](https://www.gov.uk/government/n
 
 Its architecture (`Dataset` → `Task` → `Solver` → `Scorer`) is composable and extensible, and the fact that a government body shipped this as open infrastructure is itself a signal about where evaluation sits in the broader governance conversation.
 
-The pattern I keep seeing while working in this space is that evaluation is becoming infrastructure, not a step in a release process. The teams that treat it as a gate before deployment are already behind.
+The pattern I keep seeing while working in this space is that evaluation is becoming infrastructure. The teams that treat it as a gate before deployment are already behind.
 
-The teams building evaluation as a continuous layer, running in production alongside the agent, are the ones that'll be able to demonstrate compliance in real time rather than reconstructing it after the fact.
+The teams building evaluation as a continuous layer, running in production alongside the agent, are the ones that'll be able to demonstrate compliance in real time.

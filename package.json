@@ -9,9 +9,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "check:analytics": "node scripts/check-analytics.mjs",
     "check:render": "node scripts/check-render-shape.mjs",
     "check:svg": "node scripts/check-svg.mjs",
-    "check:leaks": "node scripts/check-leaks.mjs"
+    "check:leaks": "node scripts/check-leaks.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "test:unit": "node --test \"scripts/*.test.mjs\""
   },
   "engines": {
     "node": ">=22.12.0"

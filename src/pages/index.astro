@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TopicList from '../components/TopicList.astro';
+import { PERSON, SITE_URL, WEBSITE_ID } from '../lib/site-schema.mjs';
 import CredibilityRow from '../components/CredibilityRow.astro';
 import { getCollection } from 'astro:content';
 
@@ -13,17 +15,17 @@ const routes = [
   {
     title: "Work",
     description: "Selected projects, launches, and platform work across identity, cloud, and AI.",
-    href: "/work",
+    href: "/work/",
   },
   {
     title: "Blog",
     description: "Essays and notes on platform design, authentication, secure systems, and AI.",
-    href: "/blog",
+    href: "/blog/",
   },
   {
     title: "About",
     description: "Background, focus areas, and the tools behind this site.",
-    href: "/about",
+    href: "/about/",
   },
 ];
 ---
@@ -32,19 +34,12 @@ const routes = [
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     "name": "Khaled Zaky",
-    "url": "https://khaledzaky.com",
+    "url": `${SITE_URL}/`,
     "description": "Khaled Zaky's blog on agentic AI, platform engineering, cloud architecture, identity, and building real systems that ship.",
-    "author": {
-      "@type": "Person",
-      "name": "Khaled Zaky",
-      "url": "https://khaledzaky.com/about",
-      "sameAs": [
-        "https://twitter.com/iamkhaledzaky",
-        "https://github.com/kzaky",
-        "https://linkedin.com/in/khaledzaky"
-      ]
-    },
+    "author": PERSON,
+    "publisher": PERSON,
   })} />
   <!-- Hero -->
   <section class="max-w-4xl mx-auto px-6 pt-20 pb-12">
@@ -54,7 +49,7 @@ const routes = [
         Building platforms, controls, and automation for governed, trustworthy AI at scale
       </h1>
       <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-        I'm Head of AI Governance &amp; Evaluations Platform Engineering at <strong class="text-gray-900 dark:text-white"><a href="https://rbcborealis.com" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">RBC Borealis</a></strong>, within <a href="https://www.rbc.com" class="text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors">RBC's AI Group</a>, where I build the platforms, controls, and automation that help RBC govern, evaluate, and deploy AI responsibly at scale.
+        I'm Senior Director, AI Model &amp; Agent Evaluation Platform at <strong class="text-gray-900 dark:text-white"><a href="https://www.rbc.com" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">RBC</a></strong>. I write here about AI governance, evaluation, agent identity, and the things I build on my own time.
       </p>
     </div>
 
@@ -80,6 +75,14 @@ const routes = [
     <hr class="border-gray-200 dark:border-gray-800" />
   </div>
 
+  <!-- Topics -->
+  <section class="max-w-4xl mx-auto px-6 pt-16">
+    <h2 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white font-serif mb-8">
+      Read by topic
+    </h2>
+    <TopicList />
+  </section>
+
   <!-- Recent Posts -->
   <section class="max-w-4xl mx-auto px-6 py-16">
     <h2 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white font-serif mb-8">
@@ -89,14 +92,14 @@ const routes = [
     <div class="space-y-1">
       {recentPosts.map((post) => (
         <a
-          href={`/blog/${post.id}`}
+          href={`/blog/${post.id}/`}
           class="group flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-4 -mx-4 px-4 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors"
         >
           <time
             datetime={post.data.date.toISOString()}
             class="text-sm text-gray-500 dark:text-gray-400 tabular-nums shrink-0"
           >
-            {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+            {post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' })}
           </time>
           <span class="font-medium text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
             {post.data.title}
@@ -106,7 +109,7 @@ const routes = [
     </div>
 
     <a
-      href="/blog"
+      href="/blog/"
       class="inline-flex items-center gap-1 mt-8 text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 transition-colors"
     >
       View all posts &rarr;

@@ -8,7 +8,7 @@ description: "I spent a Sunday morning running a full security, ops, and FinOps 
 
 I run this website on AWS: S3, CloudFront, Route 53, CodeBuild, ACM. It is a static Astro site. Simple stack, low traffic, costs about four dollars a month.
 
-But simple does not mean secure. And low cost does not mean optimized.
+But a simple, low-cost setup can still be insecure and wasteful.
 
 I had not done a proper audit of this setup in a while. So I blocked off a Sunday morning, pulled up the AWS CLI, and went through every layer: security posture, operational hygiene, performance, and cost. What I found was a mix of "that is fine" and "how has this been like this for months."
 
@@ -24,9 +24,9 @@ The architecture is straightforward:
 - **ACM** for the TLS certificate
 - **CodeBuild** triggered by GitHub webhook on push, runs `npm run build`, syncs to S3, invalidates the CloudFront cache
 
-Total monthly cost: **$4.56**. Most of that is Route 53 hosted zone fees.
+Total monthly cost: **$4.56**, most of which is Route 53 hosted zone fees.
 
-On the surface, everything worked. Pages loaded. Builds deployed. HTTPS was on. But "it works" is a low bar.
+On the surface, everything worked, with pages loading, builds deploying and HTTPS on, but "it works" is a low bar.
 
 ## The Audit
 
@@ -131,7 +131,7 @@ This is actually what kicked off the whole audit. I got a browser warning that `
 
 CloudFront had `www.khaledzaky.com` configured as an alternate domain name, and DNS was correctly pointing `www` to the distribution. But the certificate didn't match, so browsers rightfully flagged it.
 
-**The fix:** Requested a new ACM certificate with `khaledzaky.com` and `*.khaledzaky.com` (wildcard). Validated via DNS using Route 53 (issued instantly). Updated the CloudFront distribution to use the new certificate. Deleted the old one.
+**The fix:** Requested a new ACM certificate with `khaledzaky.com` and `*.khaledzaky.com` (wildcard). Validated via DNS using Route 53 (issued instantly). Updated the CloudFront distribution to use the new certificate and deleted the old one.
 
 The wildcard approach is better than listing specific subdomains because it covers any future subdomains at no additional cost. ACM certificates are free and auto-renew.
 
@@ -204,11 +204,11 @@ After all changes:
 | RSS feed | Missing (403) | Working |
 | Monthly cost | ~$4.56 | ~$3.54 |
 
-Every page returns 200. The 404 page works. The RSS feed works. HTTP redirects to HTTPS. Direct S3 access is blocked. Security headers are present on every response.
+Every page returns 200, the 404 page and the RSS feed both work, and HTTP redirects to HTTPS. Direct S3 access is blocked, and security headers are present on every response.
 
 ## Takeaways
 
-**"It works" is not the same as "it is right."** This site has been running for years. It served pages, it deployed on push, it had HTTPS. But it also had a publicly readable S3 bucket, no security headers, no HTTP redirect, and a certificate that did not cover `www`. None of these caused visible failures. They were all silent risks.
+**"It works" is not the same as "it is right."** This site has been running for years. It served pages, it deployed on push, it had HTTPS. But it also had a publicly readable S3 bucket, no security headers, no HTTP redirect, and a certificate that did not cover `www`, all silent risks that never caused visible failures.
 
 **Static sites still have an attack surface.** The common assumption is that static sites are inherently secure because there is no server-side code. That is true for application-layer attacks, but the infrastructure layer still matters. A misconfigured S3 bucket, missing security headers, or an unencrypted connection are all real issues regardless of whether your site is static or dynamic.
 
@@ -230,4 +230,4 @@ You might be surprised what you find.
 
 ---
 
-*All changes described in this post were made on a single Sunday morning. Total downtime: zero. Total cost increase: zero. Sometimes the best infrastructure work is the kind that makes everything exactly the same, just more correct.*
+*All changes described in this post were made on a single Sunday morning. There was no downtime and no cost increase.*

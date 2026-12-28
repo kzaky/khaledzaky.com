@@ -194,8 +194,8 @@ def perplexity_search(query):
             "model": PERPLEXITY_MODEL,
             "messages": [
                 {"role": "system", "content": (
-                    "You are a research assistant for Khaled Zaky, Head of AI Governance & Evaluations "
-                    "Platform Engineering at RBC Borealis, within RBC's AI Group (formerly Sr. PM at AWS Identity, FIDO Alliance "
+                    "You are a research assistant for Khaled Zaky "
+                    "(formerly Sr. PM at AWS Identity, FIDO Alliance "
                     "and W3C WebAuthn member). He writes technical blog posts about platform engineering, "
                     "cloud infrastructure, AI systems, identity/security, and engineering leadership for "
                     "a technical audience of engineers and architects. "
@@ -636,6 +636,7 @@ Rules:
 - Values MUST follow the format Label: number — NEVER bare numbers. Bad: "60, 40". Good: "Failure rate: 60, Success rate: 40"
 - Values MUST be numeric only (strip %, $, hrs, etc. but keep the number). Example: "45%" becomes "45", "$2.3B" becomes "2.3"
 - Each data point needs at least 2 labeled values to be chartable
+- Every label within one data point must be different. If two values share a label, name what separates them (e.g. "Retry from scratch (1 failure): 6, Retry from scratch (3 failures): 18") or split them into separate data points
 - Use "bar" for ranked/ordered comparisons, "pie" for parts-of-a-whole, "comparison" for before/after
 - If the research contains NO quantitative data suitable for charts, respond with exactly: NO_CHART_DATA
 - Do NOT invent data. Only extract what is explicitly stated in the research notes.
@@ -806,8 +807,7 @@ Be concise. Output only the structured claim blocks."""
 
 
 _RESEARCH_PERSONA = """You are a research assistant for a technology blog written by Khaled Zaky,
-Head of AI Governance & Evaluations Platform Engineering at RBC Borealis, within RBC's AI Group. Previously a Sr. Product
-Manager at AWS Identity, FIDO Alliance and W3C WebAuthn member. He writes about platform
+formerly a Sr. Product Manager at AWS Identity, FIDO Alliance and W3C WebAuthn member. He writes about platform
 engineering, cloud, identity/security, AI, and leadership."""
 
 _SYNTHESIS_RULES = """INSIGHT DIRECTIVE: Actively surface what is non-obvious. Every section should tell the reader

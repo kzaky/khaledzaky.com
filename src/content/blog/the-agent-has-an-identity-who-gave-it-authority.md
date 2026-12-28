@@ -77,13 +77,13 @@ The trap is the belief I heard in that conversation: that issuing an identity so
 
 But identity isn't disposable either. Knowing which agents exist, who owns them, and when their authority should end is still hard. The workload, the logical agent, the running instance, the requesting user, and the accountable owner can be five different things. A single runtime credential can't represent all of them. Reliable identity is the reference point everything above it depends on.
 
-Notice where vendors are putting the price tags. Microsoft's [Conditional Access for agents](https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id) requires a premium license tier (Microsoft 365 E7, or a Microsoft Agent 365 license paired with at least Microsoft Entra P1 or Microsoft 365 E3). The identity is table stakes. The controls on top of it are the product.
+Notice where vendors are putting the price tags. Microsoft's [Conditional Access for agents](https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id) requires a premium license tier (Microsoft 365 E7, or a Microsoft Agent 365 license paired with at least Microsoft Entra P1 or Microsoft 365 E3). The identity is table stakes, and the controls on top of it are the product.
 
 ### 2. Gateways are the most visible control point, not the only one
 
 Gateways are where most of the commercial energy is. The clearest public example is Uber. Its [MCP gateway](https://www.uber.com/us/en/blog/designing-mcp-gateway/) fronts more than 800 MCP servers and 5,000 tools. It applies access policies based on caller type, and every newly discovered server and tool starts disabled until its owning team reviews and enables it.
 
-That design choice is the whole thesis in one implementation. Discovery proves a capability exists. An accountable owner decides whether agents may use it.
+Discovery proves a capability exists, and an accountable owner decides whether agents may use it.
 
 The risk is that every vendor's gateway becomes its own policy island. In June I described [per-vendor agent identity integrations](https://khaledzaky.com/blog/agent-identity-is-the-right-primitive-but-not-the-whole-control-plane/) as architecturally identical to the pre-SAML era. Gateways can repeat that mistake one layer up.
 
@@ -97,7 +97,7 @@ Okta made Agent SSO [generally available on August 24](https://okta.com/newsroom
 
 Not everything is waiting on drafts, though. Token exchange (RFC 8693) and structured authorization details (RFC 9396) are published RFCs. HashiCorp's Vault release builds request-specific authority on top of them.
 
-This isn't a criticism. OAuth itself spent years as drafts in production before it settled. But the honest way to assess maturity is mechanism by mechanism, not vendor by vendor. A GA product can depend on a draft protocol and still ship some features as preview. Know which bet you're making, and how you'd unwind it.
+This isn't a criticism. OAuth itself spent years as drafts in production before it settled. But the honest way to assess maturity is mechanism by mechanism. A GA product can depend on a draft protocol and still ship some features as preview. Know which bet you're making, and how you'd unwind it.
 
 ### 4. The strongest counterargument deserves a fair hearing
 
@@ -105,13 +105,13 @@ The best version of the "SPIFFE solves it" view is this: SPIFFE plus a policy en
 
 For a bounded deployment, I agree. The conditions are demanding, though. The policy engine needs trusted context about the user and the task. The policy has to encode the constraints that matter. Enforcement has to cover every path the agent can take: tools, direct APIs, code execution, queues. And the downstream systems still need their own checks.
 
-So my disagreement isn't with SPIFFE. It's with stopping at SPIFFE.
+So I have no quarrel with SPIFFE, only with stopping there.
 
 ## The itinerary can't be outsourced
 
 In June my one-liner was that the badge had shipped and the rules engine hadn't. Rules engines are now shipping. The question has moved: do the policy, the delegated grant, the resource check, and the audit evidence all describe the same approved task?
 
-The most important line in the new AIMS draft is one most people will skim past. In the Agent Mission section, the authors say an agent receives a mission, usually in natural language, and that turning it into concrete authorization requirements is out of scope. [Karl McGuinness's writing on "mission shaping"](https://notes.karlmcguinness.com/notes/the-mission-shaping-problem/) is credited as the inspiration.
+The most important line in the new AIMS draft is easy to skim past. In the Agent Mission section, the authors say an agent receives a mission, usually in natural language, and that turning it into concrete authorization requirements is out of scope. [Karl McGuinness's writing on "mission shaping"](https://notes.karlmcguinness.com/notes/the-mission-shaping-problem/) is credited as the inspiration.
 
 I think the authors are right to leave it out, and vendors are already working on parts of it. But three responsibilities stay with the enterprise no matter what you buy:
 
@@ -128,7 +128,7 @@ The data suggests most organizations aren't there yet. These are vendor-commissi
 - In a Cloud Security Alliance study commissioned by Zenity, [53% of organizations](https://cloudsecurityalliance.org/press-releases/2026/04/16/more-than-half-of-organizations-experience-ai-agent-scope-violations-cloud-security-alliance-study-finds) reported agents exceeding their intended permissions at least occasionally.
 - In a separate CSA study commissioned by Token Security, [82% reported finding AI agents they didn't know about](https://cloudsecurityalliance.org/press-releases/2026/04/21/new-cloud-security-alliance-survey-reveals-82-of-enterprises-have-unknown-ai-agents-in-their-environments), and only 21% had a formal process for decommissioning them.
 
-Scope violations are an authority failure, not an identity failure.
+Scope violations are an authority failure.
 
 ## What I'd do now
 

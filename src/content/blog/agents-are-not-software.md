@@ -16,27 +16,27 @@ Over the past few months building agent systems, one realization kept resurfacin
 
 The challenges we were running into didn't look like normal software problems.
 
-At first, everything felt familiar. You build an agent in Python with FastAPI, try out LangChain, connect it to tools, give it access to data and MCPs, add some guardrails, run a few workflows. It works. Then something subtle happens.
+At first, everything felt familiar. You build an agent in Python with FastAPI, try out LangChain, connect it to tools, give it access to data and MCPs, add some guardrails, run a few workflows. It works. Then the behavior starts to shift.
 
 The questions change.
 
 Not *what can the agent do?* But *what is the agent allowed to do?* Not *how do we deploy it?* But *how do we control it?*
 
-That was the moment it became clear. Agents are not software. They are system actors.
+That was the moment it became clear that agents are system actors.
 
 ---
 
 ## Software Executes. Agents Act.
 
-Traditional software lives inside boundaries we understand well. Applications execute predefined logic. Services respond to requests. APIs operate under known permissions. It is all deterministic.
+Traditional software lives inside boundaries we understand well. Applications execute predefined logic, services respond to requests, and APIs operate under known permissions, all of it deterministic.
 
 Even distributed systems, for all their complexity, remain fundamentally deterministic. We know who initiated an action, why it ran, and which identity was responsible.
 
 Agents break that mental model.
 
-An agent can decide which tools to call, plan multi-step actions, operate asynchronously, delegate work to other agents, adapt based on context, and continue acting long after the original request ends. That flexibility is the point. It is also where the operational complexity begins.
+An agent can decide which tools to call, plan multi-step actions, operate asynchronously, delegate work to other agents, adapt based on context, and continue acting long after the original request ends. That flexibility is the point, and it's also where the operational complexity begins.
 
-The system is no longer executing instructions. It is hosting actors capable of taking actions. That distinction sounds small. Operationally, it changes everything, especially in regulated industries where traceability of every action and change is a hard requirement.
+The system is no longer executing instructions. It is hosting actors capable of taking actions. Operationally that changes a lot, especially in regulated industries where traceability of every action and change is a hard requirement.
 
 ![Software does what you wrote: step 1, step 2, step 3, the same every time. An agent decides what to do and picks its own path as it goes. It picks a tool, asks another agent, or acts again later after you stopped looking. So ask what it is allowed to do, not only what it can do.](/postimages/charts/agents-are-not-software-scene-1.svg)
 
@@ -50,9 +50,9 @@ The friction shows up somewhere else.
 
 Teams begin asking questions like: Which identity is this agent using? Why does it suddenly need broader permissions? Who approved this action? Why did it run again hours later? Which agent actually triggered this downstream change?
 
-None of these are model problems. They are platform problems.
+These are all platform problems.
 
-Many organizations introduce agents using patterns that worked for earlier automation: shared service accounts, inherited user credentials, or long-lived API keys. These shortcuts work initially because agents start small. But as autonomy increases, those assumptions collapse. Permissions accumulate. Delegation becomes invisible. Audit trails blur. Ownership becomes unclear.
+Many organizations introduce agents using patterns that worked for earlier automation: shared service accounts, inherited user credentials, or long-lived API keys. These shortcuts work initially because agents start small. But as autonomy increases, those assumptions collapse. Permissions accumulate, delegation becomes invisible, audit trails blur and ownership becomes unclear.
 
 The system loses a clear understanding of who is acting. And once that happens, trust erodes quickly.
 
@@ -69,7 +69,7 @@ One of the most interesting signals from conversations after my earlier posts wa
 
 That felt meaningful.
 
-When something can independently initiate actions inside enterprise systems, it requires identity. Not authentication in the traditional login sense. Identity as a foundational architectural primitive.
+When something can independently initiate actions inside enterprise systems, it requires identity. I mean identity as a foundational architectural primitive, which goes well beyond a traditional login.
 
 An agent needs its own identity, scoped authority, time-bound permissions, explicit delegation chains, revocable access, and auditable intent.
 
@@ -83,13 +83,13 @@ If we force agents into human identity systems, agility suffers. If we treat the
 
 ![Agent Identity: a new category between human and machine identity](/postimages/charts/agents-are-not-software-identity.svg)
 
-Because much of our platform runs on Kubernetes, we naturally looked toward patterns emerging in the CNCF ecosystem. **[SPIFFE](https://spiffe.io/)** (Secure Production Identity Framework for Everyone) stood out as an interesting starting point. Workload identity tied to runtime context begins to approximate what agents need: cryptographic identity, dynamic trust, and short-lived credentials instead of static ownership.
+Many platforms run on Kubernetes, so the patterns emerging in the CNCF ecosystem are a natural place to look. **[SPIFFE](https://spiffe.io/)** (Secure Production Identity Framework for Everyone) is an interesting starting point. Workload identity tied to runtime context begins to approximate what agents need: cryptographic identity, dynamic trust, and short-lived credentials instead of static ownership.
 
-But identity alone is only part of the equation. **Authorization and policy** quickly become equally important. Agents need tools, data, and access to systems to deliver value, but how you govern that access properly is the hard part. Policy languages like **[Cedar](https://www.cedarpolicy.com/)** introduce expressive authorization models that can capture intent rather than just permissions. Starting with coarse-grained policies and drilling deeper over time felt like a reasonable starting point.
+But identity alone is only part of the equation. **Authorization and policy** quickly become equally important. Agents need tools, data, and access to systems to deliver value, but how you govern that access properly is the hard part. Policy languages like **[Cedar](https://www.cedarpolicy.com/)** introduce expressive authorization models that can capture intent rather than just permissions. Starting with coarse-grained policies and drilling deeper over time is a reasonable way to start.
 
-We also encountered emerging concepts like **[Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/what-is-agent-id)**, which reflect similar thinking appearing across vendors and platforms. The appeal there is real: agent identity tied to your existing IdP, without federating new systems or acquiring new tooling.
+There are also emerging concepts like **[Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/what-is-agent-id)**, which reflect similar thinking appearing across vendors and platforms. The appeal there is real: agent identity tied to your existing IdP, without federating new systems or acquiring new tooling.
 
-What became clear is that the industry is collectively searching for a model rather than converging on one. Everyone recognizes the gap. No single standard has emerged yet. That uncertainty is probably expected. We are still early. That's how it feels from where I stand.
+What became clear is that the industry is collectively searching for a model rather than converging on one. Everyone recognizes the gap, but no single standard has emerged yet. From where I stand, it feels like we are still early, and that uncertainty is probably expected.
 
 ---
 
@@ -97,9 +97,9 @@ What became clear is that the industry is collectively searching for a model rat
 
 Agents rarely operate alone.
 
-One agent invokes another. A human invokes an agent. That agent triggers workflows. Workflows access data or infrastructure. Authority propagates across systems.
+One agent invokes another. A human invokes an agent. That agent triggers workflows. Workflows access data or infrastructure, and authority propagates across systems.
 
-We are no longer managing permissions for applications. We are managing flows of delegated authority.
+We used to manage permissions for applications, and now we are managing flows of delegated authority.
 
 Who authorized the action? Was delegation intentional? Is the permission still valid? Should the agent continue operating?
 
@@ -109,13 +109,13 @@ The platform becomes responsible for mediating autonomy itself. That is a fundam
 
 ---
 
-## How We Started Thinking About This
+## Where This Thinking Came From
 
-This realization didn't emerge from theory. It evolved through ongoing conversations and whiteboarding with peers. [Gaurav](https://www.linkedin.com/in/gauravh-j/) and I found ourselves independently arriving at very similar conclusions while working through real platform design questions.
+This realization didn't emerge from theory. It evolved through ongoing conversations and whiteboarding with peers. Some of them had independently arrived at very similar conclusions.
 
-That convergence felt meaningful. When different teams solving different problems land in the same place, it usually signals a broader architectural shift.
+That convergence felt meaningful. When people solving different problems land in the same place, it usually signals a broader architectural shift.
 
-A thought from [Bob Blainey](https://www.linkedin.com/in/bblainey/), a leader I deeply respect, resonated particularly well here. Reflecting on earlier API transformation initiatives, he described how many teams relied heavily on **shims** layered on top of legacy systems. Those approaches enabled short-term progress and met the immediate data requirements, but often postponed deeper modernization and introduced long-term complexity.
+A leader I deeply respect drew a useful parallel with earlier API transformations, where many teams relied heavily on **shims** layered on top of legacy systems. Those approaches enabled short-term progress and met the immediate data requirements, but often postponed deeper modernization and introduced long-term complexity.
 
 There is a similar risk with agents.
 
@@ -125,9 +125,9 @@ We can adapt existing identity and authorization systems just enough to make age
 
 ## From Applications to Actors
 
-I remember the early days of cloud adoption at banks and how cloud computing forced organizations to rethink infrastructure entirely. Zero trust forced a rethink of network boundaries. Agentic AI appears to be forcing a rethink of system participation.
+I remember the early days of cloud adoption in regulated industries and how cloud computing forced organizations to rethink infrastructure entirely. Zero trust forced a rethink of network boundaries. Agentic AI appears to be forcing a rethink of system participation.
 
-Instead of applications running inside infrastructure, we now have actors operating within it. Actors that reason. Actors that plan. Actors that act.
+Instead of applications running inside infrastructure, we now have actors operating within it, actors that reason, plan and act.
 
 Once you view it this way, familiar platform concerns change meaning:
 
@@ -136,9 +136,9 @@ Once you view it this way, familiar platform concerns change meaning:
 - **Deployment** becomes lifecycle management of autonomous behavior.
 - **Safety** becomes an operational discipline, not only a model problem.
 
-The platform stops being a place where software runs. It becomes a control plane for autonomous actors.
+The platform stops being a place where software runs and becomes a control plane for autonomous actors.
 
-This mirrors early cloud adoption closely. Organizations first experimented with individual workloads before realizing they needed shared foundations to operate safely at scale. Agent systems appear to be following the same trajectory. The hard problem is not creating intelligence. It is operating autonomy.
+This mirrors early cloud adoption closely. Organizations first experimented with individual workloads before realizing they needed shared foundations to operate safely at scale. Agent systems appear to be following the same trajectory, and the hard problem is operating autonomy.
 
 ---
 
@@ -172,4 +172,4 @@ If you are building or evaluating agent systems, here is where I would focus att
 4. **Separate model evaluation from platform evaluation.** If your agent reviews are only asking "does it reason well?", you are missing half the question. Ask "can we audit, revoke, and govern this?" too.
 5. **Expect your mental model to shift.** The teams that adapt fastest are the ones that stop treating agents like fancy automation and start treating them like a new class of system participant.
 
-*These are the patterns we are observing while building. The space is moving too quickly for premature certainty, but the direction is clear enough to act on.*
+These are the patterns we are observing while building. The space is moving too quickly for premature certainty, but the direction is clear enough to act on.

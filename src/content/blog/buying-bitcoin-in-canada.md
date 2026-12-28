@@ -4,7 +4,10 @@ date: 2017-12-26
 author: "Khaled Zaky"
 categories: ["blockchain"]
 description: "A guide to buying Bitcoin in Canada. Comparing Coinbase, QuadrigaCX, Coinsquare, and other exchanges, with fees, verification steps, and funding options."
+updated: 2026-12-24
 ---
+
+> **Update, December 2026:** Don't use QuadrigaCX. It collapsed in 2019, and a [review by Ontario Securities Commission staff](https://osc.ca/quadrigacxreport/index.html) concluded that the cause was a fraud by its co-founder. Clients lost at least $169 million. Everything below is from 2017, including the fees, rankings and trading volumes. I've removed the link to QuadrigaCX and left the rest as it was.
 
 *NOTE: I'm not a financial or legal advisor. I just have a passion for software technologies and believe in Blockchain's future. However, I definitely don't recommend you putting all your life savings in Bitcoin or any other cryptocurrencies.*
 
@@ -33,7 +36,7 @@ A Bitcoin exchange is an intermediary between where cryptocurrency traders can b
 
 ![QuadrigaCX](/postimages/quadriga.png "QuadrigaCX")
 ### QuadrigaCX; Canada's #1 Exchange
-[QuadrigaCX](https://www.quadrigacx.com/) is Canada's largest exchange operated by Quadriga Fintech Solutions. It is 100% Canadian where it is registered and located in Vancouver, British Columbia, Canada. Moreover, QuadrigaCX became to be the first publicly traded Bitcoin exchange in the world.
+QuadrigaCX is Canada's largest exchange operated by Quadriga Fintech Solutions. It is 100% Canadian where it is registered and located in Vancouver, British Columbia, Canada. Moreover, QuadrigaCX became to be the first publicly traded Bitcoin exchange in the world.
 
 What makes it appealing to Canadians is its Funding and Withdrawal options as it offers a variety of methods that Canadians are familiar with.
 

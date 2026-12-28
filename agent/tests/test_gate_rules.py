@@ -282,6 +282,13 @@ def test_employer_as_authority_is_flagged(text):
     assert "employer_reference" in _checks(_doc(text), level="warn")
 
 
+@pytest.mark.parametrize("published", [False, True])
+@pytest.mark.parametrize("name", ["RBC", "Borealis", "Lumina", "Royal Bank of Canada"])
+def test_naming_the_current_employer_is_an_error_in_both_modes(name, published):
+    found = gate.errors(gate.structure_findings(_doc(f"I built this at {name}."), published=published))
+    assert "employer_named" in {f["check"] for f in found}
+
+
 def test_named_past_employer_is_not_employer_as_authority():
     assert "employer_reference" not in _checks(_doc("I worked in identity at AWS, where Zelkova earned its keep."))
 

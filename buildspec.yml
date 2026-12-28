@@ -69,3 +69,6 @@ phases:
       # Invalidate everything: HTML/feeds now carry an edge TTL (s-maxage), so a
       # full invalidation is required to guarantee fresh content after each deploy.
       - aws cloudfront create-invalidation --distribution-id $DIST_ID --paths "/*"
+      # Last, once the site is live: tells Bing and other IndexNow engines which posts
+      # changed. It always exits 0; "|| true" covers a missing node as well.
+      - node scripts/indexnow.mjs || true

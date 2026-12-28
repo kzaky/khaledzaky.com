@@ -3,16 +3,16 @@ title: "Agent Observability: The Missing Layer in Agentic AI Platforms"
 date: 2026-03-13
 author: "Khaled Zaky"
 categories: ["ai", "platform-engineering", "cloud"]
-description: "Once agents can act, the ability to see what they're doing becomes infrastructure, not a nice-to-have. Traditional application monitoring was designed for deterministic systems. Agent systems behave differently."
+description: "Once agents can act, the ability to see what they're doing becomes infrastructure. Traditional application monitoring was designed for deterministic systems. Agent systems behave differently."
 ---
 
 ## TL;DR
 
-Once agents can act, the ability to see what they're doing becomes infrastructure, not a nice-to-have. Traditional application monitoring was designed for deterministic systems. Agent systems behave differently. Debugging, auditing, and governing agents requires new telemetry primitives built around **trajectories**, not just outputs. Without this layer, production agent systems become very difficult to trust, operate, or explain.
+Once agents can act, the ability to see what they're doing becomes infrastructure. Traditional application monitoring was designed for deterministic systems. Agent systems behave differently. Debugging, auditing, and governing agents requires new telemetry primitives built around **trajectories**, not just outputs. Without this layer, production agent systems become very difficult to trust, operate, or explain.
 
 ---
 
-There is something quietly disorienting about watching a capable agent system deployed into production with minimal observability. The agent is doing real work, invoking real systems, producing real outcomes. And yet if you ask what exactly it did and why, the honest answer is often: we can see the result, but we cannot fully reconstruct the path.
+It's disorienting to watch a capable agent system go into production with minimal observability. The agent is doing real work, invoking real systems, producing real outcomes. And yet if you ask what exactly it did and why, the honest answer is often: we can see the result, but we cannot fully reconstruct the path.
 
 That asymmetry between capability and visibility is a foundational problem. And I think we're only beginning to understand how far it reaches into governance, trust, and operating model design.
 
@@ -36,11 +36,11 @@ That gap between what the agent did and what we can see it did is where the next
 
 Logs, metrics, and traces have served us well for a long time. They were designed around a specific assumption: software is deterministic. Given the same input, it produces the same output. The path through the code is knowable in advance. When something fails, you find the exception, trace the stack, check the service that returned an error.
 
-That model isn't wrong. It's just incomplete once agents enter the picture.
+That model isn't wrong, just incomplete once agents enter the picture.
 
 Agent systems don't follow fixed execution paths. They reason. They decide. They chain steps together based on intermediate results. They invoke tools, pass context between components, sometimes delegate to other agents, and update their working assumptions as they go.
 
-The path through an agent workflow isn't predetermined. It emerges at runtime.
+The path through an agent workflow emerges at runtime and isn't predetermined.
 
 This changes what observability actually needs to capture. When a traditional service fails, you're usually looking for what broke. When an agent system produces a bad outcome, you may be looking for why the agent made the choices it made along the way. That's a meaningfully different question, and current monitoring tools weren't designed to answer it.
 
@@ -88,13 +88,13 @@ In regulated environments, you can't simply say an agent acted on behalf of a us
 
 Security teams will ask these questions. Compliance functions will ask them. And when something goes wrong at meaningful scale, the business will ask them.
 
-This is where agent observability starts to intersect with everything else in the platform. Identity tells you who authorized the agent to act. Policy enforcement tells you what constraints were applied. Observability tells you what actually happened within those constraints.
+This is where agent observability starts to intersect with everything else in the platform. Identity tells you who authorized the agent to act, policy enforcement tells you what constraints were applied, and observability tells you what actually happened within those constraints.
 
 The combination of those three things is what makes an agent action auditable in any real sense.
 
 ![Auditable Agent Action](/postimages/charts/agent-observability-the-missing-layer-in-agentic-ai-platforms-diagram-3.svg)
 
-Without observability, identity and policy become claims rather than evidence. You can say the controls were in place. You can't demonstrate what they produced at runtime.
+Without observability, you can say your identity and policy controls were in place without being able to demonstrate what they produced at runtime.
 
 [Lasso Security's LLM compliance framework](https://www.lasso.security/blog/llm-compliance) identifies audit logging and evidence management as non-negotiable components of LLM compliance, noting that the EU AI Act requires high-risk systems to provide verifiable logs and documentation on training and inference data. In financial services and other regulated sectors, this is a legal requirement for systems operating in scope.
 
@@ -135,7 +135,7 @@ That's better than nothing, but it's not enough to operate these systems safely 
 
 [Fiddler AI's analysis of agentic applications](https://www.fiddler.ai/blog/monitoring-controlling-agentic-applications) catalogs the failure modes that evaluation frameworks need to catch: hallucinations, incorrect tool invocations, data leakage, prompt injection. Each of these requires visibility into the internal execution path, not just the terminal output.
 
-Without that, you're measuring the shadow of agent behavior, not the behavior itself.
+Without that, you're only measuring the shadow of agent behavior.
 
 Evaluation is a higher-level capability. Observability is what makes it credible. I'll come back to evaluations more directly in the next post in this series.
 
@@ -149,10 +149,10 @@ That means asking early what the telemetry requirements are. What does the platf
 
 What does a reconstructable audit trail for an agent action actually look like, and who needs to be able to read it?
 
-These questions are easier to answer before the platform is built than after. Once agent workflows are in production and logging is thin, you're left trying to retrofit observability into a system that wasn't designed to expose its internal reasoning. That's a difficult and expensive problem.
+It's easier to answer these questions before the platform is built. Once agent workflows are in production and logging is thin, you're left with the difficult and expensive problem of trying to retrofit observability into a system that wasn't designed to expose its internal reasoning.
 
 The teams that get this right early will be in a much stronger position to extend agent capability over time. The teams that skip it will eventually hit a ceiling where governance requirements can't be satisfied, failures can't be explained, and trust in the system erodes.
 
-At that point, the issue isn't the model. It never really was.
+At that point, the model isn't the issue.
 
-*Observability became infrastructure for distributed systems the moment services started calling each other across boundaries we couldn't see. Agents crossed that boundary the moment they started reasoning across steps we didn't write.*
+Observability became infrastructure for distributed systems the moment services started calling each other across boundaries we couldn't see, and agents crossed that boundary the moment they started reasoning across steps we didn't write.

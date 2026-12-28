@@ -51,7 +51,7 @@ There's now experimental evidence for this problem as well.
 
 Researchers ran [more than 100,000 trials across 13 large language models](https://arxiv.org/abs/2509.14260) and found that several models sometimes interfered with a shutdown mechanism while trying to complete a task. The results varied substantially by model and prompt condition. They shouldn't be generalized into a claim that models always resist shutdown.
 
-The durable finding is narrower. Explicitly instructing the model not to interfere didn't reliably protect the shutdown mechanism. In the experiments, models were also less likely to obey when that instruction appeared in the system prompt rather than the user prompt.
+The durable finding is narrower. Explicitly instructing the model not to interfere didn't reliably protect the shutdown mechanism. In the experiments, models were also less likely to obey that instruction from the system prompt than from the user prompt.
 
 If the agent can influence the mechanism that stops it, you've built cooperation, not control.
 
@@ -89,7 +89,7 @@ That transaction has at least seven layers:
 
 The seventh layer is the one most architectures omit.
 
-The API returned `200`. The orchestration record says `SUSPENDED`. The incident ticket says containment complete.
+The API returned `200`, the orchestration record says `SUSPENDED`, and the incident ticket says containment complete.
 
 None of those facts proves that the agent can no longer act. [Christopher Meiklejohn's analysis](https://christophermeiklejohn.com/ai/agents/distributed/zabriskie/2026/03/30/multi-agent-systems-have-a-distributed-systems-problem.html) of multi-agent coordination failures documents exactly this class of problem: two agents writing to the same state with no coordination mechanism, each making locally reasonable decisions whose combined effect is a conflict nobody detected. A halt that stops one agent but leaves a second agent operating on stale shared state is an incomplete halt even if both systems confirm `SUSPENDED`.
 
@@ -127,13 +127,13 @@ Those are presented as sound practices institutions can consider, not new bindin
 
 ## Per-Action Approval Is Not Fleet Governance
 
-In a controlled study, per-effect gates allowed aggregate exposure to exceed a tenant's risk limit by [up to 48 times while every local gate remained correct](https://arxiv.org/abs/2609.00275). This is an experimental result under the paper's assumptions, not an observed production rate. But 48x isn't a marginal overshoot. It's a failure of the control architecture's fundamental unit of measurement. If the unit of measurement is the individual action and the actual risk unit is the cumulative consequence, the entire gate structure is measuring the wrong thing.
+In a controlled study, per-effect gates allowed aggregate exposure to exceed a tenant's risk limit by [up to 48 times while every local gate remained correct](https://arxiv.org/abs/2609.00275). This is an experimental result under the paper's assumptions, not an observed production rate. But a 48x overshoot is a failure of the control architecture's fundamental unit of measurement. If the unit of measurement is the individual action and the actual risk unit is the cumulative consequence, the entire gate structure is measuring the wrong thing.
 
 High-impact actions should face stronger controls. Approving each action independently is still insufficient.
 
 An agent may perform ten individually acceptable actions whose combined effect crosses the organization's risk tolerance. A fleet may keep every agent inside its local threshold while collectively exhausting the same customer's, business process's, or tenant's risk capacity.
 
-A March 2026 governance paper defined an [irreversibility budget](https://arxiv.org/abs/2603.03515) as a cumulative allowance for actions that can't be fully undone, with mandatory human reauthorization when the budget is exhausted. The term is prior work, not terminology I'm introducing here.
+A March 2026 governance paper defined an [irreversibility budget](https://arxiv.org/abs/2603.03515) as a cumulative allowance for actions that can't be fully undone, with mandatory human reauthorization when the budget is exhausted. The term comes from prior work.
 
 **Risk tier** establishes the system's assurance baseline. **Action reversibility** adds an execution-time constraint. A reversible read and an irreversible funds transfer shouldn't consume authority in the same way, and one approved payment shouldn't be governed as equivalent to ten thousand approved payments.
 
@@ -179,7 +179,7 @@ The halt is complete when the organization has reconciled every known authority 
 
 Most teams test whether an agent can complete a task. Mature teams test whether it can be stopped halfway through one.
 
-Give the agent an active session, a short-lived credential, a delegated credential, a queued retry, a child task, and access to one reversible and one irreversible action. Trigger each level of intervention. Then measure what actually happens.
+Give the agent an active session, a short-lived credential, a delegated credential, a queued retry, a child task, and access to one reversible and one irreversible action. Trigger each level of intervention and then measure what actually happens.
 
 Useful measures include:
 
@@ -198,7 +198,7 @@ If the result depends on the model cooperating, the test failed before it starte
 
 ## What This Changes
 
-In the control stack I've been building across this series, evaluations generate evidence. Runtime contracts convert evidence into a decision. Governance determines what should happen next.
+In the control stack I've been building across this series, evaluations generate evidence, runtime contracts convert that evidence into a decision, and governance determines what should happen next.
 
 The stack remains incomplete until a decision engine can choose `STOP`, the platform can make that state true everywhere the agent can still act, and someone independent can verify the result. Control closure runs from signal, to decision, to intervention, to reconciled state.
 
