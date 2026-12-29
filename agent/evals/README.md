@@ -42,10 +42,10 @@ acting on the result means reordering `JUDGE_MODEL_ID` deliberately.
 
 ## The partition that matters
 
-183 cases across nine defect classes (`ai_pattern`, `voice`, `visual`, `citation`,
-`overclaim`, `metadata`, `rendering`, `content_loss`, `spelling`). 39 carry a signal the
+184 cases across nine defect classes (`ai_pattern`, `voice`, `visual`, `citation`,
+`overclaim`, `metadata`, `rendering`, `content_loss`, `spelling`). 40 carry a signal the
 deterministic gate (`agent/common/gate.py`) can see — a fenced body, an LLM preamble,
-`-ise` spellings, formula repeats, links or sections the fix added back — and all 39 pass.
+`-ise` spellings, formula repeats, links or sections the fix added back — and all 40 pass.
 The other 144 (for example a chart sourced to a PDF that lacks its numbers, charts drawn
 under the wrong title, a lost credibility hook, unexplained metrics, universal claims, a
 superseded model cited) need a model: claim-level source verification (L1) or the rubric

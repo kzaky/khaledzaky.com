@@ -1,0 +1,47 @@
+<svg class="kzc-6e5d943405" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 652" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif" role="img">
+<style>
+  svg.kzc-6e5d943405 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-6e5d943405 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-6e5d943405 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="652" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The agent fills in a form.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The clerk holds the stamp.</text>
+<text x="24" y="86" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">How the plan and review agents act without being able to write.</text>
+<line x1="24" y1="100" x2="456" y2="100" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="122" width="432" height="84" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<g transform="translate(62 168) scale(0.9)"><path d="M0 -30 V-22" stroke="var(--off)" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-15" y="-23" width="30" height="21" fill="var(--off)" rx="7"/><rect x="-17" y="1" width="34" height="22" fill="var(--off)" rx="7"/><circle cx="-6" cy="-13" r="3.2" fill="var(--bg)"/><circle cx="6" cy="-13" r="3.2" fill="var(--bg)"/></g>
+<text x="100" y="149" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Plan or review agent</text>
+<text x="100" y="169" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Runs the model. Token: read only.</text>
+<text x="100" y="187" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Reads text that other people wrote.</text>
+<path d="M240.0 210 V240" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M234.0 238 L240.0 246 L246.0 238" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256.0" y="232" text-anchor="start" fill="var(--c0)" font-size="12" font-weight="600">writes two files</text>
+<rect x="24.0" y="250" width="210.0" height="62" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<g transform="translate(52.0 281) scale(0.85)"><rect x="-13" y="-17" width="26" height="34" rx="4" fill="var(--bg)" stroke="var(--c0)" stroke-width="1.8"/><path d="M-7 -8 H7 M-7 -1 H7 M-7 6 H2" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="76.0" y="277" text-anchor="start" fill="var(--text)" font-size="13" font-weight="600">The comment</text>
+<text x="76.0" y="294" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">it wants posted</text>
+<rect x="246.0" y="250" width="210.0" height="62" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<g transform="translate(274.0 281) scale(0.85)"><rect x="-13" y="-17" width="26" height="34" rx="4" fill="var(--bg)" stroke="var(--c0)" stroke-width="1.8"/><path d="M-7 -8 H7 M-7 -1 H7 M-7 6 H2" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="298.0" y="277" text-anchor="start" fill="var(--text)" font-size="13" font-weight="600">A list of actions</text>
+<text x="298.0" y="294" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">labels to add or remove</text>
+<path d="M240.0 316 V336" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M234.0 334 L240.0 342 L246.0 334" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="346" width="432" height="84" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<g transform="translate(62 388) scale(1.1)"><rect x="-13" y="-17" width="26" height="34" rx="4" fill="var(--bg)" stroke="var(--off)" stroke-width="2"/><path d="M-7 -8 H7 M-7 -1 H3" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round"/><path d="M-6 8 L-2 12 L7 3" fill="none" stroke="var(--c0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="100" y="373" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The checker</text>
+<text x="100" y="393" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Runs no model. Holds the write token.</text>
+<text x="100" y="411" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Checks both files against an allowlist.</text>
+<path d="M129.0 434 V454" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M123.0 452 L129.0 460 L135.0 452" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351.0 434 V454" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M345.0 452 L351.0 460 L357.0 452" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24.0" y="464" width="210.0" height="76" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="38.0" y="490" text-anchor="start" fill="var(--text)" font-size="13" font-weight="600">All on the list</text>
+<text x="38.0" y="510" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">Posts the comment and</text>
+<text x="38.0" y="525" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">applies the labels.</text>
+<rect x="246.0" y="464" width="210.0" height="76" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="260.0" y="490" text-anchor="start" fill="var(--text)" font-size="13" font-weight="600">Anything off the list</text>
+<text x="260.0" y="510" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">Posts a fixed note and</text>
+<text x="260.0" y="525" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">flags the request for me.</text>
+<rect x="24" y="558" width="432" height="60" rx="6" fill="var(--tint)"/><rect x="24" y="558" width="4" height="60" fill="var(--c0)"/>
+<text x="44" y="584" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="600">All of it or none of it. A refusal carries a fixed</text>
+<text x="44" y="603" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="600">note I wrote.</text>
+<text x="456" y="638" text-anchor="end" fill="var(--sub)" font-size="11.5" font-weight="400">khaledzaky.com</text>
+</svg>

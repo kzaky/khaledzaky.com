@@ -2117,6 +2117,29 @@
       "note": "Description listed failure modes without saying what output validation is, the question people search for; replaced with the definition and the post's own example",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "ae75a9a",
+      "slug": "how-i-wired-my-software-factory",
+      "classes": [
+        "visual",
+        "rendering",
+        "metadata",
+        "overclaim",
+        "ai_pattern"
+      ],
+      "note": "Published with no figure, code blocks stripped of indentation, a Gmail redirect fragment after a link, three categories that have no page and an italic closer; six hand-drawn figures added, blocks restored, two absolutes narrowed, TL;DR first",
+      "expect": {
+        "before_finding_substr": [
+          "post with no figure",
+          "italic one-line closer"
+        ],
+        "after_finding_absent_substr": [
+          "post with no figure",
+          "italic one-line closer"
+        ]
+      },
+      "gate_detectable": true
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."

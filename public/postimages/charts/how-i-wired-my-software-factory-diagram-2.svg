@@ -1,0 +1,55 @@
+<svg class="kzc-53aaa4546a" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 607" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif" role="img">
+<style>
+  svg.kzc-53aaa4546a { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-53aaa4546a { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-53aaa4546a { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="607" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">What starts what.</text>
+<text x="24" y="59" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">Left: what happened on GitHub. Right: the job it starts.</text>
+<line x1="24" y1="73" x2="456" y2="73" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="95" width="196" height="58" rx="6" fill="var(--tint)"/><rect x="24" y="95" width="4" height="58" fill="var(--c0)"/>
+<text x="40" y="119" text-anchor="start" fill="var(--text)" font-size="12.5" font-weight="600">A person files the form</text>
+<text x="40" y="136" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">its label: needs-spec</text>
+<path d="M228 124.0 H246" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M244 118.0 L252 124.0 L244 130.0" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="260" y="95" width="196" height="58" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="274" y="120" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Plan</text>
+<text x="274" y="138" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">agent, read-only</text>
+<rect x="24" y="163" width="196" height="58" rx="6" fill="var(--tint)"/><rect x="24" y="163" width="4" height="58" fill="var(--c0)"/>
+<text x="40" y="187" text-anchor="start" fill="var(--text)" font-size="12.5" font-weight="600">A person replies “go”</text>
+<text x="40" y="204" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">a comment from a person</text>
+<path d="M228 192.0 H246" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M244 186.0 L252 192.0 L244 198.0" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="260" y="163" width="196" height="58" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="274" y="188" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Build</text>
+<text x="274" y="206" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">agent, own branch</text>
+<rect x="24" y="231" width="196" height="58" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="38" y="265" text-anchor="start" fill="var(--text)" font-size="12.5" font-weight="600">Build opens a pull request</text>
+<path d="M228 260.0 H246" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M244 254.0 L252 260.0 L244 266.0" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="260" y="231" width="196" height="58" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="274" y="256" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Tests</text>
+<text x="274" y="274" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">no model</text>
+<rect x="24" y="299" width="196" height="58" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="38" y="323" text-anchor="start" fill="var(--text)" font-size="12.5" font-weight="600">Tests finish</text>
+<text x="38" y="340" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">runs main's copy of the job</text>
+<path d="M228 328.0 H246" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M244 322.0 L252 328.0 L244 334.0" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="260" y="299" width="196" height="58" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="274" y="324" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Review</text>
+<text x="274" y="342" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">agent, read-only</text>
+<rect x="24" y="367" width="196" height="58" rx="6" fill="var(--tint)"/><rect x="24" y="367" width="4" height="58" fill="var(--c0)"/>
+<text x="40" y="391" text-anchor="start" fill="var(--text)" font-size="12.5" font-weight="600">A merge</text>
+<text x="40" y="408" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">mine for anything risky</text>
+<path d="M228 396.0 H246" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M244 390.0 L252 396.0 L244 402.0" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="260" y="367" width="196" height="58" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="274" y="392" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Deploy</text>
+<text x="274" y="410" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">one at a time</text>
+<rect x="24" y="435" width="196" height="58" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="38" y="469" text-anchor="start" fill="var(--text)" font-size="12.5" font-weight="600">Deploy finishes</text>
+<path d="M228 464.0 H246" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M244 458.0 L252 464.0 L244 470.0" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="260" y="435" width="196" height="58" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="274" y="460" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Live check</text>
+<text x="274" y="478" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">writes to the request</text>
+<rect x="24" y="513" width="432" height="60" rx="6" fill="var(--tint)"/><rect x="24" y="513" width="4" height="60" fill="var(--c0)"/>
+<text x="44" y="539" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="600">A job's own token can't start the next job. Every</text>
+<text x="44" y="558" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="600">hop is a person or a finished workflow.</text>
+<text x="456" y="593" text-anchor="end" fill="var(--sub)" font-size="11.5" font-weight="400">khaledzaky.com</text>
+</svg>
