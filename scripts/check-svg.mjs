@@ -113,9 +113,11 @@ function serve(root) {
   const server = createServer((req, res) => {
     // Serve only files under root: a request path with ../ must not reach the rest of the disk.
     const base = resolve(root);
-    let p;
-    try { p = resolve(base, '.' + decodeURIComponent(req.url.split('?')[0])); } catch { res.writeHead(400); return res.end(); }
-    if (p !== base && !p.startsWith(base + sep)) { res.writeHead(403); return res.end(); }
+    let rel;
+    try { rel = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400); return res.end(); }
+    let p = resolve(base, '.' + rel);
+    if (p === base) p = join(base, 'index.html');
+    if (!p.startsWith(base + sep)) { res.writeHead(403); return res.end(); }
     if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
     if (!existsSync(p)) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'content-type': types[extname(p)] || 'application/octet-stream' });
