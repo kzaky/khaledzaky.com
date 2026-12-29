@@ -344,6 +344,30 @@ class TestFetchGuard:
             assert research.fetch_full_article("http://127.0.0.1/") == ""
             assert verify._fetch_page_meta("http://10.0.0.1/")[0] is False
 
+    def test_script_and_style_bodies_are_dropped_even_with_a_loose_end_tag(self):
+        # Browsers accept "</script >" and "</style\n>" as end tags. The old patterns did
+        # not, so the script body reached the model as if it were page text.
+        research, verify = _load("research"), _load("verify")
+        page = (b"<html><head><title>T</title><style>.x{color:red}</style\n></head><body>"
+                b"<script>var planted = 1;</script ><p>Visible words.</p>"
+                b"<SCRIPT type='x'>second()</SCRIPT\tfoo></body></html>")
+
+        class _Resp:
+            headers = {"Content-Type": "text/html"}
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def getcode(self): return 200
+            def read(self, n=-1): return page
+
+        with patch.object(research, "safe_urlopen", return_value=_Resp()):
+            text = research.fetch_full_article("https://example.com/a")
+        with patch.object(verify, "safe_urlopen", return_value=_Resp()):
+            ok, _status, _title, excerpt, _date = verify._fetch_page_meta("https://example.com/a")
+        assert ok
+        for got in (text, excerpt):
+            assert "Visible words." in got
+            assert "planted" not in got and "second()" not in got and "color:red" not in got
+
     def test_no_fetcher_sends_the_old_bot_user_agent(self):
         for d in ("research", "verify"):
             assert "BlogAgent/1.0" not in (AGENT_DIR / d / "index.py").read_text()

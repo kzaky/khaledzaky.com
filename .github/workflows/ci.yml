@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [master]
 
+# Every job only reads the repository; nothing here pushes, comments or releases.
+permissions:
+  contents: read
+
 jobs:
   build:
     # Pinned: ubuntu-latest moved to 26.04, where the pinned Playwright (1.56.1) cannot

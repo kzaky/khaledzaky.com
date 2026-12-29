@@ -34,7 +34,7 @@
  */
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { join, extname } from 'node:path';
+import { join, extname, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 
 // CHECK_SVG_DIR points the figure pass at another folder (e.g. freshly rendered charts).
@@ -111,7 +111,11 @@ function serve(root) {
   const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
     '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.xml': 'application/xml' };
   const server = createServer((req, res) => {
-    let p = join(root, decodeURIComponent(req.url.split('?')[0]));
+    // Serve only files under root: a request path with ../ must not reach the rest of the disk.
+    const base = resolve(root);
+    let p;
+    try { p = resolve(base, '.' + decodeURIComponent(req.url.split('?')[0])); } catch { res.writeHead(400); return res.end(); }
+    if (p !== base && !p.startsWith(base + sep)) { res.writeHead(403); return res.end(); }
     if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
     if (!existsSync(p)) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'content-type': types[extname(p)] || 'application/octet-stream' });
