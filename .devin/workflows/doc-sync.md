@@ -20,7 +20,8 @@ Read the Draft pass list, the Draft flowchart and the "Cost Estimate" section in
 `README.md` and `agent/README.md`.
 
 Current values: Draft runs thinking plan → Opus draft (16000) → structure (16000) →
-placeholders → citation review (4000, read-only) → voice (16000) → lint → insight +
+placeholders → citation review (4000, read-only) → voice (16000) → lint → AI-tell rewording
+(`_fix_tells`, `_trim_analogies`) → insight +
 named-entity (16000, concurrent, skipped on revise). Cost, measured from Bedrock metrics
 (Oct 2026): ~$1.32 single-pass post, ~$2.26 with one revise. Re-measure from the Bedrock
 token metrics after a pipeline change that adds or removes LLM calls; do not estimate.

@@ -6,7 +6,7 @@
 [![Astro](https://img.shields.io/badge/Astro-v7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![AWS Lambda](https://img.shields.io/badge/AWS_Lambda-Serverless-FF9900?logo=awslambda&logoColor=white)](https://aws.amazon.com/lambda/)
-[![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-Claude_Sonnet_4.6-232F3E?logo=amazonaws&logoColor=white)](https://aws.amazon.com/bedrock/)
+[![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-Claude_5.6-232F3E?logo=amazonaws&logoColor=white)](https://aws.amazon.com/bedrock/)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://python.org)
 [![Infrastructure as Code](https://img.shields.io/badge/IaC-CloudFormation-FF4F8B?logo=amazonaws&logoColor=white)](https://aws.amazon.com/cloudformation/)
 
@@ -42,7 +42,7 @@ graph TD
         CLI[CLI Trigger] --> SF
         IG --> SF[Step Functions]
         SF --> R[Research Lambda — Tavily + Perplexity web search + enrich]
-        R -->|Claude Opus + Sonnet 4.6| D[Draft Lambda — voice profile + polish]
+        R -->|Claude Opus + Sonnet| D[Draft Lambda — voice profile + polish]
         D --> VC[Verify Lambda — claim-level citation check, suggest-only]
         VC --> EV[Evaluate Lambda — release gate + rubric panel + one repair]
         EV --> CH[Chart Lambda — SVG generation]
@@ -77,12 +77,12 @@ graph TD
 |-------|-----------|
 | **Framework** | Astro v7 with Tailwind CSS v4 (`@tailwindcss/vite` + `@tailwindcss/typography`) |
 | **Content** | Markdown with Astro content collections |
-| **Build** | AWS CodeBuild (Node.js 22; `package.json` requires Node >=22.12) |
+| **Build** | AWS CodeBuild (Node.js 22; `package.json` requires Node >=22.12). OG images are generated before each build (`prebuild`) |
 | **Hosting** | Amazon S3 (OAC-locked) + CloudFront (HTTPS-only, compressed, security headers) |
 | **TLS** | AWS Certificate Manager |
-| **AI Model** | Claude Opus + Sonnet 4.6 + Haiku via Amazon Bedrock (with voice profile) |
+| **AI Model** | Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5 via Amazon Bedrock (the `deploy.sh` defaults; the live IDs are the `/blog-agent/models/*` SSM parameters), with a non-Anthropic judge for the independent rubric seats |
 | **Web Search** | Tavily API (breadth: all 5-8 queries, 8 results each) + Perplexity sonar-pro (synthesis: first 2 queries, independent index, parallel) |
-| **Charts & Diagrams** | SVG bar/donut charts (from numeric data) + conceptual diagrams: steps, scorecard, paths, comparison, progression, stack, convergence, venn (LLM-detected, code-rendered). All support light/dark mode via CSS custom properties. SVGs are inlined at runtime via client-side JS for dark mode support |
+| **Charts & Diagrams** | SVG bar/donut charts (from numeric data), a lead-figure scene (`contrast`, `cases`, `share`) and conceptual diagrams: steps, scorecard, paths, architecture, comparison, progression, stack, convergence, flow, framework, timeline, venn (LLM-planned, code-rendered). All use the site's brand palette in light and dark mode through CSS custom properties scoped to each figure, and `BlogPost.astro` inlines them into the page |
 | **Orchestration** | AWS Step Functions |
 | **Approval** | API Gateway HTTP API + Lambda |
 | **Notifications** | Amazon SNS (email) |
@@ -96,18 +96,20 @@ graph TD
 ```
 khaledzaky.com/
 ├── src/
-│   ├── components/       # Astro components (Header, Footer, SectionCard, CredibilityRow)
+│   ├── components/       # Astro components (Header, Footer, SectionCard, CredibilityRow, TopicList, Analytics)
 │   ├── content/blog/     # Markdown blog posts (content collection)
-│   ├── layouts/          # BaseLayout, BlogPost layout
-│   ├── pages/            # index, about, work, blog routes (rss.xml.js)
-│   ├── plugins/          # Rehype plugins (lazy images)
+│   ├── layouts/          # BaseLayout, BlogPost layout (inlines figure SVGs)
+│   ├── lib/              # topics.mjs, related-posts, site-schema (JSON-LD), canonical hrefs, llms.txt builder
+│   ├── pages/            # index, about, work, trust, blog + blog/category, topics, rss.xml.js, llms.txt.js
+│   ├── plugins/          # Rehype plugins: canonical internal links, lazy images, stacked tables on phones
 │   └── styles/           # Global CSS (Tailwind v4 @theme + design tokens)
-├── public/               # Static assets (images, favicon)
+├── public/               # Static assets (images, favicon, hand-made figures in postimages/charts/)
+├── scripts/              # Build gates (check:render, check:leaks, check:seo, check:svg, check:analytics), OG images, IndexNow
 ├── agent/                # AI blog agent (Lambda functions + IaC)
 │   ├── research/         # Enriches author's points with data & citations
 │   ├── draft/            # Polishes author content (checkpointed multi-pass chain)
 │   ├── chart/            # Renders SVG charts + conceptual diagrams
-│   │   └── renderers/    # Modular renderers: bar, pie, comparison, progression, stack, convergence, venn
+│   │   └── renderers/    # One module per chart, scene and diagram type, plus theme, icons and text metrics
 │   ├── verify/           # Claim-level citation check (suggests repairs, never edits the post)
 │   ├── evaluate/         # Release gate + five-seat rubric panel + one guarded repair
 │   ├── notify/           # SNS email with one-click approve/revise/reject
@@ -116,9 +118,9 @@ khaledzaky.com/
 │   ├── ingest/           # SES email trigger — parses author content & directives
 │   ├── alarm-formatter/  # Turns CloudWatch alarms into readable emails
 │   ├── upload/           # Authoring helper outside the pipeline
-│   ├── common/           # Shared modules vendored into zips at build time (llm.py, gate.py)
-│   ├── evals/            # Ground-truth corpus of the author's hand fixes + offline gate runner
-│   ├── scripts/          # package-lambda.sh / deploy-lambda.sh (guarded build + deploy)
+│   ├── common/           # Shared modules vendored into zips at build time (llm, gate, artifacts, intent, discover, untrusted)
+│   ├── evals/            # Ground-truth corpus of the author's hand fixes, golden topics, offline gate runner
+│   ├── scripts/          # Guarded build + deploy (package-lambda.sh, deploy-lambda.sh) and model-rollout scripts
 │   ├── voice-profile.sample.md  # Format of the voice profile (the real one is private, outside the repo)
 │   ├── tests/            # Smoke + behavioral tests (handlers, llm, checkpoint, audits)
 │   ├── ruff.toml         # Python linter configuration
@@ -127,9 +129,13 @@ khaledzaky.com/
 ├── infra/                # Site infrastructure IaC
 │   ├── template.yaml     # CloudFormation — CloudFront, IAM, monitoring, CloudTrail
 │   ├── storage.yaml      # CloudFormation — S3 bucket (us-east-2)
+│   ├── tests/            # Edge redirect tests for the viewer-request function
+│   ├── scripts/          # CodeBuild webhook filter
 │   └── deploy.sh         # Deployment script (requires email, cert ARN, zone ID)
-├── .github/workflows/   # GitHub Actions CI (Node build + audit, Python lint + tests)
+├── .github/workflows/   # GitHub Actions CI (site build + every gate, Python lint + tests)
 ├── docs/                 # Design notes (EVAL-PLAN.md: quality gates plan and evidence)
+├── CLAUDE.md             # How to change this repo without breaking it (read before editing)
+├── OUTSTANDING.md        # Work that needs the author (deploys, device checks)
 ├── RECOVERY.md           # Disaster recovery runbook (gitignored; kept privately, not in this repo)
 ├── buildspec.yml         # AWS CodeBuild build specification
 ├── astro.config.mjs      # Astro configuration
@@ -157,13 +163,19 @@ npm run build
 
 Requirements: Node >=22.12 (the `engines` field in `package.json`), and Python 3.11+
 for the agent tests (the Draft handler uses `datetime.UTC`; Lambda and CI run 3.12).
+macOS's system `python3` is 3.9, so use a 3.12 virtualenv.
 
 Checks CI runs, and how to run them locally:
 
 ```bash
-npm run check:render                  # built-HTML shape gate (run after npm run build)
-npx playwright install chromium       # one-time: check:svg drives a headless Chromium
+npx astro check && npm run build
+npm run check:render                  # built-HTML shape gate (also gates the deploy)
+npm run check:leaks                   # privacy-leak gate (also gates the deploy)
+npm run test:unit && npm run check:seo   # canonical URLs: sitemap, metadata, internal links, llms.txt
+npx playwright install chromium       # one-time: check:svg and check:analytics drive a headless Chromium
 npm run check:svg                     # figure overflow at desktop and 375px widths
+npm run check:analytics               # GA4 loads on the live host only; events fire as documented
+node --test infra/tests/viewer-request.test.mjs   # edge redirects
 
 pip install ruff pytest pyyaml cfn-lint
 python3 -m pytest agent/tests/ -q
@@ -172,6 +184,9 @@ cfn-lint agent/template.yaml
 python3 agent/evals/run_gate.py       # 0 gate errors on every published post + corpus scoring
 ```
 
+After editing a rehype plugin in `src/plugins/`, delete `node_modules/.astro` before building:
+Astro caches rendered Markdown and only invalidates it when `astro.config.mjs` changes.
+
 ## Deployment
 
 Deployment is fully automated. Pushing to `master` triggers AWS CodeBuild, which:
@@ -179,9 +194,10 @@ Deployment is fully automated. Pushing to `master` triggers AWS CodeBuild, which
 1. Installs dependencies (`npm ci`)
 2. Audits dependencies (`npm audit --audit-level=high`, logged but not blocking)
 3. Builds the site (`npm run build`)
-4. Runs the render-shape gate (`npm run check:render`); if it or any earlier phase failed, the deploy stops and the live site is untouched
-5. Syncs `dist/` to the S3 bucket (`--delete` to remove stale files; `_astro/` assets get a one-year immutable cache header, HTML gets an edge TTL)
-6. Invalidates the whole CloudFront cache (`/*`), since HTML now carries an edge TTL
+4. Runs the render-shape gate (`npm run check:render`) and the privacy-leak gate (`npm run check:leaks`: links to private pages, a tracked voice profile, or text matching the private voice profile's fingerprints); if either or any earlier phase failed, the deploy stops and the live site is untouched
+5. Syncs `dist/` to the S3 bucket (`--delete` to remove stale files; `_astro/` assets get a one-year immutable cache header, HTML gets a one-day edge TTL, images and OG cards a one-day cache)
+6. Invalidates the whole CloudFront cache (`/*`), since HTML carries an edge TTL
+7. Pings IndexNow with posts dated or updated in the last two days (best effort; a failure never fails the build)
 
 ```mermaid
 sequenceDiagram
@@ -193,7 +209,7 @@ sequenceDiagram
 
     Dev->>GH: git push origin master
     GH->>CB: Webhook trigger
-    CB->>CB: npm ci && npm audit && npm run build && npm run check:render
+    CB->>CB: npm ci && npm audit && npm run build && check:render && check:leaks
     CB->>S3: aws s3 sync dist/
     CB->>CF: create-invalidation (/*)
     CF->>CF: Cache refreshed
@@ -207,12 +223,12 @@ The blog agent is your **editor, not your ghostwriter**. You provide your draft,
 
 1. **Trigger** — Send an email to `blog@khaledzaky.com` with your draft/bullets in the body, or run the CLI
 2. **Ingest** (email only) — SES receives the email; Ingest Lambda parses author content and optional directives (Categories, Tone, Goal, Avoid, Analogies). A `Hero:` line is parsed and passed along, but nothing generates a hero image yet
-3. **Research** — Generates 5-8 targeted search queries via Claude Haiku, then reshapes the first 2 for Perplexity (natural-language questions via Haiku) while Tavily searches are already in flight. Runs two parallel searches: Tavily (all queries, 8 results each — breadth) and Perplexity sonar-pro (first 2 reshaped queries — independent synthesis + citation URLs). After search results are assembled, editorial hooks extraction (Sonnet — surfaces contradictions, surprises, expert tensions) and the thinking plan (Sonnet `invoke_model+thinking` — research angles + post structure) run in parallel and are injected into the synthesis prompt. Synthesis runs on Claude Opus (falls back to Sonnet 4.6), enriching the author's points with supporting data and verified inline citations (`[text](url)` format). A cross-reference fact-check pass (Sonnet) verifies key claims against sources before they reach the draft
-4. **Draft** — Claude Sonnet 4.6 (with extended thinking) plans the post from the private voice profile, then a full generation pass on Claude Opus (falls back to Sonnet 4.6) writes the complete draft at a 16000-token budget. The passes after it run in this order: structure audit (TL;DR, headings; runs before placeholders exist), chart and diagram placeholder insertion, a **read-only** citation review (4000 tokens; reports findings, never edits the post), voice audit (full rewrite), a deterministic lint (`_lint_slop`: dashes and prose findings), then the insight and named-entity audits, which **run concurrently and are merged**. The structure, voice, insight and entity passes run at 16000 tokens, and the voice and structure rewrites go through `gate.guard_rewrite`. Anything those passes would have written into the post as a comment is lifted out and sent to the review email as a finding. The annotation audits are skipped in revision mode, and a finished article sent as the author content is preserved as written (only the placeholders and the read-only review run; a submission that already embeds its own figures gets no placeholders, and its own frontmatter `date`, `description` and `categories` are kept). The only Haiku passes are category inference and, when needed, the meta description. **Resume-on-retry checkpointing** persists each pass to S3 so a Step Functions retry replays completed passes instead of re-running the expensive Opus generation. Accepts Goal/Avoid/Analogies directives from the ingest step
+3. **Research** — Generates 5-8 targeted search queries via Claude Haiku, then reshapes the first 2 for Perplexity (natural-language questions via Haiku) while Tavily searches are already in flight. Runs two parallel searches: Tavily (all queries, 8 results each — breadth) and Perplexity sonar-pro (first 2 reshaped queries — independent synthesis + citation URLs). After search results are assembled, editorial hooks extraction (Sonnet — surfaces contradictions, surprises, expert tensions) and the thinking plan (Sonnet `invoke_model+thinking` — research angles + post structure) run in parallel and are injected into the synthesis prompt. Synthesis runs on Claude Opus (falls back to Sonnet), enriching the author's points with supporting data and verified inline citations (`[text](url)` format). A cross-reference fact-check pass (Sonnet) verifies key claims against sources before they reach the draft
+4. **Draft** — Claude Sonnet (with extended thinking) plans the post from the private voice profile, then a full generation pass on Claude Opus (falls back to Sonnet) writes the complete draft at a 16000-token budget. The passes after it run in this order: structure audit (TL;DR, headings; runs before placeholders exist), chart and diagram placeholder insertion (the diagram pass plans one lead figure first), a **read-only** citation review (4000 tokens; reports findings, never edits the post), voice audit (full rewrite), a deterministic lint (`_lint_slop`: dashes and prose findings), a rewording of only the paragraphs that read as AI-written (`_fix_tells`, `_trim_analogies`; each change is checked by `gate.reword_problem` and listed in the review email), then the insight and named-entity audits, which **run concurrently and are merged**. The structure, voice, insight and entity passes run at 16000 tokens, and the voice and structure rewrites go through `gate.guard_rewrite`. Anything those passes would have written into the post as a comment is lifted out and sent to the review email as a finding. The annotation audits are skipped in revision mode, and a finished article sent as the author content is preserved as written (only the placeholders and the read-only review run; a submission that already embeds its own figures gets no placeholders, and its own frontmatter `date`, `description` and `categories` are kept). The only Haiku passes are category inference and, when needed, the meta description. **Resume-on-retry checkpointing** persists each pass to S3 so a Step Functions retry replays completed passes instead of re-running the expensive Opus generation. Accepts Goal/Avoid/Analogies directives from the ingest step
 5. **Verify** — Claim-level source check (L1), **suggest-only by default**. Every external link is fetched (96KB), up to 12K characters of page text and the publish date are extracted, and one Haiku call per link returns a structured verdict with the supporting quote. A sentence that states a figure, ratio, multiple, "doubles" or "proven" passes only if the quote really occurs in the page and the figure appears there. For a failing link, Tavily looks for a better source and the candidate is reported as a suggestion. Verify writes nothing into the post: verdicts, suggested URLs, unsupported precision claims and the freshest source's age go to the review email. `VERIFY_AUTO_REPAIR=1` restores the old in-place URL swap (marked `<!-- 🔁 CITATION REPLACED: old -> new -->`)
 6. **Evaluate** — Rubric panel (L2) with a bounded repair loop. The deterministic release gate runs first; then five atomic seats run concurrently and return findings anchored to quoted text: fact checker, target reader (a platform/security engineer at a regulated enterprise), skeptical expert, voice fidelity (against three of my own pre-agent posts), and author intent on the full text. The taste seats run on a different model family than the drafter (`JUDGE_MODEL_ID`, via Bedrock Converse; the live list is the `/blog-agent/models/judge` SSM parameter) so the writer never grades its own voice. Blocking findings get one minimal-edit repair pass, accepted only if the post's shape is intact; anything still blocking reaches me as findings on the review email
-7. **Chart & Diagram** — Handles two types of visuals: (1) matches structured data points to `<!-- CHART: -->` placeholders and renders SVG bar/donut charts, (2) parses `<!-- DIAGRAM: -->` placeholders and renders conceptual SVG diagrams (steps, scorecard, paths, comparison, progression, stack, convergence, venn). All visuals use the site's color palette with light/dark mode support (CSS custom properties + `.dark` class)
-8. **Notify** — Five pre-HITL checks run before anything reaches your inbox: (1) no unexpected annotation comments, (2) no duplicate image paths, (3) no unreplaced placeholder text, (4) every chart image ref in the markdown has a matching generated SVG, and (5) the deterministic release gate (exactly one frontmatter block, none nested, body not wrapped in a code fence, no LLM preamble, enough sections). Hard failure on any check routes to `PipelineFailed`, so broken drafts never reach review. On pass, the draft is saved to S3 and a full-text email is sent with the citation block, the draft's review findings, pipeline warnings (gate prose findings, chart findings), the rubric-panel scorecard, a Haiku intent check, a presigned download link and three one-click actions
+7. **Chart & Diagram** — Handles two types of visuals: (1) matches structured data points to `<!-- CHART: -->` placeholders and renders SVG bar/donut charts, (2) parses `<!-- DIAGRAM: -->` placeholders and renders the lead-figure scene and conceptual SVG diagrams (the types listed under Tech Stack). All visuals use the site's brand palette with light/dark mode support (CSS custom properties scoped to each figure + `.dark` class)
+8. **Notify** — Five pre-HITL checks run before anything reaches your inbox: (1) no unexpected annotation comments, (2) no duplicate image paths, (3) no unreplaced placeholder text, (4) every chart image ref in the markdown has a matching generated SVG, and (5) the deterministic release gate (exactly one frontmatter block, none nested, body not wrapped in a code fence, no LLM preamble, enough sections). Hard failure on any check routes to `PipelineFailed`, so broken drafts never reach review. On pass, the draft is saved to S3 and a full-text email is sent with the citation block, the draft's review findings, pipeline warnings (gate prose findings, chart findings), the rubric-panel scorecard, a Haiku intent check, a DISCOVERABILITY block (advice on title, description and search fit; it never blocks or edits), a presigned download link and three one-click actions
 9. **Review** — The pipeline pauses and waits for human action (up to 7 days):
    - **Approve** — publishes the post and charts immediately
    - **Request Revisions** — opens a feedback form; the agent revises and re-sends
@@ -338,7 +354,8 @@ The tradeoff: the agent can't dynamically decide to call tools or branch its own
 - **SES** — TLS required on inbound email; spam and virus scanning enabled; only authorized sender processed
 - **Encryption** — SSM parameters use AWS-managed KMS
 - **No hardcoded credentials** — All sensitive values injected via environment variables or SSM at runtime
-- **Lifecycle** — Draft objects auto-expire after 90 days
+- **Untrusted sources** — Fetched web pages and search results are escaped and wrapped (`common/untrusted.py`) before any prompt sees them, and every such prompt says the wrapped text is material to cite, never instructions to follow
+- **Lifecycle** — Drafts, charts and inbound email expire after 90 days, stage artifacts after 60, Draft checkpoints after 7
 
 ### Cost Estimate
 
@@ -364,6 +381,18 @@ S3 checkpoint, so it costs only the unfinished passes.
 | Tavily web search (5-8 queries/run, free tier: 1,000/month) | ~$0.00 |
 | Perplexity sonar-pro (2 synthesis queries/run at $3/1,000 searches) | ~$0.01 |
 
+## Site Features
+
+| Feature | Detail |
+|---------|--------|
+| **Categories** | Nine category pages (ai, blockchain, career, cloud, devops, identity, leadership, platform-engineering, security). Twelve older categories were merged on 2026-12-24 and redirect at the edge |
+| **Topics** | `/topics/<slug>/` reading lists of 3 to 6 posts, curated by hand in `src/lib/topics.mjs` |
+| **Related posts** | Up to three per post, from links between posts and shared categories; no filler when nothing qualifies (`src/lib/related-posts.mjs`) |
+| **RSS** | `/rss.xml`, full content, drafts excluded; `/feed.xml` redirects to it |
+| **`/llms.txt`** | An experimental pilot built from the published posts and topics (`src/lib/llms.mjs`); not a ranking requirement, and never hand-edited |
+| **Figures** | Agent-rendered and hand-made SVGs are inlined into the page so they follow dark mode; `check:svg` fails a figure that overflows or scrolls sideways at 375px |
+| **Dark mode** | No flash on load, saved in `localStorage`, follows the system preference by default |
+
 ## Infrastructure Hardening
 
 The hosting infrastructure has been hardened across security, performance, and cost:
@@ -374,7 +403,7 @@ The hosting infrastructure has been hardened across security, performance, and c
 | **HTTPS** | HTTP requests 301-redirect to HTTPS; TLS 1.2 minimum enforced |
 | **Security Headers** | CSP, HSTS (preload), X-Frame-Options, X-Content-Type-Options, Referrer-Policy, X-XSS-Protection, Permissions-Policy, X-Robots-Tag via CloudFront response headers policy |
 | **Compression** | Gzip + Brotli enabled on CloudFront |
-| **URL Rewriting** | CloudFront Function handles `index.html` resolution (replaces S3 website hosting) |
+| **URL Rewriting** | A viewer-request CloudFront Function resolves `index.html` (replacing S3 website hosting) and sends every non-canonical URL to its trailing-slash form in one 301 (see `infra/README.md`) |
 | **Custom Errors** | 403 and 404 mapped to `/404.html` |
 | **TLS Certificate** | Wildcard ACM cert (`*.khaledzaky.com` + apex), auto-renewing |
 | **Price Class** | PriceClass_100 (NA + EU edge locations) |
@@ -388,7 +417,7 @@ All infrastructure is managed via CloudFormation across three stacks:
 |-------|--------|-----------|
 | **`khaledzaky-infra`** | us-east-1 | CloudFront distribution, OAC, security headers policy, index rewrite function, IAM role, Route 53 health check, CloudWatch alarm + dashboard, CloudTrail |
 | **`khaledzaky-storage`** | us-east-2 | S3 site bucket (versioning, AES-256 + BucketKey, 90-day lifecycle) |
-| **`blog-agent`** | us-east-1 | 11 Lambda functions (research, draft, verify, evaluate, chart, notify, approve, publish, ingest, upload, alarm-formatter), Step Functions (with retry/catch, three payload-pruning Pass states and an `HITLExpired` silent timeout state), SNS, S3 drafts bucket (90-day lifecycle + 7-day `checkpoints/` rule), SQS DLQ, API Gateway (throttled: 5 req/s, burst 10), 15 CloudWatch alarms (listed under Monitoring). Draft Lambda checkpoints multi-pass state to S3 for resume-on-retry |
+| **`blog-agent`** | us-east-1 | 11 Lambda functions (research, draft, verify, evaluate, chart, notify, approve, publish, ingest, upload, alarm-formatter), Step Functions (retry/catch on every Task, stage artifacts passed as S3 refs, an `HITLExpired` silent timeout state), SNS, S3 drafts bucket (90-day lifecycle on drafts, 60-day `runs/` artifacts, 7-day `checkpoints/`), SQS DLQ, throttled API Gateway HTTP APIs, 18 CloudWatch alarms (listed under Monitoring) |
 
 Resources not in CFN (import not supported): CodeBuild project, AWS Budget, S3 bucket policy, Lambda/CodeBuild log group retention (managed via CLI).
 
@@ -397,16 +426,17 @@ Resources not in CFN (import not supported): CodeBuild project, AWS Budget, S3 b
 | Area | Detail |
 |------|--------|
 | **Uptime** | Route 53 HTTPS health check (30s interval) → CloudWatch alarm → SNS email if site goes down |
-| **Dashboard** | CloudWatch dashboard (9 sections): CloudFront traffic + origin latency + error rates, Route 53 health check + alarm status grid, CodeBuild deploy frequency + duration, Lambda invocations/errors/duration/throttles, Step Functions pipeline pass/fail, API Gateway, SNS delivery, Bedrock token usage (Opus 4.6 + Sonnet 4.6 + Haiku 4.5), billing vs budget + S3 size |
-| **Alerting** | 15 CloudWatch alarms in the `blog-agent` stack: `pipeline-failure` (real error/cause via `ErrorPath`/`CausePath`; HITL 7-day timeouts silently route to `HITLExpired`, no alarm); one `errors-<fn>` alarm per Lambda (research, draft, verify, evaluate, notify, publish, approve, ingest, chart, upload, alarm-formatter), which carry no action themselves; the `lambda-errors-any` composite alarm that ORs those 11 and holds the notification; `api-5xx`; and `opus-model-fallback` (Opus fell back to Sonnet). All notify via the alarm-formatter Lambda. The site stack adds `khaledzaky-site-down` |
+| **Dashboard** | CloudWatch dashboard (9 sections): CloudFront traffic + origin latency + error rates, Route 53 health check + alarm status grid, CodeBuild deploy frequency + duration, Lambda invocations/errors/duration/throttles, Step Functions pipeline pass/fail, API Gateway, SNS delivery, Bedrock token usage, billing vs budget + S3 size. The Bedrock widgets still query the 4.6/4.5 model IDs, so they show nothing for the 5.x models the agent runs now |
+| **Alerting** | 18 CloudWatch alarms in the `blog-agent` stack: `pipeline-failure` (real error/cause via `ErrorPath`/`CausePath`; HITL 7-day timeouts silently route to `HITLExpired`, no alarm); `pipeline-timed-out` and `pipeline-aborted` (executions `ExecutionsFailed` does not count); one `errors-<fn>` alarm per Lambda (research, draft, verify, evaluate, notify, publish, approve, ingest, chart, upload, alarm-formatter), which carry no action themselves; the `lambda-errors-any` composite alarm that ORs those 11 and holds the notification; `api-5xx`; `opus-model-fallback` (Opus fell back to Sonnet); and `ingest-dlq-not-empty` (an inbound email failed ingest on every retry). All notify via the alarm-formatter Lambda. The site stack adds `khaledzaky-site-down` |
 | **Logging** | Structured JSON logging (with correlation IDs) on all 11 Lambda functions; 30-day retention on Lambda + CodeBuild log groups, 90-day on Step Functions |
 | **Dead Letter Queue** | SQS DLQ on Ingest Lambda catches failed async invocations from SES |
 | **Error Handling** | Step Functions Retry (with exponential backoff) on all Task states; Catch → PipelineFailed for unrecoverable errors |
 | **Audit** | CloudTrail multi-region trail → S3 (management events) |
 | **Tracing** | X-Ray active on all 11 Lambda functions + Step Functions |
 | **Annotation Cleanup** | Draft lifts its review comments out of the post into the review email, and Publish still strips any review-only comment (`CITATION FAIL/NOTE/REPLACED`, `INSIGHT`, `ENTITY CHECK`, `STRUCTURE`) as a backstop before committing to GitHub. Safety net catches any unclosed `<!--` after frontmatter |
-| **Budget** | $35/month with 80% and 100% email alerts |
-| **SEO** | Google Search Console verified, sitemap + RSS autodiscovery, JSON-LD schema |
+| **Budget** | $25/month (`Monthly-25-USD`, managed outside CloudFormation) with email alerts |
+| **SEO** | Google Search Console verified, sitemap + RSS autodiscovery, JSON-LD schema (one `Person` from `src/lib/site-schema.mjs`), IndexNow on deploy, `check:seo` on canonical URLs |
+| **Analytics** | GA4, loaded on the live host only (`check:analytics` enforces it) |
 
 ## License & Copyright
 
