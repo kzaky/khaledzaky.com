@@ -10,6 +10,7 @@ Ground truth for the pipeline's quality gates, built from the author's own hand 
 | `build_cases.py` | Materialises `cases/<commit>-<slug>.json` (shipped text = parent commit, fixed text = the commit) from git; re-run when the manifest changes. Files are committed so the harness runs on a shallow CI checkout |
 | `run_gate.py` | Offline runner: oracle over every published post (zero gate errors) + corpus scoring. `--json` for machine output; exit 1 on any failure |
 | `../tests/test_evals.py` | The same assertions as pytest, so CI runs them with the handler tests |
+| `golden/` | Fixed input topics for comparing the LLM side of the pipeline before and after a change (see `golden/README.md`) |
 | `calibrate_judges.py` | Measures which judge model belongs first in the rubric panel's preference list, by scoring each seat's findings against what the author actually changed. Needs AWS credentials; `--estimate` prints the call count without touching Bedrock |
 
 ## Calibrating the judge ordering
@@ -41,28 +42,32 @@ acting on the result means reordering `JUDGE_MODEL_ID` deliberately.
 
 ## The partition that matters
 
-51 cases across eight defect classes (`rendering`, `citation`, `overclaim`, `ai_pattern`,
-`voice`, `content_loss`, `spelling`, `visual`). 40 carry a signal the deterministic gate
-(`agent/common/gate.py`) can see — a fenced body, an LLM preamble, `-ise` spellings,
-formula repeats, links or sections the fix added back — and all 20 pass. The other 9
-(a chart sourced to a PDF that lacks its numbers, charts drawn under the wrong title, a
-lost credibility hook, an employer reference, unexplained metrics, universal claims, a
-superseded model cited) need a model: claim-level source verification (L1)
-or the rubric panel (L2). The runner prints that partition every time so drift is
-visible; `test_detectability_partition_is_documented` pins it. The oracle runs over
-every published post (55 as of 2026-10-27) and must report zero gate errors.
+183 cases across nine defect classes (`ai_pattern`, `voice`, `visual`, `citation`,
+`overclaim`, `metadata`, `rendering`, `content_loss`, `spelling`). 39 carry a signal the
+deterministic gate (`agent/common/gate.py`) can see — a fenced body, an LLM preamble,
+`-ise` spellings, formula repeats, links or sections the fix added back — and all 39 pass.
+The other 144 (for example a chart sourced to a PDF that lacks its numbers, charts drawn
+under the wrong title, a lost credibility hook, unexplained metrics, universal claims, a
+superseded model cited) need a model: claim-level source verification (L1) or the rubric
+panel (L2). The runner prints that partition every time so drift is visible;
+`test_detectability_partition_is_documented` pins it, and `test_evals.py` pins the case
+count. The oracle runs over every published post (62 as of 2026-12-28) and must report
+zero gate errors.
 
 ## Rules
 
 - **Fix the gate, not the post.** A false positive on a published post means the gate
-  would have blocked real writing. Errors are calibrated on every published post (55 as of
-  2026-10-27, zero false positives). Advisory prose findings are calibrated on the **18 pre-agent posts**
+  would have blocked real writing. Errors are calibrated on every published post (62 as of
+  2026-12-28, zero false positives). Advisory prose findings are calibrated on the **18 pre-agent posts**
   (before 2026-02-21, the agent's launch): none of them contains a rule-of-three
   triplet and 17 of 18 end in plain prose, while 41% and 76% of agent-era posts do
   — so those are agent tells and are reported from the first occurrence. `behavior`
   is the author's own spelling and is never flagged.
 - **New production escape → new case.** Add the fix commit to `manifest.json` with
   its classes and the expectation the gate should satisfy, rebuild, and make the
-  gate pass it.
+  gate pass it. Cases key on the fix commit's SHA, so record them in a follow-up commit;
+  a rebase or cherry-pick changes that SHA, so remap the entry and rebuild.
+- **Private detail is never a case.** A fix that takes private or work-related detail
+  out of a post is not recorded, because the case file would publish the old text again.
 - **Human-labelled only.** Every `after` here was written or approved by the author;
   no model output is used as gold.

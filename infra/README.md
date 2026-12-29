@@ -6,7 +6,7 @@ Infrastructure as Code for the [khaledzaky.com](https://khaledzaky.com) static s
 
 | Stack | Region | Template | Description |
 |-------|--------|----------|-------------|
-| **`khaledzaky-infra`** | us-east-1 | `template.yaml` | CloudFront, OAC, security headers, index rewrite function, IAM role, Route 53 health check, CloudWatch alarm + dashboard, CloudTrail |
+| **`khaledzaky-infra`** | us-east-1 | `template.yaml` | CloudFront, OAC, security headers, viewer-request function (redirects + index rewrite) and viewer-response function, IAM role, Route 53 health check, CloudWatch alarm + dashboard, CloudTrail |
 | **`khaledzaky-storage`** | us-east-2 | `storage.yaml` | S3 site bucket (versioning, AES-256 + BucketKey, 90-day non-current version lifecycle) |
 
 The S3 bucket is in us-east-2 (where it was originally created), so it lives in a separate stack from the us-east-1 resources.
@@ -37,8 +37,10 @@ aws cloudformation deploy \
 
 One URL per page: `https://khaledzaky.com/<path>/`, with the trailing slash. The viewer-request
 function sends every other form there in one 301 and keeps the query string (UTM tags included):
-`www`, page paths without the slash, `/feed.xml`, and the 14 old Jekyll post URLs. `/drop`, files
-and unknown paths are never redirected, so a bad URL stays a real 404. Test before deploying:
+`www`, page paths without the slash, `/feed.xml`, the 14 old Jekyll post URLs, and the twelve
+category pages merged on 2026-12-24 (`CATEGORIES` in `template.yaml`; a merge needs its redirect
+live before the page goes). Files and unknown paths are never redirected, so a bad URL stays a
+real 404. Test before deploying:
 
 ```bash
 node --test infra/tests/viewer-request.test.mjs
