@@ -343,8 +343,8 @@ def _fetch_page_meta(url):
                 title = title_match.group(1).strip()
 
             # Extract visible text (strip HTML tags, collapse whitespace)
-            text = re.sub(r"<script[^>]*>.*?</script>", " ", raw, flags=re.DOTALL | re.IGNORECASE)
-            text = re.sub(r"<style[^>]*>.*?</style>", " ", text, flags=re.DOTALL | re.IGNORECASE)
+            text = re.sub(r"<script[^>]*>.*?</script[^>]*>", " ", raw, flags=re.DOTALL | re.IGNORECASE)
+            text = re.sub(r"<style[^>]*>.*?</style[^>]*>", " ", text, flags=re.DOTALL | re.IGNORECASE)
             text = re.sub(r"<[^>]+>", " ", text)
             text = re.sub(r"\s+", " ", text).strip()
             excerpt = text[:_MAX_EXCERPT_CHARS]

@@ -522,7 +522,7 @@ def fetch_full_article(url, max_bytes=8192):
         with safe_urlopen(browser_request(url), timeout=15) as resp:
             raw = resp.read(max_bytes).decode("utf-8", errors="ignore")
             # Strip scripts/styles first
-            raw = re.sub(r"<(script|style)[^>]*>.*?</(script|style)>", " ", raw, flags=re.DOTALL | re.IGNORECASE)
+            raw = re.sub(r"<(script|style)[^>]*>.*?</(script|style)[^>]*>", " ", raw, flags=re.DOTALL | re.IGNORECASE)
             # Strip all remaining tags
             text = re.sub(r"<[^>]+>", " ", raw)
             text = html.unescape(text)

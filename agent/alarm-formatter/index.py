@@ -77,7 +77,7 @@ def _classify_error(error, cause):
         return "SSM", "SSM Parameter Store error — missing key or permission denied."
     if "nosuchkey" in cause_lower or "s3" in cause_lower:
         return "S3", "S3 access error — missing object or permission denied."
-    if "github" in cause_lower or "api.github.com" in cause_lower:
+    if "github" in cause_lower:
         return "GITHUB", "GitHub API error — check token validity and rate limits."
     if "tavily" in cause_lower or "perplexity" in cause_lower:
         return "SEARCH_API", "External search API error — check API key and quota."
