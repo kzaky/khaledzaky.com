@@ -1,0 +1,51 @@
+[
+  {
+    "id": "workload-vs-agent-identity",
+    "topic": "Workload identity was built for code that does the same thing every time. Agents don't.",
+    "categories": ["ai", "identity", "platform-engineering"],
+    "author_content": "- compare workload identity (SPIFFE, IAM roles, k8s service accounts) with what an agent actually needs\n- workload id answers 'which binary is this', agent needs 'who is it acting for, on which task, for how long'\n- table: issuer, lifetime, scope, who it acts for, how you revoke, what the audit log shows\n- point I keep making at work: same credential plumbing, very different trust model\n- don't throw out SPIFFE, extend it. delegation and task scope sit on top\n- Goal: platform engineers can tell which half of the stack they already have",
+    "exercises": ["comparison_diagram", "comparison_table", "tldr_first", "canadian_spelling", "plain_prose_ending"]
+  },
+  {
+    "id": "agent-autonomy-stages",
+    "topic": "Four stages of agent autonomy and the control each one has to earn",
+    "categories": ["ai", "platform-engineering", "leadership"],
+    "author_content": "- stage 1 suggest only, human does the action\n- stage 2 act with approval on every step\n- stage 3 act within a budget (dollars, records touched, calls), human reviews after\n- stage 4 act and escalate on exceptions only\n- the control has to exist before you move up a stage, not after the incident\n- most teams I talk to say they're at 3 and are really at 2 with a rubber stamp",
+    "exercises": ["progression_diagram", "staged_structure", "tldr_first", "contractions", "plain_prose_ending"]
+  },
+  {
+    "id": "non-human-identity-breach-numbers",
+    "topic": "What this year's breach reports actually say about non-human identities",
+    "categories": ["identity", "security", "ai"],
+    "author_content": "- pull the numbers from the Verizon DBIR and one vendor NHI report, check the exact figures, don't round them\n- I remember stolen credentials still being the top initial access vector, confirm\n- ratio of machine to human identities in a typical enterprise keeps showing up in decks with no source. find a real one or drop it\n- chart: share of breaches by initial access vector\n- my take: the agent wave lands on top of a non-human identity problem we never fixed\n- Avoid: vendor pitches, scary numbers without a primary source",
+    "exercises": ["bar_chart", "citation_verify", "precision_claims", "primary_sources", "tldr_first"]
+  },
+  {
+    "id": "rubber-stamp-hitl",
+    "topic": "Human in the loop means nothing if the human only clicks approve",
+    "categories": ["ai", "leadership"],
+    "author_content": "- approval queues with 200 items a day aren't oversight, they're a liability shield\n- I approve every post on this blog by email. I've caught real problems, and I've also clicked approve too fast\n- what makes review real: the reviewer sees the diff and the evidence, can say no cheaply, and their no changes something\n- measure it: approval rate, time to decide, how often a rejection changed the system\n- no charts, this one is an argument\n- Tone: direct, first person",
+    "exercises": ["no_charts", "opinion", "first_person", "contractions", "no_antithesis_cadence", "plain_prose_ending"]
+  },
+  {
+    "id": "blog-agent-cost-budget",
+    "topic": "I put a cost budget on my blog agent and found out where the money went",
+    "categories": ["ai", "cloud", "devops"],
+    "author_content": "- every run used to be whatever it cost. added a per-run budget in Step Functions state\n- most of the spend wasn't the Opus draft, it was the audit passes re-reading the whole post\n- logged tokens per pass to CloudWatch, built a dashboard, first week was a surprise\n- changes: skip audits on revision runs, cap the citation pass, cache the voice references\n- what I didn't change and why: the judge panel stays, it's the part that catches things\n- include the before and after per run, and the config snippet",
+    "exercises": ["build_log", "first_person", "code_blocks", "bar_chart", "measured_specifics", "contractions"]
+  },
+  {
+    "id": "golden-set-drift",
+    "topic": "Your eval set goes stale the week you ship. What to freeze and what to rotate",
+    "categories": ["ai", "platform-engineering"],
+    "author_content": "- frozen set: the regressions you've already paid for. never delete one\n- rotating set: fresh samples from production traffic, relabelled monthly\n- if the score only ever goes up, the set stopped looking at anything new\n- stack picture: frozen regressions at the bottom, rotating sample, then the live judge on top\n- how I do it on this blog: every hand fix becomes a case, keyed on the commit\n- Analogies: unit tests vs canaries",
+    "exercises": ["stack_diagram", "evaluation_topic", "first_person", "tldr_first", "plain_prose_ending"]
+  },
+  {
+    "id": "passkeys-workforce-lessons",
+    "topic": "Rolling out passkeys to a workforce: what the MFA programs already taught us",
+    "categories": ["identity", "security"],
+    "author_content": "- same mistakes as MFA ten years ago: treat it as a policy, not a product launch\n- recovery flow is still where rollouts die. design it first\n- synced vs device-bound passkeys, who gets which, and why admins should be device-bound\n- from my FIDO Alliance and AWS Identity days: enrolment numbers lie, measure sign-ins that used the passkey\n- organizations with a lot of shared kiosks and contractors need a different path\n- Avoid: rehashing what a passkey is for three paragraphs",
+    "exercises": ["comparison_table", "personal_experience", "canadian_spelling", "tldr_first", "plain_prose_ending"]
+  }
+]
