@@ -43,8 +43,9 @@
     "esbuild": "^0.28.1",
     "yaml": "^2.9.0",
     "@tailwindcss/typography": {
-      "postcss-selector-parser": "7.1.6"
+      "postcss-selector-parser": "7.1.8"
     },
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0"
   }
 }
