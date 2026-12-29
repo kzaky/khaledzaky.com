@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/kzaky/khaledzaky.com/actions/workflows/ci.yml/badge.svg)](https://github.com/kzaky/khaledzaky.com/actions/workflows/ci.yml)
 [![AWS CodeBuild](https://codebuild.us-east-1.amazonaws.com/badges?uuid=eyJlbmNyeXB0ZWREYXRhIjoiZWpnQ1BCdDZlK1hTVnQvRExheDg2V1VCQ3Zzb2U1N1JnQUdyWlpkS0dta2g2T3ZjSTZDLzc1M1F2K2FEVk1MNVg4b0Zha2pzTHJXc3ZMZENpVG9ZOWVFPSIsIml2UGFyYW1ldGVyU3BlYyI6IklTaTVYNERaL0R5K2gvRDciLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D&branch=master)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Astro](https://img.shields.io/badge/Astro-v7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![AWS Lambda](https://img.shields.io/badge/AWS_Lambda-Serverless-FF9900?logo=awslambda&logoColor=white)](https://aws.amazon.com/lambda/)
@@ -440,8 +440,15 @@ Resources not in CFN (import not supported): CodeBuild project, AWS Budget, S3 b
 
 ## License & Copyright
 
-Copyright Khaled Zaky. All rights reserved for the following — you may not reuse without written permission:
+The code and styles are licensed under the [Apache License 2.0](LICENSE). Keep the
+[`NOTICE`](NOTICE) file with any copy or derivative, and mark the files you change.
+
+Copyright Khaled Zaky. These are **not** covered by the licence and are all rights reserved;
+do not reuse them without written permission:
 - `src/content/blog/` (blog post content)
 - `public/img/` (personal images)
+- `public/postimages/` (post figures, including the charts and diagrams the agent renders)
 
-The code and styles are licensed under the MIT License (a LICENSE file is not yet committed).
+The licence grants no right to use the name Khaled Zaky, khaledzaky.com or its marks
+(section 6). `agent/common/markdown_it/` and `agent/common/mdurl/` are third-party packages
+vendored under their own MIT licences.
