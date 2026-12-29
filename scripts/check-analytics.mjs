@@ -122,6 +122,36 @@ const tests = {
     assert.ok(!JSON.stringify(sent).includes('@'), 'no address in any parameter');
     await t.close();
   },
+  async 'links to other posts from an article body'() {
+    const t = await open(`https://khaledzaky.com${POST}`);
+    await t.page.evaluate(() => document.querySelector('article .prose').insertAdjacentHTML('beforeend',
+      '<a id="b" href="/blog/y/">b</a><a id="s" href="#top">s</a><a id="self" href="/blog/agents-are-not-software/#x">self</a>' +
+      '<a id="ext" href="https://example.com/blog/z/">ext</a>'));
+    for (const id of ['#b', '#s', '#self', '#ext']) await t.click(id);
+    await t.click('a[data-related-slug]');
+    const article_slug = 'agents-are-not-software';
+    const sent = await t.events();
+    assert.deepEqual(sent[0], ['internal_post_click', { target_slug: 'y', link_location: 'article_body', article_slug }]);
+    assert.equal(sent.filter((e) => e[0] === 'internal_post_click').length, 1, 'anchors, the post itself and other hosts do not count');
+    assert.equal(sent.filter((e) => e[0] === 'related_article_click').length, 1, 'Read next keeps its own event');
+    assert.equal(sent.length, 2);
+    await t.close();
+  },
+  async 'links to posts from a topic page'() {
+    const t = await open('https://khaledzaky.com/topics/ai-engineering/');
+    const target = await t.page.evaluate(() => document.querySelector('main a[href^="/blog/"]:not([href="/blog/"])').getAttribute('href'));
+    await t.click(`main a[href="${target}"]`);
+    await t.click('a[href="/blog/"]');
+    assert.deepEqual(await t.events(), [['internal_post_click', {
+      target_slug: target.split('/')[2], link_location: 'topic_page', topic_slug: 'ai-engineering' }]]);
+    await t.close();
+  },
+  async 'post lists outside topic pages send nothing'() {
+    const t = await open('https://khaledzaky.com/blog/');
+    await t.click('main a[href^="/blog/"]:not([href="/blog/"])');
+    assert.deepEqual(await t.events(), []);
+    await t.close();
+  },
 };
 
 let failed = 0;
