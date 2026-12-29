@@ -24,7 +24,7 @@ BLOG_DIR = run_gate.ROOT / "src" / "content" / "blog"
 
 
 def test_corpus_and_manifest_agree():
-    assert len(CASES) == 183
+    assert len(CASES) == 184
     assert all(c["before"] != c["after"] for c in CASES), "a case with identical before/after carries no signal"
 
 
@@ -38,7 +38,7 @@ def test_gate_catches_what_the_author_fixed(case):
 def test_detectability_partition_is_documented():
     """Thirty-nine cases carry a deterministic signal today. If a gate change
     moves this number, update manifest.json deliberately rather than letting it drift."""
-    assert len(DETECTABLE) == 39, [c["commit"] for c in DETECTABLE]
+    assert len(DETECTABLE) == 40, [c["commit"] for c in DETECTABLE]
 
 
 @pytest.mark.skipif(not BLOG_DIR.is_dir(), reason="site content not checked out")
