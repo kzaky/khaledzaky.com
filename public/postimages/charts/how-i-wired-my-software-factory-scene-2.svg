@@ -1,0 +1,41 @@
+<svg class="kzc-305ad81970" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 588" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif" role="img">
+<style>
+  svg.kzc-305ad81970 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-305ad81970 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-305ad81970 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="588" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">What the person asking does:</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">three things.</text>
+<text x="24" y="86" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">Everything between them is the factory's job.</text>
+<line x1="24" y1="100" x2="456" y2="100" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="122" width="432" height="80" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="46" y="160" text-anchor="start" fill="var(--c0)" font-size="30" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">1</text>
+<text x="78" y="149" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Fill in three boxes</text>
+<text x="78" y="169" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">What you want, why it matters, how you'll</text>
+<text x="78" y="187" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">know it's done.</text>
+<g transform="translate(422 159.0) scale(0.95)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<path d="M58 206 V258" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M52 256 L58 264 L64 256" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(102 238) scale(0.62)"><path d="M0 -30 V-22" stroke="var(--off)" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-15" y="-23" width="30" height="21" fill="var(--off)" rx="7"/><rect x="-17" y="1" width="34" height="22" fill="var(--off)" rx="7"/><circle cx="-6" cy="-13" r="3.2" fill="var(--bg)"/><circle cx="6" cy="-13" r="3.2" fill="var(--bg)"/></g>
+<text x="124" y="232" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="600">The factory</text>
+<text x="124" y="249" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Posts a plan with a “Done means” checklist</text>
+<rect x="24" y="268" width="432" height="62" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="46" y="306" text-anchor="start" fill="var(--c0)" font-size="30" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">2</text>
+<text x="78" y="295" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Reply “go”</text>
+<text x="78" y="315" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Nothing is built before this.</text>
+<g transform="translate(422 296.0) scale(0.95)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<path d="M58 334 V386" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M52 384 L58 392 L64 384" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(102 366) scale(0.62)"><path d="M0 -30 V-22" stroke="var(--off)" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-15" y="-23" width="30" height="21" fill="var(--off)" rx="7"/><rect x="-17" y="1" width="34" height="22" fill="var(--off)" rx="7"/><circle cx="-6" cy="-13" r="3.2" fill="var(--bg)"/><circle cx="6" cy="-13" r="3.2" fill="var(--bg)"/></g>
+<text x="124" y="360" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="600">The factory</text>
+<text x="124" y="377" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Builds, tests and reviews the change</text>
+<rect x="24" y="396" width="432" height="80" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="46" y="434" text-anchor="start" fill="var(--c0)" font-size="30" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">3</text>
+<text x="78" y="423" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Try the feature</text>
+<text x="78" y="443" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">After the note “Live and verified” lands on</text>
+<text x="78" y="461" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">your request.</text>
+<g transform="translate(422 433.0) scale(0.95)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<rect x="24" y="494" width="432" height="60" rx="6" fill="var(--tint)"/><rect x="24" y="494" width="4" height="60" fill="var(--c0)"/>
+<text x="44" y="520" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="600">“Verified” means the app is up. Trying the feature</text>
+<text x="44" y="539" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="600">is yours.</text>
+<text x="456" y="574" text-anchor="end" fill="var(--sub)" font-size="11.5" font-weight="400">khaledzaky.com</text>
+</svg>

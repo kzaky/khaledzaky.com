@@ -845,7 +845,7 @@ _SCENE_ICONS = (
 # look machine-made, and the model otherwise copies them straight from the prompt's examples.
 # A post that uses the comparison itself may still draw it.
 _USED_COMPARISONS = ("hotel card", "house key", "burnt toast", "house fire", "lifeguard", "referee", "road test", "written test",
-                     "iceberg", "control tower", "side door", "lunch menu")
+                     "iceberg", "control tower", "side door", "lunch menu", "clerk")
 # Longest text, in characters, for (name, second cell, third cell or point). The renderer
 # refuses text that does not fit, which loses the figure, so it is caught here while the
 # model can still shorten it. test_scene_figures.py checks the two agree.

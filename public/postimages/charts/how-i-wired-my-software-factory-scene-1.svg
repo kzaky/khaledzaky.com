@@ -1,0 +1,52 @@
+<svg class="kzc-f2960979b8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 713" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif" role="img">
+<style>
+  svg.kzc-f2960979b8 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-f2960979b8 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-f2960979b8 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="713" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">One request, six stations.</text>
+<text x="24" y="59" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">Agents do the work in the middle. People start it.</text>
+<line x1="24" y1="73" x2="456" y2="73" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="95" width="432" height="62" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<g transform="translate(58 124) scale(1.0)"><circle cx="0" cy="-9" r="8" fill="var(--text)"/><path d="M-15 17 a15 15 0 0 1 30 0 z" fill="var(--text)"/></g>
+<text x="92" y="122" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">1  Request</text>
+<text x="92" y="141" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">A person files it in plain words</text>
+<text x="442" y="122" text-anchor="end" fill="var(--c0)" font-size="11.5" font-weight="600">person</text>
+<path d="M240.0 160 V170" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M234.0 168 L240.0 176 L246.0 168" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="179" width="432" height="62" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<g transform="translate(58 215) scale(0.8)"><path d="M0 -30 V-22" stroke="var(--off)" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-15" y="-23" width="30" height="21" fill="var(--off)" rx="7"/><rect x="-17" y="1" width="34" height="22" fill="var(--off)" rx="7"/><circle cx="-6" cy="-13" r="3.2" fill="var(--bg)"/><circle cx="6" cy="-13" r="3.2" fill="var(--bg)"/></g>
+<text x="92" y="206" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">2  Plan</text>
+<text x="92" y="225" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Writes the plan and “Done means”</text>
+<text x="442" y="206" text-anchor="end" fill="var(--sub)" font-size="11.5" font-weight="400">agent</text>
+<path d="M240.0 244 V266" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M234.0 264 L240.0 272 L246.0 264" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256.0" y="262.0" text-anchor="start" fill="var(--c0)" font-size="12" font-weight="600">a person replies “go”</text>
+<rect x="24" y="275" width="432" height="62" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<g transform="translate(58 311) scale(0.8)"><path d="M0 -30 V-22" stroke="var(--off)" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-15" y="-23" width="30" height="21" fill="var(--off)" rx="7"/><rect x="-17" y="1" width="34" height="22" fill="var(--off)" rx="7"/><circle cx="-6" cy="-13" r="3.2" fill="var(--bg)"/><circle cx="6" cy="-13" r="3.2" fill="var(--bg)"/></g>
+<text x="92" y="302" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">3  Build</text>
+<text x="92" y="321" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Builds it on its own branch</text>
+<text x="442" y="302" text-anchor="end" fill="var(--sub)" font-size="11.5" font-weight="400">agent</text>
+<path d="M240.0 340 V350" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M234.0 348 L240.0 356 L246.0 348" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="359" width="432" height="62" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<g transform="translate(58 390) scale(1.0)"><rect x="-13" y="-17" width="26" height="34" rx="4" fill="var(--bg)" stroke="var(--off)" stroke-width="2"/><path d="M-7 -8 H7 M-7 -1 H3" stroke="var(--off)" stroke-width="2.2" stroke-linecap="round"/><path d="M-6 8 L-2 12 L7 3" fill="none" stroke="var(--c0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="92" y="386" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">4  Checks</text>
+<text x="92" y="405" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Ordinary tests. No model.</text>
+<text x="442" y="386" text-anchor="end" fill="var(--sub)" font-size="11.5" font-weight="400">script</text>
+<path d="M240.0 424 V434" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M234.0 432 L240.0 440 L246.0 432" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="443" width="432" height="62" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<g transform="translate(58 479) scale(0.8)"><path d="M0 -30 V-22" stroke="var(--off)" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="-32" r="3.2" fill="var(--c0)"/><rect x="-15" y="-23" width="30" height="21" fill="var(--c0)" rx="7"/><rect x="-17" y="1" width="34" height="22" fill="var(--c0)" rx="7"/><circle cx="-6" cy="-13" r="3.2" fill="var(--bg)"/><circle cx="6" cy="-13" r="3.2" fill="var(--bg)"/></g>
+<text x="92" y="470" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">5  Review</text>
+<text x="92" y="489" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">A second agent, on a different model</text>
+<text x="442" y="470" text-anchor="end" fill="var(--sub)" font-size="11.5" font-weight="400">agent</text>
+<path d="M240.0 508 V530" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/><path d="M234.0 528 L240.0 536 L246.0 528" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256.0" y="526.0" text-anchor="start" fill="var(--c0)" font-size="12" font-weight="600">a merge</text>
+<rect x="24" y="539" width="432" height="62" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<g transform="translate(58 570) scale(1.0)"><circle cx="0" cy="0" r="15" fill="var(--c0)"/><path d="M-7 0 L-2 6 L8 -6" fill="none" stroke="var(--on)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="92" y="566" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">6  Live</text>
+<text x="92" y="585" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Published. A job checks the live site.</text>
+<text x="442" y="566" text-anchor="end" fill="var(--sub)" font-size="11.5" font-weight="400">script</text>
+<rect x="24" y="619" width="432" height="60" rx="6" fill="var(--tint)"/><rect x="24" y="619" width="4" height="60" fill="var(--c0)"/>
+<text x="44" y="645" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="600">A person asks and a person says “go”. The merge is</text>
+<text x="44" y="664" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="600">mine for anything risky.</text>
+<text x="456" y="699" text-anchor="end" fill="var(--sub)" font-size="11.5" font-weight="400">khaledzaky.com</text>
+</svg>
