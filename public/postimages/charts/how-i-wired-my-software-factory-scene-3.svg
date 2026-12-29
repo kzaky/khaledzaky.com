@@ -41,7 +41,7 @@
 <text x="260.0" y="510" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">Posts a fixed note and</text>
 <text x="260.0" y="525" text-anchor="start" fill="var(--sub)" font-size="11.5" font-weight="400">flags the request for me.</text>
 <rect x="24" y="558" width="432" height="60" rx="6" fill="var(--tint)"/><rect x="24" y="558" width="4" height="60" fill="var(--c0)"/>
-<text x="44" y="584" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="600">All of it or none of it. A refusal never carries the</text>
-<text x="44" y="603" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="600">agent's own words.</text>
+<text x="44" y="584" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="600">All of it or none of it. A refusal carries a fixed</text>
+<text x="44" y="603" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="600">note I wrote.</text>
 <text x="456" y="638" text-anchor="end" fill="var(--sub)" font-size="11.5" font-weight="400">khaledzaky.com</text>
 </svg>

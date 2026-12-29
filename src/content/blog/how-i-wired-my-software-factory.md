@@ -99,7 +99,7 @@ Two GitHub behaviours shaped this, and both took me a while to find.
 
 GitHub [won't start a new workflow run from most events caused by a workflow's own token](https://docs.github.com/en/actions/concepts/security/github_token). A job that adds a label doesn't wake the job listening for that label. So each hop starts from something a person did, like a reply of "go", or from another workflow finishing.
 
-A workflow started by another workflow finishing (the [workflow_run event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)) runs the file from the main branch, never the copy in the pull request. So a pull request can't rewrite the review that judges it.
+A workflow started by another workflow finishing (the [workflow_run event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)) runs the main branch's copy of the file and ignores the copy in the pull request. So a pull request can't rewrite the review that judges it.
 
 ![What starts what. A person files the form, and its label starts the plan. A person replies go, and that comment starts the build. The build opens a pull request, which starts the tests. The tests finishing starts the review, which runs the main branch's copy of the workflow. A merge starts the deploy: mine for anything risky, my own session's for low-risk changes that passed review. The deploy finishing starts the live check. A job's own token can't start the next job, so every hop is a person or a finished workflow.](/postimages/charts/how-i-wired-my-software-factory-diagram-2.svg)
 
@@ -136,7 +136,7 @@ I spent far more time on what each step is allowed to do than on that wording.
 
 The plan and review rows are the wiring I'd most want a builder to copy. If you're not a builder, think of a form and a clerk. The agent fills in a form saying what it wants done. A clerk who can't be talked into anything checks the form against a list, and only the clerk holds the stamp.
 
-![The agent fills in a form. The clerk holds the stamp. The plan or review agent runs the model with a read-only token and reads text written by other people. It writes two files: the comment it wants posted and a short list of actions. A checker that runs no model compares them with an allowlist. If everything is on the list it posts the comment and applies the labels, all or nothing. If anything is off the list it posts a fixed note and flags the request for me.](/postimages/charts/how-i-wired-my-software-factory-scene-3.svg)
+![The agent fills in a form. The clerk holds the stamp. The plan or review agent runs the model with a read-only token and reads text written by other people. It writes two files: the comment it wants posted and a short list of actions. A checker that runs no model compares them with an allowlist. If everything is on the list it posts the comment and applies the labels, all or nothing. If anything is off the list it posts a fixed note I wrote and flags the request for me.](/postimages/charts/how-i-wired-my-software-factory-scene-3.svg)
 
 The plan and review agents can't comment, label or push. They write two files: the comment they want posted, and a short list of actions. An actions file looks like this:
 
@@ -155,7 +155,7 @@ A separate job that runs no model reads those files and checks them against an a
 }
 ```
 
-Compare the two label lists. The plan agent can take a green label off a request. It can't take a red one off. The checker does all of what was asked or none of it. If anything is off the list it posts a fixed note, never the agent's own words, and flags the request for me. The plan and review agents read text written by other people, and neither holds a token that can act on it. The build agent does hold one, which is why it only starts on a person's "go" and can only push its own branch.
+Compare the two label lists. The plan agent can take a green label off a request. It can't take a red one off. The checker does all of what was asked or none of it. If anything is off the list it drops the agent's text, posts a fixed note I wrote, and flags the request for me. The plan and review agents read text written by other people, and neither holds a token that can act on it. The build agent does hold one, which is why it only starts on a person's "go" and can only push its own branch.
 
 Models are set per step with repository variables, so the reviewer is a different model from the builder. One small action file maps each step to a model and a runtime, and it's the only file that names the vendor's action. I set it up that way so the review can move to another vendor without touching the workflows. The second-vendor reviewer is built and still switched off.
 
@@ -212,13 +212,13 @@ Before deciding to publish any of this I read four public factories to see wheth
 Both reads agreed. The first five stations are common ground, and parts of them are done better elsewhere.
 
 - [Render's template](https://github.com/render-examples/software-factory) runs each agent in a sandbox that can only reach a short list of hosts, and keeps the credentials that can write to the repository outside that sandbox. My build step runs a shell on a GitHub runner with open network access. If you're choosing where to run an agent that writes code, look at theirs first.
-- [Vercel's template](https://github.com/vercel-labs/eve-software-factory-template) reviews with a model from a different vendor than the builder by default, and ships evals for how its agents behave under prompt injection (text planted in a request to hijack the agent). Mine has the second vendor switched off, and I test my plumbing but not my agents.
+- [Vercel's template](https://github.com/vercel-labs/eve-software-factory-template) reviews with a model from a different vendor than the builder by default, and ships evals for how its agents behave under prompt injection (text planted in a request to hijack the agent). Mine has the second vendor switched off, and my tests cover the plumbing and stop short of the agents.
 - [LaunchDarkly's write-up](https://launchdarkly.com/blog/build-a-software-factory-small-enough-to-understand/) is the closest to mine in shape and much easier to read in one sitting.
 - [Warp's](https://github.com/warpdotdev/oz-for-oss) goes deeper on triage and on writing specs.
 
 The three vendor templates have little after the review. That makes sense. A vendor can't know who's allowed to merge at your company. It's also the part I ended up caring about most, which is why this post leans on it.
 
-Two more gaps of my own, since I'm listing them. My reviewer reads code and can't run it. And my live check never logs in, so it proves the site is up and tells me nothing about whether the feature works.
+Two more gaps of my own, since I'm listing them. My reviewer reads code and can't run it. And my live check never logs in, so all it proves is that the site is up.
 
 ## The repo
 
@@ -226,7 +226,7 @@ The factory is now in [kzaky/software-factory-starter](https://github.com/kzaky/
 
 It doesn't all get the same depth. The plan, build and review stations are there so you can see how the triggers, briefs and tokens fit together, and the README says where a vendor template is the better starting point. The rules after the pull request get the detail: the verdict check, the file-path rule, the fix-round cap, the live check and the scorecard, each with its tests and the gaps I know about. The path rules and role briefs are the ones I wrote for the studio's app with the names changed, kept as a worked example.
 
-Two things to know before you clone it. I have not run the factory end to end in the new repository, only its tests. And two checks show red or missing on its pull requests on purpose: the review verdict, because the repository has no model credential, and the sensitive-files check, because GitHub restricts that trigger on public repositories until you allow it. The README explains both.
+Two things to know before you clone it. I've run its tests in the new repository. I haven't run the factory end to end there. And two checks show red or missing on its pull requests on purpose: the review verdict, because the repository has no model credential, and the sensitive-files check, because GitHub restricts that trigger on public repositories until you allow it. The README explains both.
 
 The scripts are small. The one that sorts a change by its files is 133 lines. None of them care which agent opened the pull request, so they should fit a setup you already have.
 
