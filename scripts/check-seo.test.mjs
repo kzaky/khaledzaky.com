@@ -34,6 +34,7 @@ const site = () => ({
   'sitemap-index.xml': `<sitemapindex><loc>${S}/sitemap-0.xml</loc></sitemapindex>`,
   'sitemap-0.xml': urls(['/', '/about/', '/blog/a/']),
   'rss.xml': `<rss><channel><link>${S}</link><item><title>A</title><link>${S}/blog/a/</link></item></channel></rss>`,
+  'llms.txt': `# Khaled Zaky\n\n- [About](${S}/about/)\n- [RSS](${S}/rss.xml)\n- [A post](${S}/blog/a/): About A\n`,
 });
 
 function run(change = () => {}) {
@@ -74,6 +75,11 @@ const breaks = {
   'no author profile on About': [(f) => { f['about/index.html'] = page('/about/', 'About', {}); }, /does not define the author profile/],
   'draft left in the feed': [(f) => { f['rss.xml'] = f['rss.xml'].replace('/blog/a/', '/blog/draft/'); }, /item is not a built/],
   'private page in the sitemap': [(f) => { f['sitemap-0.xml'] = urls(['/', '/about/', '/blog/a/', '/drop/']); }, /private page is published/],
+  'no llms.txt': [(f) => { delete f['llms.txt']; }, /llms\.txt is missing/],
+  'llms.txt missing a post': [(f) => { f['llms.txt'] = f['llms.txt'].replace(/.*blog\/a.*\n/, ''); }, /missing a published post/],
+  'llms.txt lists a draft': [(f) => { f['llms.txt'] += `- [D](${S}/blog/draft/)\n`; }, /not a built, indexable page/],
+  'llms.txt link without the slash': [(f) => { f['llms.txt'] = f['llms.txt'].replace('/about/', '/about'); }, /link is not canonical/],
+  'llms.txt lists /drop': [(f) => { f['llms.txt'] += `- [P](${S}/drop/)\n`; }, /private page is published/],
   'broken internal link': [(f) => { f['index.html'] = f['index.html'].replace('/blog/a/', '/blog/gone/'); }, /link target does not exist/],
 };
 for (const [name, [change, message]] of Object.entries(breaks)) {

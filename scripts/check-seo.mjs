@@ -10,7 +10,9 @@
  *   schema    JSON-LD parses, its URLs are canonical and resolve to a built file, Khaled is
  *             one person with one @id, and a post's headline and dates match the page
  *   feed      every RSS item is a built, indexable page
- *   private   /drop appears in no sitemap, feed or JSON-LD
+ *   llms      every /llms.txt link is a built, indexable, canonical page (or the feed), and
+ *             it lists exactly the posts the sitemap lists
+ *   private   /drop appears in no sitemap, feed, llms.txt or JSON-LD
  *   links     internal page links use the canonical form and resolve to a built page
  *
  * CI only on purpose: it does not run in CodeBuild, so it can block a pull request but
@@ -156,7 +158,21 @@ for (const url of feed) {
   const page = pages.get(fileFor(url));
   if (!page || page.noindex) failures.push(`rss.xml: item is not a built, indexable page: ${url}`);
 }
-for (const url of [...listed, ...feed]) if (/^\/drop(\/|$)/.test(new URL(url, SITE).pathname)) failures.push(`private page is published in the sitemap or feed: ${url}`);
+const llms = files.has('llms.txt') ? [...read('llms.txt').matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]) : [];
+if (!llms.length) failures.push('llms.txt is missing or lists no links');
+for (const url of llms) {
+  if (url === `${SITE}/rss.xml`) continue;
+  const page = pages.get(fileFor(url));
+  if (canonicalHref(url) !== url || !url.startsWith(`${SITE}/`)) failures.push(`llms.txt: link is not canonical: ${url}`);
+  else if (!page || page.noindex) failures.push(`llms.txt: link is not a built, indexable page: ${url}`);
+  else if (page.canonical !== url) failures.push(`llms.txt: ${url} has canonical ${page.canonical}`);
+}
+const postUrl = (u) => /^\/blog\/[^/]+\/$/.test(new URL(u).pathname) && /"@type":"BlogPosting"/.test(pages.get(fileFor(u))?.html || '');
+const llmsPosts = new Set(llms.filter((u) => u.startsWith(`${SITE}/blog/`) && postUrl(u)));
+for (const url of listed) if (postUrl(url) && !llmsPosts.has(url)) failures.push(`llms.txt is missing a published post: ${url}`);
+for (const url of llmsPosts) if (!listed.has(url)) failures.push(`llms.txt lists a post the sitemap does not: ${url}`);
+
+for (const url of [...listed, ...feed, ...llms]) if (/^\/drop(\/|$)/.test(new URL(url, SITE).pathname)) failures.push(`private page is published in the sitemap, feed or llms.txt: ${url}`);
 
 console.log(`check-seo: ${pages.size} pages, ${listed.size} sitemap URLs, ${links} internal links`);
 if (failures.length) {
