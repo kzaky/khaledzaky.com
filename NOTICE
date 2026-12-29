@@ -1,0 +1,12 @@
+khaledzaky.com
+Copyright 2017-2026 Khaled Zaky
+
+This product includes software developed by Khaled Zaky (https://khaledzaky.com).
+
+The Apache License covers the code and styles in this repository. It does not cover
+the blog posts in src/content/blog/, the images in public/img/, or the post figures in
+public/postimages/, which remain all rights reserved. The License grants no permission
+to use the name "Khaled Zaky", the khaledzaky.com name or its marks.
+
+Third-party code: agent/common/markdown_it/ (markdown-it-py) and agent/common/mdurl/
+(mdurl) are vendored unmodified under the MIT License; their licence files sit beside them.
