@@ -228,6 +228,10 @@ It doesn't all get the same depth. The plan, build and review stations are there
 
 Two things to know before you clone it. The repository has no model credential, so the plan and build stations have not run there, only their tests. The steps after the review do run. A stub reviewer with no model posts a fixed comment on every pull request, so you can watch the labels, the required check and a failed round work. [Pull request #6](https://github.com/kzaky/software-factory-starter/pull/6) is a worked example. The stub reads no code, and its comment says no model read the change. One check, for sensitive files, doesn't start on a public repository until you allow that trigger in GitHub's settings. The README explains both.
 
+Here's that run on [pull request #10](https://github.com/kzaky/software-factory-starter/pull/10), about four minutes cut to 30 seconds. The tests pass, the stub posts its comment, the label lands and the check turns green.
+
+![A recording of pull request 10 in the starter repository. The checks start, the tests pass, a stub reviewer with no model posts its fixed Factory review comment, the pull request gets the review:passed label, and every check turns green.](/postimages/how-i-wired-my-software-factory-gates-demo.gif)
+
 The scripts are small. The one that sorts a change by its files is 133 lines. None of them care which agent opened the pull request, so they should fit a setup you already have.
 
 Next on my list: turning on the second-vendor reviewer, limiting what the build step can reach on the network, and writing evals for the agents themselves. I'll write those up as they land, including whatever breaks.
