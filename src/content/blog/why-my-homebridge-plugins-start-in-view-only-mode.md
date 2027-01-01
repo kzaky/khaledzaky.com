@@ -95,7 +95,7 @@ Each rule in the house has an equivalent for an AI agent that acts inside a comp
 - "No Response" in place of an old reading. The agent has to know when its data is old, and stop.
 - Done only when Carrier accepts. Before it reports success, the agent confirms the action landed.
 - Fire features, off only. Some actions are never delegated.
-- Apple Home isn't an emergency stop. The off switch lives at the system being changed, outside the agent. I tested that idea on an agent in [The halt you never tested](https://khaledzaky.com/blog/the-halt-you-never-tested/).
+- Apple Home isn't an emergency stop. The off switch lives at the system being changed, outside the agent. I wrote about that for agents in [The halt you never tested](https://khaledzaky.com/blog/the-halt-you-never-tested/).
 
 When I change the furnace from Apple Home, I tap the change myself. It isn't an automation, a script or a schedule. Imagine a badly built agent that starts taking bad actions consistently and on its own. These rules have to be in place before it's allowed to act.
 
