@@ -1,0 +1,52 @@
+<svg class="kzc-2ce1bfca1e" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 808" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif" role="img">
+<style>
+  svg.kzc-2ce1bfca1e { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-2ce1bfca1e { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-2ce1bfca1e { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="808" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Where the fixes got stuck</text>
+<text x="24" y="59" text-anchor="start" fill="var(--sub)" font-size="13.5" font-weight="400">The fixes never reached npm&apos;s default release.</text>
+<line x1="24" y1="73" x2="456" y2="73" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<text x="24" y="98" text-anchor="start" fill="var(--c0)" font-size="12.5" font-weight="600">Until Dec 31</text>
+<rect x="24" y="108" width="432" height="56" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="44" y="132" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Fixes written by other users</text>
+<text x="44" y="151" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Dated Jun 18, Sep 15 and Dec 3.</text>
+<path d="M240 166 V194" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>
+<path d="M231 180.0 H249" stroke="var(--off)" stroke-width="3" stroke-linecap="round"/>
+<text x="258" y="184.0" text-anchor="start" fill="var(--off)" font-size="12" font-weight="600">never merged</text>
+<rect x="24" y="196" width="432" height="56" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="44" y="220" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The maintainer&apos;s newer versions</text>
+<text x="44" y="239" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">1.8.1 to 1.11.4, on npm&apos;s pre-release channel.</text>
+<path d="M240 254 V282" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>
+<path d="M231 268.0 H249" stroke="var(--off)" stroke-width="3" stroke-linecap="round"/>
+<text x="258" y="272.0" text-anchor="start" fill="var(--off)" font-size="12" font-weight="600">never promoted</text>
+<rect x="24" y="284" width="432" height="56" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="44" y="308" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">npm&apos;s default release</text>
+<text x="44" y="327" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Still 1.7.1, from June 2025.</text>
+<path d="M240 343 V357" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 355 L240 363 L246 355" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="366" width="432" height="56" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="44" y="390" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Homebridge</text>
+<text x="44" y="409" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Installs the default and says it is up to date.</text>
+<path d="M240 425 V439" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 437 L240 445 L246 437" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="448" width="432" height="56" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="44" y="472" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">My thermostat tile</text>
+<text x="44" y="491" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Temperatures that don&apos;t match the Carrier app.</text>
+<text x="24" y="538" text-anchor="start" fill="var(--c0)" font-size="12.5" font-weight="600">From Dec 31</text>
+<rect x="24" y="548" width="432" height="56" rx="6" fill="var(--tint)"/><rect x="24" y="548" width="4" height="56" fill="var(--c0)"/>
+<text x="44" y="572" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The fork</text>
+<text x="44" y="591" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">1.11.4 plus those fixes, as a default release.</text>
+<path d="M240 607 V621" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 619 L240 627 L246 619" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="630" width="432" height="56" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="44" y="654" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Homebridge</text>
+<text x="44" y="673" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Installs it. Certified the same day.</text>
+<path d="M240 689 V703" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 701 L240 709 L246 701" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="712" width="432" height="56" rx="6" fill="var(--tint)"/><rect x="24" y="712" width="4" height="56" fill="var(--c0)"/>
+<text x="44" y="736" text-anchor="start" fill="var(--text)" font-size="15.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">My thermostat tile</text>
+<text x="44" y="755" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400">Matches the Carrier app.</text>
+<text x="456" y="794" text-anchor="end" fill="var(--sub)" font-size="11.5" font-weight="400">khaledzaky.com</text>
+</svg>

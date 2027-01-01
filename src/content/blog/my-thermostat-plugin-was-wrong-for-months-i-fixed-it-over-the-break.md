@@ -27,20 +27,13 @@ I use [`homebridge-carrier-infinity`](https://github.com/grivkees/homebridge-car
 
 The maintainer published 1.8.1 through 1.11.4 in January and February 2026 on a pre-release channel and never promoted them. When I checked on Dec 31, the default channel (`latest`) served 1.7.1 and the pre-release channel (`next`) served 1.11.4 from Feb 13, 2026. A normal Homebridge install gets 1.7.1, so Homebridge kept telling me there was nothing to update.
 
+![Where the fixes got stuck. Until Dec 31: fixes written by other users, dated Jun 18, Sep 15 and Dec 3, were never merged. The maintainer's newer versions, 1.8.1 to 1.11.4, sat on npm's pre-release channel and were never promoted. npm's default release was still 1.7.1 from June 2025, so Homebridge installed it and said it was up to date, and my thermostat tile showed temperatures that didn't match the Carrier app. From Dec 31: the fork, 1.11.4 plus those fixes, is a default release. Homebridge installs it and certified it the same day, and my thermostat tile matches the Carrier app.](/postimages/charts/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break-scene-1.svg)
+
 The public record for 2026, from the plugin's commit history:
 
-| Date | What happened |
-| --- | --- |
-| Jan 30 | Plugin moves to Carrier's newer API, on the pre-release channel |
-| Feb 21 | Maintainer's last commits |
-| June 18 | Klaus Fechner proposes the Fahrenheit and Celsius limits fix and the token-log fix |
-| Sept 15 | epaul6 proposes the temperature unit fix |
-| Dec 3 | Zack Katz fixes token refresh in his own copy |
+![2026 for the Carrier plugin, from the original repository's commit history and npm. Jan 30: the plugin moves to Carrier's newer API, pre-release only. Feb 21: the maintainer's last commits. No merges or releases from then until Dec 31. Jun 18: Klaus Fechner proposes two fixes, for unit limits and the token log. Sep 15: epaul6 proposes the temperature unit fix. Dec 3: Zack Katz fixes token refresh in his own copy. Dec 31: the fork is published with these fixes, and certified.](/postimages/charts/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break-scene-2.svg)
 
 None of it was merged. The maintainer has gone quiet for long stretches before and come back.
-
-![Bar chart of days from each fix to Dec 31: Fechner (proposed Jun 18) 196, epaul6 (proposed Sept 15) 107, Katz (fixed in his own copy Dec 3) 28](/postimages/charts/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break-chart-1.svg)
-*Source: original repo history, my arithmetic*
 
 I noticed the mismatch a couple of months ago and fell back to the Carrier app. Homebridge is something I can only work on from my home Wi-Fi, never from my phone on the go, and I hadn't made the time to dig in.
 
