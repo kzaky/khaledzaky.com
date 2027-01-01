@@ -2175,6 +2175,16 @@
       "note": "The author read the live post and found generated-sounding writing throughout: a two-sentence setup-and-payoff title, headings written as slogans ('One review, one fix, certified', 'At the thermostat'), one-line punch paragraphs ('I stopped trusting the tile.', 'On Dec 31 I shipped the fix.'), 'What pushed me to act was...' and 'The part I couldn't hand off was...' openers, paired contrasts ('found what 483 tests didn't', 'a technician more than a plugin') and a personified closer ('The pool waits for spring.'). Most of these lines came from the seed brief, which the draft kept; all replaced with plain statements",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "9d8310c",
+      "slug": "my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break",
+      "classes": [
+        "visual"
+      ],
+      "note": "The post's figures were a bar chart of days waited and a dates table: grids that restate the text and teach nothing to someone who never opens the post. Replaced with a hand-drawn flow of where the fixes stopped (unmerged pull requests, an unpromoted pre-release channel, npm's default release, Homebridge, the tile) and a 2026 calendar strip",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."
