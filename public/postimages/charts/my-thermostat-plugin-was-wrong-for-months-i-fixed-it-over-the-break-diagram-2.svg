@@ -1,0 +1,66 @@
+<svg class="kzc-5d58aa1ded" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 612" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-5d58aa1ded {
+    --s2m: #e0f2fe; display: block; width: min(100%, 520px); margin: 0 auto;
+    --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb;
+    --text: #111827; --subtext: #4b5563; --muted: #9ca3af;
+    --c0: #0369a1; --c1: #075985; --c2: #334155; --c3: #475569;
+    --c4: #0c4a6e; --c5: #64748b; --c6: #0ea5e9; --c7: #0284c7;
+    --on-primary: white; --on-accent: white; --detail: #e0f2fe; --item-bg: #f0f9ff;
+    --s1: #f0f9ff; --s2: #e0f2fe; --s3: #bae6fd; --s4: #0369a1;
+    --p0: #0369a1; --p1: #7dd3fc; --p2: #334155; --p3: #bae6fd; --p4: #0c4a6e; --p5: #cbd5e1; --p6: #475569; --p7: #38bdf8;
+  }
+  .dark svg.kzc-5d58aa1ded {
+    --s2m: #082f49;
+    --bg: #030712; --card: #111827; --border: #1f2937;
+    --text: #f9fafb; --subtext: #cbd5e1; --muted: #6b7280;
+    --c0: #38bdf8; --c1: #7dd3fc; --c2: #0ea5e9; --c3: #94a3b8;
+    --c4: #bae6fd; --c5: #cbd5e1; --c6: #0284c7; --c7: #64748b;
+    --on-primary: white; --on-accent: #082f49; --detail: #e0f2fe; --item-bg: #082f49;
+    --s1: #082f49; --s2: #0c4a6e; --s3: #075985; --s4: #0369a1;
+    --p0: #38bdf8; --p1: #075985; --p2: #cbd5e1; --p3: #0c4a6e; --p4: #bae6fd; --p5: #475569; --p6: #7dd3fc; --p7: #334155;
+  }
+</style>
+<rect width="480" height="612" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">483 tests passed.</text>
+<text x="24" y="63" text-anchor="start" fill="var(--text)" font-size="21" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">A person reading the code found the bug.</text>
+<line x1="24" y1="78" x2="456" y2="78" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="94" width="432" height="64" fill="var(--card)" rx="6"/>
+<circle cx="54" cy="126" r="15" fill="var(--subtext)"/>
+<text x="54" y="131" text-anchor="middle" fill="var(--bg)" font-size="14.5" font-weight="700">1</text>
+<text x="82" y="123" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">Submitted for certification</text>
+<text x="82" y="143" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">The fork had 483 test cases.</text>
+<path d="M54 161 v10 m-4.5 -4.5 l4.5 5 l4.5 -5" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="178" width="432" height="64" fill="var(--card)" rx="6"/>
+<circle cx="54" cy="210" r="15" fill="var(--subtext)"/>
+<text x="54" y="215" text-anchor="middle" fill="var(--bg)" font-size="14.5" font-weight="700">2</text>
+<text x="82" y="207" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">Automatic checks passed</text>
+<text x="82" y="227" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">All 48 of Homebridge&apos;s checks.</text>
+<path d="M54 245 v10 m-4.5 -4.5 l4.5 5 l4.5 -5" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="262" width="432" height="100" fill="var(--s2m)"/>
+<rect x="24" y="262" width="4" height="100" fill="var(--c0)"/>
+<circle cx="54" cy="312" r="15" fill="var(--c0)"/>
+<text x="54" y="317" text-anchor="middle" fill="var(--on-accent)" font-size="14.5" font-weight="700">3</text>
+<text x="444" y="291" text-anchor="end" fill="var(--c0)" font-size="13" font-weight="700">Missed by tests</text>
+<text x="82" y="291" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">Reviewer asked for one</text>
+<text x="82" y="310" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">change</text>
+<text x="82" y="330" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">During startup the plugin accepted a change from</text>
+<text x="82" y="347" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">Apple Home and never sent it.</text>
+<path d="M54 365 v10 m-4.5 -4.5 l4.5 5 l4.5 -5" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="382" width="432" height="64" fill="var(--card)" rx="6"/>
+<circle cx="54" cy="414" r="15" fill="var(--subtext)"/>
+<text x="54" y="419" text-anchor="middle" fill="var(--bg)" font-size="14.5" font-weight="700">4</text>
+<text x="82" y="411" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">1.12.1 merged</text>
+<text x="82" y="431" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">The fix shipped the same afternoon.</text>
+<path d="M54 449 v10 m-4.5 -4.5 l4.5 5 l4.5 -5" fill="none" stroke="var(--subtext)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="466" width="432" height="64" fill="var(--card)" rx="6"/>
+<circle cx="54" cy="498" r="15" fill="var(--subtext)"/>
+<text x="54" y="503" text-anchor="middle" fill="var(--bg)" font-size="14.5" font-weight="700">5</text>
+<text x="82" y="495" text-anchor="start" fill="var(--text)" font-size="16" font-weight="700">Certified</text>
+<text x="82" y="515" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">67 minutes from request to certified.</text>
+<text x="24" y="556" text-anchor="start" fill="var(--c0)" font-size="13.5" font-weight="700">Fix</text>
+<text x="90" y="556" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">1.12.1 fixes the dropped change and adds a test for that</text>
+<text x="90" y="574" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">path.</text>
+<text x="24" y="598" text-anchor="start" fill="var(--subtext)" font-size="12" font-weight="400">One review round, all on Dec 31.</text>
+<text x="456" y="598" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>
