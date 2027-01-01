@@ -55,7 +55,7 @@ Across the public repositories, the week came to about 175 commits. That count i
 
 I'm big on [Siri](https://www.apple.com/siri/) and Apple Home, and I use Homebridge to bring in what Apple doesn't support. I also care about clean interfaces. Fair is fair, the Hayward and Carrier apps work, and we can do better.
 
-In May I looked for a plugin for my [Hayward OmniLogic](https://ca.hayward.com/omnilogic-pool-spa-and-backyard-automation-system-hlbase.html) pool controller and found none. So I wrote [`homebridge-omnilogic-pool`](https://github.com/kzaky/OmniLogic) ([npm](https://www.npmjs.com/package/homebridge-omnilogic-pool)), gave it away for free, and became its first user. Version 1.0.0 went out on May 11, and then it sat at 1.0.4 from July.
+In May I looked for a plugin for my [Hayward OmniLogic](https://ca.hayward.com/omnilogic-pool-spa-and-backyard-automation-system-hlbase.html) pool controller and found none. So I wrote [`homebridge-omnilogic-pool`](https://github.com/homebridge-plugins/homebridge-omnilogic-pool) ([npm](https://www.npmjs.com/package/@homebridge-plugins/homebridge-omnilogic-pool)), gave it away for free, and became its first user. Version 1.0.0 went out on May 11, and then it sat at 1.0.4 from July.
 
 Between Dec 29 and 31 it went to 1.3.0. That's 31 commits on `main`, 121 files changed and about 22,300 lines added, with 16 pull requests opened on Dec 30. Test cases went from 36 to 605.
 
@@ -65,7 +65,7 @@ The release adds control over the home network when Hayward's cloud is down, ale
 
 When I powered the controller on to test, freeze protection started the pump on a winterized pool and I had to shut the system down. With the controller off, the pool page kept showing an air temperature of 62 degrees as current, while the panel had read 33 °F. That's a known problem in my plugin, and now I've seen it on my own equipment.
 
-My pool is closed for the winter, so I can't run a pump or a heater until spring. The [changelog](https://github.com/kzaky/OmniLogic/blob/main/CHANGELOG.md) says so in plain words: the new controls were tested on a simulated controller.
+My pool is closed for the winter, so I can't run a pump or a heater until spring. The [changelog](https://github.com/homebridge-plugins/homebridge-omnilogic-pool/blob/main/CHANGELOG.md) says so in plain words: the new controls were tested on a simulated controller.
 
 ## Fixing the thermostat
 

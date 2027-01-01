@@ -9,7 +9,7 @@ description: "Why my thermostat plugin starts view-only and both my Homebridge p
 
 > **TL;DR:** I maintain two [Homebridge](https://homebridge.io/) plugins, one for a gas furnace and one for a pool. The thermostat plugin installs in view-only mode. Both are designed to enforce hard limits and refuse some actions outright, though the pool plugin's limits are untested on a real pool. I'd want the same rules in place before an AI agent is allowed to act inside a company.
 
-On December 31 I powered on the [Hayward OmniLogic](https://ca.hayward.com/omnilogic-pool-spa-and-backyard-automation-system-hlbase.html) controller so I could test [my pool plugin](https://github.com/kzaky/OmniLogic). The pool is closed and winterized, and there's no water in the lines. The controller's freeze protection started the filter pump, and it wouldn't let me turn the pump off.
+On December 31 I powered on the [Hayward OmniLogic](https://ca.hayward.com/omnilogic-pool-spa-and-backyard-automation-system-hlbase.html) controller so I could test [my pool plugin](https://github.com/homebridge-plugins/homebridge-omnilogic-pool). The pool is closed and winterized, and there's no water in the lines. The controller's freeze protection started the filter pump, and it wouldn't let me turn the pump off.
 
 I shut the whole system down. A pump running dry can damage itself. This one didn't fail, and nothing was damaged.
 
@@ -19,7 +19,7 @@ Opening a pool should be about using the pool, and nobody gets excited about rep
 
 While the controller was on, it never reached Hayward's cloud. My plugin's pool page kept showing an air temperature of 62 °F as current while the panel itself read 33 °F.
 
-My own log from December 31 shows the plugin polled 59 times, got an answer every time, and every answer was old. I'm tracking that as [issue 67](https://github.com/kzaky/OmniLogic/issues/67).
+My own log from December 31 shows the plugin polled 59 times, got an answer every time, and every answer was old. I'm tracking that as [issue 67](https://github.com/homebridge-plugins/homebridge-omnilogic-pool/issues/67).
 
 ![How an old reading looked current. The pool controller panel read the real air temperature, 33 °F, on Dec 31. It never reached Hayward's cloud, which kept answering with the last value it had, 62 °F. My plugin asked 59 times and got an answer every time, so the pool page showed the old 62 °F as current.](/postimages/charts/why-my-homebridge-plugins-start-in-view-only-mode-scene-2.svg)
 
@@ -117,4 +117,4 @@ This is the list I'd run through before letting any plugin change equipment:
 4. Keep freeze protection and schedules on the equipment. The thermostat's own freeze setting works without the internet.
 5. Know where the physical off switch is, because Apple Home isn't an emergency stop.
 
-Three things are still untested or open on my side. The pool plugin's pump, heater and light controls won't be tested on a real pool until it opens in the spring. The fix for the stale reading is still open as [issue 67](https://github.com/kzaky/OmniLogic/issues/67). Code 13 on the furnace needs a technician, and I still don't know its cause.
+Three things are still untested or open on my side. The pool plugin's pump, heater and light controls won't be tested on a real pool until it opens in the spring. The fix for the stale reading is still open as [issue 67](https://github.com/homebridge-plugins/homebridge-omnilogic-pool/issues/67). Code 13 on the furnace needs a technician, and I still don't know its cause.
