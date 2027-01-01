@@ -2206,6 +2206,17 @@
       "note": "Every link went to GitHub, npm or the author's own blog; the products the post is about (Apple Home, Homebridge, Siri, Hayward OmniLogic) were never linked, the author's own plugin was linked as 'one', and the Carrier manual claim had no source. The title and TL;DR named no plugin, and the description ran 224 characters",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "c2b6586",
+      "slug": "why-my-homebridge-plugins-start-in-view-only-mode",
+      "classes": [
+        "overclaim",
+        "metadata"
+      ],
+      "note": "The title and description said both plugins start in view-only mode. Only the thermostat plugin does; the pool plugin is controllable from install. The body was corrected in revision, but the pipeline keeps the seed's subject line as the title and did not update the description",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."
