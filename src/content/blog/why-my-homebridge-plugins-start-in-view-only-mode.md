@@ -1,9 +1,9 @@
 ---
-title: "Why my Homebridge plugins start in view-only mode"
+title: "Why my thermostat plugin starts in view-only mode"
 date: 2027-01-01
 author: "Khaled Zaky"
 categories: ["ai", "security"]
-description: "Why my two Homebridge plugins start view-only and refuse some actions, and why AI agents that act inside a company need the same rules."
+description: "Why my thermostat plugin starts view-only and both my Homebridge plugins refuse some actions, and why AI agents need the same rules."
 
 ---
 
