@@ -1,5 +1,5 @@
 ---
-title: "My thermostat plugin was wrong for months. I fixed it over the break."
+title: "How I fixed my thermostat plugin over the winter break"
 date: 2027-01-01
 author: "Khaled Zaky"
 categories: ["ai", "devops"]
@@ -11,17 +11,17 @@ description: "The Homebridge plugin behind my thermostat checked Celsius reading
 
 A couple of months ago I noticed the temperature in Apple Home was very different from the one in the Carrier app. Fahrenheit and Celsius were being mixed somewhere, and the limits were off.
 
-I stopped trusting the tile. Out of habit I changed the temperature only in the Carrier app, an app I don't enjoy using.
+After that I didn't trust the tile in Apple Home. Out of habit I only changed the temperature in the Carrier app, which I don't enjoy using.
 
 The tile comes from **Homebridge**, which lets Apple Home control devices Apple doesn't support. The old plugin's own log on my system showed the cause: values of 21 and 23 rejected against a minimum of 50. Those are Celsius readings checked against a Fahrenheit limit.
 
-I wasn't the only one. Another user's log shows Fahrenheit values of 66, 61 and 63.5 rejected against a maximum of 32.2 ([issue 645](https://github.com/grivkees/homebridge-carrier-infinity/issues/645)). Other users had written fixes, and the first had been waiting as a pull request since June.
+Other people had the same problem. Another user's log shows Fahrenheit values of 66, 61 and 63.5 rejected against a maximum of 32.2 ([issue 645](https://github.com/grivkees/homebridge-carrier-infinity/issues/645)). Other users had written fixes, and the first had been waiting as a pull request since June.
 
 My furnace has also shown a code 13, last winter and again this winter. It tends to appear when I change the temperature. I don't know why. It has made me treat the thermostat as set it and forget it.
 
-On Dec 31 I shipped the fix.
+I shipped a fix for the plugin on Dec 31. This post covers what I did that week and what I still haven't tested.
 
-## A plugin stuck on a 2025 release
+## The plugin was stuck on a 2025 release
 
 I use [`homebridge-carrier-infinity`](https://github.com/grivkees/homebridge-carrier-infinity) at home. My system was up to date. I was running 1.7.1, published June 9, 2025, which npm still serves as the latest release.
 
@@ -42,23 +42,23 @@ None of it was merged. The maintainer has gone quiet for long stretches before a
 ![Bar chart of days from each fix to Dec 31: Fechner (proposed Jun 18) 196, epaul6 (proposed Sept 15) 107, Katz (fixed in his own copy Dec 3) 28](/postimages/charts/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break-chart-1.svg)
 *Source: original repo history, my arithmetic*
 
-My part of the story is smaller. I noticed the mismatch a couple of months ago and fell back to the Carrier app. Homebridge is something I can only work on from my home Wi-Fi, never from my phone on the go, and I hadn't made the time to dig in.
+I noticed the mismatch a couple of months ago and fell back to the Carrier app. Homebridge is something I can only work on from my home Wi-Fi, never from my phone on the go, and I hadn't made the time to dig in.
 
 The pre-release line wouldn't have settled it either. It has its own unit bugs, which some of the open pull requests fix.
 
-What pushed me to act was the furnace. I wanted the wall thermostat, the Carrier app and Apple Home to agree, and I wanted to rule out my own setup as a source of trouble.
+I finally acted because of the furnace. I wanted the wall thermostat, the Carrier app and Apple Home to agree, and I wanted to rule out my own setup as a source of trouble.
 
-## Why this week
+## Why now
 
-It's the quiet part of winter. Evenings and weekends open up, and that's when the list of projects I'd like to pick up gets loud in my head.
+It's the quiet part of winter. Evenings and weekends open up, and that's when I start thinking about which projects I'd like to pick up.
 
-This year I had tools that changed what one evening can hold. The thermostat fixes I needed had been written by other people, some of them months earlier, and never reached a normal install.
+This year I also had coding agents, and they changed how much I can get done in an evening. The thermostat fixes I needed had been written by other people, some of them months earlier, and never reached a normal install.
 
-With coding agents doing the typing and me doing the deciding and the testing, one quiet week was enough to deliver them, get them certified, and test them on my own one-zone, Celsius, heating-only system.
+The agents did most of the typing. I made the decisions and did the testing. In one week I shipped those fixes in a fork, got it certified, and tested it on my own system, which is one zone, in Celsius, heating only.
 
 Across the public repositories, the week came to about 175 commits. That count includes merge commits and commits authored by coding agents.
 
-## The pool plugin I wrote for myself
+## My pool plugin
 
 I'm big on Siri and Apple Home, and I use Homebridge to bring in what Apple doesn't support. I also care about clean interfaces. Fair is fair, the Hayward and Carrier apps work, and we can do better.
 
@@ -66,11 +66,11 @@ In May I looked for a plugin for my Hayward OmniLogic pool controller and found 
 
 Between Dec 29 and 31 it went to 1.3.0. That's 31 commits on `main`, 121 files changed and about 22,300 lines added, with 16 pull requests opened on Dec 30. Test cases went from 36 to 605.
 
-The release adds control over the home network when Hayward's cloud is down, alerts, and a settings page. Two product calls are worth showing. Everything new ships off by default. Fire features can no longer be turned on from Apple Home, "because nobody may be watching".
+The release adds control over the home network when Hayward's cloud is down, alerts, and a settings page. I made two decisions I want to point out. Everything new ships off by default. Fire features can no longer be turned on from Apple Home, "because nobody may be watching".
 
 1.3.0 is installed on my own Homebridge, and its settings page and pool page work against my real controller.
 
-When I powered the controller on to test, freeze protection started the pump on a winterized pool and I had to shut the system down. With the controller off, the pool page kept showing an air temperature of 62 degrees as current, while the panel had read 33 °F. That's a known problem in my own plugin, now reproduced on my own equipment.
+When I powered the controller on to test, freeze protection started the pump on a winterized pool and I had to shut the system down. With the controller off, the pool page kept showing an air temperature of 62 degrees as current, while the panel had read 33 °F. That's a known problem in my plugin, and now I've seen it on my own equipment.
 
 My pool is closed for the winter, so I can't run a pump or a heater until spring. The [changelog](https://github.com/kzaky/OmniLogic/blob/main/CHANGELOG.md) says so in plain words: the new controls were tested on a simulated controller.
 
@@ -99,37 +99,37 @@ An earlier Ring contribution, which keeps the 2FA code out of the log, [merged i
 
 For the rest of the week, I kept building software for my wife's studio (the setup I described in [Ten AI Engineers Passed Every Check. A Fake Meeting Found What They Missed.](https://khaledzaky.com/blog/ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed/) and [How I wired my software factory](https://khaledzaky.com/blog/how-i-wired-my-software-factory/)) and a household finance app.
 
-## One review, one fix, certified
+## Getting it certified by Homebridge
 
 Certification took one review round, all on Dec 31. Homebridge's automatic checks passed, 48 of them. A human reviewer then asked for one change before certifying: during startup the plugin accepted a change from Apple Home and never sent it ([certification request](https://github.com/homebridge/plugins/issues/1580)).
 
-A person reading the code found what 483 tests didn't. I shipped the fix he asked for the same afternoon as 1.12.1, with a test for that path, and the plugin was certified that day.
+The reviewer found this by reading the code. My 483 tests hadn't caught it. I shipped the fix he asked for the same afternoon as 1.12.1, with a test for that path, and the plugin was certified that day.
 
-![483 tests passed. A person reading the code found the bug. A human reviewer caught a dropped change that 483 tests and 48 automatic checks missed. Step 1: Submitted for certification. The fork had 483 test cases. Step 2: Automatic checks passed. All 48 of Homebridge's checks. Step 3: Reviewer asked for one change. During startup the plugin accepted a change from Apple Home and never sent it. Step 4: 1.12.1 merged. The fix shipped the same afternoon. Step 5: Certified. 67 minutes from request to certified. Fix: 1.12.1 fixes the dropped change and adds a test for that path.](/postimages/charts/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break-diagram-2.svg)
+![Certified in 67 minutes. A reviewer found one bug on the way. A human reviewer caught a dropped change that 483 tests and 48 automatic checks missed. Step 1: Submitted for certification. The fork had 483 test cases. Step 2: Automatic checks passed. All 48 of Homebridge's checks. Step 3: Reviewer asked for one change. During startup the plugin accepted a change from Apple Home and never sent it. Step 4: 1.12.1 merged. The fix shipped the same afternoon. Step 5: Certified. 67 minutes from request to certified. Fix: 1.12.1 fixes the dropped change and adds a test for that path.](/postimages/charts/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break-diagram-2.svg)
 
 I submitted the request at 3:07 PM Toronto time and the automatic checks passed at 3:12. The reviewer asked for his change at 3:17, five minutes later. 1.12.1 merged at 3:51, the checks passed again at 4:11, and the plugin was certified at 4:14. That's 67 minutes from request to certified.
 
 As for how the work went, I directed coding agents and they did most of the typing. My part was the ideas, the limits ("don't touch my thermostat"), deciding what ships off by default, and reading everything before it went out under my name.
 
-## At the thermostat
+## Testing it on my own thermostat
 
-The part I couldn't hand off was the test on my own equipment. On the evening of Dec 31 I swapped the original plugin for 1.12.1 on my own Homebridge and restarted at about 5:34 PM.
+I had to do the test on my own equipment myself. On the evening of Dec 31 I swapped the original plugin for 1.12.1 on my own Homebridge and restarted at about 5:34 PM.
 
 Sign-in succeeded, and the existing tile, room and name survived. The setpoint, temperature, humidity and mode in Apple Home matched the Carrier app.
 
 The plugin started view-only, as designed. Around 6:35 PM I turned on "Allow changes from HomeKit" and made three changes. They went both ways between Apple Home and the thermostat in 2 to 3 seconds.
 
-My system is one zone, in Celsius, heating only, so that's what this proves. Fahrenheit systems, multiple zones, cooling and heat pumps haven't run on real equipment.
+My system is one zone, in Celsius, heating only, so that's all this test covers. Fahrenheit systems, multiple zones, cooling and heat pumps haven't run on real equipment.
 
-One warning showed up three times at the first start after the switch: a value of 32.2 against a minimum of 50. Version 1.12.2, out later that evening, explains it on the troubleshooting page: it appears once, on the first start after switching from the original plugin.
+One warning showed up three times at the first start after the switch: a value of 32.2 against a minimum of 50. Version 1.12.2, out later that evening, explains it on the troubleshooting page. It only happens on the first start after switching from the original plugin.
 
-## What is still open
+## What's left
 
 The maintainer of the original plugin hasn't replied on issue 648. The offer to help stands.
 
-The pool waits for spring. Until I can run a pump, a heater and the lights on real equipment, the OmniLogic controls are tested on a simulated controller only.
+The pool has to wait until spring. Until I can run a pump, a heater and the lights on real equipment, the OmniLogic controls are tested on a simulated controller only.
 
-Code 13 is still open too. Carrier's manuals define it as a limit circuit lockout, a safety switch inside the furnace that trips on overheating or restricted airflow. It showed up last winter and this winter, around temperature changes, and I don't know the cause. It needs a technician more than a plugin.
+Code 13 is still open too. Carrier's manuals define it as a limit circuit lockout, a safety switch inside the furnace that trips on overheating or restricted airflow. It showed up last winter and this winter, around temperature changes, and I don't know the cause. A technician has to look at that.
 
 These are personal projects on my own equipment, and the views are my own.
 
