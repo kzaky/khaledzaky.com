@@ -106,15 +106,23 @@ As for how the work went, I directed coding agents and they did most of the typi
 
 ## Testing it on my own thermostat
 
+At 12:25 PM that day, still on the original plugin, the tile in Apple Home said "Heat to 50.0°". The Carrier app said 19.0°.
+
+![Before the switch. The Apple Home tile reads 20.5° with Heat to 50.0°. The Carrier app reads 20.5° in the room with a 19.0° setpoint, in Heat mode.](/postimages/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break-before.png)
+*Apple Home on the left, the Carrier app on the right, on the original plugin.*
+
 I had to do the test on my own equipment myself. On the evening of Dec 31 I swapped the original plugin for 1.12.1 on my own Homebridge and restarted at about 5:34 PM.
 
 Sign-in succeeded, and the existing tile, room and name survived. The setpoint, temperature, humidity and mode in Apple Home matched the Carrier app.
+
+![After the switch. The Apple Home tile reads 21.0° with Heat to 21.0°. The Carrier app reads a 21.0° setpoint and 20.5° in the room, and is heating.](/postimages/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break-after.png)
+*The same pair at 6:13 PM on the fork. The room temperature was 0.5° apart here and matched at 20.5° a few minutes later, once Home refreshed.*
 
 The plugin started view-only, as designed. Around 6:35 PM I turned on "Allow changes from HomeKit" and made three changes. They went both ways between Apple Home and the thermostat in 2 to 3 seconds.
 
 My system is one zone, in Celsius, heating only, so that's all this test covers. Fahrenheit systems, multiple zones, cooling and heat pumps haven't run on real equipment.
 
-One warning showed up three times at the first start after the switch: a value of 32.2 against a minimum of 50. Version 1.12.2, out later that evening, explains it on the troubleshooting page. It only happens on the first start after switching from the original plugin.
+One warning showed up three times at the first start after the switch: a value of 32.2 against a minimum of 50. The log said `characteristic was supplied illegal value: number 32.2 exceeded minimum of 50`. Version 1.12.2, out later that evening, explains it on the troubleshooting page. It only happens on the first start after switching from the original plugin.
 
 ## What's left
 
