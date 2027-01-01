@@ -3,9 +3,11 @@ title: "My thermostat plugin was wrong for months. I fixed it over the break."
 date: 2027-01-01
 author: "Khaled Zaky"
 categories: ["ai", "devops"]
-description: "A Homebridge Carrier plugin sent Celsius readings against Fahrenheit limits, so the thermostat tile disagreed with the Carrier app. Fixes sat unmerged for months; the author shipped one on Dec 31."
+description: "The Homebridge plugin behind my thermostat checked Celsius readings against Fahrenheit limits, so Apple Home disagreed with the Carrier app. Other people's fixes sat unmerged for months. I shipped them in a fork on Dec 31."
 
 ---
+
+> **TL;DR:** The Homebridge plugin behind my thermostat showed temperatures in Apple Home that didn't match the Carrier app. Other users had written fixes, some of them months earlier, and a normal install never got them. Over one quiet week I shipped them in a fork, got it certified by Homebridge, and tested it on my own furnace. I also took the pool plugin I wrote from 1.0.4 to 1.3.0.
 
 A couple of months ago I noticed the temperature in Apple Home was very different from the one in the Carrier app. Fahrenheit and Celsius were being mixed somewhere, and the limits were off.
 
@@ -35,14 +37,14 @@ The public record for 2026, from the plugin's commit history:
 | Sept 15 | epaul6 proposes the temperature unit fix |
 | Dec 3 | Zack Katz fixes token refresh in his own copy |
 
-None of it was merged. The maintainer has gone quiet for long stretches before and come back, so "quiet" is the word I'd use.
+None of it was merged. The maintainer has gone quiet for long stretches before and come back.
 
 ![Bar chart of days from each fix to Dec 31: Fechner (proposed Jun 18) 196, epaul6 (proposed Sept 15) 107, Katz (fixed in his own copy Dec 3) 28](/postimages/charts/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break-chart-1.svg)
 *Source: original repo history, my arithmetic*
 
 My part of the story is smaller. I noticed the mismatch a couple of months ago and fell back to the Carrier app. Homebridge is something I can only work on from my home Wi-Fi, never from my phone on the go, and I hadn't made the time to dig in.
 
-The pre-release line wouldn't have settled it either. It has its own unit bugs, which is what the open pull requests fix.
+The pre-release line wouldn't have settled it either. It has its own unit bugs, which some of the open pull requests fix.
 
 What pushed me to act was the furnace. I wanted the wall thermostat, the Carrier app and Apple Home to agree, and I wanted to rule out my own setup as a source of trouble.
 
@@ -50,13 +52,11 @@ What pushed me to act was the furnace. I wanted the wall thermostat, the Carrier
 
 It's the quiet part of winter. Evenings and weekends open up, and that's when the list of projects I'd like to pick up gets loud in my head.
 
-This year I had tools that changed what one evening can hold. The thermostat fixes I needed had been written by other people months earlier and never reached a normal install.
+This year I had tools that changed what one evening can hold. The thermostat fixes I needed had been written by other people, some of them months earlier, and never reached a normal install.
 
 With coding agents doing the typing and me doing the deciding and the testing, one quiet week was enough to deliver them, get them certified, and test them on my own one-zone, Celsius, heating-only system.
 
-![The thermostat fixes I needed had been written by other people months earlier. The thermostat fixes I needed had been written by other people months earlier and never reached a normal install. Months earlier: The thermostat fixes I needed. Written by other people. Never reached a normal install. One quiet week: Deliver them. Get them certified. Test them on my own one-zone, Celsius, heating-only system. One quiet week was enough to deliver them.](/postimages/charts/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break-diagram-1.svg)
-
-Across the public repositories, the week came to about 175 commits. That count includes merge commits and commits authored by coding agents. Two private projects are left out of every number in this post.
+Across the public repositories, the week came to about 175 commits. That count includes merge commits and commits authored by coding agents.
 
 ## The pool plugin I wrote for myself
 
@@ -97,7 +97,7 @@ I also sent small fixes elsewhere: a clearer sign-in error for Ring ([PR 1963](h
 
 An earlier Ring contribution, which keeps the 2FA code out of the log, [merged in May](https://github.com/dgreif/ring/pull/1746).
 
-For the rest of the week, I kept building software for my wife's studio (the setup I described in [How I wired my software factory](https://khaledzaky.com/blog/how-i-wired-my-software-factory/)) and a household finance app.
+For the rest of the week, I kept building software for my wife's studio (the setup I described in [Ten AI Engineers Passed Every Check. A Fake Meeting Found What They Missed.](https://khaledzaky.com/blog/ten-ai-engineers-passed-every-check-a-fake-meeting-found-what-they-missed/) and [How I wired my software factory](https://khaledzaky.com/blog/how-i-wired-my-software-factory/)) and a household finance app.
 
 ## One review, one fix, certified
 
@@ -107,16 +107,7 @@ A person reading the code found what 483 tests didn't. I shipped the fix he aske
 
 ![483 tests passed. A person reading the code found the bug. A human reviewer caught a dropped change that 483 tests and 48 automatic checks missed. Step 1: Submitted for certification. The fork had 483 test cases. Step 2: Automatic checks passed. All 48 of Homebridge's checks. Step 3: Reviewer asked for one change. During startup the plugin accepted a change from Apple Home and never sent it. Step 4: 1.12.1 merged. The fix shipped the same afternoon. Step 5: Certified. 67 minutes from request to certified. Fix: 1.12.1 fixes the dropped change and adds a test for that path.](/postimages/charts/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break-diagram-2.svg)
 
-| Time (Toronto) | Step |
-| --- | --- |
-| 3:07 PM | Submitted |
-| 3:12 PM | Automatic checks passed |
-| 3:17 PM | Reviewer asked for one change |
-| 3:51 PM | 1.12.1 merged |
-| 4:11 PM | Checks passed again |
-| 4:14 PM | Certified |
-
-That's 67 minutes from request to certified. The reviewer needed five minutes after the checks passed to find the dropped change, and the fix merged 34 minutes later.
+I submitted the request at 3:07 PM Toronto time and the automatic checks passed at 3:12. The reviewer asked for his change at 3:17, five minutes later. 1.12.1 merged at 3:51, the checks passed again at 4:11, and the plugin was certified at 4:14. That's 67 minutes from request to certified.
 
 As for how the work went, I directed coding agents and they did most of the typing. My part was the ideas, the limits ("don't touch my thermostat"), deciding what ships off by default, and reading everything before it went out under my name.
 
@@ -128,17 +119,17 @@ Sign-in succeeded, and the existing tile, room and name survived. The setpoint, 
 
 The plugin started view-only, as designed. Around 6:35 PM I turned on "Allow changes from HomeKit" and made three changes. They went both ways between Apple Home and the thermostat in 2 to 3 seconds.
 
-My system is one zone, in Celsius, heating only, so that's what this proves. Fahrenheit systems, multiple zones, cooling and heat pumps haven't run on real equipment. See also: [InfinitESP](https://github.com/nebulous/infinitesp).
+My system is one zone, in Celsius, heating only, so that's what this proves. Fahrenheit systems, multiple zones, cooling and heat pumps haven't run on real equipment.
 
-One warning showed up three times at the first start after the switch: a value of 32.2 against a minimum of 50. It's a candidate fix for 1.12.2.
+One warning showed up three times at the first start after the switch: a value of 32.2 against a minimum of 50. Version 1.12.2, out later that evening, explains it on the troubleshooting page: it appears once, on the first start after switching from the original plugin.
 
 ## What is still open
 
-The maintainer of the original plugin hasn't replied on issue 648: no reply so far. The offer to help stands.
+The maintainer of the original plugin hasn't replied on issue 648. The offer to help stands.
 
 The pool waits for spring. Until I can run a pump, a heater and the lights on real equipment, the OmniLogic controls are tested on a simulated controller only.
 
-Code 13 is still open too. A contractor's table citing Carrier's 58SC0A instructions defines 13 as a limit, rollout or vent switch open over 3 minutes; for your own furnace, defer to your manual. It showed up last winter and this winter, around temperature changes, and I don't know the cause. It needs a technician more than a plugin.
+Code 13 is still open too. Carrier's manuals define it as a limit circuit lockout, a safety switch inside the furnace that trips on overheating or restricted airflow. It showed up last winter and this winter, around temperature changes, and I don't know the cause. It needs a technician more than a plugin.
 
 These are personal projects on my own equipment, and the views are my own.
 
