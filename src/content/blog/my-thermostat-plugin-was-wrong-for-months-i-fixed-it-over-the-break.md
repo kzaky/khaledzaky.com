@@ -128,6 +128,8 @@ One warning showed up three times at the first start after the switch: a value o
 
 The maintainer of the original plugin hasn't replied on issue 648. The offer to help stands.
 
+Why the fork starts view-only, and what that has to do with AI agents, is in [the second post](https://khaledzaky.com/blog/why-my-homebridge-plugins-start-in-view-only-mode/).
+
 The pool has to wait until spring. Until I can run a pump, a heater and the lights on real equipment, the OmniLogic controls are tested on a simulated controller only.
 
 Code 13 is still open too. [Carrier's troubleshooting guide](https://www.shareddocs.com/hvac/docs/1009/Public/03/58-5T.pdf) lists it as a limit circuit lockout, a safety switch inside the furnace that trips on overheating or restricted airflow. It showed up last winter and this winter, around temperature changes, and I don't know the cause. A technician has to look at that.

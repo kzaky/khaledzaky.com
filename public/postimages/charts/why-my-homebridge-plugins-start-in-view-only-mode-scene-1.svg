@@ -1,0 +1,65 @@
+<svg class="kzc-39a84dcc59" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 654" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif" role="img">
+<style>
+  svg.kzc-39a84dcc59 { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-39a84dcc59 { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-39a84dcc59 { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="654" fill="var(--bg)"/>
+<text x="24" y="36" fill="var(--text)" font-size="21" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">The checks a change has to pass</text>
+<text x="24" y="59" fill="var(--sub)" font-size="13.5">What my two plugins enforce, and the same check for an AI agent.</text>
+<line x1="24" y1="73" x2="456" y2="73" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="92" width="432" height="50" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="135" y="114" text-anchor="middle" fill="var(--text)" font-size="14.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">A tap in Apple Home</text>
+<text x="135" y="131" text-anchor="middle" fill="var(--sub)" font-size="12" font-weight="400" >at home</text>
+<text x="345" y="114" text-anchor="middle" fill="var(--text)" font-size="14.5" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">A request from an AI agent</text>
+<text x="345" y="131" text-anchor="middle" fill="var(--sub)" font-size="12" font-weight="400" >inside a company</text>
+<line x1="240" y1="102" x2="240" y2="132" stroke="var(--border)" stroke-width="1.5"/>
+<path d="M240 145 V157" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 155 L240 163 L246 155" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="166" width="432" height="54" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<circle cx="240" cy="193" r="12" fill="var(--c0)"/><text x="240" y="197.5" text-anchor="middle" fill="var(--on)" font-size="12.5" font-weight="700" >1</text>
+<text x="40" y="189" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="700" >Starts view-only</text>
+<text x="40" y="207" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400" >until I allow changes</text>
+<text x="264" y="189" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="700" >Starts in shadow mode</text>
+<text x="264" y="207" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400" >until a person lets it act</text>
+<path d="M240 223 V235" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 233 L240 241 L246 233" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="244" width="432" height="54" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<circle cx="240" cy="271" r="12" fill="var(--c0)"/><text x="240" y="275.5" text-anchor="middle" fill="var(--on)" font-size="12.5" font-weight="700" >2</text>
+<text x="40" y="267" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="700" >Refuses setpoints</text>
+<text x="40" y="285" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400" >outside 50 to 90 °F</text>
+<text x="264" y="267" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="700" >Has a hard range</text>
+<text x="264" y="285" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400" >enforced outside the agent</text>
+<path d="M240 301 V313" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 311 L240 319 L246 311" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="322" width="432" height="54" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<circle cx="240" cy="349" r="12" fill="var(--c0)"/><text x="240" y="353.5" text-anchor="middle" fill="var(--on)" font-size="12.5" font-weight="700" >3</text>
+<text x="40" y="345" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="700" >Shows "No Response"</text>
+<text x="40" y="363" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400" >when Carrier stops answering</text>
+<text x="264" y="345" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="700" >Stops</text>
+<text x="264" y="363" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400" >when its data is old</text>
+<path d="M240 379 V391" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 389 L240 397 L246 389" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="400" width="432" height="54" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<circle cx="240" cy="427" r="12" fill="var(--c0)"/><text x="240" y="431.5" text-anchor="middle" fill="var(--on)" font-size="12.5" font-weight="700" >4</text>
+<text x="40" y="423" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="700" >Says "done"</text>
+<text x="40" y="441" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400" >only once Carrier accepts</text>
+<text x="264" y="423" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="700" >Reports success</text>
+<text x="264" y="441" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400" >only once the action landed</text>
+<path d="M240 457 V469" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 467 L240 475 L246 467" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="478" width="432" height="54" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<circle cx="240" cy="505" r="12" fill="var(--c0)"/><text x="240" y="509.5" text-anchor="middle" fill="var(--on)" font-size="12.5" font-weight="700" >5</text>
+<text x="40" y="501" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="700" >Fire features</text>
+<text x="40" y="519" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400" >can only be turned off</text>
+<text x="264" y="501" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="700" >Some actions</text>
+<text x="264" y="519" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400" >are never delegated</text>
+<path d="M240 535 V547" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 545 L240 553 L246 545" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="556" width="432" height="58" rx="6" fill="var(--tint)"/><rect x="24" y="556" width="4" height="58" fill="var(--c0)"/>
+<text x="40" y="580" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="700" >Furnace and pool equipment</text>
+<text x="40" y="599" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400" >Off switch at the equipment</text>
+<text x="264" y="580" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="700" >Company systems</text>
+<text x="264" y="599" text-anchor="start" fill="var(--sub)" font-size="12" font-weight="400" >Off switch outside the agent</text>
+<text x="456" y="640" text-anchor="end" fill="var(--sub)" font-size="11.5">khaledzaky.com</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg class="kzc-3c4db4cfea" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 450" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif" role="img">
+<style>
+  svg.kzc-3c4db4cfea { --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb; --text: #111827; --sub: #4b5563; --c0: #0369a1; --on: #ffffff; --tint: #e0f2fe; --off: #64748b; }
+  svg.kzc-3c4db4cfea { display: block; width: min(100%, 520px); margin: 0 auto; }
+  .dark svg.kzc-3c4db4cfea { --bg: #030712; --card: #111827; --border: #1f2937; --text: #f9fafb; --sub: #cbd5e1; --c0: #38bdf8; --on: #082f49; --tint: #082f49; --off: #94a3b8; }
+</style>
+<rect x="0" y="0" width="480" height="450" fill="var(--bg)"/>
+<text x="24" y="36" fill="var(--text)" font-size="21" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">How an old reading looked current</text>
+<text x="24" y="59" fill="var(--sub)" font-size="13.5">The plugin showed 62 °F while the panel read 33 °F.</text>
+<line x1="24" y1="73" x2="456" y2="73" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<rect x="24" y="92" width="432" height="58" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="44" y="117" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Pool controller panel</text>
+<text x="44" y="136" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400" >The real air temperature, on Dec 31.</text>
+<text x="436" y="129" text-anchor="end" fill="var(--text)" font-size="22" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">33 °F</text>
+<path d="M240 152 V182" stroke="var(--off)" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>
+<path d="M231 167 H249" stroke="var(--off)" stroke-width="3" stroke-linecap="round"/>
+<text x="258" y="171" text-anchor="start" fill="var(--off)" font-size="12" font-weight="600" >never reached the cloud</text>
+<rect x="24" y="184" width="432" height="58" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="44" y="209" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Hayward&apos;s cloud</text>
+<text x="44" y="228" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400" >Kept answering with the last value it had.</text>
+<text x="436" y="221" text-anchor="end" fill="var(--text)" font-size="22" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">62 °F</text>
+<path d="M240 245 V259" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 257 L240 265 L246 257" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="268" width="432" height="58" rx="8" fill="var(--card)" stroke="var(--border)"/>
+<text x="44" y="293" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">My plugin</text>
+<text x="44" y="312" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400" >Asked 59 times. Got an answer every time.</text>
+<text x="436" y="305" text-anchor="end" fill="var(--text)" font-size="22" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">62 °F</text>
+<path d="M240 329 V343" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M234 341 L240 349 L246 341" fill="none" stroke="var(--c0)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="352" width="432" height="58" rx="6" fill="var(--tint)"/><rect x="24" y="352" width="4" height="58" fill="var(--c0)"/>
+<text x="44" y="377" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">Pool page</text>
+<text x="44" y="396" text-anchor="start" fill="var(--sub)" font-size="12.5" font-weight="400" >Showed the old value as current.</text>
+<text x="436" y="389" text-anchor="end" fill="var(--c0)" font-size="22" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">62 °F</text>
+<text x="456" y="436" text-anchor="end" fill="var(--sub)" font-size="11.5">khaledzaky.com</text>
+</svg>

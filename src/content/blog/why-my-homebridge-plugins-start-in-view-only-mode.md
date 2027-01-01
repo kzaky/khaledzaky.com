@@ -1,5 +1,5 @@
 ---
-title: "Why my thermostat plugin starts in view-only mode"
+title: "Why my Homebridge thermostat plugin starts in view-only mode"
 date: 2027-01-01
 author: "Khaled Zaky"
 categories: ["ai", "security"]
@@ -9,7 +9,7 @@ description: "Why my thermostat plugin starts view-only and both my Homebridge p
 
 > **TL;DR:** I maintain two [Homebridge](https://homebridge.io/) plugins, one for a gas furnace and one for a pool. The thermostat plugin installs in view-only mode. Both are designed to enforce hard limits and refuse some actions outright, though the pool plugin's limits are untested on a real pool. I'd want the same rules in place before an AI agent is allowed to act inside a company.
 
-On December 31 I powered on the Hayward OmniLogic controller so I could test [my pool plugin](https://github.com/kzaky/OmniLogic). The pool is closed and winterized, and there's no water in the lines. The controller's freeze protection started the filter pump, and it wouldn't let me turn the pump off.
+On December 31 I powered on the [Hayward OmniLogic](https://ca.hayward.com/omnilogic-pool-spa-and-backyard-automation-system-hlbase.html) controller so I could test [my pool plugin](https://github.com/kzaky/OmniLogic). The pool is closed and winterized, and there's no water in the lines. The controller's freeze protection started the filter pump, and it wouldn't let me turn the pump off.
 
 I shut the whole system down. A pump running dry can damage itself. This one didn't fail, and nothing was damaged.
 
@@ -17,12 +17,11 @@ I've bought this part before. When I first moved into the house I replaced a poo
 
 Opening a pool should be about using the pool, and nobody gets excited about replacing parts of it. I don't want to replace another pump next season.
 
-While the controller was on, it never reached Hayward's cloud. My plugin's pool page kept showing an air temperature of 62 as current while the panel itself read 33 °F.
+While the controller was on, it never reached Hayward's cloud. My plugin's pool page kept showing an air temperature of 62 °F as current while the panel itself read 33 °F.
 
 My own log from December 31 shows the plugin polled 59 times, got an answer every time, and every answer was old. I'm tracking that as [issue 67](https://github.com/kzaky/OmniLogic/issues/67).
 
-![Plugin showed 62 °F. The panel read 33 °F.](/postimages/charts/why-my-homebridge-plugins-start-in-view-only-mode-chart-1.svg)
-*Source: my own log from Dec 31, tracked in [kzaky/OmniLogic issue 67](https://github.com/kzaky/OmniLogic/issues/67)*
+![How an old reading looked current. The pool controller panel read the real air temperature, 33 °F, on Dec 31. It never reached Hayward's cloud, which kept answering with the last value it had, 62 °F. My plugin asked 59 times and got an answer every time, so the pool page showed the old 62 °F as current.](/postimages/charts/why-my-homebridge-plugins-start-in-view-only-mode-scene-2.svg)
 
 ## What sits behind the tile
 
@@ -30,11 +29,11 @@ The thermostat tile in [Apple Home](https://www.apple.com/ios/home/) looks like 
 
 My worry is about what sits behind the setting. My furnace has shown code 13 last winter and this winter, around temperature changes. [Carrier's troubleshooting guide](https://www.shareddocs.com/hvac/docs/1009/Public/03/58-5T.pdf) lists code 13 as a **limit circuit lockout**. I don't know the cause, and a technician has to look at it.
 
-The pool has a gas heater too. Its gas line is shut off while the pool is winterized. The furnace's gas line stays on all winter, and I have a toddler at home. With a toddler in the house, I start from safety.
+The pool has a gas heater too. Its gas line is shut off while the pool is winterized. The furnace's gas line stays on all winter, and I have a toddler at home, so I think about safety first.
 
-As Jarvis-like as it is, and as in control as I feel from my phone, talking to these robots, the robots are operating real equipment through code paths that have bugs, and that could be dangerous.
+It feels like Jarvis. I'm in control from my phone and I can talk to these robots. But the robots operate real equipment through code paths that have bugs, and that could be dangerous.
 
-The equipment behind this tile burns gas, so I treat a bug there as a different kind of bug. The background on the thermostat plugin is in [my first post about it](https://khaledzaky.com/blog/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break/).
+The background on the thermostat plugin is in [my first post about it](https://khaledzaky.com/blog/my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break/).
 
 ## Why the thermostat plugin starts in view-only mode
 
@@ -50,7 +49,7 @@ I followed those steps on my own furnace on December 31. I installed the fork an
 
 I turned changes on at 6:24 PM, 50 minutes later, and made my first change after that.
 
-Other people install this plugin too. My guess is a few hundred homes will install it. An engineer has a moral and ethical responsibility for the work and the design. This is a hobby, and I'm still putting it out there for people to use on their own equipment.
+Other people install this plugin too. My guess is a few hundred homes will install it. As an engineer I have a moral and ethical responsibility for the work and the design. That holds for a hobby too, because other people run it on their own equipment.
 
 ## The rules in the two plugins
 
@@ -84,8 +83,6 @@ The Carrier fork had 483 tests when I [asked Homebridge to certify it](https://g
 
 My own system showed me a second problem. On first start the fork logged a warning three times: a value of 32.2 against a minimum of 50. I saw it only because I was watching the log in view-only mode.
 
-![A reviewer finding and a logged warning. One finding came from a code review and the other from a watched log. Code review: plugin accepted a change and never sent it. Watched log: 32.2 rejected against a minimum of 50.](/postimages/charts/why-my-homebridge-plugins-start-in-view-only-mode-diagram-1.svg)
-
 I think about agents the same way. You build an agent for the failure modes you know of. Over time you observe the ones you didn't know of, and that's when you add the guards, guardrails, tests and evals that protect against them.
 
 ## The same rules for AI agents
@@ -98,11 +95,11 @@ Each rule in the house has an equivalent for an AI agent that acts inside a comp
 - "No Response" in place of an old reading. The agent has to know when its data is old, and stop.
 - Done only when Carrier accepts. Before it reports success, the agent confirms the action landed.
 - Fire features, off only. Some actions are never delegated.
-- Apple Home isn't an emergency stop. The off switch lives at the system being changed, outside the agent.
+- Apple Home isn't an emergency stop. The off switch lives at the system being changed, outside the agent. I wrote about that for agents in [The halt you never tested](https://khaledzaky.com/blog/the-halt-you-never-tested/).
 
 When I change the furnace from Apple Home, I tap the change myself. It isn't an automation, a script or a schedule. Imagine a badly built agent that starts taking bad actions consistently and on its own. These rules have to be in place before it's allowed to act.
 
-![My thermostat plugin watches first. An AI agent should too. The rules that guard a gas furnace plugin should be in place before an AI agent is allowed to act. Thermostat plugin: A plugin that can change a gas furnace. View-only until a switch is turned on. Refuses setpoints outside 50 to 90 °F. Off switch is at the furnace. AI agent: An agent that acts inside a company. Shadow mode before it may act. Hard limits enforced outside the agent. Off switch lives outside the agent. Watch first. Then allow changes. Some actions are never delegated.](/postimages/charts/why-my-homebridge-plugins-start-in-view-only-mode-diagram-2.svg)
+![The checks a change has to pass, at home and for an AI agent inside a company. 1: the plugin starts view-only until I allow changes, and an agent starts in shadow mode until a person lets it act. 2: the plugin refuses setpoints outside 50 to 90 °F, and an agent has a hard range enforced outside the agent. 3: the tile shows No Response when Carrier stops answering, and an agent stops when its data is old. 4: Apple Home says done only once Carrier accepts, and an agent reports success only once the action landed. 5: fire features can only be turned off, and some actions are never delegated. Last: the off switch is at the equipment, and outside the agent.](/postimages/charts/why-my-homebridge-plugins-start-in-view-only-mode-scene-1.svg)
 
 ## Where the comparison stops
 
