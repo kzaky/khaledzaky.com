@@ -2195,6 +2195,17 @@
       "note": "The post claimed the Apple Home tile disagreed with the Carrier app and then matched it, with no picture of either. Added the author's own before and after screenshots, cropped to the tile and the thermostat card, and the startup warning as the log printed it",
       "expect": null,
       "gate_detectable": false
+    },
+    {
+      "commit": "a07d42e",
+      "slug": "my-thermostat-plugin-was-wrong-for-months-i-fixed-it-over-the-break",
+      "classes": [
+        "citation",
+        "metadata"
+      ],
+      "note": "Every link went to GitHub, npm or the author's own blog; the products the post is about (Apple Home, Homebridge, Siri, Hayward OmniLogic) were never linked, the author's own plugin was linked as 'one', and the Carrier manual claim had no source. The title and TL;DR named no plugin, and the description ran 224 characters",
+      "expect": null,
+      "gate_detectable": false
     }
   ],
   "_expect_doc": "expect keys: before_errors (gate error checks the shipped text must raise), after_errors_empty, after_errors_absent (error checks the fixed text must no longer raise), before_published_errors (errors in published=True mode), before_finding_substr / after_finding_absent_substr (substrings of advisory findings), findings_decrease, links_increase, words_increase_pct. gate_detectable=false marks cases only an LLM seat (L1/L2) can catch; the harness reports that partition so drift is visible."
