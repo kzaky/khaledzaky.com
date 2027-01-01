@@ -1,0 +1,43 @@
+<svg class="kzc-680052e70c" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 321" font-family="Inter Variable, Inter, system-ui, -apple-system, sans-serif">
+<style>
+  svg.kzc-680052e70c {
+    --s2m: #e0f2fe; display: block; width: min(100%, 520px); margin: 0 auto;
+    --bg: #ffffff; --card: #f9fafb; --border: #e5e7eb;
+    --text: #111827; --subtext: #4b5563; --muted: #9ca3af;
+    --c0: #0369a1; --c1: #075985; --c2: #334155; --c3: #475569;
+    --c4: #0c4a6e; --c5: #64748b; --c6: #0ea5e9; --c7: #0284c7;
+    --on-primary: white; --on-accent: white; --detail: #e0f2fe; --item-bg: #f0f9ff;
+    --s1: #f0f9ff; --s2: #e0f2fe; --s3: #bae6fd; --s4: #0369a1;
+    --p0: #0369a1; --p1: #7dd3fc; --p2: #334155; --p3: #bae6fd; --p4: #0c4a6e; --p5: #cbd5e1; --p6: #475569; --p7: #38bdf8;
+  }
+  .dark svg.kzc-680052e70c {
+    --s2m: #082f49;
+    --bg: #030712; --card: #111827; --border: #1f2937;
+    --text: #f9fafb; --subtext: #cbd5e1; --muted: #6b7280;
+    --c0: #38bdf8; --c1: #7dd3fc; --c2: #0ea5e9; --c3: #94a3b8;
+    --c4: #bae6fd; --c5: #cbd5e1; --c6: #0284c7; --c7: #64748b;
+    --on-primary: white; --on-accent: #082f49; --detail: #e0f2fe; --item-bg: #082f49;
+    --s1: #082f49; --s2: #0c4a6e; --s3: #075985; --s4: #0369a1;
+    --p0: #38bdf8; --p1: #075985; --p2: #cbd5e1; --p3: #0c4a6e; --p4: #bae6fd; --p5: #475569; --p6: #7dd3fc; --p7: #334155;
+  }
+</style>
+<rect width="480" height="321" fill="var(--bg)"/>
+<text x="24" y="36" text-anchor="start" fill="var(--text)" font-size="21" font-weight="700" font-family="Lora Variable, Lora, Georgia, serif">A reviewer finding and a logged warning.</text>
+<line x1="24" y1="51" x2="456" y2="51" stroke="var(--c0)" stroke-width="2" opacity="0.35"/>
+<text x="24" y="77" text-anchor="start" fill="var(--text)" font-size="13.5" font-weight="400">Two findings on one plugin, the Carrier fork.</text>
+<text x="404" y="107" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="700">Found a new</text>
+<text x="404" y="122" text-anchor="middle" fill="var(--subtext)" font-size="12.5" font-weight="700">problem</text>
+<text x="36" y="160.0" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Human reviewer</text>
+<text x="36" y="178.0" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">Found a change accepted during startup and</text>
+<text x="36" y="194.0" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">never sent</text>
+<circle cx="404" cy="163.0" r="11" fill="var(--c0)"/><path d="M399 163.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="191.0" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Found</text>
+<rect x="24" y="209" width="432" height="74" fill="var(--s2m)"/>
+<rect x="24" y="209" width="4" height="74" fill="var(--c0)"/>
+<text x="36" y="234.0" text-anchor="start" fill="var(--text)" font-size="15" font-weight="700">Watched log in view-only mode</text>
+<text x="36" y="252.0" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">Showed a warning three times: 32.2 against a</text>
+<text x="36" y="268.0" text-anchor="start" fill="var(--subtext)" font-size="13.5" font-weight="400">minimum of 50</text>
+<circle cx="404" cy="237.0" r="11" fill="var(--c0)"/><path d="M399 237.5 l3.6 3.8 l6.8 -8.3" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="265.0" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Found</text>
+<text x="456" y="307" text-anchor="end" fill="var(--c0)" font-size="12.5" font-weight="700">khaledzaky.com</text>
+</svg>
