@@ -1,19 +1,19 @@
 ---
-title: "How I fixed my thermostat plugin over the winter break"
+title: "How I fixed my Carrier Infinity Homebridge plugin over the winter break"
 date: 2027-01-01
 author: "Khaled Zaky"
 categories: ["ai", "devops"]
-description: "The Homebridge plugin behind my thermostat checked Celsius readings against Fahrenheit limits, so Apple Home disagreed with the Carrier app. Other people's fixes sat unmerged for months. I shipped them in a fork on Dec 31."
+description: "My Carrier Infinity thermostat showed wrong temperatures in Apple Home. I shipped the unmerged fixes in a Homebridge fork and got it certified on Dec 31."
 
 ---
 
-> **TL;DR:** The Homebridge plugin behind my thermostat showed temperatures in Apple Home that didn't match the Carrier app. Other users had written fixes, some of them months earlier, and a normal install never got them. Over one quiet week I shipped them in a fork, got it certified by Homebridge, and tested it on my own furnace. I also took the pool plugin I wrote from 1.0.4 to 1.3.0.
+> **TL;DR:** `homebridge-carrier-infinity`, the Homebridge plugin behind my Carrier Infinity thermostat, showed temperatures in Apple Home that didn't match the Carrier app. Other users had written fixes, some of them months earlier, and a normal install never got them. Over one quiet week I shipped them in a fork, `homebridge-carrier-infinity-plus`, got it certified by Homebridge, and tested it on my own furnace. I also took `homebridge-omnilogic-pool`, the pool plugin I wrote, from 1.0.4 to 1.3.0.
 
-A couple of months ago I noticed the temperature in Apple Home was very different from the one in the Carrier app. Fahrenheit and Celsius were being mixed somewhere, and the limits were off.
+A couple of months ago I noticed the temperature in [Apple Home](https://www.apple.com/ios/home/) was very different from the one in the Carrier app. Fahrenheit and Celsius were being mixed somewhere, and the limits were off.
 
 After that I didn't trust the tile in Apple Home. Out of habit I only changed the temperature in the Carrier app, which I don't enjoy using.
 
-The tile comes from **Homebridge**, which lets Apple Home control devices Apple doesn't support. The old plugin's own log on my system showed the cause: values of 21 and 23 rejected against a minimum of 50. Those are Celsius readings checked against a Fahrenheit limit.
+The tile comes from [**Homebridge**](https://homebridge.io/), which lets Apple Home control devices Apple doesn't support. The old plugin's own log on my system showed the cause: values of 21 and 23 rejected against a minimum of 50. Those are Celsius readings checked against a Fahrenheit limit.
 
 Other people had the same problem. Another user's log shows Fahrenheit values of 66, 61 and 63.5 rejected against a maximum of 32.2 ([issue 645](https://github.com/grivkees/homebridge-carrier-infinity/issues/645)). Other users had written fixes, and the first had been waiting as a pull request since June.
 
@@ -53,9 +53,9 @@ Across the public repositories, the week came to about 175 commits. That count i
 
 ## My pool plugin
 
-I'm big on Siri and Apple Home, and I use Homebridge to bring in what Apple doesn't support. I also care about clean interfaces. Fair is fair, the Hayward and Carrier apps work, and we can do better.
+I'm big on [Siri](https://www.apple.com/siri/) and Apple Home, and I use Homebridge to bring in what Apple doesn't support. I also care about clean interfaces. Fair is fair, the Hayward and Carrier apps work, and we can do better.
 
-In May I looked for a plugin for my Hayward OmniLogic pool controller and found none. So I wrote [one](https://github.com/kzaky/OmniLogic), gave it away for free, and became its first user. Version 1.0.0 went out on May 11, and then it sat at 1.0.4 from July.
+In May I looked for a plugin for my [Hayward OmniLogic](https://ca.hayward.com/omnilogic-pool-spa-and-backyard-automation-system-hlbase.html) pool controller and found none. So I wrote [`homebridge-omnilogic-pool`](https://github.com/kzaky/OmniLogic) ([npm](https://www.npmjs.com/package/homebridge-omnilogic-pool)), gave it away for free, and became its first user. Version 1.0.0 went out on May 11, and then it sat at 1.0.4 from July.
 
 Between Dec 29 and 31 it went to 1.3.0. That's 31 commits on `main`, 121 files changed and about 22,300 lines added, with 16 pull requests opened on Dec 30. Test cases went from 36 to 605.
 
@@ -130,7 +130,7 @@ The maintainer of the original plugin hasn't replied on issue 648. The offer to 
 
 The pool has to wait until spring. Until I can run a pump, a heater and the lights on real equipment, the OmniLogic controls are tested on a simulated controller only.
 
-Code 13 is still open too. Carrier's manuals define it as a limit circuit lockout, a safety switch inside the furnace that trips on overheating or restricted airflow. It showed up last winter and this winter, around temperature changes, and I don't know the cause. A technician has to look at that.
+Code 13 is still open too. [Carrier's troubleshooting guide](https://www.shareddocs.com/hvac/docs/1009/Public/03/58-5T.pdf) lists it as a limit circuit lockout, a safety switch inside the furnace that trips on overheating or restricted airflow. It showed up last winter and this winter, around temperature changes, and I don't know the cause. A technician has to look at that.
 
 These are personal projects on my own equipment, and the views are my own.
 
